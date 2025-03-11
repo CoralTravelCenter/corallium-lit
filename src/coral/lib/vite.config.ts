@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 
@@ -10,14 +11,13 @@ export default defineConfig({
     })],
     build: {
         minify: false,
-        outDir: '../../../dist/lib/coral',
         rollupOptions: {
-            external: ['vue']
+            input: resolve(__dirname, './index.ts'),
+            output: {
+                format: 'iife',
+                dir: 'dist/lib/coral',
+                entryFileNames: 'corallium.js'
+            }
         },
-        lib: {
-            name: 'corallium',
-            entry: './index.ts',
-            formats: ['iife', 'es']
-        }
     }
 });
