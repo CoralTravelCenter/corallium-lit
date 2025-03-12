@@ -1,14 +1,22 @@
 <script setup lang="ts">
 
-import { type ComputedRef, inject, provide } from "vue";
+import { type ComputedRef, inject, onMounted, onUnmounted, provide, ref, useHost, watchEffect } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme } from "../../../common/useful.ts";
+import { get, set } from "@vueuse/core";
 
 const props = defineProps({
     theme: {
         type: String,
         default: 'inherit'
     },
+    trait: String,
+    shape: String,
+    size: String,
+    disabled: {
+        type: Boolean,
+        default: false
+    }
 });
 
 let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
@@ -17,6 +25,23 @@ if (!theme) {
     provide(commonThemeKey, theme);
 }
 
+const $host = ref();
+
+onMounted(() => {
+    set($host, useHost());
+});
+onUnmounted(() => {
+    set($host, null);
+});
+
+watchEffect(() => {
+    $host.value && $host.value.classList.toggle('dark', get(theme) === 'dark');
+    const actionEl = get($host)?.children[0];
+    if (actionEl) {
+        props.disabled ? actionEl.setAttribute('disabled', '') : actionEl.removeAttribute('disabled');
+    }
+});
+
 </script>
 
 <template>
@@ -24,7 +49,226 @@ if (!theme) {
 </template>
 
 <style lang="less">
-    :host {
-        display: contents;
-    }
+@import "../../styling/figma-vars";
+:host {
+    display: contents;
+    --spacing: @padding-x-s;
+    --text-decoration: none;
+}
+
+:host([shape='pill']), :host([shape='']), :host(:not([shape])) {
+    --roundness: 100px;
+}
+:host([shape='rounded']) {
+    --roundness: @border-radius-s-m;
+}
+
+:host([size='large']), :host([size='']), :host(:not([size])) {
+    --font-size: @font-size-btn;
+    --height: 48px;
+    --padding: @padding-m-d;
+}
+:host([size='medium']) {
+    --font-size: @font-size-label;
+    --height: 40px;
+    --padding: @padding-m-d;
+}
+:host([size='small']) {
+    --font-size: @font-size-label;
+    --height: 32px;
+    --padding: @padding-base;
+}
+
+:host([trait='vivid']), :host([trait='']), :host(:not([trait])) {
+    --bg: @color-btn-bg-default--light;
+    --bg-hover: @color-btn-bg-hover--light;
+    --bg-focus: @color-btn-bg-focused--light;
+    --bg-active: @color-btn-bg-pressed--light;
+    --bg-disabled: @color-btn-bg-disabled--light;
+    --color: @color-btn-text-light--light;
+    --color-hover: @color-btn-text-light--light;
+    --color-focus: @color-btn-text-light--light;
+    --color-active: @color-btn-text-light--light;
+    --color-disabled: @color-btn-text-disabled--light;
+    --border-color: @color-btn-bg-default--light;
+    --border-color-hover: @color-btn-bg-default--light;
+    --border-color-focus: @color-btn-border-focused--light;
+    --border-color-active: @color-btn-bg-pressed--light;
+    --border-color-disabled: @color-btn-border-disabled--light;
+}
+:host(.dark[trait='vivid']), :host(.dark[trait='']), :host(.dark:not([trait])) {
+    --bg: @color-btn-bg-default--dark;
+    --bg-hover: @color-btn-bg-hover--dark;
+    --bg-focus: @color-btn-bg-focused--dark;
+    --bg-active: @color-btn-bg-pressed--dark;
+    --bg-disabled: @color-btn-bg-disabled--dark;
+    --color: @color-btn-text-light--dark;
+    --color-hover: @color-btn-text-light--dark;
+    --color-focus: @color-btn-text-light--dark;
+    --color-active: @color-btn-text-light--dark;
+    --color-disabled: @color-btn-text-disabled--dark;
+    --border-color: @color-btn-bg-default--dark;
+    --border-color-hover: @color-btn-bg-default--dark;
+    --border-color-focus: @color-btn-border-focused--dark;
+    --border-color-active: @color-btn-bg-pressed--dark;
+    --border-color-disabled: @color-btn-border-disabled--dark;
+}
+
+:host([trait='pale']) {
+    --bg: @color-btn-bg-alt--light;
+    --bg-hover: @color-btn-bg-alt--light;
+    --bg-focus: @color-btn-bg-alt--light;
+    --bg-active: @color-btn-bg-alt--light;
+    --bg-disabled: @color-btn-bg-disabled--light;
+    --color: @color-btn-text-alt--light;
+    --color-hover: @color-btn-bg-hover--light;
+    --color-focus: @color-btn-text-ghost-focused--light;
+    --color-active: @color-btn-text-ghost-pressed--light;
+    --color-disabled: @color-btn-text-disabled--light;
+    --border-color: @color-btn-bg-alt--light;
+    --border-color-hover: @color-btn-bg-hover--light;
+    --border-color-focus: @color-btn-border-focused--light;
+    --border-color-active: @color-btn-border-pressed--light;
+    --border-color-disabled: @color-btn-border-disabled--light;
+}
+:host(.dark[trait='pale']) {
+    --bg: @color-btn-bg-alt--dark;
+    --bg-hover: @color-btn-bg-alt--dark;
+    --bg-focus: @color-btn-bg-alt--dark;
+    --bg-active: @color-btn-bg-alt--dark;
+    --bg-disabled: @color-btn-bg-disabled--dark;
+    --color: @color-btn-text-alt--dark;
+    --color-hover: @color-btn-bg-hover--dark;
+    --color-focus: @color-btn-text-ghost-focused--dark;
+    --color-active: @color-btn-text-ghost-pressed--dark;
+    --color-disabled: @color-btn-text-disabled--dark;
+    --border-color: @color-btn-bg-alt--dark;
+    --border-color-hover: @color-btn-bg-hover--dark;
+    --border-color-focus: @color-btn-border-focused--dark;
+    --border-color-active: @color-btn-border-pressed--dark;
+    --border-color-disabled: @color-btn-border-disabled--dark;
+}
+
+:host([trait='ghost']) {
+    --bg: transparent;
+    --bg-hover: transparent;
+    --bg-focus: transparent;
+    --bg-active: transparent;
+    --bg-disabled: transparent;
+    --color: @color-text-alt--light;
+    --color-hover: @color-btn-bg-hover--light;
+    --color-focus: @color-btn-text-ghost-focused--light;
+    --color-active: @color-btn-border-focused--light;
+    --color-disabled: @color-btn-text-disabled--light;
+    --border-color: @color-btn-border-ghost-default--light;
+    --border-color-hover: @color-btn-bg-hover--light;
+    --border-color-focus: @color-btn-border-focused--light;
+    --border-color-active: @color-btn-border-focused--light;
+    --border-color-disabled: @color-btn-border-disabled--light;
+}
+:host(.dark[trait='ghost']) {
+    --bg: transparent;
+    --bg-hover: transparent;
+    --bg-focus: transparent;
+    --bg-active: transparent;
+    --bg-disabled: transparent;
+    --color: @color-text-alt--dark;
+    --color-hover: @color-btn-bg-hover--dark;
+    --color-focus: @color-btn-text-ghost-focused--dark;
+    --color-active: @color-btn-border-focused--dark;
+    --color-disabled: @color-btn-text-disabled--dark;
+    --border-color: @color-btn-border-ghost-default--dark;
+    --border-color-hover: @color-btn-bg-hover--dark;
+    --border-color-focus: @color-btn-border-focused--dark;
+    --border-color-active: @color-btn-border-focused--dark;
+    --border-color-disabled: @color-btn-border-disabled--dark;
+}
+
+:host([trait='inline']) {
+    --height: unset;
+    --padding: 0;
+    --bg: transparent;
+    --bg-hover: transparent;
+    --bg-focus: transparent;
+    --bg-active: transparent;
+    --bg-disabled: transparent;
+    --color: @color-btn-text-clear--light;
+    --color-hover: @color-btn-bg-hover--light;
+    --color-focus: @color-btn-text-ghost-pressed--light;
+    --color-active: @color-tabs-text-dark--light;
+    --color-disabled: @color-btn-text-disabled--light;
+    --border-color: transparent;
+    --border-color-hover: transparent;
+    --border-color-focus: transparent;
+    --border-color-active: transparent;
+    --border-color-disabled: transparent;
+    --text-decoration-focus: underline @color-btn-border-clear-focused--light;
+}
+:host(.dark[trait='inline']) {
+    --height: unset;
+    --padding: 0;
+    --bg: transparent;
+    --bg-hover: transparent;
+    --bg-focus: transparent;
+    --bg-active: transparent;
+    --bg-disabled: transparent;
+    --color: @color-btn-text-clear--dark;
+    --color-hover: @color-btn-bg-hover--dark;
+    --color-focus: @color-btn-text-ghost-pressed--dark;
+    --color-active: @color-tabs-text-dark--dark;
+    --color-disabled: @color-btn-text-disabled--dark;
+    --border-color: transparent;
+    --border-color-hover: transparent;
+    --border-color-focus: transparent;
+    --border-color-active: transparent;
+    --border-color-disabled: transparent;
+    --text-decoration-focus: underline @color-btn-border-clear-focused--dark;
+}
+
+::slotted(button), ::slotted(a) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing);
+    box-sizing: border-box;
+    font-family: inherit;
+    font-weight: normal;
+    font-size: var(--font-size);
+    line-height: calc(~"1em + 4px");
+    text-decoration: var(--text-decoration);
+    background: var(--bg);
+    color: var(--color);
+    border: 1px solid var(--border-color);
+    height: var(--height);
+    padding: 0 var(--padding);
+    text-underline-offset: 4px;
+    border-radius: var(--roundness);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: .25s;
+}
+::slotted(button:hover), ::slotted(a:hover) {
+    background: var(--bg-hover);
+    color: var(--color-hover);
+    border-color: var(--border-color-hover);
+}
+::slotted(button:focus), ::slotted(a:focus) {
+    outline: none;
+    background: var(--bg-focus);
+    color: var(--color-focus);
+    border-color: var(--border-color-focus);
+    text-decoration: var(--text-decoration-focus);
+}
+::slotted(button:active), ::slotted(a:active) {
+    background: var(--bg-active);
+    color: var(--color-active);
+    border-color: var(--border-color-active);
+}
+::slotted(button[disabled]), ::slotted(a[disabled]) {
+    pointer-events: none!important;
+    background: var(--bg-disabled);
+    color: var(--color-disabled);
+    border-color: var(--border-color-disabled);
+}
+
 </style>
