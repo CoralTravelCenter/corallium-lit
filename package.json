@@ -5,6 +5,7 @@
     "type": "module",
     "scripts": {
         "build-lib-coral": "vite build src/coral/lib --emptyOutDir",
+        "tools:figma2less": "node tools/figma-tokens-to-less-vars.js src/coral/figma/tokens.json src/coral/styling/figma-vars.less src/coral/styling/figma-vars.js",
         "dev": "vite",
         "build": "vue-tsc -b && vite build",
         "preview": "vite preview"
