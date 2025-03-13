@@ -28,6 +28,7 @@
     },
     "exports": {
         "./coral/storybook": "./dist/lib/coral/corallium.js",
-        "./coral/icons": "./dist/lib/coral/icons"
+        "./coral/icons": "./dist/lib/coral/icons",
+        "./common/types": "./src/common/types.ts"
     }
 }
