@@ -27,6 +27,7 @@
         "vue-tsc": "^2.2.4"
     },
     "exports": {
-        "./coral/storybook": "./dist/lib/coral/corallium.js"
+        "./coral/storybook": "./dist/lib/coral/corallium.js",
+        "./coral/icons": "./dist/lib/coral/icons"
     }
 }
