@@ -2,7 +2,7 @@
 
 import { type ComputedRef, inject, onMounted, onUnmounted, provide, ref, useHost, watchEffect } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { useCommonTheme } from "../../../common/useful.ts";
+import { useCommonTheme, useOdeonIcon } from "../../../common/useful.ts";
 import { get, set } from "@vueuse/core";
 
 const props = defineProps({
@@ -13,6 +13,7 @@ const props = defineProps({
     trait: String,
     shape: String,
     size: String,
+    iconPrefix: String,
     disabled: {
         type: Boolean,
         default: false
@@ -41,6 +42,8 @@ watchEffect(() => {
         props.disabled ? actionEl.setAttribute('disabled', '') : actionEl.removeAttribute('disabled');
     }
 });
+
+useOdeonIcon($host, props);
 
 </script>
 
@@ -246,6 +249,15 @@ watchEffect(() => {
     user-select: none;
     -webkit-user-select: none;
     transition: .25s;
+    &:before {
+        content: var(--icon-prefix-content);
+        width: 24px;
+        height: 24px;
+        background: currentColor;
+        mask-image: var(--icon-prefix-url);
+        mask-type: alpha;
+        mask-size: cover;
+    }
 }
 ::slotted(button:hover), ::slotted(a:hover) {
     background: var(--bg-hover);

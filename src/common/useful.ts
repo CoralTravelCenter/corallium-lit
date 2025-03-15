@@ -1,5 +1,5 @@
-import { computed, type Reactive, type Ref, ref } from "vue";
-import { usePreferredDark, useMutationObserver, set, get } from "@vueuse/core";
+import { computed, type Reactive, type Ref, ref, watchEffect } from "vue";
+import { usePreferredDark, useMutationObserver, set, get, useCssVar, type MaybeElementRef } from "@vueuse/core";
 
 const systemPreferredDark = usePreferredDark();
 const uiPreferredDark = useElementClassObserver(document.documentElement, 'dark');
@@ -26,4 +26,15 @@ export function useElementClassObserver(el: HTMLElement, klass: string): Ref<boo
         }
     }, { attributeFilter: ['class'] });
     return hasKlass;
+}
+
+function iconUrlByName(name: string): string {
+    return name ? `url(https://b2ccdn.coral.ru/content/lib/corallium/icons/${ name }.svg)` : 'none';
+}
+
+export function useOdeonIcon(target: MaybeElementRef, props: Reactive<any>) {
+    const iconPrefix = useCssVar('--icon-prefix-url', target, { initialValue: 'none' })
+    const iconPrefixContent = useCssVar('--icon-prefix-content', target, { initialValue: 'none' });
+    watchEffect(() => set(iconPrefix, iconUrlByName(props.iconPrefix)));
+    watchEffect(() => set(iconPrefixContent, props.iconPrefix ? "''" : 'none'));
 }
