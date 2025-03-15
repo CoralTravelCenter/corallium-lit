@@ -1,6 +1,15 @@
 <script setup lang="ts">
 
-import { type ComputedRef, inject, onMounted, onUnmounted, provide, ref, useHost, watchEffect } from "vue";
+import {
+    type ComputedRef,
+    inject,
+    onMounted,
+    onUnmounted,
+    provide,
+    ref,
+    useHost,
+    watchEffect
+} from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useOdeonIcon } from "../../../common/useful.ts";
 import { get, set } from "@vueuse/core";
@@ -253,10 +262,7 @@ useOdeonIcon($host, props);
         content: var(--icon-prefix-content);
         width: 24px;
         height: 24px;
-        background: currentColor;
-        mask-image: var(--icon-prefix-url);
-        mask-type: alpha;
-        mask-size: cover;
+        background: var(--icon-prefix-url) center / cover no-repeat;
     }
 }
 ::slotted(button:hover), ::slotted(a:hover) {
