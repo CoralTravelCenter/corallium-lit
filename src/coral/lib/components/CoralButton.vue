@@ -1,13 +1,14 @@
 <script setup lang="ts">
 
 import {
+    computed,
     type ComputedRef,
     inject,
     onMounted,
     onUnmounted,
     provide,
     ref,
-    useHost,
+    useHost, useTemplateRef,
     watchEffect
 } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
@@ -23,6 +24,7 @@ const props = defineProps({
     shape: String,
     size: String,
     iconPrefix: String,
+    iconSuffix: String,
     disabled: {
         type: Boolean,
         default: false
@@ -36,6 +38,8 @@ if (!theme) {
 }
 
 const $host = ref();
+const $slot = useTemplateRef<HTMLSlotElement>('slot');
+const $action = computed(() => get($slot)?.assignedElements().at(0));
 
 onMounted(() => {
     set($host, useHost());
@@ -52,12 +56,13 @@ watchEffect(() => {
     }
 });
 
-useOdeonIcon($host, props);
+useOdeonIcon($action, props);
+
 
 </script>
 
 <template>
-    <slot>[Missing &quot;action&quot; element <strong>&lt;button&gt;</strong> or <strong>&lt;a&gt;</strong>]</slot>
+    <slot ref="slot">[Missing &quot;action&quot; element <strong>&lt;button&gt;</strong> or <strong>&lt;a&gt;</strong>]</slot>
 </template>
 
 <style lang="less">
@@ -258,11 +263,18 @@ useOdeonIcon($host, props);
     user-select: none;
     -webkit-user-select: none;
     transition: .25s;
-    &:before {
-        content: var(--icon-prefix-content);
+    &:before, &:after {
         width: 24px;
         height: 24px;
+        filter: var(--icon-color);
+    }
+    &:before {
+        content: var(--icon-prefix-content);
         background: var(--icon-prefix-url) center / cover no-repeat;
+    }
+    &:after {
+        content: var(--icon-suffix-content);
+        background: var(--icon-suffix-url) center / cover no-repeat;
     }
 }
 ::slotted(button:hover), ::slotted(a:hover) {

@@ -1,5 +1,13 @@
-import { computed, type Reactive, type Ref, ref, watchEffect } from "vue";
-import { usePreferredDark, useMutationObserver, set, get, useCssVar, type MaybeElementRef } from "@vueuse/core";
+import { computed, type ComputedRef, type Reactive, type Ref, ref, watchEffect } from "vue";
+import {
+    usePreferredDark,
+    useMutationObserver,
+    set,
+    get,
+    useCssVar,
+    type MaybeElementRef,
+    useRafFn
+} from "@vueuse/core";
 
 const systemPreferredDark = usePreferredDark();
 const uiPreferredDark = useElementClassObserver(document.documentElement, 'dark');
@@ -32,9 +40,35 @@ function iconUrlByName(name: string): string {
     return name ? `url(https://b2ccdn.coral.ru/content/lib/corallium/icons/${ name }.svg)` : 'none';
 }
 
-export function useOdeonIcon(target: MaybeElementRef, props: Reactive<any>) {
-    const iconPrefix = useCssVar('--icon-prefix-url', target, { initialValue: 'none' })
-    const iconPrefixContent = useCssVar('--icon-prefix-content', target, { initialValue: 'none' });
-    watchEffect(() => set(iconPrefix, iconUrlByName(props.iconPrefix)));
-    watchEffect(() => set(iconPrefixContent, props.iconPrefix ? "''" : 'none'));
+export function useOdeonIcon(target: MaybeElementRef | ComputedRef, props: Reactive<any>) {
+    const initials = { initialValue: 'none' };
+    const iconPrefix = useCssVar('--icon-prefix-url', target, initials)
+    const iconSuffix = useCssVar('--icon-suffix-url', target, initials)
+    const iconPrefixContent = useCssVar('--icon-prefix-content', target, initials);
+    const iconSuffixContent = useCssVar('--icon-suffix-content', target, initials);
+    const iconColorizer = useCssVar('--icon-color', target, initials);
+    watchEffect(() => {
+        set(iconPrefix, iconUrlByName(props.iconPrefix));
+        set(iconPrefixContent, props.iconPrefix ? "''" : 'none')
+    });
+    watchEffect(() => {
+        set(iconSuffix, iconUrlByName(props.iconSuffix));
+        set(iconSuffixContent, props.iconSuffix ? "''" : 'none')
+    });
+    watchEffect(() => {
+        set(iconColorizer, props.iconPrefix || props.iconSuffix ? 'blur(8px)' : 'none');
+    });
+}
+
+
+export function makeGetter(obj: any, prop: string) {
+    return ():any => !!obj && !!prop ? obj[prop] : null;
+}
+
+export function useRafMonitor(getter: CallableFunction) {
+    const trackedValue = ref(getter());
+    const { pause } = useRafFn(() => {
+        set(trackedValue, getter());
+    });
+    return { trackedValue, pause, stop: pause }
 }
