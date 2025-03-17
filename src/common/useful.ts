@@ -6,7 +6,7 @@ import {
     get,
     useCssVar,
     type MaybeElementRef,
-    useRafFn
+    useRafFn, watchOnce, syncRef
 } from "@vueuse/core";
 
 const systemPreferredDark = usePreferredDark();
@@ -47,6 +47,29 @@ export function useOdeonIcon(target: MaybeElementRef | ComputedRef, props: React
     const iconPrefixContent = useCssVar('--icon-prefix-content', target, initials);
     const iconSuffixContent = useCssVar('--icon-suffix-content', target, initials);
     const iconColorizer = useCssVar('--icon-color', target, initials);
+
+    let targetColor = ref(null), pauseColorMonitor = ()=> {}, resumeColorMonitor = ()=> {};
+    const colorMatrixFilter = computed(() => {
+        const [,rgba] = (get(targetColor) ?? 'rgb(0,0,0)').match(/rgba?\((.+?)\)/) as any[];
+        let [r, g, b, a = 1.0] = rgba.split(/,\s?/).map((c:string):number => Number(c));
+        [r, g, b] = [r, g, b].map(c => (c / 255).toFixed(3));
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg">
+                    <filter id="filter" color-interpolation-filters="sRGB">
+                        <feColorMatrix type="matrix" values="0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 ${a} 0"></feColorMatrix>
+                    </filter></svg>`;
+        return `url(data:image/svg+xml;base64,${ btoa(svg) }#filter)`;
+    });
+
+    watchOnce(() => get(target) && (props.iconPrefix || props.iconSuffix), () => {
+        let trackedValue;
+        ({
+            trackedValue,
+            pause: pauseColorMonitor,
+            resume: resumeColorMonitor
+        } = useRafMonitor(makeGetter(getComputedStyle(get(target) as Element), 'color')));
+        syncRef(trackedValue, targetColor);
+    });
+
     watchEffect(() => {
         set(iconPrefix, iconUrlByName(props.iconPrefix));
         set(iconPrefixContent, props.iconPrefix ? "''" : 'none')
@@ -56,7 +79,12 @@ export function useOdeonIcon(target: MaybeElementRef | ComputedRef, props: React
         set(iconSuffixContent, props.iconSuffix ? "''" : 'none')
     });
     watchEffect(() => {
-        set(iconColorizer, props.iconPrefix || props.iconSuffix ? 'blur(8px)' : 'none');
+        set(iconColorizer, (props.iconPrefix || props.iconSuffix) ? get(colorMatrixFilter) : 'none');
+        if (props.iconPrefix || props.iconSuffix) {
+            resumeColorMonitor();
+        } else {
+            pauseColorMonitor();
+        }
     });
 }
 
@@ -67,8 +95,8 @@ export function makeGetter(obj: any, prop: string) {
 
 export function useRafMonitor(getter: CallableFunction) {
     const trackedValue = ref(getter());
-    const { pause } = useRafFn(() => {
+    const { pause, resume } = useRafFn(() => {
         set(trackedValue, getter());
     });
-    return { trackedValue, pause, stop: pause }
+    return { trackedValue, pause, resume }
 }
