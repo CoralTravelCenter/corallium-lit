@@ -74,7 +74,7 @@ useOdeonIcon($action, props);
 }
 
 :host([shape='pill']), :host([shape='']), :host(:not([shape])) {
-    --roundness: 100px;
+    --roundness: 25px;
 }
 :host([shape='rounded']) {
     --roundness: @border-radius-s-m;
@@ -84,16 +84,19 @@ useOdeonIcon($action, props);
     --font-size: @font-size-btn;
     --height: 48px;
     --padding: @padding-m-d;
+    --icon-size: @padding-l-g;
 }
 :host([size='medium']) {
     --font-size: @font-size-label;
     --height: 40px;
     --padding: @padding-m-d;
+    --icon-size: @padding-base;
 }
 :host([size='small']) {
     --font-size: @font-size-label;
     --height: 32px;
     --padding: @padding-base;
+    --icon-size: @padding-base;
 }
 
 :host([trait='vivid']), :host([trait='']), :host(:not([trait])) {
@@ -264,8 +267,8 @@ useOdeonIcon($action, props);
     -webkit-user-select: none;
     transition: .25s;
     &:before, &:after {
-        width: 24px;
-        height: 24px;
+        width: var(--icon-size);
+        height: var(--icon-size);
         filter: var(--icon-color);
     }
     &:before {
