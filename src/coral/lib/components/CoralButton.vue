@@ -4,16 +4,15 @@ import {
     computed,
     type ComputedRef,
     inject,
-    onMounted,
-    onUnmounted,
     provide,
-    ref,
-    useHost, useTemplateRef,
+    useTemplateRef,
     watchEffect
 } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useHostElement, useOdeonIcon } from "../../../common/useful.ts";
-import { get, set } from "@vueuse/core";
+import { get } from "@vueuse/core";
+
+import IconSvgFilter from "./icon-svg-filter.tsx";
 
 const props = defineProps({
     theme: {
@@ -55,11 +54,15 @@ useOdeonIcon($action, props);
 </script>
 
 <template>
+    <IconSvgFilter v-if="iconPrefix || iconSuffix"/>
     <slot ref="slot">[Missing &quot;action&quot; element <strong>&lt;button&gt;</strong> or <strong>&lt;a&gt;</strong>]</slot>
 </template>
 
 <style lang="less">
 @import "../../styling/figma-vars";
+svg {
+    display: none;
+}
 :host {
     display: contents;
     --spacing: @padding-x-s;
