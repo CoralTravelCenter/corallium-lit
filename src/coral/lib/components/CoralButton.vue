@@ -12,7 +12,7 @@ import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useHostElement, useOdeonIcon } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
 
-import IconSvgFilter from "./icon-svg-filter.tsx";
+import IconSvgFilter from "./IconSvgFilter.vue";
 
 const props = defineProps({
     theme: {
@@ -38,7 +38,7 @@ if (!theme) {
 
 const $host = useHostElement();
 const $slot = useTemplateRef<HTMLSlotElement>('slot');
-const $action = computed(() => get($slot)?.assignedElements().at(0));
+const $action = computed(() => get($slot)?.assignedElements().at(0) as HTMLElement);
 
 watchEffect(() => {
     $host.value && $host.value.classList.toggle('dark', get(theme) === 'dark');
@@ -48,13 +48,13 @@ watchEffect(() => {
     }
 });
 
-useOdeonIcon($action, props);
+// useOdeonIcon($action, props);
 
 
 </script>
 
 <template>
-    <IconSvgFilter v-if="iconPrefix || iconSuffix"/>
+    <IconSvgFilter v-if="iconPrefix || iconSuffix" :host="$host" :target="$action"/>
     <slot ref="slot">[Missing &quot;action&quot; element <strong>&lt;button&gt;</strong> or <strong>&lt;a&gt;</strong>]</slot>
 </template>
 
@@ -265,7 +265,7 @@ svg {
     &:before, &:after {
         width: var(--icon-size);
         height: var(--icon-size);
-        filter: var(--icon-color);
+        filter: url(#filter);
     }
     &:before {
         content: var(--icon-prefix-content);

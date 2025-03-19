@@ -53,7 +53,7 @@ export function useHostElement() {
     return host;
 }
 
-function iconUrlByName(name: string): string {
+export function iconUrlByName(name: string | undefined | null): string {
     return name ? `url(https://b2ccdn.coral.ru/content/lib/corallium/icons/${ name }.svg)` : 'none';
 }
 

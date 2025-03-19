@@ -1,0 +1,50 @@
+<script setup lang="ts">
+
+import { get, set, useCssVar } from "@vueuse/core";
+import { iconUrlByName, makeGetter, useRafMonitor } from "../../../common/useful.ts";
+import { computed, watchEffect } from "vue";
+
+const props = defineProps({
+    host: HTMLElement,
+    target: HTMLElement
+});
+
+const initials = { initialValue: 'none' };
+const iconPrefix = useCssVar('--icon-prefix-url', props.target, initials)
+const iconSuffix = useCssVar('--icon-suffix-url', props.target, initials)
+const iconPrefixContent = useCssVar('--icon-prefix-content', props.target, initials);
+const iconSuffixContent = useCssVar('--icon-suffix-content', props.target, initials);
+
+const { trackedValue: targetColor } = useRafMonitor(makeGetter(getComputedStyle(get(props.target) as Element), 'color'));
+
+const colorMatrixValues = computed(() => {
+    const [,rgba] = (get(targetColor) ?? 'rgb(0,0,0)').match(/rgba?\((.+?)\)/) as any[];
+    let [r, g, b, a = 1.0] = rgba.split(/,\s?/).map((c:string):number => Number(c));
+    [r, g, b] = [r, g, b].map(c => (c / 255).toFixed(3));
+    return `0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 ${a} 0`;
+});
+
+watchEffect(() => {
+    const icon_prefix = props.host?.getAttribute('icon-prefix');
+    set(iconPrefix, iconUrlByName(icon_prefix));
+    set(iconPrefixContent, icon_prefix ? "''" : 'none')
+});
+watchEffect(() => {
+    const icon_suffix = props.host?.getAttribute('icon-suffix');
+    set(iconSuffix, iconUrlByName(icon_suffix));
+    set(iconSuffixContent, icon_suffix ? "''" : 'none')
+});
+
+</script>
+
+<template>
+    <svg xmlns='http://www.w3.org/2000/svg'>
+        <filter id='filter' color-interpolation-filters="sRGB">
+            <feColorMatrix type='matrix' :values="colorMatrixValues"></feColorMatrix>
+        </filter>
+    </svg>
+</template>
+
+<style scoped lang="less">
+
+</style>
