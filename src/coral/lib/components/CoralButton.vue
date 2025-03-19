@@ -9,7 +9,7 @@ import {
     watchEffect
 } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { useCommonTheme, useHostElement, useOdeonIcon } from "../../../common/useful.ts";
+import { useCommonTheme, useHostElement } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
 
 import IconSvgFilter from "./IconSvgFilter.vue";
