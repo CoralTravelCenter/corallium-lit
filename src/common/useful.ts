@@ -1,4 +1,14 @@
-import { computed, type ComputedRef, type Reactive, type Ref, ref, watchEffect } from "vue";
+import {
+    computed,
+    type ComputedRef,
+    onMounted,
+    onUnmounted,
+    type Reactive,
+    type Ref,
+    ref,
+    useHost,
+    watchEffect
+} from "vue";
 import {
     usePreferredDark,
     useMutationObserver,
@@ -34,6 +44,13 @@ export function useElementClassObserver(el: HTMLElement, klass: string): Ref<boo
         }
     }, { attributeFilter: ['class'] });
     return hasKlass;
+}
+
+export function useHostElement() {
+    const host = ref();
+    onMounted(() => set(host, useHost()));
+    onUnmounted(() => set(host, null));
+    return host;
 }
 
 function iconUrlByName(name: string): string {

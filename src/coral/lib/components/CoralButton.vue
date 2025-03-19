@@ -12,7 +12,7 @@ import {
     watchEffect
 } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { useCommonTheme, useOdeonIcon } from "../../../common/useful.ts";
+import { useCommonTheme, useHostElement, useOdeonIcon } from "../../../common/useful.ts";
 import { get, set } from "@vueuse/core";
 
 const props = defineProps({
@@ -37,16 +37,9 @@ if (!theme) {
     provide(commonThemeKey, theme);
 }
 
-const $host = ref();
+const $host = useHostElement();
 const $slot = useTemplateRef<HTMLSlotElement>('slot');
 const $action = computed(() => get($slot)?.assignedElements().at(0));
-
-onMounted(() => {
-    set($host, useHost());
-});
-onUnmounted(() => {
-    set($host, null);
-});
 
 watchEffect(() => {
     $host.value && $host.value.classList.toggle('dark', get(theme) === 'dark');
