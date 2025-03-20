@@ -1,0 +1,12 @@
+
+//@breakpoints: 1440px, 1280px, 1024px, 768px, 428px;
+@breakpoints: 768px, 1024px, 1280px, 1440px;
+
+.responsive-container-prop(@name, @prop, @vars...) {
+    @{prop}: extract(@vars, 1);
+    each(@breakpoints, {
+        @container @name (min-width: @value) {
+            @{prop}: extract(@vars, (@index+1));
+        }
+    })
+}

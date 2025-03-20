@@ -61,9 +61,6 @@ watchEffect(() => {
 
 <style lang="less">
 @import "../../styling/figma-vars";
-svg {
-    display: none;
-}
 :host {
     display: contents;
     --spacing: @padding-x-s;
