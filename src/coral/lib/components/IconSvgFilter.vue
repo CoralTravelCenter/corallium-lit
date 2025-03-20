@@ -38,13 +38,9 @@ watchEffect(() => {
 </script>
 
 <template>
-    <svg xmlns='http://www.w3.org/2000/svg'>
+    <svg xmlns='http://www.w3.org/2000/svg' style="display: none">
         <filter id='filter' color-interpolation-filters="sRGB">
             <feColorMatrix type='matrix' :values="colorMatrixValues"></feColorMatrix>
         </filter>
     </svg>
 </template>
-
-<style scoped lang="less">
-
-</style>

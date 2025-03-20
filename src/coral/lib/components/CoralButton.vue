@@ -54,7 +54,9 @@ watchEffect(() => {
 </script>
 
 <template>
-    <IconSvgFilter v-if="iconPrefix || iconSuffix" :host="$host" :target="$action"/>
+    <Teleport :to="$host" :disabled="!$host">
+        <IconSvgFilter v-if="$host && (iconPrefix || iconSuffix)" :host="$host" :target="$action"/>
+    </Teleport>
     <slot ref="slot">[Missing &quot;action&quot; element <strong>&lt;button&gt;</strong> or <strong>&lt;a&gt;</strong>]</slot>
 </template>
 
