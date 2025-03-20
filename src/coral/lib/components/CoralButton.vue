@@ -48,9 +48,6 @@ watchEffect(() => {
     }
 });
 
-// useOdeonIcon($action, props);
-
-
 </script>
 
 <template>
