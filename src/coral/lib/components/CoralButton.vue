@@ -4,7 +4,7 @@ import {
     computed,
     type ComputedRef,
     inject,
-    provide,
+    provide, useId,
     useTemplateRef,
     watchEffect
 } from "vue";
@@ -39,6 +39,8 @@ if (!theme) {
 const $host = useHostElement();
 const $slot = useTemplateRef<HTMLSlotElement>('slot');
 const $action = computed(() => get($slot)?.assignedElements().at(0) as HTMLElement);
+const iconFilterUniqueId = useId();
+const iconFilterUniqueUrl = computed(() => `url(#${iconFilterUniqueId})`);
 
 watchEffect(() => {
     $host.value && $host.value.classList.toggle('dark', get(theme) === 'dark');
@@ -52,7 +54,7 @@ watchEffect(() => {
 
 <template>
     <Teleport :to="$host" :disabled="!$host">
-        <IconSvgFilter v-if="$host && (iconPrefix || iconSuffix)" :host="$host" :target="$action"/>
+        <IconSvgFilter v-if="$host && (iconPrefix || iconSuffix)" :filter-id="iconFilterUniqueId" :host="$host" :target="$action"/>
     </Teleport>
     <slot ref="slot">[Missing &quot;action&quot; element <strong>&lt;button&gt;</strong> or <strong>&lt;a&gt;</strong>]</slot>
 </template>
@@ -264,7 +266,7 @@ svg {
     &:before, &:after {
         width: var(--icon-size);
         height: var(--icon-size);
-        filter: url(#filter);
+        filter: v-bind(iconFilterUniqueUrl);
     }
     &:before {
         content: var(--icon-prefix-content);

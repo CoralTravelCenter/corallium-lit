@@ -6,7 +6,8 @@ import { computed, watchEffect } from "vue";
 
 const props = defineProps({
     host: HTMLElement,
-    target: HTMLElement
+    target: HTMLElement,
+    filterId: String
 });
 
 const initials = { initialValue: 'none' };
@@ -39,7 +40,7 @@ watchEffect(() => {
 
 <template>
     <svg xmlns='http://www.w3.org/2000/svg' style="display: none">
-        <filter id='filter' color-interpolation-filters="sRGB">
+        <filter :id='filterId' color-interpolation-filters="sRGB">
             <feColorMatrix type='matrix' :values="colorMatrixValues"></feColorMatrix>
         </filter>
     </svg>
