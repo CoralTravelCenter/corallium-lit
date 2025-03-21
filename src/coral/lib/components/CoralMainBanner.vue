@@ -2,7 +2,7 @@
 
 import { type ComputedRef, inject, provide } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { useCommonTheme } from "../../../common/useful.ts";
+import { useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
 
 const props = defineProps({
     theme: {
@@ -16,13 +16,17 @@ if (!theme) {
     provide(commonThemeKey, theme);
 }
 
+const slotted = useSlottedContent();
+
 </script>
 
 <template>
 <div class="coral-main-banner">
     <div class="layer visual"></div>
     <div class="layer geotag"></div>
-    <div class="layer info"></div>
+    <div class="layer info">
+        <slot name="actions" v-if="slotted.actions"></slot>
+    </div>
 </div>
 </template>
 
@@ -57,6 +61,7 @@ if (!theme) {
             display: flex;
             flex-direction: column;
             justify-content: center;
+            align-items: flex-start;
         }
     }
 }

@@ -50,3 +50,19 @@ export function useRafMonitor(getter: CallableFunction) {
     });
     return { trackedValue, pause, resume }
 }
+
+export function useSlottedContent() {
+    const host = useHostElement();
+    return computed(() => {
+        const slots:Record<string, HTMLElement[]> = {};
+        if (get(host)) {
+            const hostSlottedElements: HTMLElement[] = [...get(host).children];
+            for (const slottedEl of hostSlottedElements) {
+                const target_slot = slottedEl.getAttribute('slot') ?? 'default';
+                slots[target_slot] ||= [];
+                slots[target_slot].push(slottedEl);
+            }
+        }
+        return slots;
+    });
+}
