@@ -1,8 +1,9 @@
 <script setup lang="ts">
 
-import { type ComputedRef, inject, provide } from "vue";
+import { computed, type ComputedRef, inject, provide, useId, useTemplateRef } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
+import IconSvgFilter from "./IconSvgFilter.vue";
 
 const props = defineProps({
     theme: {
@@ -16,6 +17,10 @@ if (!theme) {
     provide(commonThemeKey, theme);
 }
 
+const $landmark = useTemplateRef('landmark');
+const iconFilterUniqueId = useId();
+const iconFilterUniqueUrl = computed(() => `url(#${iconFilterUniqueId})`);
+
 const slotted = useSlottedContent();
 
 </script>
@@ -24,12 +29,19 @@ const slotted = useSlottedContent();
 <div class="coral-main-banner">
     <div class="stack">
         <div class="layer visual"></div>
-        <div class="layer geotag"></div>
+        <div class="layer geotag" v-if="slotted.geotag">
+            <Teleport :to="$landmark" :disabled="!$landmark">
+                <IconSvgFilter v-if="$landmark" :filter-id="iconFilterUniqueId" :host="$landmark!" :target="$landmark!"/>
+            </Teleport>
+            <div class="landmark" ref="landmark" icon-prefix="ui--map--solid">
+                <slot name="geotag"></slot>
+            </div>
+        </div>
         <div class="layer info">
             <div class="wording">
-                <slot name="preface"></slot>
-                <slot name="line"></slot>
-                <slot name="subline"></slot>
+                <slot name="preface" v-if="slotted.preface"></slot>
+                <slot name="line" v-if="slotted.line"></slot>
+                <slot name="subline" v-if="slotted.subline"></slot>
             </div>
             <slot name="actions" v-if="slotted.actions"></slot>
         </div>
@@ -50,26 +62,47 @@ const slotted = useSlottedContent();
     container-name: main-banner;
     container-type: inline-size;
     .stack {
-        background: #def;
-        // -------------------
         .responsive-container-prop(main-banner, aspect-ratio, 396/520, 608/320, 864/380, 1120/420, 1368/520);
         border-radius: @border-radius-m-d;
+        overflow: hidden;
         display: grid;
         grid-template: 1fr / 1fr;
         > .layer {
             grid-area: 1 / 1 / -1 / -1;
             &.visual {
-
+                background: #def;
+                // -------------------
             }
             &.geotag {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
                 .responsive-container-prop(main-banner, padding, @padding-l-g, @padding-m-d, @padding-m-d, @padding-m-d, @padding-m-d);
+                .responsive-container-prop(main-banner, align-items, flex-start, flex-end, flex-end, flex-end, flex-end);
+                .responsive-container-prop(main-banner, font-size, 12px, 12px, 12px, 16px, 16px);
+                .landmark {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 10px;
+                    background: fade(white, 80%);
+                    color: @color-text-alt--light;
+                    border-radius: @border-radius-button;
+                    &:before {
+                        content: '';
+                        width: 24px;
+                        height: 24px;
+                        background: var(--icon-prefix-url) center / cover no-repeat;
+                        filter: v-bind(iconFilterUniqueUrl);
+                    }
+                }
             }
             &.info {
                 .responsive-container-prop(main-banner, padding, @padding-l-g, 0 @padding-x-l, 0 @padding-x-x-x-x-l, 0 @padding-x-x-x-x-l, 0 @padding-x-x-x-x-l);
-                display: flex;
                 .responsive-container-prop(main-banner, gap, @padding-m-d, @padding-l-g, @padding-l-g, @padding-l-g, @padding-l-g);
-                flex-direction: column;
                 .responsive-container-prop(main-banner, justify-content, flex-start, center, center, center, center);
+                display: flex;
+                flex-direction: column;
                 align-items: flex-start;
                 .wording {
                     display: flex;
