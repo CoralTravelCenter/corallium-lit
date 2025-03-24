@@ -4,6 +4,16 @@ import { get, set, useMutationObserver, usePreferredDark, useRafFn } from "@vueu
 const systemPreferredDark = usePreferredDark();
 const uiPreferredDark = useElementClassObserver(document.documentElement, 'dark');
 
+let _svgFilterCount: number = 0;
+export const svgFilters = {
+    get count() {
+        return _svgFilterCount;
+    },
+    set count(v:number) {
+        _svgFilterCount = v;
+    }
+};
+
 export function useCommonTheme(componentProps: Reactive<any>) {
     return computed(() => {
         let theme;

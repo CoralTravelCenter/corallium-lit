@@ -1,14 +1,17 @@
 <script setup lang="ts">
 
 import { get, set, useCssVar } from "@vueuse/core";
-import { iconUrlByName, makeGetter, useRafMonitor } from "../../../common/useful.ts";
-import { computed, watchEffect } from "vue";
+import { iconUrlByName, makeGetter, svgFilters, useRafMonitor } from "../../../common/useful.ts";
+import { computed, onMounted, watchEffect } from "vue";
 
 const props = defineProps({
     host: HTMLElement,
     target: HTMLElement,
-    filterId: String
 });
+
+const emit = defineEmits(['update:filterId']);
+
+const filterId = `filter-${ svgFilters.count++ }`;
 
 const initials = { initialValue: 'none' };
 const iconPrefix = useCssVar('--icon-prefix-url', props.target, initials)
@@ -34,6 +37,10 @@ watchEffect(() => {
     const icon_suffix = props.host?.getAttribute('icon-suffix');
     set(iconSuffix, iconUrlByName(icon_suffix));
     set(iconSuffixContent, icon_suffix ? "''" : 'none')
+});
+
+onMounted(() => {
+    emit('update:filterId', filterId);
 });
 
 </script>

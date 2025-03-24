@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, inject, provide, useId, useTemplateRef } from "vue";
+import { type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
@@ -18,8 +18,7 @@ if (!theme) {
 }
 
 const $landmark = useTemplateRef('landmark');
-const iconFilterUniqueId = useId();
-const iconFilterUniqueUrl = computed(() => `url(#${iconFilterUniqueId})`);
+const iconFilterUniqueUrl = ref();
 
 const slotted = useSlottedContent();
 
@@ -31,7 +30,7 @@ const slotted = useSlottedContent();
         <div class="layer visual"></div>
         <div class="layer geotag" v-if="slotted.geotag">
             <Teleport :to="$landmark" :disabled="!$landmark">
-                <IconSvgFilter v-if="$landmark" :filter-id="iconFilterUniqueId" :host="$landmark!" :target="$landmark!"/>
+                <IconSvgFilter v-if="$landmark" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$landmark!" :target="$landmark!"/>
             </Teleport>
             <div class="landmark" ref="landmark" icon-prefix="ui--map--solid">
                 <slot name="geotag"></slot>

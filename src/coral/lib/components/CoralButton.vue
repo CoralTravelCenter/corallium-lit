@@ -1,13 +1,6 @@
 <script setup lang="ts">
 
-import {
-    computed,
-    type ComputedRef,
-    inject,
-    provide, useId,
-    useTemplateRef,
-    watchEffect
-} from "vue";
+import { computed, type ComputedRef, inject, provide, ref, useTemplateRef, watchEffect } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useHostElement } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
@@ -39,8 +32,7 @@ if (!theme) {
 const $host = useHostElement();
 const $slot = useTemplateRef<HTMLSlotElement>('slot');
 const $action = computed(() => get($slot)?.assignedElements().at(0) as HTMLElement);
-const iconFilterUniqueId = useId();
-const iconFilterUniqueUrl = computed(() => `url(#${iconFilterUniqueId})`);
+const iconFilterUniqueUrl = ref();
 
 watchEffect(() => {
     $host.value && $host.value.classList.toggle('dark', get(theme) === 'dark');
@@ -54,7 +46,7 @@ watchEffect(() => {
 
 <template>
     <Teleport :to="$host" :disabled="!$host">
-        <IconSvgFilter v-if="$host && (iconPrefix || iconSuffix)" :filter-id="iconFilterUniqueId" :host="$host" :target="$action"/>
+        <IconSvgFilter v-if="$host && (iconPrefix || iconSuffix)" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$action"/>
     </Teleport>
     <slot ref="slot">[Missing &quot;action&quot; element <strong>&lt;button&gt;</strong> or <strong>&lt;a&gt;</strong>]</slot>
 </template>
