@@ -152,4 +152,10 @@ const suitableVisualSlot = computed(() => {
     .responsive-container-mixin(main-banner, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-l});
 }
 
+::slotted([slot^=visual-]) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 </style>
