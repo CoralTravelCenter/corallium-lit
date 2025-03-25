@@ -1,10 +1,11 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
+import { computed, type ComputedRef, inject, provide, ref, useTemplateRef, watchEffect } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
 import { get } from "@vueuse/core";
+import { layoutBreakpoints } from "../../../common/types.ts";
 
 const props = defineProps({
     theme: {
@@ -28,11 +29,11 @@ const slotted: ComputedRef = useSlottedContent();
 const activeLayout: ComputedRef = useContainerLayout($el);
 
 const suitableVisualSlot = computed(() => {
-    let ideal_slot = `visual-${get(activeLayout)}-${get(theme)}`;
-    if (!get(slotted)[ideal_slot]) {
-
-    }
-    return ideal_slot;
+    const slottedContent = get(slotted);
+    const layout_keys = Object.keys(layoutBreakpoints);
+    const layouts2check = layout_keys.slice(layout_keys.indexOf(get(activeLayout)));
+    const suitable_layout = layouts2check.find(layout_key => !!slottedContent[`visual-${layout_key}-${get(theme)}`]);
+    return `visual-${suitable_layout}-${get(theme)}`;
 });
 
 </script>
@@ -41,7 +42,17 @@ const suitableVisualSlot = computed(() => {
 <div ref="el" class="coral-main-banner">
     <div class="stack">
         <div class="layer visual">
-            <slot :name="suitableVisualSlot" v-if="slotted[suitableVisualSlot]"></slot>
+<!--            <slot :key="suitableVisualSlot" :name="suitableVisualSlot" v-if="!!slotted[suitableVisualSlot]"></slot>-->
+            <slot name="visual-s-light" v-if="suitableVisualSlot === 'visual-s-light' && slotted['visual-s-light']"></slot>
+            <slot name="visual-m-light" v-if="suitableVisualSlot === 'visual-m-light' && slotted['visual-m-light']"></slot>
+            <slot name="visual-l-light" v-if="suitableVisualSlot === 'visual-l-light' && slotted['visual-l-light']"></slot>
+            <slot name="visual-xl-light" v-if="suitableVisualSlot === 'visual-xl-light' && slotted['visual-xl-light']"></slot>
+            <slot name="visual-xxl-light" v-if="suitableVisualSlot === 'visual-xxl-light' && slotted['visual-xxl-light']"></slot>
+            <slot name="visual-s-dark" v-if="suitableVisualSlot === 'visual-s-dark' && slotted['visual-s-dark']"></slot>
+            <slot name="visual-m-dark" v-if="suitableVisualSlot === 'visual-m-dark' && slotted['visual-m-dark']"></slot>
+            <slot name="visual-l-dark" v-if="suitableVisualSlot === 'visual-l-dark' && slotted['visual-l-dark']"></slot>
+            <slot name="visual-xl-dark" v-if="suitableVisualSlot === 'visual-xl-dark' && slotted['visual-xl-dark']"></slot>
+            <slot name="visual-xxl-dark" v-if="suitableVisualSlot === 'visual-xxl-dark' && slotted['visual-xxl-dark']"></slot>
         </div>
         <div class="layer geotag" v-if="slotted.geotag">
             <Teleport :to="$landmark" :disabled="!$landmark">
