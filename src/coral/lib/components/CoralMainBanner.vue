@@ -23,13 +23,16 @@ const $el = useTemplateRef('el');
 const $landmark = useTemplateRef('landmark');
 const iconFilterUniqueUrl = ref();
 
-const slotted = useSlottedContent();
+const slotted: ComputedRef = useSlottedContent();
 
-const activeLayout = useContainerLayout($el);
+const activeLayout: ComputedRef = useContainerLayout($el);
 
 const suitableVisualSlot = computed(() => {
-    let slot_name = `visual-${get(activeLayout)}-${get(theme)}`;
-    return slot_name;
+    let ideal_slot = `visual-${get(activeLayout)}-${get(theme)}`;
+    if (!get(slotted)[ideal_slot]) {
+
+    }
+    return ideal_slot;
 });
 
 </script>

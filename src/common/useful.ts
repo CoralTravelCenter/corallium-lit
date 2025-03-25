@@ -1,8 +1,8 @@
 import { computed, onMounted, onUnmounted, type Reactive, type Ref, ref, useHost } from "vue";
 import {
-    get, type MaybeElementRef,
+    get,
+    type MaybeElementRef,
     set,
-    useBreakpoints,
     useElementSize,
     useMutationObserver,
     usePreferredDark,
@@ -86,10 +86,10 @@ export function useSlottedContent() {
     });
 }
 
-export function useLayoutBreakpoints(breaks = layoutBreakpoints) {
-    const breakpoints = useBreakpoints(breaks, { strategy: 'min-width' });
-    return { activeLayout: breakpoints.active() }
-}
+// export function useLayoutBreakpoints(breaks = layoutBreakpoints) {
+//     const breakpoints = useBreakpoints(breaks, { strategy: 'min-width' });
+//     return { activeLayout: breakpoints.active() }
+// }
 
 export function useContainerLayout(container:MaybeElementRef, breaks = layoutBreakpoints) {
     const { width } = useElementSize(container);
