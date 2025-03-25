@@ -47,7 +47,8 @@ const wordingColor = computedAsync(async () => {
         const { isDark } = await fac.getColorAsync(img);
         return isDark ? 'light' : 'dark';
     }
-}, 'light');
+    return 'dark';
+}, 'dark');
 
 </script>
 
