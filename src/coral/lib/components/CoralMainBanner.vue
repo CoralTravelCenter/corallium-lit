@@ -1,11 +1,12 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, inject, provide, ref, useTemplateRef, watchEffect } from "vue";
+import { computed, type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
-import { get } from "@vueuse/core";
+import { computedAsync, get } from "@vueuse/core";
 import { layoutBreakpoints } from "../../../common/types.ts";
+import { FastAverageColor } from "fast-average-color";
 
 const props = defineProps({
     theme: {
@@ -36,6 +37,18 @@ const suitableVisualSlot = computed(() => {
     return `visual-${suitable_layout}-${get(theme)}`;
 });
 
+const $visualSlot = useTemplateRef('visual-slot');
+
+const fac = new FastAverageColor();
+
+const wordingColor = computedAsync(async () => {
+    const img = get($visualSlot)?.assignedElements().at(0);
+    if (img) {
+        const { isDark } = await fac.getColorAsync(img);
+        return isDark ? 'light' : 'dark';
+    }
+}, 'light');
+
 </script>
 
 <template>
@@ -43,16 +56,16 @@ const suitableVisualSlot = computed(() => {
     <div class="stack">
         <div class="layer visual">
 <!--            <slot :key="suitableVisualSlot" :name="suitableVisualSlot" v-if="!!slotted[suitableVisualSlot]"></slot>-->
-            <slot name="visual-s-light" v-if="suitableVisualSlot === 'visual-s-light' && slotted['visual-s-light']"></slot>
-            <slot name="visual-m-light" v-if="suitableVisualSlot === 'visual-m-light' && slotted['visual-m-light']"></slot>
-            <slot name="visual-l-light" v-if="suitableVisualSlot === 'visual-l-light' && slotted['visual-l-light']"></slot>
-            <slot name="visual-xl-light" v-if="suitableVisualSlot === 'visual-xl-light' && slotted['visual-xl-light']"></slot>
-            <slot name="visual-xxl-light" v-if="suitableVisualSlot === 'visual-xxl-light' && slotted['visual-xxl-light']"></slot>
-            <slot name="visual-s-dark" v-if="suitableVisualSlot === 'visual-s-dark' && slotted['visual-s-dark']"></slot>
-            <slot name="visual-m-dark" v-if="suitableVisualSlot === 'visual-m-dark' && slotted['visual-m-dark']"></slot>
-            <slot name="visual-l-dark" v-if="suitableVisualSlot === 'visual-l-dark' && slotted['visual-l-dark']"></slot>
-            <slot name="visual-xl-dark" v-if="suitableVisualSlot === 'visual-xl-dark' && slotted['visual-xl-dark']"></slot>
-            <slot name="visual-xxl-dark" v-if="suitableVisualSlot === 'visual-xxl-dark' && slotted['visual-xxl-dark']"></slot>
+            <slot ref="visual-slot" name="visual-s-light" v-if="suitableVisualSlot === 'visual-s-light' && slotted['visual-s-light']"></slot>
+            <slot ref="visual-slot" name="visual-m-light" v-if="suitableVisualSlot === 'visual-m-light' && slotted['visual-m-light']"></slot>
+            <slot ref="visual-slot" name="visual-l-light" v-if="suitableVisualSlot === 'visual-l-light' && slotted['visual-l-light']"></slot>
+            <slot ref="visual-slot" name="visual-xl-light" v-if="suitableVisualSlot === 'visual-xl-light' && slotted['visual-xl-light']"></slot>
+            <slot ref="visual-slot" name="visual-xxl-light" v-if="suitableVisualSlot === 'visual-xxl-light' && slotted['visual-xxl-light']"></slot>
+            <slot ref="visual-slot" name="visual-s-dark" v-if="suitableVisualSlot === 'visual-s-dark' && slotted['visual-s-dark']"></slot>
+            <slot ref="visual-slot" name="visual-m-dark" v-if="suitableVisualSlot === 'visual-m-dark' && slotted['visual-m-dark']"></slot>
+            <slot ref="visual-slot" name="visual-l-dark" v-if="suitableVisualSlot === 'visual-l-dark' && slotted['visual-l-dark']"></slot>
+            <slot ref="visual-slot" name="visual-xl-dark" v-if="suitableVisualSlot === 'visual-xl-dark' && slotted['visual-xl-dark']"></slot>
+            <slot ref="visual-slot" name="visual-xxl-dark" v-if="suitableVisualSlot === 'visual-xxl-dark' && slotted['visual-xxl-dark']"></slot>
         </div>
         <div class="layer geotag" v-if="slotted.geotag">
             <Teleport :to="$landmark" :disabled="!$landmark">
@@ -63,7 +76,7 @@ const suitableVisualSlot = computed(() => {
             </div>
         </div>
         <div class="layer info">
-            <div class="wording">
+            <div class="wording" :class="wordingColor">
                 <slot name="preface" v-if="slotted.preface"></slot>
                 <slot name="line" v-if="slotted.line"></slot>
                 <slot name="subline" v-if="slotted.subline"></slot>
@@ -133,6 +146,11 @@ const suitableVisualSlot = computed(() => {
                     display: flex;
                     gap: @padding-s-m;
                     flex-flow: column nowrap;
+                    color: @color-text-light--dark;
+                    transition: color .4s;
+                    &.dark {
+                        color: @color-text-dark--light;
+                    }
                 }
             }
         }
