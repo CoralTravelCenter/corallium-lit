@@ -1,9 +1,10 @@
 <script setup lang="ts">
 
-import { type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
+import { computed, type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
+import { useCommonTheme, useLayoutBreakpoints, useSlottedContent } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
+import { get } from "@vueuse/core";
 
 const props = defineProps({
     theme: {
@@ -22,12 +23,21 @@ const iconFilterUniqueUrl = ref();
 
 const slotted = useSlottedContent();
 
+const { activeLayout } = useLayoutBreakpoints();
+
+const suitableVisualSlot = computed(() => {
+    let slot_name = `visual-${get(activeLayout)}-${get(theme)}`;
+    return slot_name;
+});
+
 </script>
 
 <template>
 <div class="coral-main-banner">
     <div class="stack">
-        <div class="layer visual"></div>
+        <div class="layer visual">
+            <slot :name="suitableVisualSlot" v-if="slotted[suitableVisualSlot]"></slot>
+        </div>
         <div class="layer geotag" v-if="slotted.geotag">
             <Teleport :to="$landmark" :disabled="!$landmark">
                 <IconSvgFilter v-if="$landmark" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$landmark!" :target="$landmark!"/>

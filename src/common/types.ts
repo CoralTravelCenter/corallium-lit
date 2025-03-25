@@ -11,3 +11,11 @@ export type ButtonShape = typeof validButtonShapes[number];
 
 export const validButtonSizes = ['large', 'medium', 'small'];
 export type ButtonSize = typeof validButtonSizes[number];
+
+export const layoutBreakpoints = {
+    s: 0,
+    m: 768,
+    l: 1024,
+    xl: 1280,
+    xxl: 1440
+};

@@ -1,5 +1,6 @@
 import { computed, onMounted, onUnmounted, type Reactive, type Ref, ref, useHost } from "vue";
-import { get, set, useMutationObserver, usePreferredDark, useRafFn } from "@vueuse/core";
+import { get, set, useBreakpoints, useMutationObserver, usePreferredDark, useRafFn } from "@vueuse/core";
+import { layoutBreakpoints } from "./types.ts";
 
 const systemPreferredDark = usePreferredDark();
 const uiPreferredDark = useElementClassObserver(document.documentElement, 'dark');
@@ -75,4 +76,9 @@ export function useSlottedContent() {
         }
         return slots;
     });
+}
+
+export function useLayoutBreakpoints(breaks = layoutBreakpoints) {
+    const breakpoints = useBreakpoints(breaks, { strategy: 'min-width' });
+    return { activeLayout: breakpoints.active() }
 }
