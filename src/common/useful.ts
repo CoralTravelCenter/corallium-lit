@@ -1,5 +1,13 @@
 import { computed, onMounted, onUnmounted, type Reactive, type Ref, ref, useHost } from "vue";
-import { get, set, useBreakpoints, useMutationObserver, usePreferredDark, useRafFn } from "@vueuse/core";
+import {
+    get, type MaybeElementRef,
+    set,
+    useBreakpoints,
+    useElementSize,
+    useMutationObserver,
+    usePreferredDark,
+    useRafFn
+} from "@vueuse/core";
 import { layoutBreakpoints } from "./types.ts";
 
 const systemPreferredDark = usePreferredDark();
@@ -81,4 +89,14 @@ export function useSlottedContent() {
 export function useLayoutBreakpoints(breaks = layoutBreakpoints) {
     const breakpoints = useBreakpoints(breaks, { strategy: 'min-width' });
     return { activeLayout: breakpoints.active() }
+}
+
+export function useContainerLayout(container:MaybeElementRef, breaks = layoutBreakpoints) {
+    const { width } = useElementSize(container);
+    return computed(() => {
+        const activeLayout = Object.keys(breaks).reverse().find(k => {
+            return get(width) >= breaks[k];
+        });
+        return activeLayout;
+    });
 }

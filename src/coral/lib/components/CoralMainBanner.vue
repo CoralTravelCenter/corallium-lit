@@ -2,7 +2,7 @@
 
 import { computed, type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { useCommonTheme, useLayoutBreakpoints, useSlottedContent } from "../../../common/useful.ts";
+import { useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
 import { get } from "@vueuse/core";
 
@@ -18,12 +18,14 @@ if (!theme) {
     provide(commonThemeKey, theme);
 }
 
+const $el = useTemplateRef('el');
+
 const $landmark = useTemplateRef('landmark');
 const iconFilterUniqueUrl = ref();
 
 const slotted = useSlottedContent();
 
-const { activeLayout } = useLayoutBreakpoints();
+const activeLayout = useContainerLayout($el);
 
 const suitableVisualSlot = computed(() => {
     let slot_name = `visual-${get(activeLayout)}-${get(theme)}`;
@@ -33,7 +35,7 @@ const suitableVisualSlot = computed(() => {
 </script>
 
 <template>
-<div class="coral-main-banner">
+<div ref="el" class="coral-main-banner">
     <div class="stack">
         <div class="layer visual">
             <slot :name="suitableVisualSlot" v-if="slotted[suitableVisualSlot]"></slot>
