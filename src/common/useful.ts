@@ -100,3 +100,8 @@ export function useContainerLayout(container:MaybeElementRef, breaks = layoutBre
         return activeLayout;
     });
 }
+
+
+export function applyNamedAttribute(el: Element, attrName: string, value: string) {
+    value ? el.setAttribute(attrName, value) : el.removeAttribute(attrName);
+}

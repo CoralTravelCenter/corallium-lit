@@ -241,6 +241,7 @@ watchEffect(() => {
     font-size: var(--font-size);
     line-height: calc(~"1em + 4px");
     text-decoration: var(--text-decoration);
+    white-space: nowrap;
     background: var(--bg);
     color: var(--color);
     border: 1px solid var(--border-color);
