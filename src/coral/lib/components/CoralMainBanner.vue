@@ -2,11 +2,10 @@
 
 import { computed, type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
+import { getOptionalAttrs, useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
-import { computedAsync, get } from "@vueuse/core";
-import { layoutBreakpoints } from "../../../common/types.ts";
-import { FastAverageColor } from "fast-average-color";
+import { get } from "@vueuse/core";
+import { layoutBreakpoints, type Tone, validToneAttributes } from "../../../common/types.ts";
 
 const props = defineProps({
     theme: {
@@ -39,16 +38,15 @@ const suitableVisualSlot = computed(() => {
 
 const $visualSlot = useTemplateRef('visual-slot');
 
-const fac = new FastAverageColor();
-
-const wordingColor = computedAsync(async () => {
-    const img = get($visualSlot)?.assignedElements().at(0);
-    if (img) {
-        const { isDark } = await fac.getColorAsync(img);
-        return isDark ? 'light' : 'dark';
+const wordingTone: ComputedRef<string> = computed(() => {
+    const visualEl = get($visualSlot)?.assignedElements().at(0);
+    let tone = 'dark';
+    if (visualEl) {
+        const visual_tone: Tone = getOptionalAttrs(visualEl, validToneAttributes, 'light') as Tone;
+        tone = visual_tone === 'light' ? 'dark' : 'light';
     }
-    return 'dark';
-}, 'dark');
+    return tone;
+});
 
 </script>
 
@@ -77,7 +75,7 @@ const wordingColor = computedAsync(async () => {
             </div>
         </div>
         <div class="layer info">
-            <div class="wording" :class="wordingColor">
+            <div class="wording" :class="wordingTone">
                 <slot name="preface" v-if="slotted.preface"></slot>
                 <slot name="line" v-if="slotted.line"></slot>
                 <slot name="subline" v-if="slotted.subline"></slot>

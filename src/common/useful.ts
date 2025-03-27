@@ -105,3 +105,10 @@ export function useContainerLayout(container:MaybeElementRef, breaks = layoutBre
 export function applyNamedAttribute(el: Element, attrName: string, value: string) {
     value ? el.setAttribute(attrName, value) : el.removeAttribute(attrName);
 }
+
+export function getOptionalAttrs(el: Element, attr_or_list: string | string[], defaults_to?: string): string | null {
+    const attrs = Array.isArray(attr_or_list) ? attr_or_list : [attr_or_list];
+    return attrs.reduce((value: string | null, attr) => {
+        return value ? value : el.getAttribute(attr);
+    }, null) ?? (defaults_to ?? null);
+}

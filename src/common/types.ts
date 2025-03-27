@@ -4,7 +4,7 @@ export type ColorTheme = typeof validColorThemes[number];
 export const validToneAttributes = ['tone', 'mood'];
 export type ToneAttribute = typeof validToneAttributes[number];
 
-export const validTones = validColorThemes;
+export const validTones = ['light', 'dark'];
 export type Tone = typeof validTones[number];
 
 export const validThemes = ['inherit', 'system', 'dark', 'light'];
