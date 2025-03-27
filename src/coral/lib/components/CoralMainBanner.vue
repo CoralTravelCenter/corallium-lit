@@ -109,8 +109,10 @@ const wordingColor = computedAsync(async () => {
         > .layer {
             grid-area: 1 / 1 / -1 / -1;
             &.visual {
-                background: #def;
+                //background: #def;
                 // -------------------
+                position: relative;
+                z-index: -1;
             }
             &.geotag {
                 display: flex;
@@ -172,6 +174,10 @@ const wordingColor = computedAsync(async () => {
 }
 
 ::slotted([slot^=visual-]) {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
