@@ -3,23 +3,22 @@
 @l-wide: 1024px;
 @xl-wide: 1280px;
 @xxl-wide: 1440px;
-@breakpoints: 768px, 1024px, 1280px, 1440px;
 
-.responsive-container-prop(@name, @prop, @vars...) {
-    @{prop}: extract(@vars, 1);
-    each(@breakpoints, {
-        @container @name (min-width: @value) {
-            @{prop}: extract(@vars, (@index+1));
+@assumed-padding: 16px;
+@content-breakpoints: 0px, (768px - 2 * @assumed-padding), (1024px - 2 * @assumed-padding), (1280px - 2 * @assumed-padding), 1368px;
+
+.responsive-container-prop(@container-name, @prop, @vars...) {
+    each(@content-breakpoints, {
+        @container @container-name (min-width: @value) {
+            @{prop}: extract(@vars, @index);
         }
     })
 }
 
-.responsive-container-mixin(@name, @mixins...) {
-	@m: extract(@mixins, 1);
-	@m();
-	each(@breakpoints, {
-		@container @name (min-width: @value) {
-			@m: extract(@mixins, (@index+1));
+.responsive-container-mixin(@container-name, @mixins...) {
+	each(@content-breakpoints, {
+		@container @container-name (min-width: @value) {
+			@m: extract(@mixins, @index);
 			@m();
 		}
 	})
