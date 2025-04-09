@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, inject, provide, ref, useTemplateRef, watchEffect } from "vue";
+import { computed, type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { getOptionalAttrs, useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
