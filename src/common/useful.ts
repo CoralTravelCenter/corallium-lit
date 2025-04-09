@@ -49,14 +49,8 @@ export function useElementClassObserver(el: HTMLElement, klass: string): Ref<boo
 
 export function useHostElement() {
     const host = shallowRef();
-    onMounted(() => {
-        set(host, useHost());
-        console.log('---------- onMounted: host: %o', get(host));
-    });
-    onUnmounted(() => {
-        set(host, null);
-        console.log('---------- onUnmounted: host: %o', get(host));
-    });
+    onMounted(() => set(host, useHost()));
+    onUnmounted(() => set(host, null));
     return host;
 }
 
@@ -81,10 +75,7 @@ export function useHostChildren() {
     const children = shallowRef<HTMLElement[]>([]);
     return computed(() => {
         if (get(host)) {
-            console.log('... setting up MutationObserver');
             useMutationObserver(host, (mutations) => {
-                console.log('########## host mutated: %o', get(host));
-                console.log('mutations: %o', mutations);
                 for (const mutation of mutations) {
                     if (mutation.type === 'childList') {
                         set(children, [...get(host).children]);
@@ -93,7 +84,6 @@ export function useHostChildren() {
             }, { childList: true });
             set(children, [...get(host).children]);
         }
-        console.log('************* useHostChildren: host: %o; children: %o', get(host), get(children));
         return get(children);
     });
 }
