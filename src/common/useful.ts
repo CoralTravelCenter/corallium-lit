@@ -1,4 +1,4 @@
-import { computed, onMounted, onUnmounted, type Reactive, type Ref, ref, useHost } from "vue";
+import { computed, onMounted, onUnmounted, type Reactive, type Ref, ref, shallowRef, useHost } from "vue";
 import {
     get,
     type MaybeElementRef,
@@ -48,9 +48,15 @@ export function useElementClassObserver(el: HTMLElement, klass: string): Ref<boo
 }
 
 export function useHostElement() {
-    const host = ref();
-    onMounted(() => set(host, useHost()));
-    onUnmounted(() => set(host, null));
+    const host = shallowRef();
+    onMounted(() => {
+        set(host, useHost());
+        console.log('---------- onMounted: host: %o', get(host));
+    });
+    onUnmounted(() => {
+        set(host, null);
+        console.log('---------- onUnmounted: host: %o', get(host));
+    });
     return host;
 }
 
@@ -70,17 +76,36 @@ export function useRafMonitor(getter: CallableFunction) {
     return { trackedValue, pause, resume }
 }
 
-export function useSlottedContent() {
+export function useHostChildren() {
     const host = useHostElement();
+    const children = shallowRef<HTMLElement[]>([]);
+    return computed(() => {
+        if (get(host)) {
+            console.log('... setting up MutationObserver');
+            useMutationObserver(host, (mutations) => {
+                console.log('########## host mutated: %o', get(host));
+                console.log('mutations: %o', mutations);
+                for (const mutation of mutations) {
+                    if (mutation.type === 'childList') {
+                        set(children, [...get(host).children]);
+                    }
+                }
+            }, { childList: true });
+            set(children, [...get(host).children]);
+        }
+        console.log('************* useHostChildren: host: %o; children: %o', get(host), get(children));
+        return get(children);
+    });
+}
+
+export function useSlottedContent() {
+    const hostChildren = useHostChildren();
     return computed(() => {
         const slots:Record<string, HTMLElement[]> = {};
-        if (get(host)) {
-            const hostSlottedElements: HTMLElement[] = [...get(host).children];
-            for (const slottedEl of hostSlottedElements) {
-                const target_slot = slottedEl.getAttribute('slot') ?? 'default';
-                slots[target_slot] ||= [];
-                slots[target_slot].push(slottedEl);
-            }
+        for (const slottedEl of get(hostChildren)) {
+            const target_slot = slottedEl.getAttribute('slot') ?? 'default';
+            slots[target_slot] ||= [];
+            slots[target_slot].push(slottedEl);
         }
         return slots;
     });
