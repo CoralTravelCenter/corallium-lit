@@ -39,7 +39,7 @@ const suitableVisualSlot = computed(() => {
 const $visualSlot = useTemplateRef('visual-slot');
 
 const wordingTone: ComputedRef<string> = computed(() => {
-    const visualEl = get($visualSlot)?.assignedElements().at(0);
+    const visualEl = (get($visualSlot) as HTMLSlotElement)?.assignedElements().at(0);
     let tone = 'dark';
     if (visualEl) {
         const visual_tone: Tone = getOptionalAttrs(visualEl, validToneAttributes, 'light') as Tone;
@@ -54,17 +54,7 @@ const wordingTone: ComputedRef<string> = computed(() => {
 <div ref="el" class="coral-main-banner">
     <div class="stack">
         <div class="layer visual">
-            <slot ref="visual-slot" :key="suitableVisualSlot" :name="suitableVisualSlot" v-if="!!slotted[suitableVisualSlot]"></slot>
-<!--            <slot ref="visual-slot" name="visual-s-light" v-if="suitableVisualSlot === 'visual-s-light' && slotted['visual-s-light']"></slot>-->
-<!--            <slot ref="visual-slot" name="visual-m-light" v-if="suitableVisualSlot === 'visual-m-light' && slotted['visual-m-light']"></slot>-->
-<!--            <slot ref="visual-slot" name="visual-l-light" v-if="suitableVisualSlot === 'visual-l-light' && slotted['visual-l-light']"></slot>-->
-<!--            <slot ref="visual-slot" name="visual-xl-light" v-if="suitableVisualSlot === 'visual-xl-light' && slotted['visual-xl-light']"></slot>-->
-<!--            <slot ref="visual-slot" name="visual-xxl-light" v-if="suitableVisualSlot === 'visual-xxl-light' && slotted['visual-xxl-light']"></slot>-->
-<!--            <slot ref="visual-slot" name="visual-s-dark" v-if="suitableVisualSlot === 'visual-s-dark' && slotted['visual-s-dark']"></slot>-->
-<!--            <slot ref="visual-slot" name="visual-m-dark" v-if="suitableVisualSlot === 'visual-m-dark' && slotted['visual-m-dark']"></slot>-->
-<!--            <slot ref="visual-slot" name="visual-l-dark" v-if="suitableVisualSlot === 'visual-l-dark' && slotted['visual-l-dark']"></slot>-->
-<!--            <slot ref="visual-slot" name="visual-xl-dark" v-if="suitableVisualSlot === 'visual-xl-dark' && slotted['visual-xl-dark']"></slot>-->
-<!--            <slot ref="visual-slot" name="visual-xxl-dark" v-if="suitableVisualSlot === 'visual-xxl-dark' && slotted['visual-xxl-dark']"></slot>-->
+            <component is="slot" ref="visual-slot" :key="suitableVisualSlot" :name="suitableVisualSlot"/>
         </div>
         <div class="layer geotag" v-if="slotted.geotag">
             <Teleport :to="$landmark" :disabled="!$landmark">
