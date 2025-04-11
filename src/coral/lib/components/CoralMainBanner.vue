@@ -2,10 +2,10 @@
 
 import { computed, type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { getOptionalAttrs, useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
+import { useCommonTheme, useContainerLayout, useOptionalAttrOf, useSlottedContent } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
 import { get } from "@vueuse/core";
-import { layoutBreakpoints, type Tone, validToneAttributes } from "../../../common/types.ts";
+import { layoutBreakpoints, validToneAttributes } from "../../../common/types.ts";
 
 const props = defineProps({
     theme: {
@@ -37,15 +37,16 @@ const suitableVisualSlot = computed(() => {
 });
 
 const $visualSlot = useTemplateRef('visual-slot');
-
-const wordingTone: ComputedRef<string> = computed(() => {
-    const visualEl = (get($visualSlot) as HTMLSlotElement)?.assignedElements().at(0);
-    let tone = 'dark';
-    if (visualEl) {
-        const visual_tone: Tone = getOptionalAttrs(visualEl, validToneAttributes, 'light') as Tone;
-        tone = visual_tone === 'light' ? 'dark' : 'light';
-    }
-    return tone;
+const $visualAssigned = computed(() => {
+    return (get($visualSlot) as HTMLSlotElement)?.assignedElements().at(0);
+});
+const visualTone = useOptionalAttrOf($visualAssigned, validToneAttributes, 'light');
+const wordingTone = computed(() => {
+    return {
+        default: 'dark',
+        light: 'dark',
+        dark: 'light'
+    }[get(visualTone) ?? 'default'] ?? 'dark';
 });
 
 </script>

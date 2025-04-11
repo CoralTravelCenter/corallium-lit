@@ -1,4 +1,14 @@
-import { computed, onMounted, onUnmounted, type Reactive, type Ref, ref, shallowRef, useHost } from "vue";
+import {
+    computed,
+    type ComputedRef,
+    onMounted,
+    onUnmounted,
+    type Reactive,
+    type Ref,
+    ref,
+    shallowRef,
+    useHost
+} from "vue";
 import {
     get,
     type MaybeElementRef,
@@ -6,7 +16,8 @@ import {
     useElementSize,
     useMutationObserver,
     usePreferredDark,
-    useRafFn
+    useRafFn,
+    whenever
 } from "@vueuse/core";
 import { layoutBreakpoints } from "./types.ts";
 
@@ -124,6 +135,18 @@ export function applyNamedAttribute(el: Element, attrName: string, value: string
 export function getOptionalAttrs(el: Element, attr_or_list: string | string[], defaults_to?: string): string | null {
     const attrs = Array.isArray(attr_or_list) ? attr_or_list : [attr_or_list];
     return attrs.reduce((value: string | null, attr) => {
-        return value ? value : el.getAttribute(attr);
+        return value ? value : el?.getAttribute(attr);
     }, null) ?? (defaults_to ?? null);
+}
+
+export function useOptionalAttrOf(elRef: Ref | ComputedRef, attr_or_list: string | string[], defaults_to?: string): Ref<string | null | undefined> {
+    const attrs = Array.isArray(attr_or_list) ? attr_or_list : [attr_or_list];
+    const attrRef = ref(defaults_to);
+    whenever(elRef, (el) => {
+        set(attrRef, getOptionalAttrs(el, attrs, defaults_to));
+        useMutationObserver(el, () => {
+            set(attrRef, getOptionalAttrs(el, attrs, defaults_to));
+        }, { attributeFilter: attrs });
+    });
+    return attrRef;
 }
