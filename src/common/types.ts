@@ -19,8 +19,28 @@ export type ButtonShape = typeof validButtonShapes[number];
 export const validButtonSizes = ['large', 'medium', 'small'];
 export type ButtonSize = typeof validButtonSizes[number];
 
-// @ts-ignore
-export { layoutBreakpoints } from './layout-breakpoints.cjs';
+export const validLayoutKeys = ['phone', 'tablet', 'note', 'desktop', 'wide'];
+export type LayoutKey = typeof validLayoutKeys[number];
+
+export const layoutBreakpoints: Record<LayoutKey, number> = {
+    phone: 0,
+    tablet: 768,
+    note: 1024,
+    desktop: 1280,
+    wide: 1370
+};
+
+type ComponentsMeta = {
+    CoralMainBanner: {
+        visualAspectRatio: Record<LayoutKey, number>;
+    }
+};
+
+export const componentsMeta: ComponentsMeta = {
+    CoralMainBanner: {
+        visualAspectRatio: { phone: 396/520, tablet: 608/320, note: 864/380, desktop: 1120/420, wide: 1370/520 }
+    }
+}
 
 // export const layoutBreakpoints: Record<string, number> = {
 //     s: 0,

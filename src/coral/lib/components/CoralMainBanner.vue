@@ -90,7 +90,7 @@ const wordingTone = computed(() => {
     container-name: main-banner;
     container-type: inline-size;
     .stack {
-        .responsive-container-prop(main-banner, aspect-ratio, 396/520, 608/320, 864/380, 1120/420, 1368/520);
+        .responsive-container-prop(main-banner, aspect-ratio, 396/520, 608/320, 864/380, 1120/420, 1370/520);
         border-radius: @border-radius-m-d;
         overflow: hidden;
         display: grid;
