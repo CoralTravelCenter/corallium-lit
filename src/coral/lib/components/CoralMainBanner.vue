@@ -87,10 +87,9 @@ const wordingTone = computed(() => {
 }
 .coral-main-banner {
     //contain: strict;
-    container-name: main-banner;
     container-type: inline-size;
     .stack {
-        .responsive-container-prop(main-banner, aspect-ratio, 396/520, 608/320, 864/380, 1120/420, 1370/520);
+        .responsive-container-prop(aspect-ratio, 396/520, 608/320, 864/380, 1120/420, 1370/520);
         border-radius: @border-radius-m-d;
         overflow: hidden;
         display: grid;
@@ -107,9 +106,9 @@ const wordingTone = computed(() => {
                 display: flex;
                 flex-direction: column;
                 justify-content: flex-end;
-                .responsive-container-prop(main-banner, padding, @padding-l-g, @padding-m-d, @padding-m-d, @padding-m-d, @padding-m-d);
-                .responsive-container-prop(main-banner, align-items, flex-start, flex-end, flex-end, flex-end, flex-end);
-                .responsive-container-prop(main-banner, font-size, 12px, 12px, 12px, 16px, 16px);
+                .responsive-container-prop(padding, @padding-l-g, @padding-m-d, @padding-m-d, @padding-m-d, @padding-m-d);
+                .responsive-container-prop(align-items, flex-start, flex-end, flex-end, flex-end, flex-end);
+                .responsive-container-prop(font-size, 12px, 12px, 12px, 16px, 16px);
                 .landmark {
                     display: inline-flex;
                     align-items: center;
@@ -128,9 +127,9 @@ const wordingTone = computed(() => {
                 }
             }
             &.info {
-                .responsive-container-prop(main-banner, padding, @padding-l-g, 0 @padding-x-l, 0 @padding-x-x-x-x-l, 0 @padding-x-x-x-x-l, 0 @padding-x-x-x-x-l);
-                .responsive-container-prop(main-banner, gap, @padding-m-d, @padding-l-g, @padding-l-g, @padding-l-g, @padding-l-g);
-                .responsive-container-prop(main-banner, justify-content, flex-start, center, center, center, center);
+                .responsive-container-prop(padding, @padding-l-g, 0 @padding-x-l, 0 @padding-x-x-x-x-l, 0 @padding-x-x-x-x-l, 0 @padding-x-x-x-x-l);
+                .responsive-container-prop(gap, @padding-m-d, @padding-l-g, @padding-l-g, @padding-l-g, @padding-l-g);
+                .responsive-container-prop(justify-content, flex-start, center, center, center, center);
                 display: flex;
                 flex-direction: column;
                 align-items: flex-start;
@@ -151,15 +150,15 @@ const wordingTone = computed(() => {
 
 ::slotted([slot='preface']) {
     .reset-mp();
-    .responsive-container-mixin(main-banner, {.kv-placeholder-m}, {.kv-placeholder-m}, {.kv-placeholder-m}, {.kv-placeholder-m}, {.kv-placeholder-l});
+    .responsive-container-mixin({.kv-placeholder-m}, {.kv-placeholder-m}, {.kv-placeholder-m}, {.kv-placeholder-m}, {.kv-placeholder-l});
 }
 ::slotted([slot='line']) {
     .reset-mp();
-    .responsive-container-mixin(main-banner, {.kv-line-s}, {.kv-line-s}, {.kv-line-m}, {.kv-line-m}, {.kv-line-l});
+    .responsive-container-mixin({.kv-line-s}, {.kv-line-s}, {.kv-line-m}, {.kv-line-m}, {.kv-line-l});
 }
 ::slotted([slot='subline']) {
     .reset-mp();
-    .responsive-container-mixin(main-banner, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-l});
+    .responsive-container-mixin({.kv-subline-m}, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-l});
 }
 
 ::slotted([slot^=visual-]) {

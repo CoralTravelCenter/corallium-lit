@@ -11,17 +11,17 @@
 @content-breakpoints: content-breakpoints();
 
 
-.responsive-container-prop(@container-name, @prop, @vars...) {
+.responsive-container-prop(@prop, @vars...) {
     each(@content-breakpoints, {
-        @container @container-name (min-width: @value) {
+        @container (min-width: @value) {
             @{prop}: extract(@vars, @index);
         }
     })
 }
 
-.responsive-container-mixin(@container-name, @mixins...) {
+.responsive-container-mixin(@mixins...) {
 	each(@content-breakpoints, {
-		@container @container-name (min-width: @value) {
+		@container (min-width: @value) {
 			@m: extract(@mixins, @index);
 			@m();
 		}

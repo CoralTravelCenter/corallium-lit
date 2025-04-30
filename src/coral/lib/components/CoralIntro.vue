@@ -47,7 +47,7 @@ const slotted: ComputedRef = useSlottedContent();
 
 ::slotted([slot='heading']) {
     .reset-mp();
-    .responsive-container-mixin(coral-intro, {.heading-1}, {.heading-1}, {.heading-1}, {.heading-1}, {.heading-1});
+    .responsive-container-mixin({.heading-1}, {.heading-1}, {.heading-1}, {.heading-1}, {.heading-1});
 }
 ::slotted([slot='body']) {
     .reset-mp();
