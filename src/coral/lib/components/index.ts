@@ -4,6 +4,7 @@ import CoralMainBanner from "./CoralMainBanner.vue";
 import CoralButtonGroup from "./CoralButtonGroup.vue";
 import CoralImage from "./CoralImage.vue";
 import CoralIntro from "./CoralIntro.vue";
+import CoralIcon from "./CoralIcon.vue";
 
 export function defineCustomElements() {
     customElements.define('coral-button', defineCustomElement(CoralButton));
@@ -11,4 +12,5 @@ export function defineCustomElements() {
     customElements.define('coral-main-banner', defineCustomElement(CoralMainBanner));
     customElements.define('coral-image', defineCustomElement(CoralImage));
     customElements.define('coral-intro', defineCustomElement(CoralIntro));
+    customElements.define('coral-icon', defineCustomElement(CoralIcon));
 }

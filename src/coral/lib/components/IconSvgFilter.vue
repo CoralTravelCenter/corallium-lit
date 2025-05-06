@@ -14,8 +14,10 @@ const emit = defineEmits(['update:filterId']);
 const filterId = `filter-${ svgFilters.count++ }`;
 
 const initials = { initialValue: 'none' };
-const iconPrefix = useCssVar('--icon-prefix-url', props.target, initials)
-const iconSuffix = useCssVar('--icon-suffix-url', props.target, initials)
+const icon = useCssVar('--icon-url', props.target, initials);
+const iconPrefix = useCssVar('--icon-prefix-url', props.target, initials);
+const iconSuffix = useCssVar('--icon-suffix-url', props.target, initials);
+const iconContent = useCssVar('--icon-content', props.target, initials);
 const iconPrefixContent = useCssVar('--icon-prefix-content', props.target, initials);
 const iconSuffixContent = useCssVar('--icon-suffix-content', props.target, initials);
 
@@ -37,6 +39,11 @@ watchEffect(() => {
     const icon_suffix = props.host?.getAttribute('icon-suffix');
     set(iconSuffix, iconUrlByName(icon_suffix));
     set(iconSuffixContent, icon_suffix ? "''" : 'none')
+});
+watchEffect(() => {
+    const icon_attr = props.host?.getAttribute('icon');
+    set(icon, iconUrlByName(icon_attr));
+    set(iconContent, icon_attr ? "''" : 'none')
 });
 
 onMounted(() => {
