@@ -21,8 +21,8 @@ const slotted: ComputedRef = useSlottedContent();
 
 <template>
 <div class="coral-intro">
-    <slot name="heading">Heading</slot>
-    <slot name="body">Bodies</slot>
+    <slot name="heading" v-if="slotted.heading">Heading</slot>
+    <slot name="body" v-if="slotted.body">Bodies</slot>
     <slot name="actions" v-if="slotted.actions"></slot>
 </div>
 </template>
