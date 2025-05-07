@@ -19,9 +19,11 @@ if (!theme) {
 </script>
 
 <template>
-<div class="coral-contact-list">
-    <slot></slot>
-</div>
+    <div class="list-container">
+        <div class="coral-contact-list">
+            <slot></slot>
+        </div>
+    </div>
 </template>
 
 <style lang="less">
@@ -33,10 +35,15 @@ if (!theme) {
     display: contents;
 }
 
+.list-container {
+    container-type: inline-size;
+}
+
 .coral-contact-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    //grid-template-columns: repeat(2, 1fr);
     gap: @padding-l-g;
+    .responsive-container-prop(grid-template-columns, 1fr, 1fr, repeat(2, 1fr), repeat(2, 1fr), repeat(2, 1fr));
 }
 
 </style>
