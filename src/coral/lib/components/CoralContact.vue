@@ -60,6 +60,7 @@ const textColor = computed(() => {
 }
 
 .coral-contact {
+    container-type: inline-size;
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;
@@ -70,7 +71,11 @@ const textColor = computed(() => {
     transition: background-color .4s;
     .info-action {
         display: grid;
-        grid-template-columns: 1fr auto;
+        //grid-template-columns: 1fr auto;
+        grid-template-columns: 1fr;
+        @container (min-width: 396px) {
+            grid-template-columns: 1fr auto;
+        }
         align-items: center;
         gap: 24px;
         .info {
@@ -80,7 +85,12 @@ const textColor = computed(() => {
         }
     }
 }
-
+::slotted([slot='icon']) {
+    align-self: start;
+    @container (min-width: 396px) {
+        align-self: unset;
+    }
+}
 ::slotted([slot='action-link']) {
     .heading-4();
     text-decoration: none;
