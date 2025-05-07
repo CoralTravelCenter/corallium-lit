@@ -4,7 +4,7 @@ import { type ComputedRef, inject, provide, ref, watchEffect } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useHostElement } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
-import { set, useCssVar } from "@vueuse/core";
+import { get, set, useCssVar } from "@vueuse/core";
 
 import {
     color_text_highlight__dark,
@@ -50,8 +50,8 @@ watchEffect(() => {
 });
 
 watchEffect(() => {
-    set(foreDefaultColor, props.theme === 'dark' ? color_text_highlight__dark : color_text_highlight__light);
-    set(backDefaultColor, props.theme === 'dark' ? footer_color_header_bg_accent_alt__dark : footer_color_header_bg_accent_alt__light);
+    set(foreDefaultColor, get(theme) === 'dark' ? color_text_highlight__dark : color_text_highlight__light);
+    set(backDefaultColor, get(theme) === 'dark' ? footer_color_header_bg_accent_alt__dark : footer_color_header_bg_accent_alt__light);
 });
 
 </script>

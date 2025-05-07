@@ -5,6 +5,8 @@ import CoralButtonGroup from "./CoralButtonGroup.vue";
 import CoralImage from "./CoralImage.vue";
 import CoralIntro from "./CoralIntro.vue";
 import CoralIcon from "./CoralIcon.vue";
+import CoralContact from "./CoralContact.vue";
+import CoralContactList from "./CoralContactList.vue";
 
 export function defineCustomElements() {
     customElements.define('coral-button', defineCustomElement(CoralButton));
@@ -13,4 +15,6 @@ export function defineCustomElements() {
     customElements.define('coral-image', defineCustomElement(CoralImage));
     customElements.define('coral-intro', defineCustomElement(CoralIntro));
     customElements.define('coral-icon', defineCustomElement(CoralIcon));
+    customElements.define('coral-contact', defineCustomElement(CoralContact));
+    customElements.define('coral-contact-list', defineCustomElement(CoralContactList));
 }
