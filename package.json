@@ -30,6 +30,7 @@
     "exports": {
         "./coral/storybook": "./dist/lib/coral/corallium.js",
         "./coral/icons": "./dist/lib/coral/icons",
+        "./coral/styles": "./src/coral/styling/figma-vars.js",
         "./common/types": "./src/common/types.ts"
     }
 }
