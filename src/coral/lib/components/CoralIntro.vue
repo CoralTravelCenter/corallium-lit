@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { type ComputedRef, inject, provide } from "vue";
+import { computed, type ComputedRef, inject, provide } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
+import { get } from "@vueuse/core";
+// @ts-ignore
+import { color_text_dark__dark, color_text_dark__light } from "../../styling/figma-vars";
 
 const props = defineProps({
     theme: {
@@ -16,6 +19,11 @@ if (!theme) {
 }
 
 const slotted: ComputedRef = useSlottedContent();
+
+const isDarkTheme = computed(() => get(theme) === 'dark');
+const textColor = computed(() => {
+    return get(isDarkTheme) ? color_text_dark__dark : color_text_dark__light;
+});
 
 </script>
 
@@ -48,9 +56,13 @@ const slotted: ComputedRef = useSlottedContent();
 ::slotted([slot='heading']) {
     .reset-mp();
     .responsive-container-mixin({.heading-1}, {.heading-1}, {.heading-1}, {.heading-1}, {.heading-1});
+    color: v-bind(textColor);
+    transition: color .4s;
 }
 ::slotted([slot='body']) {
     .reset-mp();
+    color: v-bind(textColor);
+    transition: color .4s;
 }
 
 </style>
