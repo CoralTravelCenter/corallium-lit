@@ -147,6 +147,6 @@ export function useOptionalAttrOf(elRef: Ref | ComputedRef, attr_or_list: string
         useMutationObserver(el, () => {
             set(attrRef, getOptionalAttrs(el, attrs, defaults_to));
         }, { attributeFilter: attrs });
-    });
+    }, { immediate: true });
     return attrRef;
 }

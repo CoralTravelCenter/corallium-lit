@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 import { get, set, useCssVar } from "@vueuse/core";
-import { iconUrlByName, makeGetter, svgFilters, useRafMonitor } from "../../../common/useful.ts";
+import { iconUrlByName, makeGetter, svgFilters, useOptionalAttrOf, useRafMonitor } from "../../../common/useful.ts";
 import { computed, onMounted, watchEffect } from "vue";
 
 const props = defineProps({
@@ -30,18 +30,24 @@ const colorMatrixValues = computed(() => {
     return `0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 ${a} 0`;
 });
 
+const my_host = computed(() => props.host);
+const iconAttr = useOptionalAttrOf(my_host, 'icon');
+const iconPrefixAttr = useOptionalAttrOf(my_host, 'icon-prefix');
+const iconSuffixAttr = useOptionalAttrOf(my_host, 'icon-suffix');
+
 watchEffect(() => {
-    const icon_prefix = props.host?.getAttribute('icon-prefix');
+    const icon_prefix = get(iconPrefixAttr);
     set(iconPrefix, iconUrlByName(icon_prefix));
     set(iconPrefixContent, icon_prefix ? "''" : 'none')
 });
 watchEffect(() => {
-    const icon_suffix = props.host?.getAttribute('icon-suffix');
+    const icon_suffix = get(iconSuffixAttr);
     set(iconSuffix, iconUrlByName(icon_suffix));
     set(iconSuffixContent, icon_suffix ? "''" : 'none')
 });
+
 watchEffect(() => {
-    const icon_attr = props.host?.getAttribute('icon');
+    const icon_attr = get(iconAttr);
     set(icon, iconUrlByName(icon_attr));
     set(iconContent, icon_attr ? "''" : 'none')
 });
