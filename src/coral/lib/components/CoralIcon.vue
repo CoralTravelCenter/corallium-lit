@@ -57,7 +57,7 @@ watchEffect(() => {
 </script>
 
 <template>
-    <Teleport :to="$host" :disabled="!$host">
+    <Teleport to="body" :disabled="!$host">
         <IconSvgFilter v-if="$host && icon" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$host"/>
     </Teleport>
 </template>
