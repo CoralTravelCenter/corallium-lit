@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { type ComputedRef, inject, provide } from "vue";
+import { computed, type ComputedRef, inject, provide } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { useCommonTheme } from "../../../common/useful.ts";
+import { useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
+import { get } from "@vueuse/core";
+import { color_text_dark__dark, color_text_dark__light } from "../../styling/figma-vars";
 
 const props = defineProps({
     theme: {
@@ -16,10 +18,18 @@ if (!theme) {
     provide(commonThemeKey, theme);
 }
 
+const slotted = useSlottedContent();
+
+const isDarkTheme = computed(() => get(theme) === 'dark');
+const textColor = computed(() => {
+    return get(isDarkTheme) ? color_text_dark__dark : color_text_dark__light;
+});
+
 </script>
 
 <template>
     <div class="list-container">
+        <slot name="heading" v-if="slotted.heading"></slot>
         <div class="coral-contact-list">
             <slot></slot>
         </div>
@@ -37,6 +47,9 @@ if (!theme) {
 
 .list-container {
     container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: @padding-l-g;
 }
 
 .coral-contact-list {
@@ -44,6 +57,13 @@ if (!theme) {
     //grid-template-columns: repeat(2, 1fr);
     gap: @padding-l-g;
     .responsive-container-prop(grid-template-columns, 1fr, 1fr, repeat(2, 1fr), repeat(2, 1fr), repeat(2, 1fr));
+}
+
+::slotted([slot='heading']) {
+    .reset-mp();
+    .heading-2();
+    color: v-bind(textColor);
+    transition: color .4s;
 }
 
 </style>
