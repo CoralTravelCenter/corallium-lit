@@ -13,6 +13,9 @@ export type Themes = typeof validThemes[number];
 export const validButtonTraits = ['vivid', 'pale', 'ghost', 'inline'];
 export type ButtonTrait = typeof validButtonTraits[number];
 
+export const validPictorialTraits = ['plain', 'vivid'];
+export type PictorialTrait = typeof validPictorialTraits[number];
+
 export const validButtonShapes = ['pill', 'rounded'];
 export type ButtonShape = typeof validButtonShapes[number];
 
