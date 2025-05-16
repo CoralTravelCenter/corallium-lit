@@ -24,22 +24,64 @@ const slotted = useSlottedContent();
 
 <template>
 <div class="container">
-    <div class="coral-pictorial">
-        <div class="visual"></div>
-        <div class="textual">
-            <slot name="heading" v-if="slotted.heading"></slot>
-            <slot name="body" v-if="slotted.body"></slot>
-            <slot name="actions" v-if="slotted.actions"></slot>
+    <div class="coral-pictorial" :class="{ [trait]: trait }">
+        <div class="layer visual">
+            <slot name="visual"></slot>
+        </div>
+        <div class="layer textual">
+            <div class="info-actions">
+                <slot name="heading" v-if="slotted.heading"></slot>
+                <slot name="body" v-if="slotted.body"></slot>
+                <slot name="actions" v-if="slotted.actions"></slot>
+            </div>
         </div>
     </div>
 </div>
 </template>
 
 <style lang="less">
+@import "../../styling/figma-vars";
+@import "../../../common/mixins";
+@import "../../styling/typography";
+
 :host {
     display: contents;
 }
 .container {
     container-type: inline-size;
 }
+.coral-pictorial {
+    &.plain {
+        display: flex;
+        .responsive-container-prop(flex-direction, column, column, row, row, row);
+        >* {
+            flex: 1;
+        }
+    }
+    &.vivid {
+        .grid-stack();
+    }
+
+    .layer.visual {
+        position: relative;
+    }
+
+    .info-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5em;
+        padding: 1.5em;
+    }
+
+}
+
+::slotted([slot='heading']) {
+    .reset-mp();
+    .responsive-container-mixin({.heading-5}, {.heading-4}, {.heading-3}, {.heading-2}, {.heading-2});
+}
+::slotted([slot='body']) {
+    .reset-mp();
+    .body-text();
+}
+
 </style>

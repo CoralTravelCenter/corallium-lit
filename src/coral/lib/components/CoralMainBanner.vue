@@ -89,13 +89,14 @@ const wordingTone = computed(() => {
     //contain: strict;
     container-type: inline-size;
     .stack {
+        .grid-stack();
         .responsive-container-prop(aspect-ratio, 396/520, 608/320, 864/380, 1120/420, 1370/520);
         border-radius: @border-radius-m-d;
         overflow: hidden;
-        display: grid;
-        grid-template: 1fr / 1fr;
+        //display: grid;
+        //grid-template: 1fr / 1fr;
         > .layer {
-            grid-area: 1 / 1 / -1 / -1;
+            //grid-area: 1 / 1 / -1 / -1;
             &.visual {
                 //background: #def;
                 // -------------------

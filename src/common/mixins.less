@@ -27,3 +27,11 @@
 		}
 	})
 }
+
+.grid-stack() {
+	display: grid;
+	grid-template: 1fr / 1fr;
+	>* {
+		grid-area: 1 / 1 / -1 / -1;
+	}
+}
