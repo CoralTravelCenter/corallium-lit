@@ -150,3 +150,7 @@ export function useOptionalAttrOf(elRef: Ref | ComputedRef, attr_or_list: string
     }, { immediate: true });
     return attrRef;
 }
+
+export function compute(src: string) {
+    return Function(`'use strict'; return (${ src })`)();
+}
