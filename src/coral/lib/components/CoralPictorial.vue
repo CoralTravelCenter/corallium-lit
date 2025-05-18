@@ -120,7 +120,7 @@ const klass = computed(() => {
         .visual {
             // leave 16/9 for visible visual part (if info part is default 0.382)
             //aspect-ratio: 26 / 9;
-            .responsive-container-prop(aspect-ratio, 3/4, 3/4, 26/9, 26/9, 26/9);
+            //.responsive-container-prop(aspect-ratio, 3/4, 3/4, 26/9, 26/9, 26/9);
             // this ratio from creative mockup
             //aspect-ratio: 9 / 2;
         }

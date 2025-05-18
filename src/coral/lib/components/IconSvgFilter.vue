@@ -2,7 +2,7 @@
 
 import { get, set, useCssVar } from "@vueuse/core";
 import { iconUrlByName, makeGetter, svgFilters, useOptionalAttrOf, useRafMonitor } from "../../../common/useful.ts";
-import { computed, onMounted, watchEffect } from "vue";
+import { computed, getCurrentInstance, onMounted, useHost, watchEffect } from "vue";
 
 const props = defineProps({
     host: HTMLElement,
@@ -54,6 +54,7 @@ watchEffect(() => {
 
 onMounted(() => {
     emit('update:filterId', filterId);
+    // console.log('=== IconSvgFilter: onMounted: getCurrentInstance: %o', getCurrentInstance()!.appContext.app._container);
 });
 
 </script>
