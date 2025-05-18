@@ -25,6 +25,7 @@ const systemPreferredDark = usePreferredDark();
 const uiPreferredDark = useElementClassObserver(document.documentElement, 'dark');
 
 let _svgFilterCount: number = 0;
+const _svgFilterMap = new WeakMap();
 export const svgFilters = {
     get count() {
         return _svgFilterCount;
@@ -33,6 +34,15 @@ export const svgFilters = {
         _svgFilterCount = v;
     }
 };
+
+export function makeSvgFilterId(container: DocumentFragment) {
+    let id = _svgFilterMap.get(container);
+    if (!id) {
+        id = `filter-${ svgFilters.count++ }`;
+        _svgFilterMap.set(container, id);
+    }
+    return id;
+}
 
 export function useCommonTheme(componentProps: Reactive<any>) {
     return computed(() => {

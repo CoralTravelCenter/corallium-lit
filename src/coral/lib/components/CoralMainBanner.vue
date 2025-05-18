@@ -58,6 +58,9 @@ const wordingTone = computed(() => {
             <component is="slot" ref="visual-slot" :key="suitableVisualSlot" :name="suitableVisualSlot"/>
         </div>
         <div class="layer geotag" v-if="slotted.geotag">
+            <Teleport to="body" :disabled="!$landmark">
+                <IconSvgFilter v-if="$landmark" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$landmark!" :target="$landmark!"/>
+            </Teleport>
             <Teleport :to="$landmark" :disabled="!$landmark">
                 <IconSvgFilter v-if="$landmark" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$landmark!" :target="$landmark!"/>
             </Teleport>
