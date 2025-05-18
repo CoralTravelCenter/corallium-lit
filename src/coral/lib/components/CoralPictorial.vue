@@ -32,6 +32,9 @@ const infoSectionFraction = computed(() => {
 const infoSectionPercent = computed(() => {
     return `${ get(infoSectionFraction) * 100 }%`;
 });
+const pictorialMinHeight = computed(() => {
+    return `${ (1 - get(infoSectionFraction)) * 100 / (16 / 9) }cqi`;
+});
 
 const klass = computed(() => {
     const layout = props.layout ?? 'normal';
@@ -103,36 +106,33 @@ const klass = computed(() => {
     }
     &.vivid {
         .grid-stack();
+        position: relative;
+        .responsive-container-prop(min-height, unset, unset, v-bind(pictorialMinHeight), v-bind(pictorialMinHeight), v-bind(pictorialMinHeight));
         &.normal {
             .textual {
-                //justify-self: end;
-                .responsive-container-prop(justify-self, stretch, stretch, end, end, end);
-                .responsive-container-prop(align-self, end, end, unset, unset, unset);
+                justify-content: flex-end;
             }
         }
+
         &.alt {
             .textual {
-                //justify-self: start;
-                .responsive-container-prop(justify-self, stretch, stretch, start, start, start);
-                .responsive-container-prop(align-self, end, end, unset, unset, unset);
+                .responsive-container-prop(justify-content, flex-end, flex-end, flex-start, flex-start, flex-start);
             }
         }
+
         .visual {
-            // leave 16/9 for visible visual part (if info part is default 0.382)
-            //aspect-ratio: 26 / 9;
-            //.responsive-container-prop(aspect-ratio, 3/4, 3/4, 26/9, 26/9, 26/9);
-            // this ratio from creative mockup
-            //aspect-ratio: 9 / 2;
+            z-index: -1;
+            .responsive-container-prop(aspect-ratio, 3/4, 3/4, unset, unset, unset);
         }
+
         .textual {
-            z-index: 1;
             padding: @padding-x-s;
-            //width: v-bind(infoSectionPercent);
-            .responsive-container-prop(width, unset, unset, v-bind(infoSectionPercent), v-bind(infoSectionPercent), v-bind(infoSectionPercent));
+            display: flex;
+            .responsive-container-prop(flex-direction, column, column, row, row, row);
             .info-actions {
                 box-sizing: border-box;
-                height: 100%;
-                //background: fade(black, 50%);
+                .responsive-container-prop(height, unset, unset, 100%, 100%, 100%);
+                .responsive-container-prop(width, unset, unset, v-bind(infoSectionPercent), v-bind(infoSectionPercent), v-bind(infoSectionPercent));
                 background: fade(@footer-color-header-bg-elevation-level-1--dark, 50%);
                 color: white;
                 backdrop-filter: blur(32px);
