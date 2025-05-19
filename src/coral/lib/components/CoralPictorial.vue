@@ -4,6 +4,11 @@ import { computed, type ComputedRef, inject, provide } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { compute, useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
+import {
+    color_text_dark__dark, color_text_dark__light,
+    footer_color_header_bg_elevation_level_2__dark,
+    footer_color_header_bg_elevation_level_2__light
+} from "../../styling/figma-vars";
 
 const props = defineProps({
     theme: {
@@ -20,6 +25,7 @@ if (!theme) {
     theme = useCommonTheme(props);
     provide(commonThemeKey, theme);
 }
+const isDarkTheme = computed(() => get(theme) === 'dark');
 
 const slotted = useSlottedContent();
 
@@ -42,6 +48,13 @@ const klass = computed(() => {
         [props.trait as string]: !!props.trait,
         [layout]: !!layout
     }
+});
+
+const backColor = computed(() => {
+    return get(isDarkTheme) ? footer_color_header_bg_elevation_level_2__dark : footer_color_header_bg_elevation_level_2__light;
+});
+const textColor = computed(() => {
+    return get(isDarkTheme) ? color_text_dark__dark : color_text_dark__light;
 });
 
 </script>
@@ -101,7 +114,9 @@ const klass = computed(() => {
         }
         .info-actions {
             box-sizing: border-box;
-            background: @footer-color-header-bg-elevation-level-2--light;
+            //background: @footer-color-header-bg-elevation-level-2--light;
+            background-color: v-bind(backColor);
+            color: v-bind(textColor);
         }
     }
     &.vivid {
@@ -122,11 +137,11 @@ const klass = computed(() => {
 
         .visual {
             z-index: -1;
-            .responsive-container-prop(aspect-ratio, 3/4, 3/4, unset, unset, unset);
         }
 
         .textual {
             padding: @padding-x-s;
+            .responsive-container-prop(padding, (382/618 * 100%) @padding-x-s @padding-x-s, (382/618 * 100%) @padding-x-s @padding-x-s, @padding-x-s, @padding-x-s, @padding-x-s);
             display: flex;
             .responsive-container-prop(flex-direction, column, column, row, row, row);
             .info-actions {
