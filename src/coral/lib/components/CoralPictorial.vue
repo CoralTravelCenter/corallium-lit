@@ -180,14 +180,14 @@ const textColor = computed(() => {
     .info-actions {
         display: flex;
         flex-direction: column;
-        gap: 1.5em;
-        padding: 1.5em;
+        gap: @padding-base;
+        //.responsive-container-prop(gap, @padding-x-s, @padding-s-m, @padding-base, @padding-base, @padding-base);
         .responsive-container-prop(padding, @padding-base @padding-l-g, @padding-base @padding-l-g, @padding-x-l @padding-x-x-l, @padding-x-l @padding-x-x-l, @padding-x-l @padding-x-x-l);
         .actions-with-cta {
             margin-top: auto;
             display: flex;
             flex-direction: column;
-            gap: 1em;
+            gap: @padding-base;
         }
     }
 
