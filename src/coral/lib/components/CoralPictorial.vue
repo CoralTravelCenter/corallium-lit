@@ -45,7 +45,7 @@ const pictorialMinHeight = computed(() => {
 const klass = computed(() => {
     const layout = props.layout ?? 'normal';
     return {
-        [props.trait as string]: !!props.trait,
+        [props.trait ?? 'plain']: !!(props.trait ?? true),
         [layout]: !!layout
     }
 });
