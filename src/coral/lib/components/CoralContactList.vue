@@ -49,13 +49,14 @@ const textColor = computed(() => {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: @padding-l-g;
+    gap: @padding-x-l;
+    //.responsive-container-prop(gap, @padding-l-g, @padding-l-g, @padding-x-l, @padding-x-l, @padding-x-l);
 }
 
 .coral-contact-list {
     display: grid;
     //grid-template-columns: repeat(2, 1fr);
-    gap: @padding-l-g;
+    .responsive-container-prop(gap, @padding-base, @padding-base, @padding-base, @padding-l-g, @padding-l-g);
     .responsive-container-prop(grid-template-columns, 1fr, 1fr, repeat(2, 1fr), repeat(2, 1fr), repeat(2, 1fr));
 }
 
