@@ -106,6 +106,7 @@ const textColor = computed(() => {
 }
 .container {
     container-type: inline-size;
+    .grid-stack();
 }
 .coral-pictorial {
 
@@ -127,6 +128,8 @@ const textColor = computed(() => {
         }
         .textual {
             .grid-stack();
+            //flex-grow: 1;
+            .responsive-container-prop(flex-grow, 1, 1, unset, unset, unset);
             flex-basis: v-bind(infoSectionPercent);
         }
         .info-actions {

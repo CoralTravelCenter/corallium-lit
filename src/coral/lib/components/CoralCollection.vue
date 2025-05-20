@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, type ComputedRef, inject, provide } from "vue";
+import { computed, type ComputedRef, inject, provide, watchEffect } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
@@ -10,6 +10,7 @@ const props = defineProps({
         type: String,
         default: 'inherit'
     },
+    itemsTrait: String
 });
 
 let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
@@ -23,6 +24,14 @@ const slotted = useSlottedContent();
 
 const textColor = computed(() => {
     return get(isDarkTheme) ? color_text_dark__dark : color_text_dark__light;
+});
+
+watchEffect(() => {
+    if (props.itemsTrait) {
+        for (const el of get(slotted).default) {
+            el.setAttribute('trait', props.itemsTrait);
+        }
+    }
 });
 
 </script>
@@ -55,6 +64,13 @@ const textColor = computed(() => {
     display: flex;
     flex-direction: column;
     gap: @padding-x-l;
+}
+
+.items-container {
+    display: grid;
+    gap: @padding-l-g;
+    //grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(auto-fit, minmax(20%, auto));
 }
 
 ::slotted([slot='heading']) {
