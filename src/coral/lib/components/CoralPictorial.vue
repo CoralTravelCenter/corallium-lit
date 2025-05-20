@@ -1,8 +1,8 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, inject, provide } from "vue";
+import { computed, type ComputedRef, inject, provide, useTemplateRef, watchEffect } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { compute, useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
+import { compute, useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
 import {
     color_text_dark__dark, color_text_dark__light,
@@ -50,6 +50,23 @@ const klass = computed(() => {
     }
 });
 
+const $container = useTemplateRef('container');
+const currentLayout = useContainerLayout($container);
+
+const geotagPlace = computed(() => {
+    if (['phone', 'tablet'].includes(get(currentLayout)!)) {
+        return 'start start';
+    } else {
+        return (props.layout ?? 'normal') === 'normal' ? 'start start' : 'start end';
+    }
+});
+watchEffect(() => {
+    const slottedVisual = get(slotted).visual?.at(0);
+    if (slottedVisual) {
+        slottedVisual.setAttribute('geotag-place', get(geotagPlace));
+    }
+});
+
 const backColor = computed(() => {
     return get(isDarkTheme) ? footer_color_header_bg_elevation_level_2__dark : footer_color_header_bg_elevation_level_2__light;
 });
@@ -60,7 +77,7 @@ const textColor = computed(() => {
 </script>
 
 <template>
-<div class="container">
+<div ref="container" class="container">
     <div class="coral-pictorial" :class="klass">
         <div class="layer visual">
             <slot name="visual"></slot>
