@@ -1,16 +1,45 @@
 <script setup lang="ts">
-import { computed, type ComputedRef, inject, provide, watchEffect } from "vue";
+import { computed, type ComputedRef, inject, provide, useTemplateRef, watchEffect } from "vue";
 import { commonThemeKey } from "../../../common/inject-keys.ts";
-import { useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
+import { useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
-import { color_text_dark__dark, color_text_dark__light } from "../../styling/figma-vars";
+import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
+import { validLayoutKeys } from "../../../common/types.ts";
 
 const props = defineProps({
     theme: {
         type: String,
         default: 'inherit'
     },
+    layout: String, // ex.: "1 strict / 2 auto / 2 auto / 4 auto / 4 auto"
+    overflow: String, // 'wrap' | 'scroll'
     itemsTrait: String
+});
+
+type ColumnsConfig = {
+    columns: number;
+    behaviour: string;
+}
+
+const layoutDefault = '1 strict / 2 auto / 2 auto / 4 auto / 4 auto';
+const overflowDefault = 'wrap';
+const layoutConfig = computed(() => {
+    const layout_specs = (props.layout || layoutDefault).split(/\s*[\/,]\s*/);
+    const config: Record<string, ColumnsConfig> = {};
+    validLayoutKeys.forEach((key, idx) => {
+        let columns: string | number, behaviour: string;
+        [columns, behaviour] = (layout_specs.at(idx) ?? layout_specs.at(-1) ?? '1').trim().split(/\s+/);
+        if (Number(columns)) {
+            [columns, behaviour] = [Number(columns), behaviour ?? 'auto'];
+        } else {
+            [columns, behaviour] = [Number(behaviour), columns];
+        }
+        config[key] = { columns, behaviour };
+    });
+    return config;
+});
+const overflowConfig = computed(() => {
+    return props.overflow ?? overflowDefault;
 });
 
 let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
@@ -28,19 +57,38 @@ const textColor = computed(() => {
 
 watchEffect(() => {
     if (props.itemsTrait) {
-        for (const el of get(slotted).default) {
+        for (const el of (get(slotted)?.default ?? [])) {
             el.setAttribute('trait', props.itemsTrait);
         }
     }
 });
 
+const $container = useTemplateRef('container');
+const currentLayout = useContainerLayout($container);
+
+const itemsContainerStyle = computed(() => {
+    const isGrid = get(overflowConfig) === 'wrap';
+    const style: Record<string, string> = {
+        display: { wrap: 'grid', scroll: 'grid' }[get(overflowConfig)]!
+    }
+    const columnsConfig = get(layoutConfig)[get(currentLayout)!];
+    if (isGrid) {
+        style.gridTemplateColumns = `repeat(auto-fit, minmax(calc(100% / ${ columnsConfig.columns + 1 } + 1px), ${ columnsConfig.behaviour === 'auto' ? 'auto' : `${ 1/columnsConfig.columns }fr` }))`;
+    } else {
+        const grid_gap = padding_l_g;
+        style.gridAutoColumns = `calc((100% - ${ grid_gap } * ${ columnsConfig.columns - 1 }) / ${ columnsConfig.columns })`;
+        style.gridAutoFlow = 'column';
+    }
+    return style;
+});
+
 </script>
 
 <template>
-<div class="container">
+<div ref="container" class="container">
     <div class="coral-collection">
         <slot name="heading" v-if="slotted.heading"></slot>
-        <div class="items-container">
+        <div class="items-container" :style="itemsContainerStyle">
             <slot></slot>
         </div>
     </div>
@@ -67,10 +115,11 @@ watchEffect(() => {
 }
 
 .items-container {
-    display: grid;
+    overflow: auto;
     gap: @padding-l-g;
-    //grid-template-columns: repeat(4,1fr);
-    grid-template-columns: repeat(auto-fit, minmax(20%, auto));
+
+    scroll-snap-type: x mandatory;
+
 }
 
 ::slotted([slot='heading']) {

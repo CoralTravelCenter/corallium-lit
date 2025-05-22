@@ -107,6 +107,7 @@ const textColor = computed(() => {
 .container {
     container-type: inline-size;
     .grid-stack();
+    //scroll-snap-align: start;
 }
 .coral-pictorial {
 
