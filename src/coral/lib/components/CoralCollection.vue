@@ -13,7 +13,8 @@ const props = defineProps({
     },
     layout: String, // ex.: "1 strict / 2 auto / 2 auto / 4 auto / 4 auto"
     overflow: String, // 'wrap' | 'scroll'
-    itemsTrait: String
+    itemsTrait: String, // depends on items type; ex. 'plain' | 'vivid' for CoralPictorial(s)
+    itemsLayout: String, // 'normal' | 'alt' | 'alternate'
 });
 
 type ColumnsConfig = {
@@ -59,6 +60,15 @@ watchEffect(() => {
     if (props.itemsTrait) {
         for (const el of (get(slotted)?.default ?? [])) {
             el.setAttribute('trait', props.itemsTrait);
+        }
+    }
+    if (props.itemsLayout) {
+        for (const [idx, el] of (get(slotted)?.default ?? []).entries()) {
+            if (props.itemsLayout === 'alternate') {
+                el.setAttribute('layout', idx & 1 ? 'alt' : 'normal');
+            } else {
+                el.setAttribute('layout', props.itemsLayout);
+            }
         }
     }
 });
