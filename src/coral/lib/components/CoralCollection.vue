@@ -92,6 +92,10 @@ const itemsContainerStyle = computed(() => {
     return style;
 });
 
+const hasPager = computed(() => {
+    return true;
+});
+
 </script>
 
 <template>
@@ -101,6 +105,7 @@ const itemsContainerStyle = computed(() => {
         <div class="items-container" :style="itemsContainerStyle">
             <slot></slot>
         </div>
+        <coral-pager v-if="hasPager"></coral-pager>
     </div>
 </div>
 </template>
