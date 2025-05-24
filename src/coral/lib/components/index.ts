@@ -12,6 +12,7 @@ import CoralPictorial from "./CoralPictorial.vue";
 import CoralTag from "./CoralTag.vue";
 import CoralCollection from "./CoralCollection.vue";
 import CoralPager from "./CoralPager.vue";
+import CoralNavButton from "./CoralNavButton.vue";
 
 export function defineCustomElements() {
     customElements.define('coral-button', defineCustomElement(CoralButton));
@@ -25,6 +26,7 @@ export function defineCustomElements() {
     customElements.define('coral-contact-list', defineCustomElement(CoralContactList));
     customElements.define('coral-contact-generic', defineCustomElement(CoralContactGeneric));
     customElements.define('coral-pictorial', defineCustomElement(CoralPictorial));
+    customElements.define('coral-nav-button', defineCustomElement(CoralNavButton));
     customElements.define('coral-pager', defineCustomElement(CoralPager));
     customElements.define('coral-collection', defineCustomElement(CoralCollection));
 }
