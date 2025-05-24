@@ -8,7 +8,7 @@ export const validTones = ['light', 'dark'];
 export type Tone = typeof validTones[number];
 
 export const validThemes = ['inherit', 'system', 'dark', 'light'];
-export type Themes = typeof validThemes[number];
+export type Theme = typeof validThemes[number];
 
 export const validButtonTraits = ['vivid', 'pale', 'ghost', 'inline'];
 export type ButtonTrait = typeof validButtonTraits[number];
