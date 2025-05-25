@@ -1,18 +1,35 @@
 <script setup lang="ts">
 import { useCommonTheme } from "../../../common/useful.ts";
+import {
+    type Disabled, disabledDefaults,
+    type Shaped,
+    shapedDefaults,
+    type Themed,
+    themedDefaults
+} from "../../../common/component-props.ts";
 
-const props = defineProps({
-    theme: {
-        type: String,
-        default: 'inherit'
-    },
-    icon: String,
-    shape: String,
-    disabled: {
-        type: Boolean,
-        default: false
-    }
+interface Props extends Themed, Shaped, Disabled {
+    icon?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    ...themedDefaults,
+    ...shapedDefaults,
+    ...disabledDefaults
 });
+
+// const props = defineProps({
+//     theme: {
+//         type: String,
+//         default: 'inherit'
+//     },
+//     icon: String,
+//     shape: String,
+//     disabled: {
+//         type: Boolean,
+//         default: false
+//     }
+// });
 
 const theme = useCommonTheme(props);
 

@@ -5,21 +5,26 @@ import { useCommonTheme, useHostElement } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
 
 import IconSvgFilter from "./IconSvgFilter.vue";
+import {
+    type Disabled, disabledDefaults,
+    type Shaped,
+    shapedDefaults,
+    type Themed,
+    themedDefaults
+} from "../../../common/component-props.ts";
+import type { ButtonTrait } from "../../../common/types.ts";
 
-const props = defineProps({
-    theme: {
-        type: String,
-        default: 'inherit'
-    },
-    trait: String,
-    shape: String,
-    size: String,
-    iconPrefix: String,
-    iconSuffix: String,
-    disabled: {
-        type: Boolean,
-        default: false
-    }
+interface Props extends Themed, Shaped, Disabled {
+    trait?: ButtonTrait;
+    size?: string;
+    iconPrefix?: string;
+    iconSuffix?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    ...themedDefaults,
+    ...shapedDefaults,
+    ...disabledDefaults
 });
 
 const theme = useCommonTheme(props);
