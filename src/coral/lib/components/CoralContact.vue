@@ -1,11 +1,12 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, inject, provide } from "vue";
-import { commonThemeKey } from "../../../common/inject-keys.ts";
+import { computed } from "vue";
 import { useCommonTheme } from "../../../common/useful.ts";
 import {
-    color_text_dark__dark, color_text_dark__light,
-    color_text_highlight__dark, color_text_highlight__light,
+    color_text_dark__dark,
+    color_text_dark__light,
+    color_text_highlight__dark,
+    color_text_highlight__light,
     footer_color_header_bg_elevation_level_2__dark,
     footer_color_header_bg_elevation_level_2__light
 } from "../../styling/figma-vars";
@@ -18,11 +19,7 @@ const props = defineProps({
     },
 });
 
-let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
-if (!theme) {
-    theme = useCommonTheme(props);
-    provide(commonThemeKey, theme);
-}
+const theme = useCommonTheme(props);
 const isDarkTheme = computed(() => get(theme) === 'dark');
 
 const backColor = computed(() => {

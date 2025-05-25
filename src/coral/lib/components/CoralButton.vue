@@ -1,7 +1,6 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, inject, provide, ref, useTemplateRef, watchEffect } from "vue";
-import { commonThemeKey } from "../../../common/inject-keys.ts";
+import { computed, ref, useTemplateRef, watchEffect } from "vue";
 import { useCommonTheme, useHostElement } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
 
@@ -23,11 +22,7 @@ const props = defineProps({
     }
 });
 
-let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
-if (!theme) {
-    theme = useCommonTheme(props);
-    provide(commonThemeKey, theme);
-}
+const theme = useCommonTheme(props);
 
 const $host = useHostElement();
 const $slot = useTemplateRef<HTMLSlotElement>('slot');

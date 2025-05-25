@@ -1,8 +1,8 @@
 import {
     computed,
-    type ComputedRef,
+    type ComputedRef, inject,
     onMounted,
-    onUnmounted,
+    onUnmounted, provide,
     type Reactive,
     type Ref,
     ref,
@@ -20,6 +20,7 @@ import {
     whenever
 } from "@vueuse/core";
 import { layoutBreakpoints } from "./types.ts";
+import { commonThemeKey } from "./inject-keys.ts";
 
 const systemPreferredDark = usePreferredDark();
 const uiPreferredDark = useElementClassObserver(document.documentElement, 'dark');
@@ -45,15 +46,20 @@ export function makeSvgFilterId(container: DocumentFragment) {
 }
 
 export function useCommonTheme(componentProps: Reactive<any>) {
-    return computed(() => {
-        let theme;
-        if (componentProps.theme === 'inherit') {
-            theme = get(uiPreferredDark) ? 'dark' : 'light';
-        } else {
-            theme = componentProps.theme === 'system' ? (get(systemPreferredDark) ? 'dark' : 'light') : componentProps.theme;
-        }
-        return theme;
-    });
+    let theme: ComputedRef<string> | string | null = inject(commonThemeKey, null);
+    if (!theme) {
+        theme = computed(() => {
+            let theme: string;
+            if (componentProps.theme === 'inherit') {
+                theme = get(uiPreferredDark) ? 'dark' : 'light';
+            } else {
+                theme = componentProps.theme === 'system' ? (get(systemPreferredDark) ? 'dark' : 'light') : componentProps.theme;
+            }
+            return theme;
+        });
+        provide(commonThemeKey, theme);
+    }
+    return theme;
 }
 
 export function useElementClassObserver(el: HTMLElement, klass: string): Ref<boolean> {

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { computed, type ComputedRef, inject, provide } from "vue";
-import { commonThemeKey } from "../../../common/inject-keys.ts";
+import { computed } from "vue";
 import { useCommonTheme, useSlottedContent } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light } from "../../styling/figma-vars";
@@ -12,11 +11,7 @@ const props = defineProps({
     },
 });
 
-let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
-if (!theme) {
-    theme = useCommonTheme(props);
-    provide(commonThemeKey, theme);
-}
+const theme = useCommonTheme(props);
 
 const slotted = useSlottedContent();
 

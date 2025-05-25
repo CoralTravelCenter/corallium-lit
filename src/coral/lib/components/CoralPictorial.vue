@@ -1,11 +1,11 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, inject, provide, useTemplateRef, watchEffect } from "vue";
-import { commonThemeKey } from "../../../common/inject-keys.ts";
+import { computed, useTemplateRef, watchEffect } from "vue";
 import { compute, useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
 import {
-    color_text_dark__dark, color_text_dark__light,
+    color_text_dark__dark,
+    color_text_dark__light,
     footer_color_header_bg_elevation_level_2__dark,
     footer_color_header_bg_elevation_level_2__light
 } from "../../styling/figma-vars";
@@ -20,11 +20,7 @@ const props = defineProps({
     infoFraction: String
 });
 
-let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
-if (!theme) {
-    theme = useCommonTheme(props);
-    provide(commonThemeKey, theme);
-}
+const theme = useCommonTheme(props);
 const isDarkTheme = computed(() => get(theme) === 'dark');
 
 const slotted = useSlottedContent();

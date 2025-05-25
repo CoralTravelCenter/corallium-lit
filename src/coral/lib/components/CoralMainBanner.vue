@@ -1,7 +1,6 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, inject, provide, ref, useTemplateRef } from "vue";
-import { commonThemeKey } from "../../../common/inject-keys.ts";
+import { computed, type ComputedRef, ref, useTemplateRef } from "vue";
 import { useCommonTheme, useContainerLayout, useOptionalAttrOf, useSlottedContent } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
 import { get } from "@vueuse/core";
@@ -13,11 +12,7 @@ const props = defineProps({
         default: 'inherit'
     }
 });
-let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
-if (!theme) {
-    theme = useCommonTheme(props);
-    provide(commonThemeKey, theme);
-}
+const theme = useCommonTheme(props);
 
 const $el = useTemplateRef('el');
 

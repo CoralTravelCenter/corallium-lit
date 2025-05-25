@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { type ComputedRef, inject, provide } from "vue";
-import { commonThemeKey } from "../../../common/inject-keys.ts";
 import { useCommonTheme } from "../../../common/useful.ts";
 
 const props = defineProps({
@@ -16,11 +14,7 @@ const props = defineProps({
     }
 });
 
-let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
-if (!theme) {
-    theme = useCommonTheme(props);
-    provide(commonThemeKey, theme);
-}
+const theme = useCommonTheme(props);
 
 </script>
 

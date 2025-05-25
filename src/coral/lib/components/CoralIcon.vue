@@ -1,7 +1,6 @@
 <script setup lang="ts">
 
-import { type ComputedRef, inject, provide, ref, watchEffect } from "vue";
-import { commonThemeKey } from "../../../common/inject-keys.ts";
+import { ref, watchEffect } from "vue";
 import { useCommonTheme, useHostElement } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
 import { get, set, useCssVar } from "@vueuse/core";
@@ -25,11 +24,7 @@ const props = defineProps({
     symbolSize: String,
 });
 
-let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
-if (!theme) {
-    theme = useCommonTheme(props);
-    provide(commonThemeKey, theme);
-}
+const theme = useCommonTheme(props);
 
 const $host = useHostElement();
 

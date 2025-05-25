@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { computed, type ComputedRef, inject, provide, useTemplateRef, watchEffect } from "vue";
-import { commonThemeKey } from "../../../common/inject-keys.ts";
+import { computed, useTemplateRef, watchEffect } from "vue";
 import { useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
@@ -43,11 +42,7 @@ const overflowConfig = computed(() => {
     return props.overflow ?? overflowDefault;
 });
 
-let theme: ComputedRef<string> | null = inject(commonThemeKey, null);
-if (!theme) {
-    theme = useCommonTheme(props);
-    provide(commonThemeKey, theme);
-}
+const theme = useCommonTheme(props);
 const isDarkTheme = computed(() => get(theme) === 'dark');
 
 const slotted = useSlottedContent();
