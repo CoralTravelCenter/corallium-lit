@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, useTemplateRef, watchEffect } from "vue";
+import { computed, useTemplateRef, watch, watchEffect } from "vue";
 import { useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
-import { get } from "@vueuse/core";
+import { get, useScroll } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
 import { validLayoutKeys } from "../../../common/types.ts";
 
@@ -39,7 +39,7 @@ const layoutConfig = computed(() => {
     return config;
 });
 const overflowConfig = computed(() => {
-    return props.overflow ?? overflowDefault;
+    return props.overflow || overflowDefault;
 });
 
 const theme = useCommonTheme(props);
@@ -88,8 +88,19 @@ const itemsContainerStyle = computed(() => {
 });
 
 const hasPager = computed(() => {
-    return true;
+    return get(overflowConfig) === 'scroll';
 });
+
+const $itemsContainer = useTemplateRef('items-container');
+const { x: xScroll } = useScroll($itemsContainer);
+
+watch(hasPager, () => {
+    if (get(hasPager)) {
+
+    } else {
+
+    }
+}, { immediate: true });
 
 </script>
 
@@ -97,7 +108,7 @@ const hasPager = computed(() => {
 <div ref="container" class="container">
     <div class="coral-collection">
         <slot name="heading" v-if="slotted.heading"></slot>
-        <div class="items-container" :style="itemsContainerStyle">
+        <div ref="items-container" class="items-container" :style="itemsContainerStyle">
             <slot></slot>
         </div>
         <coral-pager v-if="hasPager"></coral-pager>
