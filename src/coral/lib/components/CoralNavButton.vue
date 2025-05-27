@@ -8,7 +8,18 @@ import {
     themedDefaults
 } from "../../../common/component-props.ts";
 import { computed } from "vue";
-import { border_radius_button } from "../../styling/figma-vars";
+import {
+    border_radius_button,
+    color_arrow_active__dark,
+    color_arrow_active__light,
+    color_arrow_bg_light__dark,
+    color_arrow_bg_light__light,
+    color_arrow_disabled__dark,
+    color_arrow_disabled__light,
+    color_arrow_hover__dark,
+    color_arrow_hover__light
+} from "../../styling/figma-vars";
+import { get } from "@vueuse/core";
 
 interface Props extends Themed, Shaped, Disabled {
     preset?: string;
@@ -22,6 +33,23 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const theme = useCommonTheme(props);
+const isDarkTheme = computed(() => get(theme) === 'dark');
+
+const bgColor = computed(() => {
+    return get(isDarkTheme) ? color_arrow_bg_light__dark : color_arrow_bg_light__light;
+});
+const iconColor = computed(() => {
+    return get(isDarkTheme) ? color_arrow_active__dark : color_arrow_active__light;
+});
+const iconColorHover = computed(() => {
+    return get(isDarkTheme) ? color_arrow_hover__dark : color_arrow_hover__light;
+});
+const iconColorDisabled = computed(() => {
+    return get(isDarkTheme) ? color_arrow_disabled__dark : color_arrow_disabled__light;
+});
+const disabledBoxShadow = computed(() => {
+    return get(isDarkTheme) ? `inset 0 0 0 1px ${ color_arrow_disabled__dark }` : `inset 0 0 0 1px ${ color_arrow_disabled__light }`;
+});
 
 const presets:Record<string, any> = {
     left: { icon: 'ui--chevronleft--solid' },
@@ -37,7 +65,7 @@ const borderRadius = computed(() => {
 </script>
 
 <template>
-<button>
+<button :disabled="disabled">
     <coral-icon :theme="theme"
                 :icon="icon || (preset && presets[preset].icon)"
                 icon-size="24px" symbol-size="32px"
@@ -60,11 +88,27 @@ button {
     place-content: center;
     width: 40px;
     height: 40px;
-    background-color: @color-arrow-bg-light--light;
+    background-color: v-bind(bgColor);
     box-shadow: @shade;
     border: 0;
     border-radius: v-bind(borderRadius);
     cursor: pointer;
+    &[disabled] {
+        pointer-events: none;
+        box-shadow: v-bind(disabledBoxShadow);
+        background-color: transparent;
+        coral-icon {
+            color: v-bind(iconColorDisabled);
+        }
+    }
+    &:hover {
+        coral-icon {
+            color: v-bind(iconColorHover);
+        }
+    }
+    coral-icon {
+        color: v-bind(iconColor);
+    }
 }
 
 </style>

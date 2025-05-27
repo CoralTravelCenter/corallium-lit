@@ -1,7 +1,12 @@
 <script setup lang="ts">
-import { computed, useTemplateRef, watch, watchEffect } from "vue";
-import { useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
-import { get, useScroll } from "@vueuse/core";
+import { computed, nextTick, useTemplateRef, watchEffect } from "vue";
+import {
+    domRectsIntersectionArea,
+    useCommonTheme,
+    useContainerLayout,
+    useSlottedContent
+} from "../../../common/useful.ts";
+import { computedAsync, get, useElementSize, useScroll } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
 import { validLayoutKeys } from "../../../common/types.ts";
 
@@ -92,15 +97,53 @@ const hasPager = computed(() => {
 });
 
 const $itemsContainer = useTemplateRef('items-container');
-const { x: xScroll } = useScroll($itemsContainer);
+const { x: itemsContainerScrollX } = useScroll($itemsContainer);
+const { width: itemsContainerWidth } = useElementSize($itemsContainer);
 
-watch(hasPager, () => {
+const itemsCount = computed(() => (get(slotted)?.default ?? []).length);
+const itemsEls = computedAsync(async () => {
+    await nextTick();
+    return (get(slotted)?.default ?? []).map(el => el.shadowRoot?.querySelector(':not(style,script)') ?? el);
+}, []);
+
+const continuousPagerState = computed(() => {
+    let visibleFraction = 0.0, shiftFraction = 0.0;
+    const ic = get($itemsContainer);
+    if (ic) {
+        visibleFraction = get(itemsContainerWidth) / ic.scrollWidth;
+        shiftFraction = get(itemsContainerScrollX) / ic.scrollWidth;
+    }
+    return {
+        visibleFraction,
+        shiftFraction
+    };
+});
+
+const discretePagerState = computedAsync(async () => {
+    const ic = get($itemsContainer);
+    const just_force_dependency: any = get(itemsContainerWidth) + get(itemsContainerScrollX) + get(layoutConfig).toString() + get(overflowConfig).toString(); // this should force dependency on scroll & resize
+    if (ic) {
+        await nextTick();
+        const icRect = ic.getBoundingClientRect();
+        return get(itemsEls).map(el => {
+            const elRect = el.getBoundingClientRect();
+            return domRectsIntersectionArea(elRect, icRect) / (elRect.width * elRect.height);
+        });
+    } else {
+        return [];
+    }
+}, []);
+
+watchEffect(() => {
+    console.log('=== continuousPagerState: %o', get(continuousPagerState));
+    console.log('=== discretePagerState: %o', get(discretePagerState));
+});
+
+watchEffect(() => {
     if (get(hasPager)) {
 
-    } else {
-
     }
-}, { immediate: true });
+});
 
 </script>
 
@@ -111,7 +154,7 @@ watch(hasPager, () => {
         <div ref="items-container" class="items-container" :style="itemsContainerStyle">
             <slot></slot>
         </div>
-        <coral-pager v-if="hasPager"></coral-pager>
+        <coral-pager v-if="hasPager" scale="discrete" :items-state="discretePagerState" :scroll-state="continuousPagerState"></coral-pager>
     </div>
 </div>
 </template>
@@ -140,6 +183,9 @@ watch(hasPager, () => {
     gap: @padding-l-g;
 
     scroll-snap-type: x mandatory;
+    &::-webkit-scrollbar {
+        display: none;
+    }
 
 }
 

@@ -1,8 +1,10 @@
 import {
     computed,
-    type ComputedRef, inject,
+    type ComputedRef,
+    inject,
     onMounted,
-    onUnmounted, provide,
+    onUnmounted,
+    provide,
     type Reactive,
     type Ref,
     ref,
@@ -169,4 +171,12 @@ export function useOptionalAttrOf(elRef: Ref | ComputedRef, attr_or_list: string
 
 export function compute(src: string) {
     return Function(`'use strict'; return (${ src })`)();
+}
+
+export function domRectsIntersectionArea(r1:DOMRect, r2:DOMRect) {
+    const left = Math.max(r1.left, r2.left);
+    const right = Math.min(r1.right, r2.right);
+    const top = Math.max(r1.top, r2.top);
+    const bottom = Math.min(r1.bottom, r2.bottom);
+    return (left < right && top < bottom) ? (right - left) * (bottom - top) : 0.0;
 }
