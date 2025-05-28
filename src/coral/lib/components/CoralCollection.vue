@@ -6,7 +6,7 @@ import {
     useContainerLayout,
     useSlottedContent
 } from "../../../common/useful.ts";
-import { computedAsync, get, useElementSize, useScroll } from "@vueuse/core";
+import { computedAsync, get, set, useElementSize, useScroll } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
 import { validLayoutKeys } from "../../../common/types.ts";
 
@@ -97,7 +97,7 @@ const hasPager = computed(() => {
 });
 
 const $itemsContainer = useTemplateRef('items-container');
-const { x: itemsContainerScrollX } = useScroll($itemsContainer);
+const { x: itemsContainerScrollX } = useScroll($itemsContainer, { behavior: 'smooth' });
 const { width: itemsContainerWidth } = useElementSize($itemsContainer);
 
 const itemsCount = computed(() => (get(slotted)?.default ?? []).length);
@@ -105,6 +105,12 @@ const itemsEls = computedAsync(async () => {
     await nextTick();
     return (get(slotted)?.default ?? []).map(el => el.shadowRoot?.querySelector(':not(style,script)') ?? el);
 }, []);
+
+watchEffect(() => {
+    for (const itemEl of get(itemsEls)) {
+        (itemEl as HTMLElement).style.scrollSnapAlign = 'start';
+    }
+});
 
 const continuousPagerState = computed(() => {
     let visibleFraction = 0.0, shiftFraction = 0.0;
@@ -134,16 +140,20 @@ const discretePagerState = computedAsync(async () => {
     }
 }, []);
 
-watchEffect(() => {
-    console.log('=== continuousPagerState: %o', get(continuousPagerState));
-    console.log('=== discretePagerState: %o', get(discretePagerState));
-});
-
-watchEffect(() => {
-    if (get(hasPager)) {
-
+function step(e: CustomEvent) {
+    const [direction] = e.detail;
+    const stepDistance = get(itemsEls)?.at(0)?.clientWidth ?? 0;
+    if (direction === 'prev') {
+        itemsContainerScrollX.value -= stepDistance;
+    } else if (direction === 'next') {
+        itemsContainerScrollX.value += stepDistance;
     }
-});
+}
+
+function select(e: CustomEvent) {
+    const [idx] = e.detail;
+    itemsContainerScrollX.value = (get(itemsEls)?.at(idx) as HTMLElement).offsetLeft!;
+}
 
 </script>
 
@@ -154,7 +164,11 @@ watchEffect(() => {
         <div ref="items-container" class="items-container" :style="itemsContainerStyle">
             <slot></slot>
         </div>
-        <coral-pager v-if="hasPager" scale="discrete" :items-state="discretePagerState" :scroll-state="continuousPagerState"></coral-pager>
+        <coral-pager v-if="hasPager" scale="discrete"
+                     :items-state="discretePagerState"
+                     :scroll-state="continuousPagerState"
+                     @step="step"
+                     @select="select"></coral-pager>
     </div>
 </div>
 </template>

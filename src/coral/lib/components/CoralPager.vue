@@ -3,7 +3,6 @@
 import { type Themed, themedDefaults } from "../../../common/component-props.ts";
 import { useCommonTheme } from "../../../common/useful.ts";
 import { computed } from "vue";
-import CoralNavButton from "./CoralNavButton.vue";
 import { get } from "@vueuse/core";
 import {
     color_pagination_bg_active__dark, color_pagination_bg_active__light,
@@ -15,7 +14,7 @@ interface Props extends Themed {
     scale?: 'discrete' | 'continuous' | 'off';
     shifters?: 'on' | 'off';
     itemsState?: number[];
-    scrollState?: Record<string, number>
+    scrollState?: { visibleFraction: number; shiftFraction: number }
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -24,8 +23,17 @@ const props = withDefaults(defineProps<Props>(), {
     shifters: 'on'
 });
 
+const emit = defineEmits<{
+    step: [direction: 'prev' | 'next'];
+    select: [idx: number];
+}>();
+
 const theme = useCommonTheme(props);
 const isDarkTheme = computed(() => get(theme) === 'dark');
+
+const scaleMode = computed(() => {
+    return props.scale;
+});
 
 const dotColor = computed(() => {
     return get(isDarkTheme) ? color_pagination_bg_default__dark : color_pagination_bg_default__light;
@@ -48,11 +56,18 @@ function isItemActive(i: number | undefined) {
 <template>
 <div class="container">
     <div class="coral-pager">
-        <coral-nav-button v-if="isShiftersVisible" preset="left" :disabled="isItemActive(itemsState?.at(0))"></coral-nav-button>
-        <div class="scale discrete" v-if="scale === 'discrete'">
-            <span v-for="itemVisibilityFraction in itemsState" :class="{ active: isItemActive(itemVisibilityFraction) }"></span>
+        <coral-nav-button v-if="isShiftersVisible" preset="left" :disabled="isItemActive(itemsState?.at(0))"
+                          @click="emit('step', 'prev')"></coral-nav-button>
+        <div class="scale discrete" v-if="scaleMode === 'discrete'">
+            <span v-for="(itemVisibilityFraction, idx) in itemsState"
+                  :class="{ active: isItemActive(itemVisibilityFraction) }"
+                  @click="emit('select', idx)"></span>
         </div>
-        <coral-nav-button v-if="isShiftersVisible" preset="right" :disabled="isItemActive(itemsState?.at(-1))"></coral-nav-button>
+        <div class="scale continuous" v-if="scaleMode === 'continuous'">
+            <span></span>
+        </div>
+        <coral-nav-button v-if="isShiftersVisible" preset="right" :disabled="isItemActive(itemsState?.at(-1))"
+                          @click="emit('step', 'next')"></coral-nav-button>
     </div>
 </div>
 </template>
@@ -88,11 +103,22 @@ function isItemActive(i: number | undefined) {
                 background-color: v-bind(dotColor);
                 cursor: pointer;
                 &.active {
-                    background: v-bind(dotActiveColor);
+                    background-color: v-bind(dotActiveColor);
                 }
                 &:hover {
-                    background: v-bind(dotHoverColor);
+                    background-color: v-bind(dotHoverColor);
                 }
+            }
+        }
+        &.continuous {
+            flex: 1;
+            display: flex;
+            height: 12px;
+            padding: 1px;
+            border-radius: 6px;
+            background-color: v-bind(dotColor);
+            >span {
+                background-color: v-bind(dotActiveColor);
             }
         }
     }
