@@ -25,6 +25,13 @@ export type ButtonSize = typeof validButtonSizes[number];
 export const validLayoutKeys = ['phone', 'tablet', 'note', 'desktop', 'wide'];
 export type LayoutKey = typeof validLayoutKeys[number];
 
+export const validPagerScaleTypes = ['discrete', 'continuous', 'off'];
+export type PagerScale = typeof validPagerScaleTypes[number];
+export type ContinuousPagerState = {
+    visibleFraction: number;
+    shiftFraction: number;
+};
+
 export const layoutBreakpoints: Record<LayoutKey, number> = {
     phone: 0,
     tablet: 768,

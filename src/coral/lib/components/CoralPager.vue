@@ -9,12 +9,13 @@ import {
     color_pagination_bg_default__dark,
     color_pagination_bg_default__light, color_pagination_bg_hover__dark, color_pagination_bg_hover__light
 } from "../../styling/figma-vars";
+import type { ContinuousPagerState, PagerScale } from "../../../common/types.ts";
 
 interface Props extends Themed {
-    scale?: 'discrete' | 'continuous' | 'off';
+    scale?: PagerScale;
     shifters?: 'on' | 'off';
     itemsState?: number[];
-    scrollState?: { visibleFraction: number; shiftFraction: number }
+    scrollState?: ContinuousPagerState
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -50,6 +51,9 @@ const isShiftersVisible = computed(() => props.shifters === 'on');
 function isItemActive(i: number | undefined) {
     return Number(i) >= .5;
 }
+
+const scrollThumbWidth = computed(() => `${ props.scrollState!.visibleFraction * 100 }%`);
+const scrollThumbMarginLeft = computed(() => `${ props.scrollState!.shiftFraction * 100 }%`);
 
 </script>
 
@@ -115,10 +119,14 @@ function isItemActive(i: number | undefined) {
             display: flex;
             height: 12px;
             padding: 1px;
-            border-radius: 6px;
+            border-radius: 100px;
             background-color: v-bind(dotColor);
             >span {
+                flex: 0 0 auto;
+                border-radius: 100px;
                 background-color: v-bind(dotActiveColor);
+                width: v-bind(scrollThumbWidth);
+                margin-left: v-bind(scrollThumbMarginLeft);
             }
         }
     }

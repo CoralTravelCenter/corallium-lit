@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed, nextTick, useTemplateRef, watchEffect } from "vue";
+import { computed, nextTick, useTemplateRef, watch, watchEffect } from "vue";
 import {
-    domRectsIntersectionArea,
+    domRectsIntersectionArea, makeGetter,
     useCommonTheme,
-    useContainerLayout,
+    useContainerLayout, useRafMonitor,
     useSlottedContent
 } from "../../../common/useful.ts";
-import { computedAsync, get, set, useElementSize, useScroll } from "@vueuse/core";
+import { computedAsync, get, set, useElementSize, useScroll, whenever } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
-import { validLayoutKeys } from "../../../common/types.ts";
+import { type ContinuousPagerState, validLayoutKeys } from "../../../common/types.ts";
 
 const props = defineProps({
     theme: {
@@ -92,10 +92,6 @@ const itemsContainerStyle = computed(() => {
     return style;
 });
 
-const hasPager = computed(() => {
-    return get(overflowConfig) === 'scroll';
-});
-
 const $itemsContainer = useTemplateRef('items-container');
 const { x: itemsContainerScrollX } = useScroll($itemsContainer, { behavior: 'smooth' });
 const { width: itemsContainerWidth } = useElementSize($itemsContainer);
@@ -106,13 +102,27 @@ const itemsEls = computedAsync(async () => {
     return (get(slotted)?.default ?? []).map(el => el.shadowRoot?.querySelector(':not(style,script)') ?? el);
 }, []);
 
+const { trackedValue: itemsContainerScrollWidth, pause: pauseScrollWidthMonitor, resume: resumeScrollWidthMonitor } = useRafMonitor(() => {
+    return get($itemsContainer)?.scrollWidth;
+});
+
+watchEffect(() => {
+    get(overflowConfig) === 'scroll' ? resumeScrollWidthMonitor() : pauseScrollWidthMonitor();
+});
+
+const hasPager = computed(() => {
+    return get(overflowConfig) === 'scroll' && get(itemsContainerScrollWidth) > get(itemsContainerWidth);
+});
+
+whenever(hasPager, () => itemsContainerScrollX.value = 0.0);
+
 watchEffect(() => {
     for (const itemEl of get(itemsEls)) {
         (itemEl as HTMLElement).style.scrollSnapAlign = 'start';
     }
 });
 
-const continuousPagerState = computed(() => {
+const continuousPagerState = computed<ContinuousPagerState>(() => {
     let visibleFraction = 0.0, shiftFraction = 0.0;
     const ic = get($itemsContainer);
     if (ic) {
