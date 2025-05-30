@@ -1,8 +1,8 @@
 <script setup lang="ts">
 
 import { type Themed, themedDefaults } from "../../../common/component-props.ts";
-import { useCommonTheme } from "../../../common/useful.ts";
-import { computed } from "vue";
+import { useCommonTheme, useRafMonitor } from "../../../common/useful.ts";
+import { computed, useTemplateRef } from "vue";
 import { get } from "@vueuse/core";
 import {
     color_pagination_bg_active__dark, color_pagination_bg_active__light,
@@ -10,6 +10,8 @@ import {
     color_pagination_bg_default__light, color_pagination_bg_hover__dark, color_pagination_bg_hover__light
 } from "../../styling/figma-vars";
 import type { ContinuousPagerState, PagerScale } from "../../../common/types.ts";
+
+defineOptions({ inheritAttrs: false });
 
 interface Props extends Themed {
     scale?: PagerScale;
@@ -32,7 +34,19 @@ const emit = defineEmits<{
 const theme = useCommonTheme(props);
 const isDarkTheme = computed(() => get(theme) === 'dark');
 
+const $discreteScale = useTemplateRef('discrete-scale');
+
+// const { trackedValue: discreteScaleHasOverflow } = useRafMonitor(() => {
+//     let hasOverflow = false;
+//     const scaleEl = get($discreteScale);
+//     if (scaleEl) {
+//         hasOverflow = scaleEl.scrollWidth > scaleEl.clientWidth;
+//     }
+//     return hasOverflow;
+// });
+
 const scaleMode = computed(() => {
+    // return props.scale === 'discrete' ? (get(discreteScaleHasOverflow) ? 'continuous' : props.scale) : props.scale;
     return props.scale;
 });
 
@@ -62,12 +76,12 @@ const scrollThumbMarginLeft = computed(() => `${ props.scrollState!.shiftFractio
     <div class="coral-pager">
         <coral-nav-button v-if="isShiftersVisible" preset="left" :disabled="isItemActive(itemsState?.at(0))"
                           @click="emit('step', 'prev')"></coral-nav-button>
-        <div class="scale discrete" v-if="scaleMode === 'discrete'">
+        <div ref="discrete-scale" class="scale discrete" v-if="scaleMode === 'discrete'">
             <span v-for="(itemVisibilityFraction, idx) in itemsState"
                   :class="{ active: isItemActive(itemVisibilityFraction) }"
                   @click="emit('select', idx)"></span>
         </div>
-        <div class="scale continuous" v-if="scaleMode === 'continuous'">
+        <div class="scale continuous" v-else-if="scaleMode === 'continuous'">
             <span></span>
         </div>
         <coral-nav-button v-if="isShiftersVisible" preset="right" :disabled="isItemActive(itemsState?.at(-1))"
@@ -96,10 +110,13 @@ const scrollThumbMarginLeft = computed(() => `${ props.scrollState!.shiftFractio
     }
     .scale {
         &.discrete {
+            flex: 0 1 auto;
+            overflow: hidden;
             display: flex;
             align-items: center;
             gap: @padding-x-s;
             >* {
+                flex-shrink: 0;
                 display: inline-block;
                 width: 10px;
                 height: 10px;

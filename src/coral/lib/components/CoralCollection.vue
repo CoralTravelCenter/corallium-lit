@@ -124,10 +124,11 @@ watchEffect(() => {
 
 const continuousPagerState = computed<ContinuousPagerState>(() => {
     let visibleFraction = 0.0, shiftFraction = 0.0;
-    const ic = get($itemsContainer);
-    if (ic) {
-        visibleFraction = get(itemsContainerWidth) / ic.scrollWidth;
-        shiftFraction = get(itemsContainerScrollX) / ic.scrollWidth;
+    try {
+        visibleFraction = get(itemsContainerWidth) / get(itemsContainerScrollWidth);
+        shiftFraction = get(itemsContainerScrollX) / get(itemsContainerScrollWidth);
+    } catch (ex) {
+        console.log(ex);
     }
     return {
         visibleFraction,
