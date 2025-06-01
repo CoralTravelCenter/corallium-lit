@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { computed, useTemplateRef, watchEffect } from "vue";
+import { computed, type ComputedRef, useTemplateRef, watchEffect } from "vue";
 import { compute, useCommonTheme, useContainerLayout, useSlottedContent } from "../../../common/useful.ts";
 import { get } from "@vueuse/core";
 import {
@@ -9,6 +9,7 @@ import {
     footer_color_header_bg_elevation_level_2__dark,
     footer_color_header_bg_elevation_level_2__light
 } from "../../styling/figma-vars";
+import { layoutBreakpoints } from "../../../common/types.ts";
 
 const props = defineProps({
     theme: {
@@ -70,13 +71,22 @@ const textColor = computed(() => {
     return get(isDarkTheme) ? color_text_dark__dark : color_text_dark__light;
 });
 
+const activeLayout: ComputedRef = useContainerLayout($container);
+const suitableVisualSlot = computed(() => {
+    const slottedContent = get(slotted);
+    const layout_keys = Object.keys(layoutBreakpoints);
+    const layouts2check = layout_keys.slice(layout_keys.indexOf(get(activeLayout)));
+    const suitable_layout = layouts2check.find(layout_key => !!slottedContent[`visual-${layout_key}`]);
+    return `visual-${suitable_layout}`;
+});
+
 </script>
 
 <template>
 <div ref="container" class="container">
     <div class="coral-pictorial" :class="klass">
         <div class="layer visual">
-            <slot name="visual"></slot>
+            <component is="slot" :key="suitableVisualSlot" :name="suitableVisualSlot"/>
         </div>
         <div class="layer textual">
             <div class="info-actions">
