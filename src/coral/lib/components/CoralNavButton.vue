@@ -62,6 +62,8 @@ const borderRadius = computed(() => {
     return { pill: '50%', rounded: border_radius_button }[props.shape];
 });
 
+// TODO: fix bogus display on Safari
+
 </script>
 
 <template>
