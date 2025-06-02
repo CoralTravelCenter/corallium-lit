@@ -32,6 +32,8 @@ export type ContinuousPagerState = {
     shiftFraction: number;
 };
 
+export * from './icons.ts';
+
 export const layoutBreakpoints: Record<LayoutKey, number> = {
     phone: 0,
     tablet: 768,
