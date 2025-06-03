@@ -1,0 +1,30 @@
+{
+    "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
+    "name": "Corallium",
+    "version": "1.0.0",
+    "contributions": {
+        "html": {
+            "elements": [
+                {
+                    "name": "coral-main-banner",
+                    "description": "Main KV block",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "kind": "plain",
+                                "type": "'inherit' | 'system' | 'dark' | 'light'"
+                            }
+                        }
+                    ],
+                    "slots": [
+                        {
+                            "name": "geotag"
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

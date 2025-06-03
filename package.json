@@ -32,5 +32,6 @@
         "./coral/icons": "./dist/lib/coral/icons",
         "./coral/styles": "./src/coral/styling/figma-vars.js",
         "./common/types": "./src/common/types.ts"
-    }
+    },
+    "web-types": "./src/coral/web-types.json"
 }
