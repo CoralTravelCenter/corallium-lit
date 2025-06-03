@@ -27,7 +27,7 @@ const iconContent = useCssVar('--icon-content', props.target, initials);
 const iconPrefixContent = useCssVar('--icon-prefix-content', props.target, initials);
 const iconSuffixContent = useCssVar('--icon-suffix-content', props.target, initials);
 
-const { trackedValue: targetColor } = useRafMonitor(makeGetter(getComputedStyle(get(props.target) as Element), 'color'));
+const { trackedValue: targetColor } = useRafMonitor(makeGetter(getComputedStyle(props.target!), 'color'));
 
 const colorMatrixValues = computed(() => {
     const [,rgba] = (get(targetColor) ?? 'rgb(0,0,0)').match(/rgba?\((.+?)\)/) as any[];
