@@ -6,6 +6,19 @@
         "html": {
             "elements": [
                 {
+                    "name": "coral-button",
+                    "description": "Button or link",
+                    "attributes": [
+                        {
+                            "name": "trait",
+                            "description": "Visual option of a button",
+                            "value": {
+                                "type": ["'vivid'", "'pale'", "'ghost'", "'inline'"]
+                            }
+                        }
+                    ]
+                },
+                {
                     "name": "coral-main-banner",
                     "description": "Main KV block",
                     "attributes": [
@@ -13,7 +26,6 @@
                             "name": "theme",
                             "description": "Component color scheme",
                             "value": {
-                                "kind": "plain",
                                 "type": "'inherit' | 'system' | 'dark' | 'light'"
                             }
                         }

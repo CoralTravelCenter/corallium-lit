@@ -12,11 +12,11 @@ import {
     type Themed,
     themedDefaults
 } from "../../../common/component-props.ts";
-import type { ButtonTrait } from "../../../common/types.ts";
+import type { ButtonSize, ButtonTrait } from "../../../common/types.ts";
 
 interface Props extends Themed, Shaped, Disabled {
     trait?: ButtonTrait;
-    size?: string;
+    size?: ButtonSize;
     iconPrefix?: string;
     iconSuffix?: string;
 }
