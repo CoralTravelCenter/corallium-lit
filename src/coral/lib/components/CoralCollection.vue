@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, nextTick, useTemplateRef, watch, watchEffect } from "vue";
+import { computed, nextTick, useTemplateRef, watchEffect } from "vue";
 import {
-    domRectsIntersectionArea, makeGetter,
+    domRectsIntersectionArea,
     useCommonTheme,
-    useContainerLayout, useRafMonitor,
+    useContainerLayout,
+    useRafMonitor,
     useSlottedContent
 } from "../../../common/useful.ts";
-import { computedAsync, get, set, useElementSize, useScroll, whenever } from "@vueuse/core";
+import { computedAsync, get, useElementSize, useScroll, whenever } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
 import { type ContinuousPagerState, validLayoutKeys } from "../../../common/types.ts";
 
@@ -104,7 +105,7 @@ const itemsEls = computedAsync(async () => {
 
 const { trackedValue: itemsContainerScrollWidth, pause: pauseScrollWidthMonitor, resume: resumeScrollWidthMonitor } = useRafMonitor(() => {
     return get($itemsContainer)?.scrollWidth;
-});
+}, 20);
 
 watchEffect(() => {
     get(overflowConfig) === 'scroll' ? resumeScrollWidthMonitor() : pauseScrollWidthMonitor();

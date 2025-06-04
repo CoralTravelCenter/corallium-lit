@@ -3,7 +3,7 @@
 import { ref, watchEffect } from "vue";
 import { useCommonTheme, useHostElement } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
-import { get, set, useCssVar } from "@vueuse/core";
+import { get, set, useCssVar, useEventListener } from "@vueuse/core";
 
 import {
     color_text_highlight__dark,
@@ -49,6 +49,13 @@ watchEffect(() => {
     set(backDefaultColor, get(theme) === 'dark' ? footer_color_header_bg_accent_alt__dark : footer_color_header_bg_accent_alt__light);
 });
 
+useEventListener($host, 'transitionend', (e: TransitionEvent) => {
+    if (e.propertyName === 'color') {
+        const h = get($host);
+        h.style.transform = h.style.transform ? '' : 'translateZ(0)';
+    }
+});
+
 </script>
 
 <template>
@@ -71,7 +78,7 @@ watchEffect(() => {
     height: var(--icon-size, 56px);
     background: var(--back-color, var(--back-default-color, @footer-color-header-bg-accent-alt--light));
     color: var(--fore-color, var(--fore-default-color, @color-text-highlight--light));
-    transition: color .4s, background-color .4s;
+    transition: color .2s, background-color .2s;
     &:before, &:after {
         width: var(--symbol-size, 24px);
         height: var(--symbol-size, 24px);

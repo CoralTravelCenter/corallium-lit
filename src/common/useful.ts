@@ -88,14 +88,14 @@ export function iconUrlByName(name: string | undefined | null): string {
 }
 
 export function makeGetter(obj: any, prop: string) {
-    return ():any => !!obj && !!prop ? obj[prop] : null;
+    return ():any => !!obj && !!prop ? (obj.getPropertyValue ? obj.getPropertyValue(prop) : obj[prop]) : null;
 }
 
-export function useRafMonitor(getter: CallableFunction) {
+export function useRafMonitor(getter: CallableFunction, fps?: number) {
     const trackedValue = ref(getter());
     const { pause, resume } = useRafFn(() => {
         set(trackedValue, getter());
-    });
+    }, { immediate: true, fpsLimit: fps });
     return { trackedValue, pause, resume }
 }
 
