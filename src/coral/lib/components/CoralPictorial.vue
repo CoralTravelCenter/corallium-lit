@@ -9,16 +9,17 @@ import {
     footer_color_header_bg_elevation_level_2__dark,
     footer_color_header_bg_elevation_level_2__light
 } from "../../styling/figma-vars";
-import { layoutBreakpoints } from "../../../common/types.ts";
+import { layoutBreakpoints, type PictorialLayout, type PictorialTrait } from "../../../common/types.ts";
+import { type Themed, themedDefaults } from "../../../common/component-props.ts";
 
-const props = defineProps({
-    theme: {
-        type: String,
-        default: 'inherit'
-    },
-    trait: String,
-    layout: String,
-    infoFraction: String
+interface Props extends Themed {
+    trait?: PictorialTrait;
+    layout?: PictorialLayout;
+    infoFraction?: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    ...themedDefaults,
 });
 
 const theme = useCommonTheme(props);
@@ -30,7 +31,7 @@ const infoFractionDefault = computed(() => {
     return { plain: '1/2', vivid: '.382' }[(props.trait ?? 'plain')];
 });
 const infoSectionFraction = computed(() => {
-    return compute(props.infoFraction ?? get(infoFractionDefault)!) as number;
+    return compute(props.infoFraction!) ?? compute(get(infoFractionDefault));
 });
 const infoSectionPercent = computed(() => {
     return `${ get(infoSectionFraction) * 100 }%`;

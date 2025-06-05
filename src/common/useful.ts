@@ -21,7 +21,7 @@ import {
     useRafFn,
     whenever
 } from "@vueuse/core";
-import { layoutBreakpoints } from "./types.ts";
+import { layoutBreakpoints, type LayoutKey } from "./types.ts";
 import { commonThemeKey } from "./inject-keys.ts";
 
 const systemPreferredDark = usePreferredDark();
@@ -139,7 +139,7 @@ export function useContainerLayout(container:MaybeElementRef, breaks = layoutBre
     const { width } = useElementSize(container);
     return computed(() => {
         const activeLayout = Object.keys(breaks).reverse().find(k => {
-            return get(width) >= breaks[k];
+            return get(width) >= breaks[k as LayoutKey];
         });
         return activeLayout;
     });
@@ -169,8 +169,12 @@ export function useOptionalAttrOf(elRef: Ref | ComputedRef, attr_or_list: string
     return attrRef;
 }
 
-export function compute(src: string) {
-    return Function(`'use strict'; return (${ src })`)();
+export function compute(src: string, fallback?: number) {
+    try {
+        return Function(`'use strict'; return (${ src })`)();
+    } catch (ex) {
+        return fallback;
+    }
 }
 
 export function domRectsIntersectionArea(r1:DOMRect, r2:DOMRect) {

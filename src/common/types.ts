@@ -16,6 +16,9 @@ export type ButtonTrait = typeof validButtonTraits[number];
 export const validPictorialTraits = ['plain', 'vivid'] as const;
 export type PictorialTrait = typeof validPictorialTraits[number];
 
+export const validPictorialLayouts = ['normal', 'alt'] as const;
+export type PictorialLayout = typeof validPictorialLayouts[number];
+
 export const validButtonShapes = ['pill', 'rounded'] as const;
 export type ButtonShape = typeof validButtonShapes[number];
 
