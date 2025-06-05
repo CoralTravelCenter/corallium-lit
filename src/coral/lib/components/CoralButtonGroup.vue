@@ -43,10 +43,13 @@ onUpdated(() => {
 </template>
 
 <style lang="less">
-    .coral-button-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1em;
-        align-items: center;
-    }
+:host {
+    display: contents;
+}
+.coral-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    align-items: center;
+}
 </style>
