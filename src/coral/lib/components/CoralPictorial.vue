@@ -59,9 +59,14 @@ const geotagPlace = computed(() => {
     }
 });
 watchEffect(() => {
-    const slottedVisual = get(slotted).visual?.at(0);
-    if (slottedVisual) {
-        slottedVisual.setAttribute('geotag-place', get(geotagPlace));
+    const slottedContent = get(slotted);
+    for (const slotName in slottedContent) {
+        if (slotName.match(/^visual/)) {
+            const slottedVisual = slottedContent[slotName].at(0);
+            if (slottedVisual) {
+                slottedVisual.setAttribute('geotag-place', get(geotagPlace));
+            }
+        }
     }
 });
 
