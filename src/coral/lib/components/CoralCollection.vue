@@ -27,7 +27,7 @@ type ColumnsConfig = {
     behaviour: string;
 }
 
-const layoutDefault = '1 strict / 2 auto / 2 auto / 4 auto / 4 auto';
+const layoutDefault = '1 strict / 2 auto / 3 auto / 4 auto / 4 auto';
 const overflowDefault = 'wrap';
 const layoutConfig = computed(() => {
     const layout_specs = (props.layout || layoutDefault).split(/\s*[\/,]\s*/);
