@@ -10,16 +10,18 @@ import {
 import { get, set, useElementSize, useScroll, whenever } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
 import { type ContinuousPagerState, validLayoutKeys } from "../../../common/types.ts";
+import { type Themed, themedDefaults } from "../../../common/component-props.ts";
 
-const props = defineProps({
-    theme: {
-        type: String,
-        default: 'inherit'
-    },
-    layout: String, // ex.: "1 strict / 2 auto / 2 auto / 4 auto / 4 auto"
-    overflow: String, // 'wrap' | 'scroll'
-    itemsTrait: String, // depends on items type; ex. 'plain' | 'vivid' for CoralPictorial(s)
-    itemsLayout: String, // 'normal' | 'alt' | 'alternate'
+interface Props extends Themed {
+    layout?: string;
+    overflow?: string;
+    itemsTrait?: string;
+    itemsLayout?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    ...themedDefaults,
+    overflow: 'wrap'
 });
 
 type ColumnsConfig = {
@@ -28,7 +30,7 @@ type ColumnsConfig = {
 }
 
 const layoutDefault = '1 strict / 2 auto / 3 auto / 4 auto / 4 auto';
-const overflowDefault = 'wrap';
+// const overflowDefault = 'wrap';
 const layoutConfig = computed(() => {
     const layout_specs = (props.layout || layoutDefault).split(/\s*[\/,]\s*/);
     const config: Record<string, ColumnsConfig> = {};
@@ -44,9 +46,8 @@ const layoutConfig = computed(() => {
     });
     return config;
 });
-const overflowConfig = computed(() => {
-    return props.overflow || overflowDefault;
-});
+// const overflowConfig = computed(() => props.overflow || overflowDefault);
+const overflowConfig = computed(() => props.overflow);
 
 const theme = useCommonTheme(props);
 const isDarkTheme = computed(() => get(theme) === 'dark');
