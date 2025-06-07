@@ -9,7 +9,12 @@ import {
 } from "../../../common/useful.ts";
 import { get, set, useElementSize, useScroll, whenever } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
-import { type CollectionOverflow, type ContinuousPagerState, validLayoutKeys } from "../../../common/types.ts";
+import {
+    type CollectionOverflow,
+    type ContinuousPagerState,
+    type PagerScale,
+    validLayoutKeys
+} from "../../../common/types.ts";
 import { type Themed, themedDefaults } from "../../../common/component-props.ts";
 
 interface Props extends Themed {
@@ -17,11 +22,13 @@ interface Props extends Themed {
     overflow?: CollectionOverflow;
     itemsTrait?: string;
     itemsLayout?: string;
+    pagerScale?: PagerScale;
 }
 
 const props = withDefaults(defineProps<Props>(), {
     ...themedDefaults,
-    overflow: 'wrap'
+    overflow: 'wrap',
+    pagerScale: 'discrete'
 });
 
 type ColumnsConfig = {
@@ -178,7 +185,7 @@ function select(e: CustomEvent) {
         <div ref="items-container" class="items-container" :style="itemsContainerStyle">
             <slot></slot>
         </div>
-        <coral-pager v-if="hasPager" scale="discrete"
+        <coral-pager v-if="hasPager" :scale="pagerScale"
                      :items-state="discretePagerState"
                      :scroll-state="continuousPagerState"
                      @step="step"
