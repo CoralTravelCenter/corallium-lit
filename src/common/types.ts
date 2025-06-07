@@ -35,6 +35,9 @@ export type ContinuousPagerState = {
     shiftFraction: number;
 };
 
+export const validCollectionOverflows = ['wrap', 'scroll'] as const;
+export type CollectionOverflow = typeof validCollectionOverflows[number];
+
 export * from './icons.ts';
 
 export const layoutBreakpoints: Record<LayoutKey, number> = {

@@ -9,12 +9,12 @@ import {
 } from "../../../common/useful.ts";
 import { get, set, useElementSize, useScroll, whenever } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
-import { type ContinuousPagerState, validLayoutKeys } from "../../../common/types.ts";
+import { type CollectionOverflow, type ContinuousPagerState, validLayoutKeys } from "../../../common/types.ts";
 import { type Themed, themedDefaults } from "../../../common/component-props.ts";
 
 interface Props extends Themed {
     layout?: string;
-    overflow?: string;
+    overflow?: CollectionOverflow;
     itemsTrait?: string;
     itemsLayout?: string;
 }
@@ -30,7 +30,6 @@ type ColumnsConfig = {
 }
 
 const layoutDefault = '1 strict / 2 auto / 3 auto / 4 auto / 4 auto';
-// const overflowDefault = 'wrap';
 const layoutConfig = computed(() => {
     const layout_specs = (props.layout || layoutDefault).split(/\s*[\/,]\s*/);
     const config: Record<string, ColumnsConfig> = {};
@@ -81,7 +80,7 @@ const currentLayout = useContainerLayout($container);
 const itemsContainerStyle = computed(() => {
     const isGrid = get(overflowConfig) === 'wrap';
     const style: Record<string, string> = {
-        display: { wrap: 'grid', scroll: 'grid' }[get(overflowConfig)]!
+        display: (<Record<CollectionOverflow, string>>{ wrap: 'grid', scroll: 'grid' })[get(overflowConfig)]!
     }
     const columnsConfig = get(layoutConfig)[get(currentLayout)!];
     if (isGrid) {
@@ -98,7 +97,7 @@ const $itemsContainer = useTemplateRef('items-container');
 const { x: itemsContainerScrollX } = useScroll($itemsContainer, { behavior: 'smooth' });
 const { width: itemsContainerWidth } = useElementSize($itemsContainer);
 
-const itemsCount = computed(() => (get(slotted)?.default ?? []).length);
+// const itemsCount = computed(() => (get(slotted)?.default ?? []).length);
 
 const itemsEls = shallowRef<HTMLElement[]>([]);
 watch(() => get(slotted)?.default, async (slottedDefault) => {
