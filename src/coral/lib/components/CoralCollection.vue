@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, useTemplateRef, watchEffect } from "vue";
+import { computed, nextTick, shallowRef, useTemplateRef, watch, watchEffect } from "vue";
 import {
     domRectsIntersectionArea,
     useCommonTheme,
@@ -7,7 +7,7 @@ import {
     useRafMonitor,
     useSlottedContent
 } from "../../../common/useful.ts";
-import { computedAsync, get, useElementSize, useScroll, whenever } from "@vueuse/core";
+import { get, set, useElementSize, useScroll, whenever } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
 import { type ContinuousPagerState, validLayoutKeys } from "../../../common/types.ts";
 
@@ -98,10 +98,12 @@ const { x: itemsContainerScrollX } = useScroll($itemsContainer, { behavior: 'smo
 const { width: itemsContainerWidth } = useElementSize($itemsContainer);
 
 const itemsCount = computed(() => (get(slotted)?.default ?? []).length);
-const itemsEls = computedAsync(async () => {
+
+const itemsEls = shallowRef<HTMLElement[]>([]);
+watch(() => get(slotted)?.default, async (slottedDefault) => {
     await nextTick();
-    return (get(slotted)?.default ?? []).map(el => el.shadowRoot?.querySelector(':not(style,script)') ?? el);
-}, []);
+    set(itemsEls, (slottedDefault ?? []).map(el => el.shadowRoot?.querySelector(':not(style,script)') ?? el))
+});
 
 const { trackedValue: itemsContainerScrollWidth, pause: pauseScrollWidthMonitor, resume: resumeScrollWidthMonitor } = useRafMonitor(() => {
     return get($itemsContainer)?.scrollWidth;
@@ -137,20 +139,20 @@ const continuousPagerState = computed<ContinuousPagerState>(() => {
     };
 });
 
-const discretePagerState = computedAsync(async () => {
+const discretePagerState = shallowRef<number[]>([]);
+watch([itemsEls, itemsContainerWidth, itemsContainerScrollX, layoutConfig, overflowConfig], async ([items]) => {
     const ic = get($itemsContainer);
-    const just_force_dependency: any = get(itemsContainerWidth) + get(itemsContainerScrollX) + get(layoutConfig).toString() + get(overflowConfig).toString(); // this should force dependency on scroll & resize
     if (ic) {
         await nextTick();
         const icRect = ic.getBoundingClientRect();
-        return get(itemsEls).map(el => {
+        set(discretePagerState, items.map(el => {
             const elRect = el.getBoundingClientRect();
             return domRectsIntersectionArea(elRect, icRect) / (elRect.width * elRect.height);
-        });
+        }));
     } else {
-        return [];
+        set(discretePagerState, []);
     }
-}, []);
+});
 
 function step(e: CustomEvent) {
     const [direction] = e.detail;
