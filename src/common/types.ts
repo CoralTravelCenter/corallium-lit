@@ -38,6 +38,9 @@ export type ContinuousPagerState = {
 export const validCollectionOverflows = ['wrap', 'scroll'] as const;
 export type CollectionOverflow = typeof validCollectionOverflows[number];
 
+export const validCollectionItemsLayouts = ['normal', 'alt', 'alternate'] as const;
+export type CollectionItemsLayout = typeof validCollectionItemsLayouts[number];
+
 export * from './icons.ts';
 
 export const layoutBreakpoints: Record<LayoutKey, number> = {
