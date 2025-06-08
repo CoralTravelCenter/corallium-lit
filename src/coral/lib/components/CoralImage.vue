@@ -6,19 +6,21 @@ defineOptions({
     inheritAttrs: false
 });
 
-const attrs = useAttrs();
-const imgAttrs = (({ src }) => ({ src }))(attrs);
+interface Props {
+    src: string;
+    geotag?: string;
+    geotagPlace?: string
+}
 
-defineProps({
-    geotag: String,
-    geotagPlace: String
-});
+withDefaults(defineProps<Props>(), {});
+
+const attrs = useAttrs();
 
 </script>
 
 <template>
     <div class="coral-image">
-        <img loading="lazy" v-bind="imgAttrs">
+        <img loading="lazy" :src="src" v-bind="attrs">
         <div v-if="geotag" class="tags-grid">
             <coral-tag icon="ui--map--solid">{{ geotag }}</coral-tag>
         </div>
