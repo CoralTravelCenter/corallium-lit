@@ -1,27 +1,31 @@
 <script setup lang="ts">
 
-import { ref, watchEffect } from "vue";
+import { computed, ref, watchEffect } from "vue";
 import { useCommonTheme, useHostElement } from "../../../common/useful.ts";
 import IconSvgFilter from "./IconSvgFilter.vue";
 import { get, set, useCssVar, useEventListener } from "@vueuse/core";
 
 import {
+    border_radius_s_m,
     color_text_highlight__dark,
     color_text_highlight__light,
     footer_color_header_bg_accent_alt__dark,
     footer_color_header_bg_accent_alt__light
 } from '../../styling/figma-vars.js';
+import { type Shaped, shapedDefaults, type Themed, themedDefaults } from "../../../common/component-props.ts";
+import type { ButtonShape } from "../../../common/types.ts";
 
-const props = defineProps({
-    theme: {
-        type: String,
-        default: 'inherit'
-    },
-    backColor: String,
-    foreColor: String,
-    icon: String,
-    iconSize: String,
-    symbolSize: String,
+interface Props extends Themed, Shaped {
+    icon: string;
+    iconSize?: string;
+    symbolSize?: string;
+    backColor?: string;
+    foreColor?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    ...themedDefaults,
+    ...shapedDefaults,
 });
 
 const theme = useCommonTheme(props);
@@ -56,6 +60,14 @@ useEventListener($host, 'transitionend', (e: TransitionEvent) => {
     }
 });
 
+const backBorderRadius = computed(() => {
+    const valueMapping: Record<ButtonShape, string> = {
+        pill: '50%',
+        rounded: border_radius_s_m
+    }
+    return valueMapping[props.shape];
+});
+
 </script>
 
 <template>
@@ -73,7 +85,8 @@ useEventListener($host, 'transitionend', (e: TransitionEvent) => {
 :host {
     display: inline-grid;
     place-content: center;
-    border-radius: 50%;
+    //border-radius: 50%;
+    border-radius: v-bind(backBorderRadius);
     width: var(--icon-size, 56px);
     height: var(--icon-size, 56px);
     background: var(--back-color, var(--back-default-color, @footer-color-header-bg-accent-alt--light));
