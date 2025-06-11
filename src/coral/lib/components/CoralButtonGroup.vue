@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { onMounted, onUpdated, useHost } from "vue";
+import { onMounted, onUpdated, useHost, watchEffect } from "vue";
 import { applyNamedAttribute } from "../../../common/useful.ts";
 import type { ButtonTrait } from "../../../common/types.ts";
 import { type Shaped, shapedDefaults } from "../../../common/component-props.ts";
@@ -30,6 +30,8 @@ function inheritProps() {
         }
     }
 }
+
+watchEffect(inheritProps);
 
 onMounted(() => {
     inheritProps();
