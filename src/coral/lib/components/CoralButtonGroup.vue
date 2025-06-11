@@ -2,12 +2,17 @@
 
 import { onMounted, onUpdated, useHost } from "vue";
 import { applyNamedAttribute } from "../../../common/useful.ts";
+import type { ButtonTrait } from "../../../common/types.ts";
+import { type Shaped, shapedDefaults } from "../../../common/component-props.ts";
 
-const props = defineProps({
-    trait: String,
-    primaryTrait: String,
-    shape: String,
-    size: String
+interface Props extends Shaped{
+    trait?: ButtonTrait;
+    primaryTrait?: ButtonTrait;
+    size?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    ...shapedDefaults
 });
 
 function inheritProps() {
