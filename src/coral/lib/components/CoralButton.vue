@@ -19,12 +19,14 @@ interface Props extends Themed, Shaped, Disabled {
     size?: ButtonSize;
     iconPrefix?: string;
     iconSuffix?: string;
+    primary?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
     ...themedDefaults,
     ...shapedDefaults,
-    ...disabledDefaults
+    ...disabledDefaults,
+    primary: false
 });
 
 const theme = useCommonTheme(props);
