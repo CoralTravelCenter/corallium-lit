@@ -2,13 +2,13 @@
 
 import { onMounted, onUpdated, useHost, watchEffect } from "vue";
 import { applyNamedAttribute } from "../../../common/useful.ts";
-import type { ButtonTrait } from "../../../common/types.ts";
+import type { ButtonSize, ButtonTrait } from "../../../common/types.ts";
 import { type Shaped, shapedDefaults } from "../../../common/component-props.ts";
 
-interface Props extends Shaped{
+interface Props extends Shaped {
     trait?: ButtonTrait;
     primaryTrait?: ButtonTrait;
-    size?: string;
+    size?: ButtonSize;
 }
 
 const props = withDefaults(defineProps<Props>(), {
