@@ -1,19 +1,22 @@
 <script setup lang="ts">
 
 import { onMounted, onUpdated, useHost, watchEffect } from "vue";
-import { applyNamedAttribute } from "../../../common/useful.ts";
+import { applyNamedAttribute, useCommonTheme } from "../../../common/useful.ts";
 import type { ButtonSize, ButtonTrait } from "../../../common/types.ts";
-import { type Shaped, shapedDefaults } from "../../../common/component-props.ts";
+import { type Shaped, shapedDefaults, type Themed, themedDefaults } from "../../../common/component-props.ts";
 
-interface Props extends Shaped {
+interface Props extends Themed, Shaped {
     trait?: ButtonTrait;
     primaryTrait?: ButtonTrait;
     size?: ButtonSize;
 }
 
 const props = withDefaults(defineProps<Props>(), {
+    ...themedDefaults,
     ...shapedDefaults
 });
+
+const theme = useCommonTheme(props);
 
 function inheritProps() {
     const $host = useHost();
