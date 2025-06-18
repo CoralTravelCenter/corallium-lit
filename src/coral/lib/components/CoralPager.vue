@@ -1,13 +1,16 @@
 <script setup lang="ts">
 
 import { type Themed, themedDefaults } from "../../../common/component-props.ts";
-import { useCommonTheme, useRafMonitor } from "../../../common/useful.ts";
+import { useCommonTheme } from "../../../common/useful.ts";
 import { computed, useTemplateRef } from "vue";
 import { get } from "@vueuse/core";
 import {
-    color_pagination_bg_active__dark, color_pagination_bg_active__light,
+    color_pagination_bg_active__dark,
+    color_pagination_bg_active__light,
     color_pagination_bg_default__dark,
-    color_pagination_bg_default__light, color_pagination_bg_hover__dark, color_pagination_bg_hover__light
+    color_pagination_bg_default__light,
+    color_pagination_bg_hover__dark,
+    color_pagination_bg_hover__light
 } from "../../styling/figma-vars";
 import type { ContinuousPagerState, PagerScale } from "../../../common/types.ts";
 
