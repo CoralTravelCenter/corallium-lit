@@ -13,7 +13,7 @@ const theme = useCommonTheme(props);
 </script>
 
 <template>
-    <coral-contact-list>
+    <coral-collection layout="1/1/2/2/2">
         <h2 slot="heading">Всегда на&nbsp;связи с&nbsp;вами</h2>
         <coral-contact>
             <coral-icon slot="icon" icon="ui--info--solid"></coral-icon>
@@ -31,7 +31,7 @@ const theme = useCommonTheme(props);
                 <a href="tel:+74952586708">Позвонить</a>
             </coral-button>
         </coral-contact>
-    </coral-contact-list>
+    </coral-collection>
 </template>
 
 <style lang="less">
