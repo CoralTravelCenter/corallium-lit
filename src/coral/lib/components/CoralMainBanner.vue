@@ -5,13 +5,14 @@ import { useCommonTheme, useContainerLayout, useOptionalAttrOf, useSlottedConten
 import IconSvgFilter from "./IconSvgFilter.vue";
 import { get } from "@vueuse/core";
 import { layoutBreakpoints, validToneAttributes } from "../../../common/types.ts";
+import { type Themed, themedDefaults } from "../../../common/component-props.ts";
 
-const props = defineProps({
-    theme: {
-        type: String,
-        default: 'inherit'
-    }
-});
+interface Props extends Themed {
+
+}
+
+const props = withDefaults(defineProps<Props>(), { ...themedDefaults });
+
 const theme = useCommonTheme(props);
 
 const $el = useTemplateRef('el');
