@@ -11,13 +11,13 @@ import {
     footer_color_header_bg_elevation_level_2__light
 } from "../../styling/figma-vars";
 import { get } from "@vueuse/core";
+import { type Themed, themedDefaults } from "../../../common/component-props.ts";
 
-const props = defineProps({
-    theme: {
-        type: String,
-        default: 'inherit'
-    },
-});
+interface Props extends Themed {
+
+}
+
+const props = withDefaults(defineProps<Props>(), { ...themedDefaults });
 
 const theme = useCommonTheme(props);
 const isDarkTheme = computed(() => get(theme) === 'dark');
