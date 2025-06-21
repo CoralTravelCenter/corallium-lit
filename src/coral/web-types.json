@@ -8,8 +8,38 @@
             "elements": [
                 {
                     "name": "coral-button",
-                    "description": "Button or link",
+                    "description": "## Styled action button or hyperlink\n\n> ### Slots\n>\n> > #### `[default]`\n> > `<button>` or `<a>` HTML tag\n",
                     "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                }
+                            }
+                        },
+                        {
+                            "name": "shape",
+                            "description": "Component shape",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "ButtonShape"
+                                }
+                            }
+                        },
+                        {
+                            "name": "size",
+                            "description": "Button size",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "ButtonSize"
+                                }
+                            }
+                        },
                         {
                             "name": "trait",
                             "description": "Visual option of a button",
@@ -19,8 +49,40 @@
                                     "name": "ButtonTrait"
                                 }
                             }
+                        },
+                        {
+                            "name": "icon-prefix",
+                            "description": "Prefix button label with icon",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "icon-suffix",
+                            "description": "Suffix button label with icon",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "disabled",
+                            "description": "Is button disabled",
+                            "value": {
+                                "type": "boolean"
+                            }
+                        },
+                        {
+                            "name": "primary",
+                            "description": "Mark button as 'primary' in button group",
+                            "value": {
+                                "type": "boolean"
+                            }
                         }
                     ]
+                },
+                {
+                    "name": "coral-button-group",
+                    "description": "Group of <coral-button>'s"
                 },
                 {
                     "name": "coral-main-banner",
@@ -38,9 +100,7 @@
                         }
                     ],
                     "slots": [
-                        {
-                            "name": "geotag"
-                        }
+                        {"name": "geotag"}
                     ]
                 }
             ]
