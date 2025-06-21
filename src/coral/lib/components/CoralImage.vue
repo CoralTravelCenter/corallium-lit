@@ -36,6 +36,7 @@ const attrs = useAttrs();
 }
 .coral-image {
     container-type: inline-size;
+    display: contents;
     position: relative;
     width: 100%;
     height: 100%;
