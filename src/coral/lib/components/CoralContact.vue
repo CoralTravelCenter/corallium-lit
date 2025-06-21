@@ -58,6 +58,8 @@ const textColor = computed(() => {
 
 .coral-contact {
     container-type: inline-size;
+    height: 100%;
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;
@@ -70,6 +72,8 @@ const textColor = computed(() => {
         display: grid;
         //grid-template-columns: 1fr auto;
         grid-template-columns: 1fr;
+        align-content: space-between;
+        align-self: stretch;
         @container (min-width: 396px) {
             grid-template-columns: 1fr auto;
         }
@@ -92,6 +96,9 @@ const textColor = computed(() => {
     .heading-4();
     text-decoration: none;
     color: v-bind(actionLinkColor);
+}
+::slotted([slot='action-button']) {
+    margin-top: auto;
 }
 ::slotted([slot='details']) {
     .reset-mp();
