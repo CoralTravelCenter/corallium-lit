@@ -8,7 +8,8 @@
             "elements": [
                 {
                     "name": "coral-button",
-                    "description": "## Styled action button or hyperlink\n\n> ### Slots\n>\n> > #### `[default]`\n> > `<button>` or `<a>` HTML tag\n",
+                    "description": "Styled action button or hyperlink\n\n---\n\n#### Content slots\n\n> default &mdash; `<a>` or `<button>` tag \n```html\n<!-- Styled hyperlink -->\n<coral-button>\n    <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n</coral-button>\n<!-- Styled action button -->\n<coral-button>\n    <button>Забронировать</button>\n</coral-button>\n```",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-buttons--docs",
                     "attributes": [
                         {
                             "name": "theme",
@@ -22,7 +23,7 @@
                         },
                         {
                             "name": "shape",
-                            "description": "Component shape",
+                            "description": "Button shape",
                             "value": {
                                 "type": {
                                     "module": "../common/types.ts",
@@ -42,7 +43,7 @@
                         },
                         {
                             "name": "trait",
-                            "description": "Visual option of a button",
+                            "description": "Visual variant of a button",
                             "value": {
                                 "type": {
                                     "module": "../common/types.ts",
@@ -82,11 +83,90 @@
                 },
                 {
                     "name": "coral-button-group",
-                    "description": "Group of <coral-button>'s"
+                    "description": "Group of <coral-button>'s\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-button>` tag(s) \n```html\n<coral-button-group>\n    <coral-button>\n        <button>Забронировать</button>\n    </coral-button>\n    <coral-button>\n        <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n    </coral-button>\n</coral-button-group>\n```",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-buttons--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                }
+                            }
+                        },
+                        {
+                            "name": "shape",
+                            "description": "Button shape",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "ButtonShape"
+                                }
+                            }
+                        },
+                        {
+                            "name": "size",
+                            "description": "Button size",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "ButtonSize"
+                                }
+                            }
+                        },
+                        {
+                            "name": "trait",
+                            "description": "Visual option of all buttons in group",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "ButtonTrait"
+                                }
+                            }
+                        },
+                        {
+                            "name": "primary-trait",
+                            "description": "Visual option of primary button(s) in group",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "ButtonTrait"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-image",
+                    "description": "Wrapper for `<img>` tag with lazy loading by default",
+                    "attributes": [
+                        {
+                            "name": "src",
+                            "required": true,
+                            "description": "Image src URL",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "geotag",
+                            "description": "Geotag marker text over the image",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "geotag-place",
+                            "description": "Where `geotag` should be placed. Accepts value similar to CSS grid `place-items` prop"
+                        }
+                    ]
                 },
                 {
                     "name": "coral-main-banner",
-                    "description": "## Main key-visual banner block",
+                    "description": "Main landing banner\n\n---\n\n#### Content slots\n> `preface` &mdash; intro text above main message\n\n> `line` &mdash; main banner message\n\n> `subline` &mdash; additional message or call-to-action below the main line\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `geotag` &mdash; geotag marker text \n\n> `visual-<breakpoint>-<theme>` &mdash; `<coral-image>` tag for specified container break and color theme\n> - \\<breakpoint> &mdash; `phone` | `tablet` | `note` | `desktop` | `wide`\n> - \\<theme> &mdash; `light` | `dark`\n\n```html\n<coral-main-banner>\n    <p slot=\"preface\">АКЦИЯ «РАННЕЕ БРОНИРОВАНИЕ»</p>\n    <h2 slot=\"line\">Экскурсионные туры в Мурманск</h2>\n    <p slot=\"subline\">Отправьтесь в край северного сияния</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button><button>Купить тур</button></coral-button>\n    </coral-button-group>\n    <span slot=\"geotag\">Где-то за Полярным Кругом</span>\n    <!-- Visuals -->\n    <coral-image slot=\"visual-wide-light\" src=\"//dummyimage.com/1280x720.jpg\"></coral-image>\n    <coral-image slot=\"visual-phone-light\" src=\"//dummyimage.com/768x1024.jpg\"></coral-image>\n</coral-main-banner>\n```\n",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-main-banner--docs",
                     "attributes": [
                         {
                             "name": "theme",
@@ -100,7 +180,21 @@
                         }
                     ],
                     "slots": [
-                        {"name": "geotag"}
+                        {"name": "preface"},
+                        {"name": "line"},
+                        {"name": "subline"},
+                        {"name": "actions"},
+                        {"name": "geotag"},
+                        {"name": "visual-phone-light"},
+                        {"name": "visual-tablet-light"},
+                        {"name": "visual-note-light"},
+                        {"name": "visual-desktop-light"},
+                        {"name": "visual-wide-light"},
+                        {"name": "visual-phone-dark"},
+                        {"name": "visual-tablet-dark"},
+                        {"name": "visual-note-dark"},
+                        {"name": "visual-desktop-dark"},
+                        {"name": "visual-wide-dark"}
                     ]
                 }
             ]
