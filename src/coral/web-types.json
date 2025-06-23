@@ -18,7 +18,8 @@
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "Theme"
-                                }
+                                },
+                                "default": "inherit"
                             }
                         },
                         {
@@ -29,7 +30,8 @@
                                     "module": "../common/types.ts",
                                     "name": "ButtonShape"
                                 }
-                            }
+                            },
+                            "default": "pill"
                         },
                         {
                             "name": "size",
@@ -38,7 +40,8 @@
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "ButtonSize"
-                                }
+                                },
+                                "default": "large"
                             }
                         },
                         {
@@ -48,7 +51,8 @@
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "ButtonTrait"
-                                }
+                                },
+                                "default": "vivid"
                             }
                         },
                         {
@@ -69,6 +73,7 @@
                             "name": "disabled",
                             "description": "Is button disabled",
                             "value": {
+                                "kind": "no-value",
                                 "type": "boolean"
                             }
                         },
@@ -76,6 +81,7 @@
                             "name": "primary",
                             "description": "Mark button as 'primary' in button group",
                             "value": {
+                                "kind": "no-value",
                                 "type": "boolean"
                             }
                         }
@@ -93,7 +99,8 @@
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "Theme"
-                                }
+                                },
+                                "default": "inherit"
                             }
                         },
                         {
@@ -103,7 +110,8 @@
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "ButtonShape"
-                                }
+                                },
+                                "default": "pill"
                             }
                         },
                         {
@@ -113,7 +121,8 @@
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "ButtonSize"
-                                }
+                                },
+                                "default": "large"
                             }
                         },
                         {
@@ -123,7 +132,8 @@
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "ButtonTrait"
-                                }
+                                },
+                                "default": "vivid"
                             }
                         },
                         {
@@ -133,7 +143,186 @@
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "ButtonTrait"
+                                },
+                                "default": "vivid"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-collection",
+                    "description": "Generic collection of info block organized as grid or slider\n\n---\n\n### Content slots\n> `heading` &mdash; header text above the collection grid\n\n> default &mdash; any `<coral-...>` component or arbitrary HTML block\n\n```html\n<coral-collection>\n    <h2 slot=\"heading\">Куда поехать в июне</h2>\n    <coral-pictorial>...</coral-pictorial>\n    <!-- ... -->\n</coral-collection>\n```\n",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-collection--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        },
+                        {
+                            "name": "layout",
+                            "description": "Items layout spec"
+                        },
+                        {
+                            "name": "overflow",
+                            "description": "Collection overflow mode",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "CollectionOverflow"
+                                },
+                                "default": "wrap"
+                            }
+                        },
+                        {
+                            "name": "items-trait",
+                            "description": "Specify `trait` prop for all items in the collection",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "PictorialTrait"
                                 }
+                            }
+                        },
+                        {
+                            "name": "items-layout",
+                            "description": "Specify `layout` prop for all items in the collection",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "CollectionItemsLayout"
+                                }
+                            }
+                        },
+                        {
+                            "name": "pager-scale",
+                            "description": "Controls how pager's scale should look like (if collection `overflow` set to `scroll`)",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "PagerScale"
+                                },
+                                "default": "discrete"
+                            }
+                        }
+                    ],
+                    "slots": [
+                        {"name": "heading"}
+                    ]
+                },
+                {
+                    "name": "coral-contact",
+                    "description": "A contact card\n\n---\n> `icon` &mdash; `<coral-icon>` tag\n\n> `action-link` &mdash; contact hyperlink (`<a>` tag) \n\n> `action-button` &mdash; `<coral-button>` tag\n\n> `details` &mdash; descriptive text below the link\n\n```html\n\n<coral-contact>\n    <coral-icon slot=\"icon\" icon=\"ui--info--solid\"></coral-icon>\n    <a slot=\"action-link\" href=\"tel:+74955021206\">+7 (495) 502-12-06</a>\n    <p slot=\"details\">Отдел по&nbsp;работе с&nbsp;частными клиентами, вопросы по&nbsp;заказу</p>\n    <coral-button slot=\"action-button\">\n        <a href=\"tel:+74955021206\">Позвонить</a>\n    </coral-button>\n</coral-contact>\n```",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-contacts--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        }
+                    ],
+                    "slots": [
+                        {"name": "icon"},
+                        {"name": "action-link"},
+                        {"name": "action-button"},
+                        {"name": "details"}
+                    ]
+                },
+                {
+                    "name": "coral-contact-generic",
+                    "description": "Predefined contacts block for most use cases\n\n---\n```html\n<coral-contact-generic></coral-contact-generic>\n```",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-contacts--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-icon",
+                    "description": "",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-icons--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        },
+                        {
+                            "name": "shape",
+                            "description": "Icon back shape",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "ButtonShape"
+                                },
+                                "default": "pill"
+                            }
+                        },
+                        {
+                            "name": "icon",
+                            "required": true,
+                            "description": "icon ID (see [reference](https://corallium.netlify.app/?path=/story/coral-icons--reference&globals=viewport:responsive))",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "icon-size",
+                            "description": "Icon back size -- <length-percentage> CSS value",
+                            "value": {
+                                "type": "string",
+                                "default": "56px"
+                            }
+                        },
+                        {
+                            "name": "symbol-size",
+                            "description": "Icon symbol size -- <length-percentage> CSS value",
+                            "value": {
+                                "type": "string",
+                                "default": "24px"
+                            }
+                        },
+                        {
+                            "name": "back-color",
+                            "description": "Icon back color -- any <color> CSS value",
+                            "value": {
+                                "type": "string",
+                                "default": "#e6f4ff"
+                            }
+                        },
+                        {
+                            "name": "fore-color",
+                            "description": "Icon symbol color -- any <color> CSS value",
+                            "value": {
+                                "type": "string",
+                                "default": "#0092d0"
                             }
                         }
                     ]
@@ -164,6 +353,29 @@
                     ]
                 },
                 {
+                    "name": "coral-intro",
+                    "description": "Generic full-width info block with optional header, body and actions sections\n\n---\n#### Content slots\n\n> `heading` &mdash; header text\n\n> `body` &mdash; one or more text blocks \n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n```html\n\n<coral-intro>\n    <h2 slot=\"heading\">Отели на&nbsp;любой вкус</h2>\n    <p slot=\"body\">Хургада&nbsp;— великолепное направление для отдыха.</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button>\n            <button>Выбрать тур</button>\n        </coral-button>\n    </coral-button-group>\n</coral-intro>\n```",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-intro--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        }
+                    ],
+                    "slots": [
+                        {"name": "heading"},
+                        {"name": "body"},
+                        {"name": "actions"}
+                    ]
+                },
+                {
                     "name": "coral-main-banner",
                     "description": "Main landing banner\n\n---\n\n#### Content slots\n> `preface` &mdash; intro text above main message\n\n> `line` &mdash; main banner message\n\n> `subline` &mdash; additional message or call-to-action below the main line\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `geotag` &mdash; geotag marker text \n\n> `visual-<breakpoint>-<theme>` &mdash; `<coral-image>` tag for specified container break and color theme\n> - \\<breakpoint> &mdash; `phone` | `tablet` | `note` | `desktop` | `wide`\n> - \\<theme> &mdash; `light` | `dark`\n\n```html\n<coral-main-banner>\n    <p slot=\"preface\">АКЦИЯ «РАННЕЕ БРОНИРОВАНИЕ»</p>\n    <h2 slot=\"line\">Экскурсионные туры в Мурманск</h2>\n    <p slot=\"subline\">Отправьтесь в край северного сияния</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button><button>Купить тур</button></coral-button>\n    </coral-button-group>\n    <span slot=\"geotag\">Где-то за Полярным Кругом</span>\n    <!-- Visuals -->\n    <coral-image slot=\"visual-wide-light\" src=\"//dummyimage.com/1280x720.jpg\"></coral-image>\n    <coral-image slot=\"visual-phone-light\" src=\"//dummyimage.com/768x1024.jpg\"></coral-image>\n</coral-main-banner>\n```\n",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-main-banner--docs",
@@ -175,7 +387,8 @@
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "Theme"
-                                }
+                                },
+                                "default": "inherit"
                             }
                         }
                     ],

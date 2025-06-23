@@ -10,6 +10,7 @@ import {
 import { get, set, useElementSize, useScroll, whenever } from "@vueuse/core";
 import { color_text_dark__dark, color_text_dark__light, padding_l_g } from "../../styling/figma-vars";
 import {
+    type CollectionItemsLayout,
     type CollectionOverflow,
     type ContinuousPagerState,
     type PagerScale,
@@ -21,7 +22,7 @@ interface Props extends Themed {
     layout?: string;
     overflow?: CollectionOverflow;
     itemsTrait?: string;
-    itemsLayout?: string;
+    itemsLayout?: CollectionItemsLayout;
     pagerScale?: PagerScale;
 }
 
