@@ -33,5 +33,10 @@
         "./coral/styles": "./src/coral/styling/figma-vars.js",
         "./common/types": "./src/common/types.ts"
     },
+    "files": [
+        "./dist/lib/coral/*.js",
+        "./src/coral/styling/figma-vars.*",
+        "./src/common/types.ts"
+    ],
     "web-types": "./src/coral/web-types.json"
 }
