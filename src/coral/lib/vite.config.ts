@@ -13,7 +13,7 @@ export default defineConfig({
             }
         })],
     build: {
-        minify: false,
+        // minify: false,
         rollupOptions: {
             input: resolve(__dirname, './index.ts'),
             output: {
