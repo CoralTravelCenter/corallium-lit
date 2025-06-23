@@ -1,7 +1,7 @@
 {
     "name": "corallium-vue",
     "private": true,
-    "version": "0.0.0",
+    "version": "1.0.0",
     "type": "module",
     "scripts": {
         "build-lib-coral": "vite build src/coral/lib --emptyOutDir",
