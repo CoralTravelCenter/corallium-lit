@@ -1,6 +1,5 @@
 {
-    "name": "corallium-vue",
-    "private": true,
+    "name": "@coraltravelcenter/corallium",
     "version": "1.0.0",
     "type": "module",
     "publishConfig": {
