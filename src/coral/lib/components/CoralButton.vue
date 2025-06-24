@@ -237,64 +237,64 @@ watchEffect(() => {
 }
 
 ::slotted(button), ::slotted(a) {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: var(--spacing);
-    box-sizing: border-box;
-    font-family: inherit;
-    font-weight: normal;
-    font-size: var(--font-size);
-    line-height: calc(~"1em + 4px");
-    text-decoration: var(--text-decoration);
-    white-space: nowrap;
-    background: var(--bg);
-    color: var(--color);
-    border: 1px solid var(--border-color);
-    height: var(--height);
-    padding: 0 var(--padding);
-    text-underline-offset: 4px;
-    border-radius: var(--roundness);
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-    transition: .25s;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: var(--spacing) !important;
+    box-sizing: border-box !important;
+    font-family: inherit !important;
+    font-weight: normal !important;
+    font-size: var(--font-size) !important;
+    line-height: calc(~"1em + 4px") !important;
+    text-decoration: var(--text-decoration) !important;
+    white-space: nowrap !important;
+    background: var(--bg) !important;
+    color: var(--color) !important;
+    border: 1px solid var(--border-color) !important;
+    height: var(--height) !important;
+    padding: 0 var(--padding) !important;
+    text-underline-offset: 4px !important;
+    border-radius: var(--roundness) !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    transition: .25s !important;
     &:before, &:after {
-        width: var(--icon-size);
-        height: var(--icon-size);
-        filter: v-bind(iconFilterUniqueUrl);
+        width: var(--icon-size) !important;
+        height: var(--icon-size) !important;
+        filter: v-bind(iconFilterUniqueUrl) !important;
     }
     &:before {
-        content: var(--icon-prefix-content);
-        background: var(--icon-prefix-url) center / cover no-repeat;
+        content: var(--icon-prefix-content) !important;
+        background: var(--icon-prefix-url) center / cover no-repeat !important;
     }
     &:after {
-        content: var(--icon-suffix-content);
-        background: var(--icon-suffix-url) center / cover no-repeat;
+        content: var(--icon-suffix-content) !important;
+        background: var(--icon-suffix-url) center / cover no-repeat !important;
     }
 }
 ::slotted(button:hover), ::slotted(a:hover) {
-    background: var(--bg-hover);
-    color: var(--color-hover);
-    border-color: var(--border-color-hover);
+    background: var(--bg-hover) !important;
+    color: var(--color-hover) !important;
+    border-color: var(--border-color-hover) !important;
 }
 ::slotted(button:focus), ::slotted(a:focus) {
-    outline: none;
-    background: var(--bg-focus);
-    color: var(--color-focus);
-    border-color: var(--border-color-focus);
-    text-decoration: var(--text-decoration-focus);
+    outline: none !important;
+    background: var(--bg-focus) !important;
+    color: var(--color-focus) !important;
+    border-color: var(--border-color-focus) !important;
+    text-decoration: var(--text-decoration-focus) !important;
 }
 ::slotted(button:active), ::slotted(a:active) {
-    background: var(--bg-active);
-    color: var(--color-active);
-    border-color: var(--border-color-active);
+    background: var(--bg-active) !important;
+    color: var(--color-active) !important;
+    border-color: var(--border-color-active) !important;
 }
 ::slotted(button[disabled]), ::slotted(a[disabled]) {
     pointer-events: none!important;
-    background: var(--bg-disabled);
-    color: var(--color-disabled);
-    border-color: var(--border-color-disabled);
+    background: var(--bg-disabled) !important;
+    color: var(--color-disabled) !important;
+    border-color: var(--border-color-disabled) !important;
 }
 
 </style>
