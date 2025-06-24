@@ -2,6 +2,11 @@
     "name": "@coraltravelcenter/corallium",
     "version": "1.0.0",
     "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/CoralTravelCenter/corallium.git"
+    },
+    "homepage": "https://github.com/CoralTravelCenter/corallium#readme",
     "publishConfig": {
         "access": "public"
     },
