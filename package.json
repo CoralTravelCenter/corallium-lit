@@ -43,7 +43,8 @@
     "files": [
         "./dist/lib/coral/*.js",
         "./src/coral/styling/figma-vars.*",
-        "./src/common/types.ts"
+        "./src/common/types.ts",
+        "./**/web-types.json"
     ],
     "web-types": "./src/coral/web-types.json"
 }
