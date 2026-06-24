@@ -69,25 +69,26 @@ function isItemActive(i: number | undefined) {
     return Number(i) >= .5;
 }
 
-const scrollThumbWidth = computed(() => `${ props.scrollState!.visibleFraction * 100 }%`);
-const scrollThumbMarginLeft = computed(() => `${ props.scrollState!.shiftFraction * 100 }%`);
+const scrollThumbWidth = computed(() => `${ (props.scrollState?.visibleFraction ?? 0) * 100 }%`);
+const scrollThumbMarginLeft = computed(() => `${ (props.scrollState?.shiftFraction ?? 0) * 100 }%`);
 
 </script>
 
 <template>
-<div class="container">
-    <div class="coral-pager">
-        <coral-nav-button v-if="isShiftersVisible" preset="left" :disabled="isItemActive(itemsState?.at(0))"
+<div class="container" part="container">
+    <div class="coral-pager" part="base">
+        <coral-nav-button v-if="isShiftersVisible" part="shift shift-prev" preset="left" :disabled="isItemActive(itemsState?.at(0))"
                           @click="emit('step', 'prev')"></coral-nav-button>
-        <div ref="discrete-scale" class="scale discrete" v-if="scaleMode === 'discrete'">
+        <div ref="discrete-scale" class="scale discrete" v-if="scaleMode === 'discrete'" part="scale discrete-scale">
             <span v-for="(itemVisibilityFraction, idx) in itemsState"
+                  part="dot"
                   :class="{ active: isItemActive(itemVisibilityFraction) }"
                   @click="emit('select', idx)"></span>
         </div>
-        <div class="scale continuous" v-else-if="scaleMode === 'continuous'">
-            <span></span>
+        <div class="scale continuous" v-else-if="scaleMode === 'continuous'" part="scale continuous-scale">
+            <span part="thumb"></span>
         </div>
-        <coral-nav-button v-if="isShiftersVisible" preset="right" :disabled="isItemActive(itemsState?.at(-1))"
+        <coral-nav-button v-if="isShiftersVisible" part="shift shift-next" preset="right" :disabled="isItemActive(itemsState?.at(-1))"
                           @click="emit('step', 'next')"></coral-nav-button>
     </div>
 </div>

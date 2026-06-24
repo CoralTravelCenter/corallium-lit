@@ -8,7 +8,7 @@
             "elements": [
                 {
                     "name": "coral-button",
-                    "description": "Styled action button or hyperlink\n\n---\n\n#### Content slots\n\n> default &mdash; `<a>` or `<button>` tag \n```html\n<!-- Styled hyperlink -->\n<coral-button>\n    <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n</coral-button>\n<!-- Styled action button -->\n<coral-button>\n    <button>Забронировать</button>\n</coral-button>\n```",
+                    "description": "Styled action button or hyperlink\n\n---\n\n#### Content slots\n\n> default &mdash; `<a>` or `<button>` tag \n```html\n<!-- Styled hyperlink -->\n<coral-button>\n    <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n</coral-button>\n<!-- Styled action button -->\n<coral-button>\n    <button>Забронировать</button>\n</coral-button>\n```\n\n#### Exposed parts\nThe component styles the slotted native `<a>` or `<button>` directly, so it does not expose additional internal `part` targets.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-buttons--docs",
                     "attributes": [
                         {
@@ -89,7 +89,7 @@
                 },
                 {
                     "name": "coral-button-group",
-                    "description": "Group of <coral-button>'s\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-button>` tag(s) \n```html\n<coral-button-group>\n    <coral-button>\n        <button>Забронировать</button>\n    </coral-button>\n    <coral-button>\n        <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n    </coral-button>\n</coral-button-group>\n```",
+                    "description": "Group of <coral-button>'s\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-button>` tag(s) \n```html\n<coral-button-group>\n    <coral-button>\n        <button>Забронировать</button>\n    </coral-button>\n    <coral-button>\n        <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n    </coral-button>\n</coral-button-group>\n```\n\n#### Exposed parts\n- `base`\n- `group`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-buttons--docs",
                     "attributes": [
                         {
@@ -151,7 +151,7 @@
                 },
                 {
                     "name": "coral-collection",
-                    "description": "Generic collection of info block organized as grid or slider\n\n---\n\n### Content slots\n> `heading` &mdash; header text above the collection grid\n\n> default &mdash; any `<coral-...>` component or arbitrary HTML block\n\n```html\n<coral-collection>\n    <h2 slot=\"heading\">Куда поехать в июне</h2>\n    <coral-pictorial>...</coral-pictorial>\n    <!-- ... -->\n</coral-collection>\n```\n",
+                    "description": "Generic collection of info block organized as grid or slider\n\n---\n\n### Content slots\n> `heading` &mdash; header text above the collection grid\n\n> default &mdash; any `<coral-...>` component or arbitrary HTML block\n\n```html\n<coral-collection>\n    <h2 slot=\"heading\">Куда поехать в июне</h2>\n    <coral-pictorial>...</coral-pictorial>\n    <!-- ... -->\n</coral-collection>\n```\n\n#### Exposed parts\n- `container`\n- `base`\n- `items`\n- `viewport`\n- `pager`\n",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-collection--docs",
                     "attributes": [
                         {
@@ -218,7 +218,7 @@
                 },
                 {
                     "name": "coral-contact",
-                    "description": "A contact card\n\n---\n> `icon` &mdash; `<coral-icon>` tag\n\n> `action-link` &mdash; contact hyperlink (`<a>` tag) \n\n> `action-button` &mdash; `<coral-button>` tag\n\n> `details` &mdash; descriptive text below the link\n\n```html\n\n<coral-contact>\n    <coral-icon slot=\"icon\" icon=\"ui--info--solid\"></coral-icon>\n    <a slot=\"action-link\" href=\"tel:+74955021206\">+7 (495) 502-12-06</a>\n    <p slot=\"details\">Отдел по&nbsp;работе с&nbsp;частными клиентами, вопросы по&nbsp;заказу</p>\n    <coral-button slot=\"action-button\">\n        <a href=\"tel:+74955021206\">Позвонить</a>\n    </coral-button>\n</coral-contact>\n```",
+                    "description": "A contact card\n\n---\n> `icon` &mdash; `<coral-icon>` tag\n\n> `action-link` &mdash; contact hyperlink (`<a>` tag) \n\n> `action-button` &mdash; `<coral-button>` tag\n\n> `details` &mdash; descriptive text below the link\n\n```html\n\n<coral-contact>\n    <coral-icon slot=\"icon\" icon=\"ui--info--solid\"></coral-icon>\n    <a slot=\"action-link\" href=\"tel:+74955021206\">+7 (495) 502-12-06</a>\n    <p slot=\"details\">Отдел по&nbsp;работе с&nbsp;частными клиентами, вопросы по&nbsp;заказу</p>\n    <coral-button slot=\"action-button\">\n        <a href=\"tel:+74955021206\">Позвонить</a>\n    </coral-button>\n</coral-contact>\n```\n\n#### Exposed parts\n- `base`\n- `card`\n- `content`\n- `info`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-contacts--docs",
                     "attributes": [
                         {
@@ -259,8 +259,29 @@
                     ]
                 },
                 {
+                    "name": "coral-contact-list",
+                    "description": "Responsive list of contact cards\n\n---\n\n#### Content slots\n> `heading` &mdash; block heading above the list\n\n> default &mdash; one or more `<coral-contact>` elements\n\n```html\n<coral-contact-list>\n    <h2 slot=\"heading\">Всегда на связи</h2>\n    <coral-contact>...</coral-contact>\n    <coral-contact>...</coral-contact>\n</coral-contact-list>\n```\n\n#### Exposed parts\n- `base`\n- `container`\n- `list`",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-contacts--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        }
+                    ],
+                    "slots": [
+                        {"name": "heading"}
+                    ]
+                },
+                {
                     "name": "coral-icon",
-                    "description": "",
+                    "description": "Decorative icon with configurable symbol, colors and background shape\n\n---\n\n```html\n<coral-icon icon=\"ui--info--solid\"></coral-icon>\n```\n\n#### Exposed parts\nThe icon renders through host pseudo-elements and CSS variables, so it does not expose additional internal `part` targets.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-icons--docs",
                     "attributes": [
                         {
@@ -329,7 +350,7 @@
                 },
                 {
                     "name": "coral-image",
-                    "description": "Wrapper for `<img>` tag with lazy loading by default",
+                    "description": "Wrapper for `<img>` tag with lazy loading by default\n\n---\n\n#### Exposed parts\n- `base`\n- `image`\n- `media`\n- `overlay`\n- `geotag-region`\n- `geotag`",
                     "attributes": [
                         {
                             "name": "src",
@@ -353,8 +374,22 @@
                     ]
                 },
                 {
+                    "name": "coral-tag",
+                    "description": "Compact label pill with optional icon\n\n---\n\n#### Content slots\n> default &mdash; tag text content\n\n```html\n<coral-tag icon=\"ui--map--solid\">Сочи, Россия</coral-tag>\n```\n\n#### Exposed parts\n- `base`\n- `icon`",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-images--docs",
+                    "attributes": [
+                        {
+                            "name": "icon",
+                            "description": "Optional icon id rendered before the label",
+                            "value": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
                     "name": "coral-intro",
-                    "description": "Generic full-width info block with optional header, body and actions sections\n\n---\n#### Content slots\n\n> `heading` &mdash; header text\n\n> `body` &mdash; one or more text blocks \n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n```html\n\n<coral-intro>\n    <h2 slot=\"heading\">Отели на&nbsp;любой вкус</h2>\n    <p slot=\"body\">Хургада&nbsp;— великолепное направление для отдыха.</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button>\n            <button>Выбрать тур</button>\n        </coral-button>\n    </coral-button-group>\n</coral-intro>\n```",
+                    "description": "Generic full-width info block with optional header, body and actions sections\n\n---\n#### Content slots\n\n> `heading` &mdash; header text\n\n> `body` &mdash; one or more text blocks \n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n```html\n\n<coral-intro>\n    <h2 slot=\"heading\">Отели на&nbsp;любой вкус</h2>\n    <p slot=\"body\">Хургада&nbsp;— великолепное направление для отдыха.</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button>\n            <button>Выбрать тур</button>\n        </coral-button>\n    </coral-button-group>\n</coral-intro>\n```\n\n#### Exposed parts\n- `base`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-intro--docs",
                     "attributes": [
                         {
@@ -377,7 +412,7 @@
                 },
                 {
                     "name": "coral-main-banner",
-                    "description": "Main landing banner\n\n---\n\n#### Content slots\n> `preface` &mdash; intro text above main message\n\n> `line` &mdash; main banner message\n\n> `subline` &mdash; additional message or call-to-action below the main line\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `geotag` &mdash; geotag marker text \n\n> `visual-<breakpoint>-<theme>` &mdash; `<coral-image>` tag for specified container break and color theme\n> - \\<breakpoint> &mdash; `phone` | `tablet` | `note` | `desktop` | `wide`\n> - \\<theme> &mdash; `light` | `dark`\n\n```html\n<coral-main-banner>\n    <p slot=\"preface\">АКЦИЯ «РАННЕЕ БРОНИРОВАНИЕ»</p>\n    <h2 slot=\"line\">Экскурсионные туры в Мурманск</h2>\n    <p slot=\"subline\">Отправьтесь в край северного сияния</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button><button>Купить тур</button></coral-button>\n    </coral-button-group>\n    <span slot=\"geotag\">Где-то за Полярным Кругом</span>\n    <!-- Visuals -->\n    <coral-image slot=\"visual-wide-light\" src=\"//dummyimage.com/1280x720.jpg\"></coral-image>\n    <coral-image slot=\"visual-phone-light\" src=\"//dummyimage.com/768x1024.jpg\"></coral-image>\n</coral-main-banner>\n```\n",
+                    "description": "Main landing banner\n\n---\n\n#### Content slots\n> `preface` &mdash; intro text above main message\n\n> `line` &mdash; main banner message\n\n> `subline` &mdash; additional message or call-to-action below the main line\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `geotag` &mdash; geotag marker text \n\n> `visual-<breakpoint>-<theme>` &mdash; `<coral-image>` tag for specified container break and color theme\n> - \\<breakpoint> &mdash; `phone` | `tablet` | `note` | `desktop` | `wide`\n> - \\<theme> &mdash; `light` | `dark`\n\n```html\n<coral-main-banner>\n    <p slot=\"preface\">АКЦИЯ «РАННЕЕ БРОНИРОВАНИЕ»</p>\n    <h2 slot=\"line\">Экскурсионные туры в Мурманск</h2>\n    <p slot=\"subline\">Отправьтесь в край северного сияния</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button><button>Купить тур</button></coral-button>\n    </coral-button-group>\n    <span slot=\"geotag\">Где-то за Полярным Кругом</span>\n    <!-- Visuals -->\n    <coral-image slot=\"visual-wide-light\" src=\"//dummyimage.com/1280x720.jpg\"></coral-image>\n    <coral-image slot=\"visual-phone-light\" src=\"//dummyimage.com/768x1024.jpg\"></coral-image>\n</coral-main-banner>\n```\n\n#### Exposed parts\n- `base`\n- `banner`\n- `stack`\n- `visual`\n- `geotag-layer`\n- `geotag`\n- `landmark`\n- `info`\n- `wording`\n",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-main-banner--docs",
                     "attributes": [
                         {
@@ -411,8 +446,97 @@
                     ]
                 },
                 {
+                    "name": "coral-nav-button",
+                    "description": "Icon-only navigation control used in sliders and pagers\n\n---\n\n```html\n<coral-nav-button preset=\"left\"></coral-nav-button>\n<coral-nav-button preset=\"right\"></coral-nav-button>\n```\n\n#### Exposed parts\n- `button`\n- `control`\n- `icon`",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-pager--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        },
+                        {
+                            "name": "shape",
+                            "description": "Button shape",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "ButtonShape"
+                                },
+                                "default": "pill"
+                            }
+                        },
+                        {
+                            "name": "disabled",
+                            "description": "Disable user interaction",
+                            "value": {
+                                "kind": "no-value",
+                                "type": "boolean"
+                            }
+                        },
+                        {
+                            "name": "preset",
+                            "description": "Built-in directional icon preset",
+                            "value": {
+                                "type": "string",
+                                "default": "left | right | up | down"
+                            }
+                        },
+                        {
+                            "name": "icon",
+                            "description": "Custom icon id to render instead of preset",
+                            "value": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-pager",
+                    "description": "Pager with discrete dots or continuous progress thumb\n\n---\n\nUsed to control horizontally scrollable collections.\n\n```html\n<coral-pager scale=\"discrete\"></coral-pager>\n<coral-pager scale=\"continuous\" shifters=\"off\"></coral-pager>\n```\n\n#### Exposed parts\n- `container`\n- `base`\n- `shift`\n- `shift-prev`\n- `shift-next`\n- `scale`\n- `discrete-scale`\n- `continuous-scale`\n- `dot`\n- `thumb`",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-pager--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        },
+                        {
+                            "name": "scale",
+                            "description": "Pager scale mode",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "PagerScale"
+                                },
+                                "default": "discrete"
+                            }
+                        },
+                        {
+                            "name": "shifters",
+                            "description": "Show previous/next nav buttons",
+                            "value": {
+                                "type": "string",
+                                "default": "on"
+                            }
+                        }
+                    ]
+                },
+                {
                     "name": "coral-pictorial",
-                    "description": "Illustrated info block with header, body and action buttons/links\n\n---\n\n#### Content slots\n\n> `heading` &mdash; info block header\n\n> `body` &mdash; main text block\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `cta` &mdash; call-to-action text above the actions section\n\n> `visual-phone` &mdash; `<coral-image>` tag for 0 ... 768px container width\n\n> `visual-tablet` &mdash; `<coral-image>` tag for 768px ... 1024px container width\n\n> `visual-note` &mdash; `<coral-image>` tag for 1024px ... 1280px container width\n\n> `visual-desktop` &mdash; `<coral-image>` tag for 1280px ... 1370px container width\n\n> `visual-wide` &mdash; `<coral-image>` tag for 1370px and above\n\n```html\n\n<coral-pictorial trait=\"plain\" layout=\"normal\">\n    <coral-image slot=\"visual-wide\" src=\"https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png\" geotag=\"Сочи, Россия\"></coral-image>\n    <h3 slot=\"heading\">Mantera Resort &amp; Congress 5*</h3>\n    <p slot=\"body\">\n        ...body text...\n    </p>\n    <p slot=\"cta\">Воспользуйтесь выгодным предложением</p>\n    <coral-button-group slot=\"actions\" trait=\"inline\" primary-trait=\"vivid\">\n        <coral-button primary=\"\" icon-prefix=\"ui--cart--regular\">\n            <button>Забронировать отель</button>\n        </coral-button>\n        <coral-button icon-suffix=\"ui--arrowupright--regular\">\n            <a href=\"https://www.coral.ru/hotels/russia/hotel-grand-hotel-zhemchuzhina-sochi/\" target=\"_blank\">Подробнее</a>\n        </coral-button>\n    </coral-button-group>\n</coral-pictorial>\n```",
+                    "description": "Illustrated info block with header, body and action buttons/links\n\n---\n\n#### Content slots\n\n> `heading` &mdash; info block header\n\n> `body` &mdash; main text block\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `cta` &mdash; call-to-action text above the actions section\n\n> `visual-phone` &mdash; `<coral-image>` tag for 0 ... 768px container width\n\n> `visual-tablet` &mdash; `<coral-image>` tag for 768px ... 1024px container width\n\n> `visual-note` &mdash; `<coral-image>` tag for 1024px ... 1280px container width\n\n> `visual-desktop` &mdash; `<coral-image>` tag for 1280px ... 1370px container width\n\n> `visual-wide` &mdash; `<coral-image>` tag for 1370px and above\n\n```html\n\n<coral-pictorial trait=\"plain\" layout=\"normal\">\n    <coral-image slot=\"visual-wide\" src=\"https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png\" geotag=\"Сочи, Россия\"></coral-image>\n    <h3 slot=\"heading\">Mantera Resort &amp; Congress 5*</h3>\n    <p slot=\"body\">\n        ...body text...\n    </p>\n    <p slot=\"cta\">Воспользуйтесь выгодным предложением</p>\n    <coral-button-group slot=\"actions\" trait=\"inline\" primary-trait=\"vivid\">\n        <coral-button primary=\"\" icon-prefix=\"ui--cart--regular\">\n            <button>Забронировать отель</button>\n        </coral-button>\n        <coral-button icon-suffix=\"ui--arrowupright--regular\">\n            <a href=\"https://www.coral.ru/hotels/russia/hotel-grand-hotel-zhemchuzhina-sochi/\" target=\"_blank\">Подробнее</a>\n        </coral-button>\n    </coral-button-group>\n</coral-pictorial>\n```\n\n#### Exposed parts\n- `container`\n- `base`\n- `card`\n- `visual`\n- `textual`\n- `info`\n- `actions`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-pictorial--docs",
                     "attributes": [
                         {
@@ -467,6 +591,80 @@
                         {"name": "visual-note"},
                         {"name": "visual-desktop"},
                         {"name": "visual-wide"}
+                    ]
+                },
+                {
+                    "name": "coral-slide",
+                    "description": "Single slide item for `<coral-slider>`\n\n---\n\n#### Content slots\n> default &mdash; arbitrary slide content, for example `<coral-pictorial>` or any custom HTML block\n\n```html\n<coral-slide>\n    <coral-pictorial>...</coral-pictorial>\n</coral-slide>\n```\n\n#### Exposed parts\n- `base`",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-slider--docs"
+                },
+                {
+                    "name": "coral-slider",
+                    "description": "Responsive carousel component built on top of Embla Carousel\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-slide>` elements\n\n```html\n<coral-slider slides=\"1 / 2 / 3 / 4 / 4\" gap=\"24px\" nav=\"on\" pager-scale=\"discrete\" loop>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n</coral-slider>\n```\n\n#### Responsive attributes\nThe `slides` attribute follows the breakpoint order:\n- `phone`\n- `tablet`\n- `note`\n- `desktop`\n- `wide`\n\nExample: `slides=\"1 / 2 / 3 / 4 / 4\"`\n\n#### Exposed parts\n- `container`\n- `base`\n- `slider`\n- `viewport-shell`\n- `viewport`\n- `track`\n- `pager`\n- `nav-button`\n- `nav-prev`\n- `nav-next`",
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-slider--docs",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Component color scheme",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        },
+                        {
+                            "name": "slides",
+                            "description": "Slides per view for `phone / tablet / note / desktop / wide` breakpoints",
+                            "value": {
+                                "type": "string",
+                                "default": "1 / 2 / 3 / 4 / 4"
+                            }
+                        },
+                        {
+                            "name": "gap",
+                            "description": "Gap between slides as a CSS length",
+                            "value": {
+                                "type": "string",
+                                "default": "24px"
+                            }
+                        },
+                        {
+                            "name": "loop",
+                            "description": "Enable infinite loop mode",
+                            "value": {
+                                "kind": "no-value",
+                                "type": "boolean"
+                            }
+                        },
+                        {
+                            "name": "align",
+                            "description": "Slide alignment inside viewport",
+                            "value": {
+                                "type": "string",
+                                "default": "start"
+                            }
+                        },
+                        {
+                            "name": "nav",
+                            "description": "Show previous/next buttons",
+                            "value": {
+                                "type": "string",
+                                "default": "on"
+                            }
+                        },
+                        {
+                            "name": "pager-scale",
+                            "description": "Pager mode",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "PagerScale"
+                                },
+                                "default": "discrete"
+                            }
+                        }
                     ]
                 }
             ]

@@ -35,10 +35,10 @@ const textColor = computed(() => {
 </script>
 
 <template>
-<div class="coral-contact">
+<div class="coral-contact" part="base card">
     <slot name="icon"></slot>
-    <div class="info-action">
-        <div class="info">
+    <div class="info-action" part="content">
+        <div class="info" part="info">
             <slot name="action-link"></slot>
             <slot name="details"></slot>
         </div>

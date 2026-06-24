@@ -65,8 +65,8 @@ const borderRadius = computed(() => {
 </script>
 
 <template>
-<button :disabled="disabled">
-    <coral-icon :theme="theme"
+<button :disabled="disabled" part="button control">
+    <coral-icon part="icon" :theme="theme"
                 :icon="icon || (preset && presets[preset].icon)"
                 icon-size="32px" symbol-size="32px"
                 back-color="transparent"></coral-icon>

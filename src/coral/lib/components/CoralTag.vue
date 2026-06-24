@@ -7,8 +7,8 @@ defineProps({
 </script>
 
 <template>
-<div class="coral-tag">
-    <coral-icon v-if="icon" :icon="icon" icon-size="24px" symbol-size="24px" back-color="transparent"></coral-icon>
+<div class="coral-tag" part="base">
+    <coral-icon v-if="icon" part="icon" :icon="icon" icon-size="24px" symbol-size="24px" back-color="transparent"></coral-icon>
     <slot></slot>
 </div>
 </template>

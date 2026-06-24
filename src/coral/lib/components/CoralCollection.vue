@@ -138,8 +138,9 @@ const continuousPagerState = computed<ContinuousPagerState>(() => {
     try {
         visibleFraction = get(itemsContainerWidth) / get(itemsContainerScrollWidth);
         shiftFraction = get(itemsContainerScrollX) / get(itemsContainerScrollWidth);
-    } catch (ex) {
-        console.log(ex);
+    } catch {
+        visibleFraction = 0.0;
+        shiftFraction = 0.0;
     }
     return {
         visibleFraction,
@@ -180,13 +181,13 @@ function select(e: CustomEvent) {
 </script>
 
 <template>
-<div ref="container" class="container">
-    <div class="coral-collection">
+<div ref="container" class="container" part="container">
+    <div class="coral-collection" part="base">
         <slot name="heading" v-if="slotted.heading"></slot>
-        <div ref="items-container" class="items-container" :style="itemsContainerStyle">
+        <div ref="items-container" class="items-container" :style="itemsContainerStyle" part="items viewport">
             <slot></slot>
         </div>
-        <coral-pager v-if="hasPager" :scale="pagerScale"
+        <coral-pager v-if="hasPager" part="pager" :scale="pagerScale"
                      :items-state="discretePagerState"
                      :scroll-state="continuousPagerState"
                      @step="step"

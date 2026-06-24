@@ -19,10 +19,10 @@ const attrs = useAttrs();
 </script>
 
 <template>
-    <div class="coral-image">
-        <img loading="lazy" :src="src" v-bind="attrs">
-        <div v-if="geotag" class="tags-grid">
-            <coral-tag icon="ui--map--solid">{{ geotag }}</coral-tag>
+    <div class="coral-image" part="base">
+        <img loading="lazy" :src="src" v-bind="attrs" part="image media">
+        <div v-if="geotag" class="tags-grid" part="overlay geotag-region">
+            <coral-tag icon="ui--map--solid" part="geotag">{{ geotag }}</coral-tag>
         </div>
     </div>
 </template>
