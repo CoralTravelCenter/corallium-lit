@@ -21,9 +21,12 @@ import {
 } from "../../styling/figma-vars";
 import { get } from "@vueuse/core";
 
+type NavButtonPreset = 'left' | 'right' | 'up' | 'down';
+
 interface Props extends Themed, Shaped, Disabled {
-    preset?: string;
+    preset?: NavButtonPreset;
     icon?: string;
+    label?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -51,23 +54,33 @@ const disabledBoxShadow = computed(() => {
     return get(isDarkTheme) ? `inset 0 0 0 1px ${ color_arrow_disabled__dark }` : `inset 0 0 0 1px ${ color_arrow_disabled__light }`;
 });
 
-const presets:Record<string, any> = {
-    left: { icon: 'ui--chevronleft--solid' },
-    right: { icon: 'ui--chevronright--solid' },
-    up: { icon: 'ui--chevronup--solid' },
-    down: { icon : 'ui--chevrondown--solid' }
+const presets: Record<NavButtonPreset, { icon: string; label: string }> = {
+    left: { icon: 'ui--chevronleft--solid', label: 'Previous' },
+    right: { icon: 'ui--chevronright--solid', label: 'Next' },
+    up: { icon: 'ui--chevronup--solid', label: 'Up' },
+    down: { icon: 'ui--chevrondown--solid', label: 'Down' }
 }
 
 const borderRadius = computed(() => {
     return { pill: '50%', rounded: border_radius_button }[props.shape];
 });
 
+const iconName = computed(() => {
+    return props.icon || (props.preset && presets[props.preset].icon);
+});
+
+const accessibleLabel = computed(() => {
+    return props.label || (props.preset && presets[props.preset].label) || 'Navigation';
+});
+
 </script>
 
 <template>
-<button :disabled="disabled">
+<button type="button" part="button" :disabled="disabled" :aria-label="accessibleLabel">
     <coral-icon :theme="theme"
-                :icon="icon || (preset && presets[preset].icon)"
+                part="icon"
+                aria-hidden="true"
+                :icon="iconName"
                 icon-size="32px" symbol-size="32px"
                 back-color="transparent"></coral-icon>
 </button>
