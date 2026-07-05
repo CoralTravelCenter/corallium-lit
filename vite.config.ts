@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => ({
                 name: 'Corallium Dev',
                 namespace: 'https://github.com/CoralTravelCenter/corallium',
                 description: 'Dev userscript for testing Corallium Web Components on live pages',
-                match: ['*://*/*'],
+                match: ['https://www.coral.ru/monkey/'],
                 'run-at': 'document-end',
                 grant: 'none'
             },
