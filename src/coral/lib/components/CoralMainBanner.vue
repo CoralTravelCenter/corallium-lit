@@ -48,29 +48,29 @@ const wordingTone = computed(() => {
 </script>
 
 <template>
-<div ref="el" class="coral-main-banner">
-    <div class="stack">
-        <div class="layer visual">
+<div ref="el" class="coral-main-banner" part="root" role="region" aria-label="Главный баннер">
+    <div class="stack" part="stack">
+        <div class="layer visual" part="visual">
             <component is="slot" ref="visual-slot" :key="suitableVisualSlot" :name="suitableVisualSlot"/>
         </div>
-        <div class="layer geotag" v-if="slotted.geotag">
+        <div class="layer geotag" part="geotag" v-if="slotted.geotag">
             <Teleport to="body" :disabled="!$landmark">
                 <IconSvgFilter v-if="$landmark" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$landmark!" :target="$landmark!"/>
             </Teleport>
             <Teleport :to="$landmark" :disabled="!$landmark">
                 <IconSvgFilter v-if="$landmark" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$landmark!" :target="$landmark!"/>
             </Teleport>
-            <div class="landmark" ref="landmark" icon-prefix="ui--map--solid">
+            <div class="landmark" part="landmark" ref="landmark" icon-prefix="ui--map--solid" aria-label="Геометка">
                 <slot name="geotag"></slot>
             </div>
         </div>
-        <div class="layer info">
-            <div class="wording" :class="wordingTone">
+        <div class="layer info" part="info">
+            <div class="wording" part="wording" :class="wordingTone">
                 <slot name="preface" v-if="slotted.preface"></slot>
                 <slot name="line" v-if="slotted.line"></slot>
                 <slot name="subline" v-if="slotted.subline"></slot>
             </div>
-            <slot name="actions" v-if="slotted.actions"></slot>
+            <slot name="actions" part="actions" v-if="slotted.actions"></slot>
         </div>
     </div>
 </div>
