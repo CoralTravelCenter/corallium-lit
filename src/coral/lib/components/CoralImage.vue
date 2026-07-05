@@ -8,21 +8,24 @@ defineOptions({
 
 interface Props {
     src: string;
+    alt?: string;
     geotag?: string;
     geotagPlace?: string
 }
 
-withDefaults(defineProps<Props>(), {});
+withDefaults(defineProps<Props>(), {
+    alt: ''
+});
 
 const attrs = useAttrs();
 
 </script>
 
 <template>
-    <div class="coral-image">
-        <img loading="lazy" :src="src" v-bind="attrs">
-        <div v-if="geotag" class="tags-grid">
-            <coral-tag icon="ui--map--solid">{{ geotag }}</coral-tag>
+    <div class="coral-image" part="root">
+        <img part="image" loading="lazy" :src="src" :alt="alt" v-bind="attrs">
+        <div v-if="geotag" class="tags-grid" part="geotag" :aria-label="`Геометка: ${ geotag }`">
+            <coral-tag part="geotag-label" icon="ui--map--solid">{{ geotag }}</coral-tag>
         </div>
     </div>
 </template>
