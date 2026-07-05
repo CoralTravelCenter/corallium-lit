@@ -55,10 +55,10 @@ const disabledBoxShadow = computed(() => {
 });
 
 const presets: Record<NavButtonPreset, { icon: string; label: string }> = {
-    left: { icon: 'ui--chevronleft--solid', label: 'Previous' },
-    right: { icon: 'ui--chevronright--solid', label: 'Next' },
-    up: { icon: 'ui--chevronup--solid', label: 'Up' },
-    down: { icon: 'ui--chevrondown--solid', label: 'Down' }
+    left: { icon: 'ui--chevronleft--solid', label: 'Предыдущий элемент' },
+    right: { icon: 'ui--chevronright--solid', label: 'Следующий элемент' },
+    up: { icon: 'ui--chevronup--solid', label: 'Вверх' },
+    down: { icon: 'ui--chevrondown--solid', label: 'Вниз' }
 }
 
 const borderRadius = computed(() => {
@@ -70,7 +70,7 @@ const iconName = computed(() => {
 });
 
 const accessibleLabel = computed(() => {
-    return props.label || (props.preset && presets[props.preset].label) || 'Navigation';
+    return props.label || (props.preset && presets[props.preset].label) || 'Навигация';
 });
 
 </script>
