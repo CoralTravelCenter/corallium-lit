@@ -15,6 +15,7 @@
         "tools:figma2less": "node tools/figma-tokens-to-less-vars.js src/coral/figma/tokens.json src/coral/styling/figma-vars.less src/coral/styling/figma-vars.js",
         "tools:import-icons": "node tools/import-from-figma.js",
         "dev": "vite",
+        "dev:monkey": "vite --mode monkey",
         "build": "vue-tsc -b && vite build",
         "preview": "vite preview"
     },
@@ -29,6 +30,7 @@
         "less": "^4.2.2",
         "typescript": "~5.7.2",
         "vite": "^6.2.0",
+        "vite-plugin-monkey": "^7.1.9",
         "vue": "^3.5.17",
         "vue-tsc": "^2.2.4"
     },
