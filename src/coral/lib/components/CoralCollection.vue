@@ -110,7 +110,7 @@ const { width: itemsContainerWidth } = useElementSize($itemsContainer);
 const itemsEls = shallowRef<HTMLElement[]>([]);
 watch(() => get(slotted)?.default, async (slottedDefault) => {
     await nextTick();
-    set(itemsEls, (slottedDefault ?? []).map(el => el.shadowRoot?.querySelector(':not(style,script)') ?? el))
+    set(itemsEls, slottedDefault ?? []);
 });
 
 const { trackedValue: itemsContainerScrollWidth, pause: pauseScrollWidthMonitor, resume: resumeScrollWidthMonitor } = useRafMonitor(() => {
@@ -126,12 +126,6 @@ const hasPager = computed(() => {
 });
 
 whenever(hasPager, () => itemsContainerScrollX.value = 0.0);
-
-watchEffect(() => {
-    for (const itemEl of get(itemsEls)) {
-        (itemEl as HTMLElement).style.scrollSnapAlign = 'start';
-    }
-});
 
 const continuousPagerState = computed<ContinuousPagerState>(() => {
     let visibleFraction = 0.0, shiftFraction = 0.0;
@@ -230,6 +224,10 @@ function select(e: CustomEvent) {
     .heading-2();
     color: v-bind(textColor);
     transition: color .4s;
+}
+
+::slotted(:not([slot])) {
+    scroll-snap-align: start;
 }
 
 </style>

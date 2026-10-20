@@ -18,7 +18,7 @@ const theme = useCommonTheme(props);
 const $el = useTemplateRef('el');
 
 const $landmark = useTemplateRef('landmark');
-const iconFilterUniqueUrl = ref();
+const iconFilterUniqueUrl = ref('none');
 
 const slotted: ComputedRef = useSlottedContent();
 

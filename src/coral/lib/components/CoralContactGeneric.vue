@@ -8,7 +8,7 @@ interface Props extends Themed {
 
 const props = withDefaults(defineProps<Props>(), { ...themedDefaults })
 
-const theme = useCommonTheme(props);
+useCommonTheme(props);
 
 </script>
 

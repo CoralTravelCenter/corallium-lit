@@ -8,7 +8,7 @@ import {
     useOptionalAttrOf,
     useRafMonitor
 } from "../../../common/useful.ts";
-import { computed, getCurrentInstance, onMounted, ref, watchEffect } from "vue";
+import { computed, onMounted, ref, watchEffect } from "vue";
 
 const props = defineProps({
     host: HTMLElement,
@@ -33,8 +33,10 @@ const { trackedValue: targetColor } = useRafMonitor(makeGetter(getComputedStyle(
 // }, 20);
 
 const colorMatrixValues = computed(() => {
-    const [,rgba] = (get(targetColor) ?? 'rgb(0,0,0)').match(/rgba?\((.+?)\)/) as any[];
-    let [r, g, b, a = 1.0] = rgba.split(/,\s?/).map((c:string):number => Number(c));
+    const color = get(targetColor) || 'rgb(0, 0, 0)';
+    const rgba = color.match(/rgba?\((.+?)\)/)?.[1];
+    let [r, g, b, a = 1.0] = (rgba?.split(/,\s?/) ?? ['0', '0', '0'])
+        .map((channel:string):number => Number(channel));
     [r, g, b] = [r, g, b].map(c => (c / 255).toFixed(3));
     return `0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 ${a} 0`;
 });
@@ -62,7 +64,7 @@ watchEffect(() => {
 });
 
 onMounted(() => {
-    set(filterId, makeSvgFilterId(getCurrentInstance()!.appContext.app._container));
+    set(filterId, makeSvgFilterId(props.host!));
     emit('update:filterId', get(filterId));
 });
 

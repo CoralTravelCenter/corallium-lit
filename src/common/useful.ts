@@ -2,14 +2,14 @@ import {
     computed,
     type ComputedRef,
     inject,
-    onMounted,
     onUnmounted,
     provide,
     type Reactive,
     type Ref,
     ref,
     shallowRef,
-    useHost
+    useHost,
+    watch
 } from "vue";
 import {
     get,
@@ -28,7 +28,7 @@ const systemPreferredDark = usePreferredDark();
 const uiPreferredDark = useElementClassObserver(document.documentElement, 'dark');
 
 let _svgFilterCount: number = 0;
-const _svgFilterMap = new WeakMap();
+const _svgFilterMap = new WeakMap<object, string>();
 export const svgFilters = {
     get count() {
         return _svgFilterCount;
@@ -38,7 +38,7 @@ export const svgFilters = {
     }
 };
 
-export function makeSvgFilterId(container: DocumentFragment) {
+export function makeSvgFilterId(container: object) {
     let id = _svgFilterMap.get(container);
     if (!id) {
         id = `filter-${ svgFilters.count++ }`;
@@ -77,8 +77,7 @@ export function useElementClassObserver(el: HTMLElement, klass: string): Ref<boo
 }
 
 export function useHostElement() {
-    const host = shallowRef();
-    onMounted(() => set(host, useHost()));
+    const host = shallowRef(useHost());
     onUnmounted(() => set(host, null));
     return host;
 }
@@ -102,19 +101,19 @@ export function useRafMonitor(getter: CallableFunction, fps?: number) {
 export function useHostChildren() {
     const host = useHostElement();
     const children = shallowRef<HTMLElement[]>([]);
-    return computed(() => {
-        if (get(host)) {
-            useMutationObserver(host, (mutations) => {
-                for (const mutation of mutations) {
-                    if (mutation.type === 'childList') {
-                        set(children, [...get(host).children]);
-                    }
-                }
-            }, { childList: true });
-            set(children, [...get(host).children]);
-        }
-        return get(children);
+    const updateChildren = () => {
+        const hostElement = get(host);
+        set(children, hostElement ? [...hostElement.children] as HTMLElement[] : []);
+    };
+
+    watch(host, updateChildren, { immediate: true });
+    useMutationObserver(host, updateChildren, {
+        childList: true,
+        attributes: true,
+        attributeFilter: ['slot']
     });
+
+    return computed(() => get(children));
 }
 
 export function useSlottedContent() {
@@ -150,14 +149,14 @@ export function applyNamedAttribute(el: Element, attrName: string, value: string
     value ? el.setAttribute(attrName, value) : el.removeAttribute(attrName);
 }
 
-export function getOptionalAttrs(el: Element, attr_or_list: string | string[], defaults_to?: string): string | null {
+export function getOptionalAttrs(el: Element, attr_or_list: string | readonly string[], defaults_to?: string): string | null {
     const attrs = Array.isArray(attr_or_list) ? attr_or_list : [attr_or_list];
     return attrs.reduce((value: string | null, attr) => {
         return value ? value : el?.getAttribute(attr);
     }, null) ?? (defaults_to ?? null);
 }
 
-export function useOptionalAttrOf(elRef: Ref | ComputedRef, attr_or_list: string | string[], defaults_to?: string): Ref<string | null | undefined> {
+export function useOptionalAttrOf(elRef: Ref | ComputedRef, attr_or_list: string | readonly string[], defaults_to?: string): Ref<string | null | undefined> {
     const attrs = Array.isArray(attr_or_list) ? attr_or_list : [attr_or_list];
     const attrRef = ref(defaults_to);
     whenever(elRef, (el) => {
@@ -169,12 +168,19 @@ export function useOptionalAttrOf(elRef: Ref | ComputedRef, attr_or_list: string
     return attrRef;
 }
 
-export function compute(src: string, fallback?: number) {
-    try {
-        return Function(`'use strict'; return (${ src })`)();
-    } catch (ex) {
+export function compute(src: string | null | undefined, fallback?: number) {
+    const value = src?.trim();
+    if (!value) {
         return fallback;
     }
+
+    const numberPattern = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)';
+    const fraction = value.match(new RegExp(`^(${ numberPattern })\\s*\\/\\s*(${ numberPattern })$`));
+    const result = fraction
+        ? Number(fraction[1]) / Number(fraction[2])
+        : new RegExp(`^${ numberPattern }$`).test(value) ? Number(value) : NaN;
+
+    return Number.isFinite(result) ? result : fallback;
 }
 
 export function domRectsIntersectionArea(r1:DOMRect, r2:DOMRect) {

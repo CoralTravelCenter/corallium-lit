@@ -2,7 +2,7 @@
 
 import { type Themed, themedDefaults } from "../../../common/component-props.ts";
 import { useCommonTheme } from "../../../common/useful.ts";
-import { computed, useTemplateRef } from "vue";
+import { computed } from "vue";
 import { get } from "@vueuse/core";
 import {
     color_pagination_bg_active__dark,
@@ -26,7 +26,12 @@ interface Props extends Themed {
 const props = withDefaults(defineProps<Props>(), {
     ...themedDefaults,
     scale: 'discrete',
-    shifters: 'on'
+    shifters: 'on',
+    itemsState: () => [],
+    scrollState: () => ({
+        visibleFraction: 0,
+        shiftFraction: 0
+    })
 });
 
 const emit = defineEmits<{
@@ -37,7 +42,6 @@ const emit = defineEmits<{
 const theme = useCommonTheme(props);
 const isDarkTheme = computed(() => get(theme) === 'dark');
 
-const $discreteScale = useTemplateRef('discrete-scale');
 
 // const { trackedValue: discreteScaleHasOverflow } = useRafMonitor(() => {
 //     let hasOverflow = false;
@@ -69,8 +73,8 @@ function isItemActive(i: number | undefined) {
     return Number(i) >= .5;
 }
 
-const scrollThumbWidth = computed(() => `${ props.scrollState!.visibleFraction * 100 }%`);
-const scrollThumbMarginLeft = computed(() => `${ props.scrollState!.shiftFraction * 100 }%`);
+const scrollThumbWidth = computed(() => `${ props.scrollState.visibleFraction * 100 }%`);
+const scrollThumbMarginLeft = computed(() => `${ props.scrollState.shiftFraction * 100 }%`);
 
 </script>
 
@@ -79,7 +83,7 @@ const scrollThumbMarginLeft = computed(() => `${ props.scrollState!.shiftFractio
     <div class="coral-pager">
         <coral-nav-button v-if="isShiftersVisible" preset="left" :disabled="isItemActive(itemsState?.at(0))"
                           @click="emit('step', 'prev')"></coral-nav-button>
-        <div ref="discrete-scale" class="scale discrete" v-if="scaleMode === 'discrete'">
+        <div class="scale discrete" v-if="scaleMode === 'discrete'">
             <span v-for="(itemVisibilityFraction, idx) in itemsState"
                   :class="{ active: isItemActive(itemVisibilityFraction) }"
                   @click="emit('select', idx)"></span>

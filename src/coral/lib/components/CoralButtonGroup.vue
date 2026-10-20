@@ -1,6 +1,7 @@
 <script setup lang="ts">
 
-import { onMounted, onUpdated, useHost, watchEffect } from "vue";
+import { useHost, watchEffect } from "vue";
+import { useMutationObserver } from "@vueuse/core";
 import { applyNamedAttribute, useCommonTheme } from "../../../common/useful.ts";
 import type { ButtonSize, ButtonTrait } from "../../../common/types.ts";
 import { type Shaped, shapedDefaults, type Themed, themedDefaults } from "../../../common/component-props.ts";
@@ -16,18 +17,18 @@ const props = withDefaults(defineProps<Props>(), {
     ...shapedDefaults
 });
 
-const theme = useCommonTheme(props);
+useCommonTheme(props);
+const host = useHost();
 
 function inheritProps() {
-    const $host = useHost();
-    if ($host) {
-        let buttons = $host.querySelectorAll('coral-button');
+    if (host) {
+        let buttons = host.querySelectorAll('coral-button');
         for (const button of buttons) {
             applyNamedAttribute(button, 'trait', props.trait!);
             applyNamedAttribute(button, 'shape', props.shape!);
             applyNamedAttribute(button, 'size', props.size!);
         }
-        buttons = $host.querySelectorAll('coral-button[primary]');
+        buttons = host.querySelectorAll('coral-button[primary]');
         for (const button of buttons) {
             applyNamedAttribute(button, 'trait', props.primaryTrait!);
         }
@@ -35,13 +36,11 @@ function inheritProps() {
 }
 
 watchEffect(inheritProps);
-
-onMounted(() => {
-    inheritProps();
-});
-
-onUpdated(() => {
-    inheritProps();
+useMutationObserver(host, inheritProps, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['primary']
 });
 
 </script>

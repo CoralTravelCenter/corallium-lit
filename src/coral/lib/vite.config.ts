@@ -10,6 +10,11 @@ export default defineConfig({
             features: {
                 optionsAPI: false,
                 customElement: true
+            },
+            template: {
+                compilerOptions: {
+                    isCustomElement: tag => tag.startsWith("coral-")
+                }
             }
         })],
     build: {

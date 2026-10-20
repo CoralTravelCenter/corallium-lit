@@ -14,18 +14,24 @@ import CoralPager from "./CoralPager.vue";
 import CoralNavButton from "./CoralNavButton.vue";
 
 export function defineCustomElements() {
-    customElements.define('coral-button', defineCustomElement(CoralButton));
-    customElements.define('coral-button-group', defineCustomElement(CoralButtonGroup));
-    customElements.define('coral-main-banner', defineCustomElement(CoralMainBanner));
-    customElements.define('coral-image', defineCustomElement(CoralImage));
-    customElements.define('coral-intro', defineCustomElement(CoralIntro));
-    customElements.define('coral-icon', defineCustomElement(CoralIcon));
-    customElements.define('coral-tag', defineCustomElement(CoralTag));
-    customElements.define('coral-contact', defineCustomElement(CoralContact));
+    defineOnce('coral-button', CoralButton);
+    defineOnce('coral-button-group', CoralButtonGroup);
+    defineOnce('coral-main-banner', CoralMainBanner);
+    defineOnce('coral-image', CoralImage);
+    defineOnce('coral-intro', CoralIntro);
+    defineOnce('coral-icon', CoralIcon);
+    defineOnce('coral-tag', CoralTag);
+    defineOnce('coral-contact', CoralContact);
     // customElements.define('coral-contact-list', defineCustomElement(CoralContactList));
-    customElements.define('coral-contact-generic', defineCustomElement(CoralContactGeneric));
-    customElements.define('coral-pictorial', defineCustomElement(CoralPictorial));
-    customElements.define('coral-nav-button', defineCustomElement(CoralNavButton));
-    customElements.define('coral-pager', defineCustomElement(CoralPager));
-    customElements.define('coral-collection', defineCustomElement(CoralCollection));
+    defineOnce('coral-contact-generic', CoralContactGeneric);
+    defineOnce('coral-pictorial', CoralPictorial);
+    defineOnce('coral-nav-button', CoralNavButton);
+    defineOnce('coral-pager', CoralPager);
+    defineOnce('coral-collection', CoralCollection);
+}
+
+function defineOnce(name: string, component: Parameters<typeof defineCustomElement>[0]) {
+    if (!customElements.get(name)) {
+        customElements.define(name, defineCustomElement(component));
+    }
 }

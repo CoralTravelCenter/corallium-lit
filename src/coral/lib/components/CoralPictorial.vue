@@ -31,7 +31,7 @@ const infoFractionDefault = computed(() => {
     return { plain: '1/2', vivid: '.382' }[(props.trait ?? 'plain')];
 });
 const infoSectionFraction = computed(() => {
-    return compute(props.infoFraction!) ?? compute(get(infoFractionDefault));
+    return compute(props.infoFraction!) ?? compute(get(infoFractionDefault)) ?? 0.5;
 });
 const infoSectionPercent = computed(() => {
     return `${ get(infoSectionFraction) * 100 }%`;

@@ -15,6 +15,8 @@ import {
 import { type Shaped, shapedDefaults, type Themed, themedDefaults } from "../../../common/component-props.ts";
 import type { ButtonShape } from "../../../common/types.ts";
 
+defineOptions({ inheritAttrs: false });
+
 interface Props extends Themed, Shaped {
     icon: string;
     iconSize?: string;
@@ -32,7 +34,7 @@ const theme = useCommonTheme(props);
 
 const $host = useHostElement();
 
-const iconFilterUniqueUrl = ref();
+const iconFilterUniqueUrl = ref('none');
 
 const foreColor = useCssVar('--fore-color', $host);
 const backColor = useCssVar('--back-color', $host);
@@ -56,7 +58,9 @@ watchEffect(() => {
 useEventListener($host, 'transitionend', (e: TransitionEvent) => {
     if (e.propertyName === 'color') {
         const h = get($host);
-        h.style.transform = h.style.transform ? '' : 'translateZ(0)';
+        if (h) {
+            h.style.transform = h.style.transform ? '' : 'translateZ(0)';
+        }
     }
 });
 

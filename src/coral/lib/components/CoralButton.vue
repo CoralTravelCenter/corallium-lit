@@ -14,6 +14,8 @@ import {
 } from "../../../common/component-props.ts";
 import type { ButtonSize, ButtonTrait } from "../../../common/types.ts";
 
+defineOptions({ inheritAttrs: false });
+
 interface Props extends Themed, Shaped, Disabled {
     trait?: ButtonTrait;
     size?: ButtonSize;
@@ -34,7 +36,7 @@ const theme = useCommonTheme(props);
 const $host = useHostElement();
 const $slot = useTemplateRef<HTMLSlotElement>('slot');
 const $action = computed(() => get($slot)?.assignedElements().at(0) as HTMLElement);
-const iconFilterUniqueUrl = ref();
+const iconFilterUniqueUrl = ref('none');
 
 watchEffect(() => {
     $host.value && $host.value.classList.toggle('dark', get(theme) === 'dark');
@@ -48,10 +50,10 @@ watchEffect(() => {
 
 <template>
     <Teleport to="body" :disabled="!$host">
-        <IconSvgFilter v-if="$host && (iconPrefix || iconSuffix)" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$action"/>
+        <IconSvgFilter v-if="$host && $action && (iconPrefix || iconSuffix)" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$action"/>
     </Teleport>
     <Teleport :to="$host" :disabled="!$host">
-        <IconSvgFilter v-if="$host && (iconPrefix || iconSuffix)" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$action"/>
+        <IconSvgFilter v-if="$host && $action && (iconPrefix || iconSuffix)" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$action"/>
     </Teleport>
     <slot ref="slot">[Missing &quot;action&quot; element <strong>&lt;button&gt;</strong> or <strong>&lt;a&gt;</strong>]</slot>
 </template>
