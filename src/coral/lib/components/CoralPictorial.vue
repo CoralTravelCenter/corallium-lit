@@ -89,16 +89,16 @@ const suitableVisualSlot = computed(() => {
 </script>
 
 <template>
-<div ref="container" class="container">
-    <div class="coral-pictorial" :class="klass">
-        <div class="layer visual">
+<div ref="container" class="container" part="container">
+    <div class="coral-pictorial" :class="klass" part="base card">
+        <div class="layer visual" part="visual">
             <component is="slot" :key="suitableVisualSlot" :name="suitableVisualSlot"/>
         </div>
-        <div class="layer textual">
-            <div class="info-actions">
+        <div class="layer textual" part="textual">
+            <div class="info-actions" part="info">
                 <slot name="heading" v-if="slotted.heading"></slot>
                 <slot name="body" v-if="slotted.body"></slot>
-                <div class="actions-with-cta" v-if="slotted.actions || slotted.cta">
+                <div class="actions-with-cta" v-if="slotted.actions || slotted.cta" part="actions">
                     <slot name="cta" v-if="slotted.cta"></slot>
                     <slot name="actions" v-if="slotted.actions"></slot>
                 </div>
@@ -122,7 +122,6 @@ const suitableVisualSlot = computed(() => {
     //scroll-snap-align: start;
 }
 .coral-pictorial {
-
     border-radius: @border-radius-m-d;
     overflow: hidden;
 

@@ -132,8 +132,9 @@ const continuousPagerState = computed<ContinuousPagerState>(() => {
     try {
         visibleFraction = get(itemsContainerWidth) / get(itemsContainerScrollWidth);
         shiftFraction = get(itemsContainerScrollX) / get(itemsContainerScrollWidth);
-    } catch (ex) {
-        console.log(ex);
+    } catch {
+        visibleFraction = 0.0;
+        shiftFraction = 0.0;
     }
     return {
         visibleFraction,

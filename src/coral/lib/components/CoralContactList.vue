@@ -23,9 +23,9 @@ const textColor = computed(() => {
 </script>
 
 <template>
-    <div class="list-container">
+    <div class="list-container" part="base container">
         <slot name="heading" v-if="slotted.heading"></slot>
-        <div class="coral-contact-list">
+        <div class="coral-contact-list" part="list">
             <slot></slot>
         </div>
     </div>

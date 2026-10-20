@@ -47,5 +47,8 @@
         "./src/common/icons.ts",
         "./**/web-types.json"
     ],
-    "web-types": "./src/coral/web-types.json"
+    "web-types": "./src/coral/web-types.json",
+    "dependencies": {
+        "embla-carousel": "^8.6.0"
+    }
 }

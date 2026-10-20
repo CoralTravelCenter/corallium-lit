@@ -46,7 +46,7 @@ useMutationObserver(host, inheritProps, {
 </script>
 
 <template>
-<div class="coral-button-group">
+<div class="coral-button-group" part="base group">
     <slot></slot>
 </div>
 </template>

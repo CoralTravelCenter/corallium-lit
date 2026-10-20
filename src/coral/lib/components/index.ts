@@ -7,31 +7,38 @@ import CoralIntro from "./CoralIntro.vue";
 import CoralIcon from "./CoralIcon.vue";
 import CoralContact from "./CoralContact.vue";
 import CoralContactGeneric from "./CoralContactGeneric.vue";
+import CoralContactList from "./CoralContactList.vue";
 import CoralPictorial from "./CoralPictorial.vue";
 import CoralTag from "./CoralTag.vue";
 import CoralCollection from "./CoralCollection.vue";
 import CoralPager from "./CoralPager.vue";
 import CoralNavButton from "./CoralNavButton.vue";
+import CoralSlider from "./CoralSlider.vue";
+import CoralSlide from "./CoralSlide.vue";
+
+const customElementsRegistry = [
+    ['coral-button', CoralButton],
+    ['coral-button-group', CoralButtonGroup],
+    ['coral-main-banner', CoralMainBanner],
+    ['coral-image', CoralImage],
+    ['coral-intro', CoralIntro],
+    ['coral-icon', CoralIcon],
+    ['coral-tag', CoralTag],
+    ['coral-contact', CoralContact],
+    ['coral-contact-generic', CoralContactGeneric],
+    ['coral-contact-list', CoralContactList],
+    ['coral-pictorial', CoralPictorial],
+    ['coral-nav-button', CoralNavButton],
+    ['coral-slider', CoralSlider],
+    ['coral-slide', CoralSlide],
+    ['coral-pager', CoralPager],
+    ['coral-collection', CoralCollection],
+] as const;
 
 export function defineCustomElements() {
-    defineOnce('coral-button', CoralButton);
-    defineOnce('coral-button-group', CoralButtonGroup);
-    defineOnce('coral-main-banner', CoralMainBanner);
-    defineOnce('coral-image', CoralImage);
-    defineOnce('coral-intro', CoralIntro);
-    defineOnce('coral-icon', CoralIcon);
-    defineOnce('coral-tag', CoralTag);
-    defineOnce('coral-contact', CoralContact);
-    // customElements.define('coral-contact-list', defineCustomElement(CoralContactList));
-    defineOnce('coral-contact-generic', CoralContactGeneric);
-    defineOnce('coral-pictorial', CoralPictorial);
-    defineOnce('coral-nav-button', CoralNavButton);
-    defineOnce('coral-pager', CoralPager);
-    defineOnce('coral-collection', CoralCollection);
-}
-
-function defineOnce(name: string, component: Parameters<typeof defineCustomElement>[0]) {
-    if (!customElements.get(name)) {
-        customElements.define(name, defineCustomElement(component));
+    for (const [tagName, component] of customElementsRegistry) {
+        if (!customElements.get(tagName)) {
+            customElements.define(tagName, defineCustomElement(component));
+        }
     }
 }
