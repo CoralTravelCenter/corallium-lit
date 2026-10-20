@@ -42,18 +42,7 @@ const emit = defineEmits<{
 const theme = useCommonTheme(props);
 const isDarkTheme = computed(() => get(theme) === 'dark');
 
-
-// const { trackedValue: discreteScaleHasOverflow } = useRafMonitor(() => {
-//     let hasOverflow = false;
-//     const scaleEl = get($discreteScale);
-//     if (scaleEl) {
-//         hasOverflow = scaleEl.scrollWidth > scaleEl.clientWidth;
-//     }
-//     return hasOverflow;
-// });
-
 const scaleMode = computed(() => {
-    // return props.scale === 'discrete' ? (get(discreteScaleHasOverflow) ? 'continuous' : props.scale) : props.scale;
     return props.scale;
 });
 
@@ -73,25 +62,35 @@ function isItemActive(i: number | undefined) {
     return Number(i) >= .5;
 }
 
+function dotPart(itemVisibilityFraction: number | undefined) {
+    return isItemActive(itemVisibilityFraction) ? 'dot active-dot' : 'dot';
+}
+
 const scrollThumbWidth = computed(() => `${ props.scrollState.visibleFraction * 100 }%`);
 const scrollThumbMarginLeft = computed(() => `${ props.scrollState.shiftFraction * 100 }%`);
 
 </script>
 
 <template>
-<div class="container">
-    <div class="coral-pager">
+<div class="container" part="container">
+    <div class="coral-pager" part="pager" role="navigation" aria-label="Пагинация">
         <coral-nav-button v-if="isShiftersVisible" preset="left" :disabled="isItemActive(itemsState?.at(0))"
+                          label="Предыдущий элемент"
                           @click="emit('step', 'prev')"></coral-nav-button>
-        <div class="scale discrete" v-if="scaleMode === 'discrete'">
-            <span v-for="(itemVisibilityFraction, idx) in itemsState"
-                  :class="{ active: isItemActive(itemVisibilityFraction) }"
-                  @click="emit('select', idx)"></span>
+        <div class="scale discrete" part="scale discrete-scale" v-if="scaleMode === 'discrete'">
+            <button v-for="(itemVisibilityFraction, idx) in itemsState"
+                    type="button"
+                    :part="dotPart(itemVisibilityFraction)"
+                    :class="{ active: isItemActive(itemVisibilityFraction) }"
+                    :aria-label="`Перейти к элементу ${ idx + 1 }`"
+                    :aria-current="isItemActive(itemVisibilityFraction) ? 'true' : undefined"
+                    @click="emit('select', idx)"></button>
         </div>
-        <div class="scale continuous" v-else-if="scaleMode === 'continuous'">
-            <span></span>
+        <div class="scale continuous" part="scale continuous-scale track" v-else-if="scaleMode === 'continuous'">
+            <span part="thumb"></span>
         </div>
         <coral-nav-button v-if="isShiftersVisible" preset="right" :disabled="isItemActive(itemsState?.at(-1))"
+                          label="Следующий элемент"
                           @click="emit('step', 'next')"></coral-nav-button>
     </div>
 </div>
@@ -127,6 +126,8 @@ const scrollThumbMarginLeft = computed(() => `${ props.scrollState.shiftFraction
                 display: inline-block;
                 width: 10px;
                 height: 10px;
+                padding: 0;
+                border: 0;
                 border-radius: 50%;
                 background-color: v-bind(dotColor);
                 cursor: pointer;

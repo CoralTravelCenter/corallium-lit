@@ -23,10 +23,10 @@ const textColor = computed(() => {
 </script>
 
 <template>
-<div class="coral-intro">
-    <slot name="heading" v-if="slotted.heading">Heading</slot>
-    <slot name="body" v-if="slotted.body">Bodies</slot>
-    <slot name="actions" v-if="slotted.actions"></slot>
+<div class="coral-intro" part="root" role="region" aria-label="Вводный блок">
+    <slot name="heading" part="heading" v-if="slotted.heading">Heading</slot>
+    <slot name="body" part="body" v-if="slotted.body">Bodies</slot>
+    <slot name="actions" part="actions" v-if="slotted.actions"></slot>
 </div>
 </template>
 
