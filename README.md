@@ -50,7 +50,7 @@ Available parts:
 - `coral-pager`: `container`, `base`, `shift`, `shift-prev`, `shift-next`, `scale`, `discrete-scale`, `continuous-scale`, `dot`, `thumb`
 - `coral-pictorial`: `container`, `base`, `card`, `visual`, `textual`, `info`, `actions`
 - `coral-slide`: `base`
-- `coral-slider`: `container`, `base`, `viewport`, `track`, `pager`, `nav`, `nav-prev`, `nav-next`
+- `coral-slider`: `container`, `base`, `viewport`, `track`, `slide`, `pager`, `nav`, `nav-prev`, `nav-next`
 - `coral-tag`: `base`, `icon`
 
 ## Slider
@@ -94,7 +94,7 @@ Responsive `slides` format:
 Exposed parts:
 
 - `coral-slide`: `base`
-- `coral-slider`: `container`, `base`, `viewport`, `track`, `pager`, `nav`, `nav-prev`, `nav-next`
+- `coral-slider`: `container`, `base`, `viewport`, `track`, `slide`, `pager`, `nav`, `nav-prev`, `nav-next`
 
 Example `::part(...)` customization:
 

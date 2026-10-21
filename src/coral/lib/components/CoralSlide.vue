@@ -8,19 +8,23 @@
 :host {
     display: flex;
     min-width: 0;
-    height: 100%;
+    width: 100%;
 }
 
 .coral-slide {
     display: flex;
     flex: 1 1 auto;
-    height: 100%;
+    min-width: 0;
     width: 100%;
 }
 
 ::slotted(*) {
     flex: 1 1 auto;
+    min-width: 0;
     width: 100%;
-    height: 100%;
+}
+
+::slotted(coral-pictorial) {
+    display: block;
 }
 </style>

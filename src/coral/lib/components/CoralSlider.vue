@@ -71,7 +71,12 @@ const slideBasis = computed(() => {
     return `calc((100% - (${ props.gap } * ${ columns - 1 })) / ${ columns })`;
 });
 
-const slideElements = shallowRef<HTMLElement[]>([]);
+interface SlideRecord {
+    element: HTMLElement;
+    slotName: string;
+}
+
+const slideRecords = shallowRef<SlideRecord[]>([]);
 const selectedIndex = shallowRef(0);
 const snapCount = shallowRef(0);
 const canScrollPrev = shallowRef(false);
@@ -79,6 +84,10 @@ const canScrollNext = shallowRef(false);
 
 let embla: EmblaCarouselType | null = null;
 let hostObserver: MutationObserver | null = null;
+let nextSlideId = 0;
+
+const internalSlotNames = new WeakMap<HTMLElement, string>();
+const originalSlotNames = new Map<HTMLElement, string | null>();
 
 const isNavVisible = computed(() => props.nav === 'on' && snapCount.value > 1);
 const isPagerVisible = computed(() => props.pagerScale !== 'off' && snapCount.value > 1);
@@ -121,7 +130,43 @@ function syncSlideElements() {
         return;
     }
 
-    set(slideElements, Array.from(host.children).filter((node): node is HTMLElement => node instanceof HTMLElement));
+    const elements = Array.from(host.children).filter(
+        (node): node is HTMLElement => node instanceof HTMLElement && node.matches('coral-slide')
+    );
+    const activeElements = new Set(elements);
+
+    for (const element of originalSlotNames.keys()) {
+        if (!activeElements.has(element)) {
+            restoreOriginalSlot(element);
+        }
+    }
+
+    const records = elements.map((element) => {
+        if (!originalSlotNames.has(element)) {
+            originalSlotNames.set(element, element.getAttribute('slot'));
+        }
+
+        let slotName = internalSlotNames.get(element);
+        if (!slotName) {
+            slotName = `coral-slider-slide-${ nextSlideId++ }`;
+            internalSlotNames.set(element, slotName);
+        }
+
+        element.slot = slotName;
+        return { element, slotName };
+    });
+
+    set(slideRecords, records);
+}
+
+function restoreOriginalSlot(element: HTMLElement) {
+    const originalSlotName = originalSlotNames.get(element);
+    if (originalSlotName === null) {
+        element.removeAttribute('slot');
+    } else if (originalSlotName !== undefined) {
+        element.setAttribute('slot', originalSlotName);
+    }
+    originalSlotNames.delete(element);
 }
 
 function updateEmblaState() {
@@ -148,7 +193,7 @@ function destroyEmbla() {
 function initEmbla() {
     const viewport = get($viewport);
     const track = get($track);
-    if (!viewport || !track || !slideElements.value.length) {
+    if (!viewport || !track || !slideRecords.value.length) {
         destroyEmbla();
         return;
     }
@@ -156,8 +201,7 @@ function initEmbla() {
     destroyEmbla();
     embla = EmblaCarousel(viewport, {
         ...getEmblaOptions(),
-        container: track,
-        slides: slideElements.value
+        container: track
     });
 
     embla.on('init', updateEmblaState);
@@ -169,8 +213,8 @@ function initEmbla() {
 }
 
 async function refreshSlider() {
-    await nextTick();
     syncSlideElements();
+    await nextTick();
     initEmbla();
 }
 
@@ -182,8 +226,11 @@ function scrollNext() {
     embla?.scrollNext();
 }
 
-function selectSlide(idx: number) {
-    embla?.scrollTo(idx);
+function selectSlide(event: Event) {
+    const [index] = (event as CustomEvent<[number]>).detail ?? [];
+    if (typeof index === 'number') {
+        embla?.scrollTo(index);
+    }
 }
 
 onMounted(async () => {
@@ -211,43 +258,49 @@ watch([
 onUnmounted(() => {
     hostObserver?.disconnect();
     destroyEmbla();
+    for (const element of originalSlotNames.keys()) {
+        restoreOriginalSlot(element);
+    }
 });
 </script>
 
 <template>
 <div ref="container" class="container" part="container">
     <div class="coral-slider" part="base">
-        <button
+        <coral-nav-button
             v-if="isNavVisible"
-            class="nav prev"
+            class="nav"
             part="nav nav-prev"
-            type="button"
+            preset="left"
+            label="Предыдущий слайд"
+            :theme="theme"
             :disabled="!canScrollPrev"
             @click="scrollPrev"
-        >
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M14 7L9 12L14 17" />
-            </svg>
-        </button>
+        ></coral-nav-button>
 
         <div ref="viewport" class="viewport" part="viewport">
             <div ref="track" class="track" part="track">
-                <slot></slot>
+                <div
+                    v-for="slide in slideRecords"
+                    :key="slide.slotName"
+                    class="slide"
+                    part="slide"
+                >
+                    <slot :name="slide.slotName"></slot>
+                </div>
             </div>
         </div>
 
-        <button
+        <coral-nav-button
             v-if="isNavVisible"
-            class="nav next"
+            class="nav"
             part="nav nav-next"
-            type="button"
+            preset="right"
+            label="Следующий слайд"
+            :theme="theme"
             :disabled="!canScrollNext"
             @click="scrollNext"
-        >
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M14 7L9 12L14 17" />
-            </svg>
-        </button>
+        ></coral-nav-button>
     </div>
 
     <coral-pager
@@ -292,56 +345,20 @@ onUnmounted(() => {
     gap: v-bind('props.gap');
 }
 
-.track > * {
-    min-width: 0;
-}
-
-.track slot {
-    display: contents;
-}
-
-.track ::slotted(coral-slide) {
+.slide {
+    display: flex;
     flex: 0 0 v-bind(slideBasis);
     min-width: 0;
-    height: 100%;
 }
 
-.nav {
-    display: inline-grid;
-    place-items: center;
-    width: 50px;
-    height: 50px;
-    padding: 0;
-    border-radius: 40px;
-    border: 1px solid transparent;
-    background: var(--white, #FFF);
-    box-shadow: 0 10px 20px 0 rgba(0, 0, 0, 0.10);
-    color: #535353;
-    cursor: pointer;
-    transition: border-color .2s ease, color .2s ease, opacity .2s ease;
+.slide > slot {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
-.nav svg {
-    display: block;
-}
-
-.nav path {
-    stroke: currentColor;
-    stroke-linejoin: round;
-}
-
-.nav.next svg {
-    transform: rotate(180deg);
-}
-
-.nav:hover:not(:disabled) {
-    border-color: #66d1ff;
-    color: #66d1ff;
-}
-
-.nav:disabled {
-    opacity: .45;
-    cursor: default;
+.slide > slot::slotted(coral-slide) {
+    width: 100%;
 }
 
 @container (max-width: 767px) {
@@ -349,7 +366,7 @@ onUnmounted(() => {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .nav {
+    coral-nav-button {
         display: none;
     }
 }
