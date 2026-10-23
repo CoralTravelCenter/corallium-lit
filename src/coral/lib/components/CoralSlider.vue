@@ -47,8 +47,8 @@ const slidesConfig = computed(() => {
 
     validLayoutKeys.forEach((key, idx) => {
         const rawValue = specs.at(idx) ?? specs.at(-1) ?? '1';
-        const value = Math.max(1, Number.parseInt(rawValue.trim(), 10) || 1);
-        config[key] = value;
+        const value = Number(rawValue.trim());
+        config[key] = Number.isFinite(value) ? Math.max(1, value) : 1;
     });
 
     return config;
@@ -68,7 +68,8 @@ const slideBasis = computed(() => {
     if (columns <= 1) {
         return '100%';
     }
-    return `calc((100% - (${ props.gap } * ${ columns - 1 })) / ${ columns })`;
+    const gaps = Math.ceil(columns) - 1;
+    return `calc((100% - (${ props.gap } * ${ gaps })) / ${ columns })`;
 });
 
 interface SlideRecord {
@@ -324,14 +325,29 @@ onUnmounted(() => {
 .container {
     container-type: inline-size;
     display: grid;
-    gap: 24px;
+    gap: 16px;
 }
 
 .coral-slider {
+    position: relative;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.nav {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: block;
+    transform: translateY(-50%);
+}
+
+.nav[preset='left'] {
+    left: -74px;
+}
+
+.nav[preset='right'] {
+    right: -74px;
 }
 
 .viewport {
@@ -362,11 +378,7 @@ onUnmounted(() => {
 }
 
 @container (max-width: 767px) {
-    .coral-slider {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    coral-nav-button {
+    .nav {
         display: none;
     }
 }

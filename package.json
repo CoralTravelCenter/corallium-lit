@@ -49,6 +49,7 @@
     ],
     "web-types": "./src/coral/web-types.json",
     "dependencies": {
+        "@fluejs/noscroll": "^1.0.0",
         "embla-carousel": "^8.6.0"
     }
 }

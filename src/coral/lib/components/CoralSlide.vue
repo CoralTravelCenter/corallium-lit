@@ -25,6 +25,6 @@
 }
 
 ::slotted(coral-pictorial) {
-    display: block;
+    display: grid;
 }
 </style>

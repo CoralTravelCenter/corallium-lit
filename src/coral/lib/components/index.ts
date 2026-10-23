@@ -15,6 +15,10 @@ import CoralPager from "./CoralPager.vue";
 import CoralNavButton from "./CoralNavButton.vue";
 import CoralSlider from "./CoralSlider.vue";
 import CoralSlide from "./CoralSlide.vue";
+import CoralPopup from "./CoralPopup.vue";
+import CoralTimer from "./CoralTimer.vue";
+import CoralBubble from "./CoralBubble.vue";
+import CoralAside from "./CoralAside.vue";
 
 const customElementsRegistry = [
     ['coral-button', CoralButton],
@@ -33,6 +37,10 @@ const customElementsRegistry = [
     ['coral-slide', CoralSlide],
     ['coral-pager', CoralPager],
     ['coral-collection', CoralCollection],
+    ['coral-popup', CoralPopup],
+    ['coral-timer', CoralTimer],
+    ['coral-bubble', CoralBubble],
+    ['coral-aside', CoralAside],
 ] as const;
 
 export function defineCustomElements() {

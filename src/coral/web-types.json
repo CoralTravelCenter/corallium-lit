@@ -666,6 +666,119 @@
                             }
                         }
                     ]
+                },
+                {
+                    "name": "coral-popup",
+                    "description": "Popup with original overlay, transition and styles. Methods: show(): Promise<void>, hide(): void. Events: show and close-click; payload is CustomEvent.detail[0]. Slots: default, visual, erid, headline, subline, benefit, action, attention. Parts: popup-body, popup-dialog, popup-close, visual, erid, popup-content. Native action buttons and links receive original popup styles. auto-show persists once per id before scheduling; guard-selectors waits for matching elements to disappear. Analytics is handled through show; ym-metrika is not executed.",
+                    "attributes": [
+                        {
+                            "name": "id",
+                            "description": "Unique identifier; also keys auto-show persistence",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "auto-show",
+                            "description": "Non-negative delay in milliseconds; empty string means immediately; omitted disables auto-show",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "guard-selectors",
+                            "description": "Comma-separated CSS selectors that block auto-show while matching elements exist",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "label",
+                            "description": "Accessible dialog label",
+                            "value": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-timer",
+                    "description": "Countdown hidden for expired or invalid dates. Updating timer restarts the countdown. YYYY-MM-DD means end of that day in browser local time; ISO datetime with an offset identifies an exact instant. Slots: headline, subline, link. Parts: base, container, content, text-block, countdown-block, item, value, label, separator, link. Pass coral-button into the link slot for shared button styling.",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Color scheme: inherit, system, light or dark",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        },
+                        {
+                            "name": "timer",
+                            "description": "Deadline: YYYY-MM-DD or ISO datetime, for example 2027-01-01T12:00:00+03:00",
+                            "value": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-bubble",
+                    "description": "Compact button or external link. Slots: icon, text. Parts: base, trigger, icon, text. Text is visually hidden on narrow screens but remains accessible. Listen to the native click event to open a popup.",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Color scheme: inherit, system, light or dark",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        },
+                        {
+                            "name": "redirect-to",
+                            "description": "Optional URL; when omitted renders a native button",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "label",
+                            "description": "Optional accessible label; useful for icon-only content",
+                            "value": {
+                                "type": "string"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-aside",
+                    "description": "Fixed left-side promotional panel. Opens on hover or click, closes on mouse leave, focus leaving, close button or Escape. Slots: trigger, visual, erid, headline, subline, action. Parts: trigger, container, close, visual, erid, content, action. Pass coral-button into the action slot for shared button styling.",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Color scheme: inherit, system, light or dark",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        },
+                        {
+                            "name": "label",
+                            "description": "Accessible label for trigger and panel; default: Предложение",
+                            "value": {
+                                "type": "string"
+                            }
+                        }
+                    ]
                 }
             ]
         }

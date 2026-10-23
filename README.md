@@ -1,5 +1,92 @@
 # Corallium components library
 
+## Popup, timer, bubble and aside
+
+These components are adapted from [vue-b2c-projects_2025](https://github.com/CoralTravelCenter/vue-b2c-projects_2025).
+All four accept `theme="inherit|system|light|dark"` and expose internal elements through `::part(...)`.
+
+### Popup and bubble
+
+```html
+<coral-bubble id="offer-trigger" label="Открыть предложение">
+    <span slot="icon">4%</span>
+    <span slot="text">На бронирование отелей</span>
+</coral-bubble>
+<coral-popup id="offer" label="Предложение для путешествия">
+    <img slot="visual" src="offer.webp" alt="Путешествие">
+    <h2 slot="headline">Ваше следующее путешествие</h2>
+    <p slot="subline">Подберите подходящий тур.</p>
+    <a slot="action" href="/top-tours">Выбрать тур</a>
+</coral-popup>
+<script>
+    customElements.whenDefined('coral-popup').then(() => {
+        const popup = document.getElementById('offer');
+        document.getElementById('offer-trigger').addEventListener('click', () => popup.show());
+        popup.addEventListener('show', event => {
+            const [{ id }] = event.detail;
+            // Call your analytics integration here.
+            console.log('Popup shown:', id);
+        });
+    });
+</script>
+```
+
+`show()` opens the popup and returns `Promise<void>`; `hide()` starts its closing transition.
+Escape, the close button and clicks outside the popup close it.
+Page scrolling is disabled with `@fluejs/noscroll` and restored after the closing transition.
+The close button emits `close-click` with `event.detail[0] = { id, reason: 'button' }`.
+The legacy `ym-metrika` attribute is replaced by the `show` event; the component does not evaluate analytics scripts.
+
+Optional `auto-show="1000"` opens the popup after 1000 ms. An empty attribute means immediately; omission disables auto-show.
+`guard-selectors="#cookie-banner, .city-dialog"` waits until matching elements are removed before starting the delay.
+Auto-show is marked once per `id` in localStorage under `coral-popup-auto-shown-${id}` before scheduling the opening.
+
+Popup slots: default, `visual`, `erid`, `headline`, `subline`, `benefit` (use `<li>`), `action`, `attention`.
+Parts: `popup-body`, `popup-dialog`, `popup-close`, `visual`, `erid`, `popup-content`.
+The popup retains its original styles, including styling a native button or link in the `action` slot.
+
+Bubble slots: `icon`, `text`; parts: `base`, `trigger`, `icon`, `text`.
+`redirect-to="https://www.coral.ru/"` renders a link opening a new tab; otherwise it renders a button.
+Below 994 px the text is visually hidden but remains available to assistive technology. Use `label` for icon-only content.
+
+### Timer
+
+```html
+<coral-timer timer="2027-01-01T12:00:00+03:00" theme="light">
+    <h2 slot="headline">До окончания предложения</h2>
+    <p slot="subline">Выберите путешествие заранее.</p>
+    <coral-button slot="link">
+        <a href="/top-tours">Забронировать</a>
+    </coral-button>
+</coral-timer>
+```
+
+`timer="2027-01-01"` means the end of that date in the browser's local time zone. Use ISO datetime with an explicit offset for an exact instant.
+The countdown recalculates from the current clock every second, reacts to changes of `timer`, and hides when the date is invalid or expired.
+Layouts respond to container width. Slots: `headline`, `subline`, `link`.
+Parts: `base`, `container`, `content`, `text-block`, `countdown-block`, `item`, `value`, `label`, `separator`, `link`.
+Use `coral-button` in the `link` slot. Base body text uses the shared 16 px typography token.
+
+### Aside
+
+```html
+<coral-aside theme="light" label="Раннее бронирование">
+    <span slot="trigger">Раннее<br>бронирование</span>
+    <img slot="visual" src="offer.webp" alt="Путешествие">
+    <span slot="erid">Рекламная маркировка</span>
+    <h3 slot="headline">Путешествие начинается здесь</h3>
+    <p slot="subline">Посмотрите доступные предложения.</p>
+    <coral-button slot="action" shape="rounded">
+        <a href="/top-tours">Выбрать</a>
+    </coral-button>
+</coral-aside>
+```
+
+The panel is fixed to the left edge of the window. It opens on hover or a native button click (including keyboard activation),
+and closes on mouse leave, when focus leaves it, via its close button or Escape. Hidden content is inert.
+Parts: `trigger`, `container`, `close`, `visual`, `erid`, `content`, `action`. Only one fixed aside should occupy a given position.
+Use `coral-button` in the `action` slot. Buttons inherit the containing component's theme unless explicitly overridden.
+
 ## Playground on coral.ru
 
 Use the userscript playground when you want to test components directly on the real `coral.ru/monkey` page with live updates.

@@ -1,4 +1,46 @@
 <section class="playground-section">
+    <h2>Popup, timer, bubble и aside</h2>
+    <p class="playground-note">Новые компоненты: управление popup, обратный отсчёт и боковая карточка. Триггер aside закреплён у левого края окна.</p>
+    <div class="playground-inline">
+        <coral-button><button type="button" data-popup-open="playground-popup-light">Открыть popup</button></coral-button>
+        <coral-button><button type="button" data-popup-open="playground-popup-dark">Popup в тёмной теме</button></coral-button>
+        <coral-bubble data-popup-open="playground-popup-light" label="Открыть предложение">
+            <span slot="icon">4%</span>
+            <span slot="text">Предложение<br>в popup</span>
+        </coral-bubble>
+    </div>
+    <p class="playground-note" data-popup-status role="status">Событие show появится после открытия popup.</p>
+    <coral-popup id="playground-popup-light" theme="light" label="Предложение для путешествия">
+        <img slot="visual" src="https://b2ccdn.coral.ru/content/only_flight-popup.webp" alt="Путешествие самолётом">
+        <span slot="erid">Пример рекламной маркировки</span>
+        <h3 slot="headline">Добавим к отелю авиабилеты?</h3>
+        <p slot="subline">Контент передаётся через именованные слоты.</p>
+        <li slot="benefit">Удобные даты</li>
+        <li slot="benefit">Подходящие рейсы</li>
+        <button slot="action" type="button" data-popup-close>Закрыть</button>
+        <small slot="attention">Также работают Escape, кнопка закрытия и нажатие на фон.</small>
+    </coral-popup>
+    <coral-popup id="playground-popup-dark" theme="dark" label="Предложение в тёмной теме">
+        <h3 slot="headline">Тёмная тема</h3>
+        <p slot="subline">Проверяем фон, текст и возврат фокуса после закрытия.</p>
+        <button slot="action" type="button" data-popup-close>Закрыть</button>
+    </coral-popup>
+    <coral-timer data-timer-relative="90061" timer="2000-01-01" theme="light">
+        <h3 slot="headline">До окончания предложения</h3>
+        <p slot="subline">Дни, часы, минуты и секунды с русскими подписями.</p>
+        <coral-button slot="link"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Выбрать тур</a></coral-button>
+    </coral-timer>
+    <coral-aside label="Боковое предложение" id="playground-aside">
+        <span slot="trigger">Раннее<br>бронирование</span>
+        <img slot="visual" src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="Предложение раннего бронирования">
+        <span slot="erid">Пример маркировки</span>
+        <h3 slot="headline">Путешествие начинается здесь</h3>
+        <p slot="subline">Открывается наведением или нажатием. Закрывается кнопкой и Escape.</p>
+        <coral-button slot="action" shape="rounded"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Выбрать</a></coral-button>
+    </coral-aside>
+</section>
+
+<section class="playground-section">
     <h2>Buttons and groups</h2>
     <p class="playground-note">Проверяем все основные варианты кнопок и наследование параметров внутри групп.</p>
     <div class="playground-grid two-columns">
@@ -32,6 +74,66 @@
 </section>
 
 <section class="playground-section">
+    <h2>Размеры кнопок и групп</h2>
+    <p class="playground-note">Размер задаётся атрибутом size. По умолчанию — large. В группе размер наследуется всеми кнопками.</p>
+    <h3>Отдельные кнопки</h3>
+    <div class="playground-inline">
+        <coral-button size="large" icon-prefix="ui--cart--regular">
+            <button type="button">Large — 48 px</button>
+        </coral-button>
+        <coral-button size="medium" icon-prefix="ui--cart--regular">
+            <button type="button">Medium — 40 px</button>
+        </coral-button>
+        <coral-button size="small" icon-prefix="ui--cart--regular">
+            <button type="button">Small — 32 px</button>
+        </coral-button>
+    </div>
+    <h3>Группы кнопок</h3>
+    <div class="playground-grid">
+        <div>
+            <p class="playground-note">size="large" — высота 48 px</p>
+            <coral-button-group size="large" trait="ghost" primary-trait="vivid">
+                <coral-button primary><button type="button">Основная</button></coral-button>
+                <coral-button><button type="button">Дополнительная</button></coral-button>
+            </coral-button-group>
+        </div>
+        <div>
+            <p class="playground-note">size="medium" — высота 40 px</p>
+            <coral-button-group size="medium" trait="ghost" primary-trait="vivid">
+                <coral-button primary><button type="button">Основная</button></coral-button>
+                <coral-button><button type="button">Дополнительная</button></coral-button>
+            </coral-button-group>
+        </div>
+        <div>
+            <p class="playground-note">size="small" — высота 32 px</p>
+            <coral-button-group size="small" trait="ghost" primary-trait="vivid">
+                <coral-button primary><button type="button">Основная</button></coral-button>
+                <coral-button><button type="button">Дополнительная</button></coral-button>
+            </coral-button-group>
+        </div>
+    </div>
+</section>
+
+<section class="playground-section">
+    <h2>Размеры иконок</h2>
+    <p class="playground-note">icon-size задаёт размер контейнера, symbol-size — размер символа внутри. Значения задаются в CSS-единицах; ниже — примеры, а не фиксированный набор размеров.</p>
+    <div class="playground-inline">
+        <div>
+            <p class="playground-note">icon-size="32px", symbol-size="16px"</p>
+            <coral-icon icon="ui--cart--regular" icon-size="32px" symbol-size="16px"></coral-icon>
+        </div>
+        <div>
+            <p class="playground-note">icon-size="48px", symbol-size="24px"</p>
+            <coral-icon icon="ui--cart--regular" icon-size="48px" symbol-size="24px"></coral-icon>
+        </div>
+        <div>
+            <p class="playground-note">icon-size="64px", symbol-size="32px"</p>
+            <coral-icon icon="ui--cart--regular" icon-size="64px" symbol-size="32px"></coral-icon>
+        </div>
+    </div>
+</section>
+
+<section class="playground-section">
     <h2>Icons, tags and navigation</h2>
     <div class="playground-inline">
         <coral-icon icon="ui--info--solid"></coral-icon>
@@ -45,6 +147,33 @@
     </div>
     <coral-pager data-playground-pager="discrete" scale="discrete" shifters="on"></coral-pager>
     <coral-pager data-playground-pager="continuous" scale="continuous" shifters="off"></coral-pager>
+</section>
+
+<section class="playground-section">
+    <h2>Кнопки навигации слайдера</h2>
+    <p class="playground-note">Как на главной Coral: кнопка 40 × 40 px, шеврон 20 × 20 px. При наведении шеврон и обводка становятся голубыми; disabled сохраняет фон и тень с прозрачностью 40%. Для проверки фокуса используйте Tab.</p>
+    <div class="playground-inline">
+        <div>
+            <p class="playground-note">Обычные / наведение / фокус</p>
+            <coral-nav-button preset="left" label="Предыдущий слайд"></coral-nav-button>
+            <coral-nav-button preset="right" label="Следующий слайд"></coral-nav-button>
+        </div>
+        <div>
+            <p class="playground-note">Disabled</p>
+            <coral-nav-button preset="left" disabled></coral-nav-button>
+            <coral-nav-button preset="right" disabled></coral-nav-button>
+        </div>
+        <div>
+            <p class="playground-note">Форма rounded</p>
+            <coral-nav-button preset="left" shape="rounded"></coral-nav-button>
+            <coral-nav-button preset="right" shape="rounded"></coral-nav-button>
+        </div>
+        <div>
+            <p class="playground-note">Тема dark</p>
+            <coral-nav-button preset="left" theme="dark"></coral-nav-button>
+            <coral-nav-button preset="right" theme="dark" disabled></coral-nav-button>
+        </div>
+    </div>
 </section>
 
 <section class="playground-section">
@@ -460,7 +589,7 @@
 
 <section class="playground-section">
     <h2>Slider</h2>
-    <p class="playground-note">Новый coral-slider поверх Embla с responsive-атрибутом slides=&quot;1 / 2 / 3 / 4 / 4&quot;.</p>
+    <p class="playground-note">Coral-slider поверх Embla. Атрибут slides поддерживает целые и дробные значения, например 1.5 / 2.5 / 3 / 4 / 4.</p>
     <coral-slider slides="1 / 2 / 2 / 3 / 3" gap="24px" nav="on" pager-scale="discrete" align="start">
         <coral-slide>
             <coral-pictorial trait="plain" layout="normal">
@@ -621,6 +750,31 @@
                     <coral-button primary><button type="button">Подробнее</button></coral-button>
                 </coral-button-group>
             </coral-pictorial>
+        </coral-slide>
+    </coral-slider>
+</section>
+
+<section class="playground-section">
+    <h2>Полтора слайда</h2>
+    <p class="playground-note">slides="1.5": одна карточка целиком и половина следующей. Единственное значение применяется на всех ширинах контейнера.</p>
+    <coral-slider slides="1.5" gap="24px" nav="on" pager-scale="discrete">
+        <coral-slide>
+            <div style="padding: 24px; background: white; border-radius: 24px;">
+                <h3>Слайд 1</h3>
+                <p>Следующая карточка видна наполовину — слайдер можно листать.</p>
+            </div>
+        </coral-slide>
+        <coral-slide>
+            <div style="padding: 24px; background: white; border-radius: 24px;">
+                <h3>Слайд 2</h3>
+                <p>Расстояние между карточками сохраняется: 24 px.</p>
+            </div>
+        </coral-slide>
+        <coral-slide>
+            <div style="padding: 24px; background: white; border-radius: 24px;">
+                <h3>Слайд 3</h3>
+                <p>Последняя карточка доступна целиком при перелистывании.</p>
+            </div>
         </coral-slide>
     </coral-slider>
 </section>

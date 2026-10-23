@@ -1,5 +1,6 @@
 import './lib/index.ts';
 import playgroundMarkup from './playground.html?raw';
+import { font_size_body, font_line_height_body } from './styling/figma-vars.js';
 
 type PlaygroundWindow = typeof globalThis & {
     __coralliumPlaygroundCleanup__?: () => void;
@@ -18,15 +19,14 @@ const appStyles = `
     #${APP_ID} {
         display: grid;
         gap: 32px;
+        font-size: ${font_size_body};
+        line-height: ${font_line_height_body};
     }
 
     #${APP_ID} .playground-section {
         display: grid;
         gap: 20px;
-        padding: 24px;
         border-radius: 24px;
-        background: rgba(255, 255, 255, 0.88);
-        box-shadow: 0 16px 40px rgba(17, 24, 39, 0.08);
     }
 
     #${APP_ID} .playground-section > h2,
@@ -59,8 +59,8 @@ const appStyles = `
 
     #${APP_ID} .playground-note {
         color: #516079;
-        font-size: 14px;
-        line-height: 1.5;
+        font-size: ${font_size_body};
+        line-height: ${font_line_height_body};
     }
 `;
 
@@ -131,6 +131,25 @@ function ensureStyleTag(styleId: string, content: string) {
 }
 
 function hydrateInteractiveProps(app: HTMLElement) {
+    type PlaygroundPopup = HTMLElement & { show(): Promise<boolean>; hide(): void };
+    app.querySelectorAll<HTMLElement>('[data-popup-open]').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const popup = app.querySelector<PlaygroundPopup>(`#${trigger.dataset.popupOpen}`);
+            void popup?.show();
+        });
+    });
+    app.querySelectorAll<HTMLElement>('[data-popup-close]').forEach(trigger => {
+        trigger.addEventListener('click', () => trigger.closest<PlaygroundPopup>('coral-popup')?.hide());
+    });
+    app.querySelectorAll('coral-popup').forEach(popup => {
+        popup.addEventListener('show', () => {
+            const status = app.querySelector('[data-popup-status]');
+            if (status) status.textContent = `Событие show: ${popup.id}`;
+        });
+    });
+    app.querySelectorAll<HTMLElement>('[data-timer-relative]').forEach(timer => {
+        timer.setAttribute('timer', new Date(Date.now() + Number(timer.dataset.timerRelative) * 1000).toISOString());
+    });
     const discretePager = app.querySelector('[data-playground-pager="discrete"]') as HTMLElement & {
         itemsState?: number[];
         scrollState?: { visibleFraction: number; shiftFraction: number };
