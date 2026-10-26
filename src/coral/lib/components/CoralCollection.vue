@@ -111,7 +111,7 @@ const itemsEls = shallowRef<HTMLElement[]>([]);
 watch(() => get(slotted)?.default, async (slottedDefault) => {
     await nextTick();
     set(itemsEls, slottedDefault ?? []);
-});
+}, { immediate: true });
 
 const { trackedValue: itemsContainerScrollWidth, pause: pauseScrollWidthMonitor, resume: resumeScrollWidthMonitor } = useRafMonitor(() => {
     return get($itemsContainer)?.scrollWidth;

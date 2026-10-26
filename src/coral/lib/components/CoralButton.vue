@@ -38,7 +38,7 @@ const $slot = useTemplateRef<HTMLSlotElement>('slot');
 const slotVersion = ref(0);
 const $action = computed(() => {
     get(slotVersion);
-    return get($slot)?.assignedElements().at(0) as HTMLElement | undefined;
+    return get($slot)?.assignedElements().find(el => el.matches('button, a')) as HTMLElement | undefined;
 });
 const iconFilterUniqueUrl = ref('none');
 const previousAction = ref<HTMLElement>();

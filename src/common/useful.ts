@@ -18,8 +18,7 @@ import {
     useElementSize,
     useMutationObserver,
     usePreferredDark,
-    useRafFn,
-    whenever
+    useRafFn
 } from "@vueuse/core";
 import { layoutBreakpoints, type LayoutKey } from "./types.ts";
 import { commonThemeKey } from "./inject-keys.ts";
@@ -48,24 +47,20 @@ export function makeSvgFilterId(container: object) {
 }
 
 export function useCommonTheme(componentProps: Reactive<any>) {
-    let theme: ComputedRef<string> | string | null = inject(commonThemeKey, null);
-    if (!theme) {
-        theme = computed(() => {
-            let theme: string;
-            if (componentProps.theme === 'inherit') {
-                theme = get(uiPreferredDark) ? 'dark' : 'light';
-            } else {
-                theme = componentProps.theme === 'system' ? (get(systemPreferredDark) ? 'dark' : 'light') : componentProps.theme;
-            }
-            return theme;
-        });
-        provide(commonThemeKey, theme);
-    }
+    const inheritedTheme = inject<ComputedRef<string> | string | null>(commonThemeKey, null);
+    const theme = computed(() => {
+        const requestedTheme = componentProps.theme ?? 'inherit';
+        if (requestedTheme === 'inherit') {
+            return get(inheritedTheme) ?? (get(uiPreferredDark) ? 'dark' : 'light');
+        }
+        return requestedTheme === 'system' ? (get(systemPreferredDark) ? 'dark' : 'light') : requestedTheme;
+    });
+    provide(commonThemeKey, theme);
     return theme;
 }
 
 export function useElementClassObserver(el: HTMLElement, klass: string): Ref<boolean> {
-    const hasKlass = ref();
+    const hasKlass = ref(el.classList.contains(klass));
     useMutationObserver(el, (list) => {
         for (const mutation of list) {
             if (mutation.type === 'attributes') {
@@ -107,10 +102,18 @@ export function useHostChildren() {
     };
 
     watch(host, updateChildren, { immediate: true });
-    useMutationObserver(host, updateChildren, {
+    useMutationObserver(host, (mutations) => {
+        const hostElement = get(host);
+        if (mutations.some(mutation =>
+            mutation.type === 'childList'
+                ? mutation.target === hostElement
+                : mutation.target instanceof Element && mutation.target.parentElement === hostElement
+        )) updateChildren();
+    }, {
         childList: true,
         attributes: true,
-        attributeFilter: ['slot']
+        attributeFilter: ['slot'],
+        subtree: true
     });
 
     return computed(() => get(children));
@@ -159,12 +162,12 @@ export function getOptionalAttrs(el: Element, attr_or_list: string | readonly st
 export function useOptionalAttrOf(elRef: Ref | ComputedRef, attr_or_list: string | readonly string[], defaults_to?: string): Ref<string | null | undefined> {
     const attrs = Array.isArray(attr_or_list) ? attr_or_list : [attr_or_list];
     const attrRef = ref(defaults_to);
-    whenever(elRef, (el) => {
-        set(attrRef, getOptionalAttrs(el, attrs, defaults_to));
-        useMutationObserver(el, () => {
-            set(attrRef, getOptionalAttrs(el, attrs, defaults_to));
-        }, { attributeFilter: attrs });
-    }, { immediate: true });
+    const updateValue = () => {
+        const el = get(elRef);
+        set(attrRef, el ? getOptionalAttrs(el, attrs, defaults_to) : defaults_to);
+    };
+    watch(elRef, updateValue, { immediate: true });
+    useMutationObserver(elRef, updateValue, { attributeFilter: attrs });
     return attrRef;
 }
 

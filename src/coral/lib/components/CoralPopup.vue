@@ -1,6 +1,12 @@
+<script lang="ts">
+// Vue custom elements retain their first exposed methods after reconnecting.
+// Route those methods to the component instance currently mounted on the host.
+const popupInstances = new WeakMap<HTMLElement, { show: () => Promise<void>; hide: () => void }>()
+</script>
+
 <script setup lang="ts">
 import {type RemovableRef, useStorage} from '@vueuse/core'
-import {onMounted, onUnmounted, shallowRef, watchEffect} from 'vue'
+import {onBeforeUnmount, onMounted, onUnmounted, shallowRef, useHost, watchEffect} from 'vue'
 
 import {usePageScrollToggle} from '@fluejs/noscroll/vue'
 import { nextTick, type ShallowRef } from 'vue'
@@ -26,7 +32,7 @@ function resolveAutoShow(v?: string): false | number {
 function waitUntilElementsGone(config: {
     required?: string[];
     floating?: string[];
-}): Promise<void> {
+}, signal: AbortSignal): Promise<boolean> {
     const requiredSelectors = config.required ?? [];
     const floatingSelectors = config.floating ?? [];
 
@@ -36,31 +42,38 @@ function waitUntilElementsGone(config: {
     const allGone = (selectors: string[]) =>
         selectors.every(sel => !document.querySelector(sel));
 
-    return new Promise<void>((resolve) => {
+    return new Promise<boolean>((resolve) => {
         let observer: MutationObserver | null = null;
 
-        const finish = () => {
+        const finish = (ready: boolean) => {
             observer?.disconnect();
-            resolve();
+            signal.removeEventListener('abort', cancel);
+            resolve(ready);
         };
+        const cancel = () => finish(false);
+
+        if (signal.aborted) {
+            resolve(false);
+            return;
+        }
 
         const tryFinish = () => {
             if (!allGone(requiredSelectors)) return;
             if (!allGone(floatingSelectors)) return;
-            finish();
+            finish(true);
         };
 
         const anyRequiredNow = hasAny(requiredSelectors);
 
         // required не появились — считаем, что их нет
         if (requiredSelectors.length > 0 && !anyRequiredNow) {
-            resolve();
+            resolve(true);
             return;
         }
 
         // всё уже исчезло
         if (allGone(requiredSelectors) && allGone(floatingSelectors)) {
-            resolve();
+            resolve(true);
             return;
         }
 
@@ -69,13 +82,15 @@ function waitUntilElementsGone(config: {
             childList: true,
             subtree: true,
         });
+        signal.addEventListener('abort', cancel, { once: true });
     });
 }
 
 async function publicShow(ctx: ICtx, isPageScrollDisabled: ShallowRef<boolean>) {
-    if (ctx.visible.value) return
+    if (disposed || (host && !host.isConnected) || ctx.visible.value) return
     ctx.mounted.value = true
     await nextTick()
+    if (disposed || (host && !host.isConnected)) return
     ctx.visible.value = true
     isPageScrollDisabled.value = true
     emit('show', { id })
@@ -86,6 +101,9 @@ const {id, autoShow, guardSelectors, label} = defineProps<IProps>()
 const mounted = shallowRef(false)
 const visible = shallowRef(false)
 const isPageScrollDisabled = shallowRef(false)
+const host = useHost()
+const autoShowController = new AbortController()
+let disposed = false
 
 const emit = defineEmits<{
     show: [payload: { id: string }]
@@ -156,7 +174,8 @@ async function setupAutoShow() {
 	wasAutoShown = useStorage<boolean>(`coral-popup-auto-shown-${id}`, false)
 
 	const guards: IGuards = parseGuardSelectors(guardSelectors)
-	await waitUntilElementsGone({floating: guards})
+    const ready = await waitUntilElementsGone({floating: guards}, autoShowController.signal)
+    if (!ready || disposed || !wasAutoShown) return
 
 	runAutoShow({
 		autoShowAttr: autoShow,
@@ -182,13 +201,25 @@ watchEffect(onCleanup => {
 	})
 })
 
-onUnmounted(() => {
-	clearAutoTimer()
-	isPageScrollDisabled.value = false
-	wasAutoShown = null
+onBeforeUnmount(() => {
+    disposed = true
+    autoShowController.abort()
+    clearAutoTimer()
 })
 
-defineExpose({show, hide})
+onUnmounted(() => {
+	isPageScrollDisabled.value = false
+	wasAutoShown = null
+    if (host && popupInstances.get(host) === instanceMethods) popupInstances.delete(host)
+})
+
+const instanceMethods = { show, hide }
+if (host) popupInstances.set(host, instanceMethods)
+
+defineExpose({
+    show: () => host ? popupInstances.get(host)?.show() ?? Promise.resolve() : show(),
+    hide: () => host ? popupInstances.get(host)?.hide() : hide(),
+})
 </script>
 
 <template>

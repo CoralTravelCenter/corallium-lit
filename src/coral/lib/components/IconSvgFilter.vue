@@ -3,7 +3,6 @@
 import { get, set, useCssVar } from "@vueuse/core";
 import {
     iconUrlByName,
-    makeGetter,
     makeSvgFilterId,
     useOptionalAttrOf,
     useRafMonitor
@@ -27,10 +26,9 @@ const iconContent = useCssVar('--icon-content', props.target, initials);
 const iconPrefixContent = useCssVar('--icon-prefix-content', props.target, initials);
 const iconSuffixContent = useCssVar('--icon-suffix-content', props.target, initials);
 
-const { trackedValue: targetColor } = useRafMonitor(makeGetter(getComputedStyle(props.target!), 'color'), 20);
-// const { trackedValue: targetColor } = useRafMonitor(() => {
-//     return props.target && getComputedStyle(props.target).getPropertyValue('color');
-// }, 20);
+const { trackedValue: targetColor } = useRafMonitor(() => {
+    return props.target ? getComputedStyle(props.target).color : 'transparent';
+}, 20);
 
 const colorMatrixValues = computed(() => {
     const color = get(targetColor) || 'rgb(0, 0, 0)';

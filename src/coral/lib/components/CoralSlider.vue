@@ -82,6 +82,8 @@ const selectedIndex = shallowRef(0);
 const snapCount = shallowRef(0);
 const canScrollPrev = shallowRef(false);
 const canScrollNext = shallowRef(false);
+const viewportFraction = shallowRef(0);
+const scrollProgress = shallowRef(0);
 
 let embla: EmblaCarouselType | null = null;
 let hostObserver: MutationObserver | null = null;
@@ -98,19 +100,16 @@ const discretePagerState = computed(() => {
 });
 
 const continuousPagerState = computed<ContinuousPagerState>(() => {
-    const viewport = get($viewport);
-    const track = get($track);
-    if (!viewport || !track || !snapCount.value) {
+    if (!snapCount.value) {
         return { visibleFraction: 0, shiftFraction: 0 };
     }
 
-    const visibleFraction = Math.min(1, viewport.clientWidth / Math.max(track.scrollWidth, 1));
+    const visibleFraction = viewportFraction.value;
     const maxShift = Math.max(0, 1 - visibleFraction);
-    const progress = embla?.scrollProgress() ?? 0;
 
     return {
         visibleFraction,
-        shiftFraction: progress * maxShift
+        shiftFraction: scrollProgress.value * maxShift
     };
 });
 
@@ -176,6 +175,8 @@ function updateEmblaState() {
         snapCount.value = 0;
         canScrollPrev.value = false;
         canScrollNext.value = false;
+        viewportFraction.value = 0;
+        scrollProgress.value = 0;
         return;
     }
 
@@ -183,6 +184,16 @@ function updateEmblaState() {
     snapCount.value = embla.scrollSnapList().length;
     canScrollPrev.value = embla.canScrollPrev();
     canScrollNext.value = embla.canScrollNext();
+    scrollProgress.value = embla.scrollProgress();
+}
+
+function updateEmblaMetrics() {
+    const viewport = get($viewport);
+    const track = get($track);
+    viewportFraction.value = viewport && track
+        ? Math.min(1, viewport.clientWidth / Math.max(track.scrollWidth, 1))
+        : 0;
+    updateEmblaState();
 }
 
 function destroyEmbla() {
@@ -205,12 +216,12 @@ function initEmbla() {
         container: track
     });
 
-    embla.on('init', updateEmblaState);
-    embla.on('reInit', updateEmblaState);
+    embla.on('init', updateEmblaMetrics);
+    embla.on('reInit', updateEmblaMetrics);
     embla.on('select', updateEmblaState);
     embla.on('scroll', updateEmblaState);
     embla.on('settle', updateEmblaState);
-    updateEmblaState();
+    updateEmblaMetrics();
 }
 
 async function refreshSlider() {
