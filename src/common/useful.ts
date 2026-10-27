@@ -1,7 +1,10 @@
 import {
     computed,
     type ComputedRef,
+    effectScope,
+    type EffectScope,
     inject,
+    onMounted,
     onUnmounted,
     provide,
     type Reactive,
@@ -24,7 +27,17 @@ import { layoutBreakpoints, type LayoutKey } from "./types.ts";
 import { commonThemeKey } from "./inject-keys.ts";
 
 const systemPreferredDark = usePreferredDark();
-const uiPreferredDark = useElementClassObserver(document.documentElement, 'dark');
+const siteTheme = ref(readSiteTheme());
+useMutationObserver(document.documentElement, () => {
+    siteTheme.value = readSiteTheme();
+}, { attributeFilter: ['class', 'data-page-theme'] });
+
+function readSiteTheme(): 'light' | 'dark' {
+    const root = document.documentElement;
+    const declaredTheme = root.getAttribute('data-page-theme');
+    if (declaredTheme === 'light' || declaredTheme === 'dark') return declaredTheme;
+    return root.classList.contains('dark') ? 'dark' : 'light';
+}
 
 let _svgFilterCount: number = 0;
 const _svgFilterMap = new WeakMap<object, string>();
@@ -46,17 +59,46 @@ export function makeSvgFilterId(container: object) {
     return id;
 }
 
-export function useCommonTheme(componentProps: Reactive<any>) {
+export function useCommonTheme(componentProps: Reactive<any>, inheritFromPage = false) {
     const inheritedTheme = inject<ComputedRef<string> | string | null>(commonThemeKey, null);
     const theme = computed(() => {
         const requestedTheme = componentProps.theme ?? 'inherit';
         if (requestedTheme === 'inherit') {
-            return get(inheritedTheme) ?? (get(uiPreferredDark) ? 'dark' : 'light');
+            return (!inheritFromPage ? get(inheritedTheme) : null) ?? get(siteTheme);
         }
         return requestedTheme === 'system' ? (get(systemPreferredDark) ? 'dark' : 'light') : requestedTheme;
     });
     provide(commonThemeKey, theme);
     return theme;
+}
+
+// Keep ownership at the insertion point while rendering overlays outside page containers.
+export function useBodyHost() {
+    const host = useHost();
+    let origin: Comment | undefined;
+    let observer: MutationObserver | undefined;
+    onMounted(() => {
+        // Let callers finish binding elements inserted in the same task.
+        queueMicrotask(() => {
+            if (!host?.isConnected) return;
+            const doc = host.ownerDocument;
+            if (!doc.body || host.parentNode === doc.body) return;
+            origin = doc.createComment(`${host.localName} origin`);
+            host.before(origin);
+            observer = new MutationObserver(() => {
+                if (!origin?.isConnected) {
+                    observer?.disconnect();
+                    host.remove();
+                }
+            });
+            observer.observe(doc, { childList: true, subtree: true });
+            doc.body.append(host);
+        });
+    });
+    onUnmounted(() => {
+        observer?.disconnect();
+        origin?.remove();
+    });
 }
 
 export function useElementClassObserver(el: HTMLElement, klass: string): Ref<boolean> {
@@ -91,6 +133,43 @@ export function useRafMonitor(getter: CallableFunction, fps?: number) {
         set(trackedValue, getter());
     }, { immediate: true, fpsLimit: fps });
     return { trackedValue, pause, resume }
+}
+
+const svgTargetColors = new WeakMap<HTMLElement, {
+    color: Ref<string>;
+    scope: EffectScope;
+    users: number;
+}>();
+
+export function useSvgFilterColor(target: () => HTMLElement | undefined) {
+    const color = ref('transparent');
+    watch(target, (element, _, onCleanup) => {
+        if (!element) {
+            color.value = 'transparent';
+            return;
+        }
+
+        let shared = svgTargetColors.get(element);
+        if (!shared) {
+            // Both SVG copies need the same color; its monitor must outlive either copy.
+            const scope = effectScope(true);
+            const monitor = scope.run(() => useRafMonitor(() => getComputedStyle(element).color, 20))!;
+            shared = { color: monitor.trackedValue, scope, users: 0 };
+            svgTargetColors.set(element, shared);
+        }
+
+        const subscription = shared;
+        subscription.users += 1;
+        const stop = watch(subscription.color, value => { color.value = value; }, { immediate: true, flush: 'sync' });
+        onCleanup(() => {
+            stop();
+            if (--subscription.users === 0) {
+                subscription.scope.stop();
+                svgTargetColors.delete(element);
+            }
+        });
+    }, { immediate: true, flush: 'sync' });
+    return color;
 }
 
 export function useHostChildren() {

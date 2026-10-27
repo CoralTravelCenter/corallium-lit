@@ -48,7 +48,7 @@ const wordingTone = computed(() => {
 </script>
 
 <template>
-<div ref="el" class="coral-main-banner" part="root" role="region" aria-label="Главный баннер">
+<div ref="el" class="coral-main-banner" part="root base" role="region" aria-label="Главный баннер">
     <div class="stack" part="stack">
         <div class="layer visual" part="visual">
             <component is="slot" ref="visual-slot" :key="suitableVisualSlot" :name="suitableVisualSlot"/>

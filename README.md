@@ -93,7 +93,7 @@ Use the userscript playground when you want to test components directly on the r
 
 1. Run `npm install` once.
 2. Start the playground dev server with `npm run dev:monkey`.
-3. Open the local install page shown by Vite and install the dev userscript in Tampermonkey or Violentmonkey.
+3. Vite automatically opens [the userscript installation URL](http://127.0.0.1:5173/__vite-plugin-monkey.install.user.js). Install Corallium Dev in Tampermonkey or Violentmonkey. If the browser does not open automatically, follow that link manually; `http://127.0.0.1:5173/` is not the userscript installation URL.
 4. Open `https://www.coral.ru/monkey` or `https://coral.ru/monkey`.
 5. Keep the dev server running while editing components to see updates after each save.
 

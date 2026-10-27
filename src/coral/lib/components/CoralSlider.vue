@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from "embla-carousel";
 import { computed, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from "vue";
-import { get, set, whenever } from "@vueuse/core";
+import { get, set, useMutationObserver, whenever } from "@vueuse/core";
 import { type Themed, themedDefaults } from "../../../common/component-props.ts";
 import { type ContinuousPagerState, type PagerScale, validLayoutKeys } from "../../../common/types.ts";
 import { useCommonTheme, useContainerLayout, useHostElement } from "../../../common/useful.ts";
@@ -14,6 +14,8 @@ interface Props extends Themed {
     loop?: boolean;
     align?: 'start' | 'center' | 'end';
     nav?: 'on' | 'off';
+    prevButton?: string;
+    nextButton?: string;
     pagerScale?: PagerScale;
 }
 
@@ -238,6 +240,74 @@ function scrollNext() {
     embla?.scrollNext();
 }
 
+type NavigationDirection = 'prev' | 'next';
+interface ExternalButtonBinding {
+    element: HTMLElement;
+    originalDisabled: string | null;
+    onClick: () => void;
+}
+const externalButtons = new Map<NavigationDirection, ExternalButtonBinding>();
+
+function releaseExternalButton(direction: NavigationDirection) {
+    const binding = externalButtons.get(direction);
+    if (!binding) return;
+    binding.element.removeEventListener('click', binding.onClick);
+    if (binding.originalDisabled === null) binding.element.removeAttribute('disabled');
+    else binding.element.setAttribute('disabled', binding.originalDisabled);
+    externalButtons.delete(direction);
+}
+
+function syncExternalButtonState() {
+    for (const [direction, { element }] of externalButtons) {
+        const disabled = !(direction === 'prev' ? canScrollPrev.value : canScrollNext.value);
+        if (element.hasAttribute('disabled') !== disabled) element.toggleAttribute('disabled', disabled);
+    }
+}
+
+function syncExternalButtons() {
+    const document = get($host)?.ownerDocument;
+    const findButton = (selector: string | undefined) => {
+        if (!document || !selector?.trim()) return null;
+        try {
+            const element = document.querySelector(selector);
+            return element instanceof HTMLElement && element.matches('coral-nav-button') ? element : null;
+        } catch {
+            return null;
+        }
+    };
+    const prev = findButton(props.prevButton);
+    const next = findButton(props.nextButton);
+    const targets: Record<NavigationDirection, HTMLElement | null> = {
+        prev: prev === next ? null : prev,
+        next: prev === next ? null : next
+    };
+
+    // Release both old bindings first, including when the two selectors swap.
+    for (const direction of ['prev', 'next'] as const) {
+        if (externalButtons.get(direction)?.element !== targets[direction]) releaseExternalButton(direction);
+    }
+    for (const direction of ['prev', 'next'] as const) {
+        const element = targets[direction];
+        if (!element || externalButtons.has(direction)) continue;
+        const onClick = () => {
+            if (element.hasAttribute('disabled')) return;
+            if (direction === 'prev') scrollPrev();
+            else scrollNext();
+        };
+        externalButtons.set(direction, { element, originalDisabled: element.getAttribute('disabled'), onClick });
+        element.addEventListener('click', onClick);
+    }
+    syncExternalButtonState();
+}
+
+watch([() => props.prevButton, () => props.nextButton], syncExternalButtons, { immediate: true, flush: 'post' });
+watch([canScrollPrev, canScrollNext], syncExternalButtonState);
+useMutationObserver(
+    () => props.prevButton || props.nextButton ? get($host)?.ownerDocument.documentElement : null,
+    syncExternalButtons,
+    { childList: true, subtree: true, attributes: true }
+);
+
 function selectSlide(event: Event) {
     const [index] = (event as CustomEvent<[number]>).detail ?? [];
     if (typeof index === 'number') {
@@ -269,6 +339,8 @@ watch([
 
 onUnmounted(() => {
     hostObserver?.disconnect();
+    releaseExternalButton('prev');
+    releaseExternalButton('next');
     destroyEmbla();
     for (const element of originalSlotNames.keys()) {
         restoreOriginalSlot(element);
@@ -283,6 +355,7 @@ onUnmounted(() => {
             v-if="isNavVisible"
             class="nav"
             part="nav nav-prev"
+            exportparts="button:nav-button, button:nav-prev-button"
             preset="left"
             label="Предыдущий слайд"
             :theme="theme"
@@ -307,6 +380,7 @@ onUnmounted(() => {
             v-if="isNavVisible"
             class="nav"
             part="nav nav-next"
+            exportparts="button:nav-button, button:nav-next-button"
             preset="right"
             label="Следующий слайд"
             :theme="theme"
@@ -318,6 +392,7 @@ onUnmounted(() => {
     <coral-pager
         v-if="isPagerVisible"
         part="pager"
+        exportparts="base:pager-base, scale:pager-scale, discrete-scale:pager-discrete-scale, continuous-scale:pager-continuous-scale, track:pager-track, dot:pager-dot, active-dot:pager-active-dot, thumb:pager-thumb"
         :theme="theme"
         :scale="pagerScale"
         shifters="off"

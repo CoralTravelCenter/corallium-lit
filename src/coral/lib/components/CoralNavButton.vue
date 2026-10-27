@@ -17,6 +17,8 @@ import { get } from "@vueuse/core";
 
 type NavButtonPreset = 'left' | 'right' | 'up' | 'down';
 
+defineOptions({ inheritAttrs: false });
+
 interface Props extends Themed, Shaped, Disabled {
     preset?: NavButtonPreset;
     icon?: string;
@@ -58,7 +60,8 @@ const accessibleLabel = computed(() => {
 </script>
 
 <template>
-<button type="button" part="button" :disabled="disabled" :aria-label="accessibleLabel">
+<button type="button" :disabled="disabled" :aria-label="accessibleLabel"
+        v-bind="$attrs" :part="['button', $attrs.part].filter(Boolean).join(' ')">
     <coral-icon :theme="theme"
                 part="icon"
                 aria-hidden="true"

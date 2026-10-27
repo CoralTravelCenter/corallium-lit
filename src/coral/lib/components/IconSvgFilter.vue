@@ -5,7 +5,7 @@ import {
     iconUrlByName,
     makeSvgFilterId,
     useOptionalAttrOf,
-    useRafMonitor
+    useSvgFilterColor
 } from "../../../common/useful.ts";
 import { computed, onMounted, ref, watchEffect } from "vue";
 
@@ -26,17 +26,15 @@ const iconContent = useCssVar('--icon-content', props.target, initials);
 const iconPrefixContent = useCssVar('--icon-prefix-content', props.target, initials);
 const iconSuffixContent = useCssVar('--icon-suffix-content', props.target, initials);
 
-const { trackedValue: targetColor } = useRafMonitor(() => {
-    return props.target ? getComputedStyle(props.target).color : 'transparent';
-}, 20);
+const targetColor = useSvgFilterColor(() => props.target);
 
 const colorMatrixValues = computed(() => {
     const color = get(targetColor) || 'rgb(0, 0, 0)';
     const rgba = color.match(/rgba?\((.+?)\)/)?.[1];
-    let [r, g, b, a = 1.0] = (rgba?.split(/,\s?/) ?? ['0', '0', '0'])
+    const [r, g, b, a = 1.0] = (rgba?.split(/,\s?/) ?? ['0', '0', '0'])
         .map((channel:string):number => Number(channel));
-    [r, g, b] = [r, g, b].map(c => (c / 255).toFixed(3));
-    return `0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} 0 0 0 ${a} 0`;
+    const [red, green, blue] = [r, g, b].map(c => (c / 255).toFixed(3));
+    return `0 0 0 0 ${red} 0 0 0 0 ${green} 0 0 0 0 ${blue} 0 0 0 ${a} 0`;
 });
 
 const my_host = computed(() => props.host);

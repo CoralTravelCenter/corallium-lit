@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { onBeforeUnmount, shallowRef, useTemplateRef } from 'vue';
 import { type Themed, themedDefaults } from '../../../common/component-props.ts';
-import { useCommonTheme, useHostElement, useSlottedContent } from '../../../common/useful.ts';
+import { useBodyHost, useCommonTheme, useHostElement, useSlottedContent } from '../../../common/useful.ts';
 
 interface Props extends Themed { label?: string; }
 const props = withDefaults(defineProps<Props>(), { ...themedDefaults, label: 'Предложение' });
-const theme = useCommonTheme(props);
+useBodyHost();
+const theme = useCommonTheme(props, true);
 const host = useHostElement();
 const slotted = useSlottedContent();
 const trigger = useTemplateRef<HTMLButtonElement>('trigger');
@@ -38,7 +39,11 @@ onBeforeUnmount(clearCloseTimer);
         </button>
         <aside id="panel" class="panel" :class="{ closed: !opened }" part="container" :aria-label="label"
                :aria-hidden="!opened" :inert="!opened" @mouseenter="open" @mouseleave="scheduleClose">
-            <button type="button" class="close" part="close" aria-label="Закрыть" @click="closeAndFocus">×</button>
+            <button type="button" class="close" part="close" aria-label="Закрыть" @click="closeAndFocus">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M14.6666 1.3335L1.33331 14.6668M1.33329 1.3335L14.6666 14.6668" stroke="currentColor"/>
+                </svg>
+            </button>
             <div class="visual" part="visual">
                 <slot name="visual"></slot>
                 <slot name="erid" part="erid"></slot>
@@ -59,10 +64,12 @@ onBeforeUnmount(clearCloseTimer);
     --surface: @color-base-light--light;
     --text: @color-text-dark--light;
     --action: @color-btn-bg-default--light;
+    --border: @color-btn-border-disabled--light;
     &.dark {
         --surface: @color-base-light--dark;
         --text: @color-text-dark--dark;
         --action: @color-btn-bg-default--dark;
+        --border: @color-btn-border-disabled--dark;
     }
 }
 .trigger {
@@ -105,22 +112,27 @@ onBeforeUnmount(clearCloseTimer);
     z-index: 1;
     top: @padding-x-x-s;
     right: @padding-x-x-s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     width: 28px;
     height: 28px;
     padding: 0;
     color: var(--text);
     background: var(--surface);
-    border: 0;
-    border-radius: @border-radius-button;
-    font-size: @font-size-heading-4;
+    border: 1px solid var(--border);
+    border-radius: 8px;
     cursor: pointer;
+    transition: border-color .16s ease, color .16s ease;
+    &:hover { border-color: #66d1ff; color: #66d1ff; }
 }
 .visual { position: relative; }
 .content { display: grid; gap: @padding-x-s; padding: @padding-base; }
-::slotted([slot='visual']) { display: block; width: 100%; max-height: 260px; object-fit: cover; clip-path: circle(70% at 50% 35%); }
+::slotted([slot='visual']) { display: block; width: 100%; max-height: 260px; object-fit: cover; }
 ::slotted([slot='erid']) { position: absolute; top: 10px; left: 0; width: 100%; color: @color-text-light--light; font-size: 8px; text-align: center; }
-::slotted([slot='headline']) { margin: 0; color: var(--text); font-size: @font-size-body; font-weight: @font-weight-semibold; line-height: @font-line-height-body; }
-::slotted([slot='subline']) { margin: 0 0 @margin-x-s; color: var(--text); font-size: @font-size-body; line-height: @font-line-height-body; }
+::slotted([slot='headline']) { margin: 0; color: var(--text); font-size: 18px; font-weight: @font-weight-semibold; line-height: 24px; }
+::slotted([slot='subline']) { margin: 0; color: var(--text); font-size: @font-size-body; line-height: @font-line-height-body; }
 .action { display: grid; }
 @media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
 </style>

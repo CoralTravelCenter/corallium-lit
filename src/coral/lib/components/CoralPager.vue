@@ -73,8 +73,10 @@ const scrollThumbMarginLeft = computed(() => `${ props.scrollState.shiftFraction
 
 <template>
 <div class="container" part="container">
-    <div class="coral-pager" part="pager" role="navigation" aria-label="Пагинация">
+    <div class="coral-pager" part="pager base" role="navigation" aria-label="Пагинация">
         <coral-nav-button v-if="isShiftersVisible" preset="left" :disabled="isItemActive(itemsState?.at(0))"
+                          part="shift shift-prev"
+                          exportparts="button:shift-button, button:shift-prev-button"
                           label="Предыдущий элемент"
                           @click="emit('step', 'prev')"></coral-nav-button>
         <div class="scale discrete" part="scale discrete-scale" v-if="scaleMode === 'discrete'">
@@ -90,6 +92,8 @@ const scrollThumbMarginLeft = computed(() => `${ props.scrollState.shiftFraction
             <span part="thumb"></span>
         </div>
         <coral-nav-button v-if="isShiftersVisible" preset="right" :disabled="isItemActive(itemsState?.at(-1))"
+                          part="shift shift-next"
+                          exportparts="button:shift-button, button:shift-next-button"
                           label="Следующий элемент"
                           @click="emit('step', 'next')"></coral-nav-button>
     </div>

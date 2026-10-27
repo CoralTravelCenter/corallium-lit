@@ -176,13 +176,14 @@ function select(e: CustomEvent) {
 
 <template>
 <div ref="container" class="container" part="container">
-    <div class="coral-collection" part="root" role="region" aria-label="Коллекция">
+    <div class="coral-collection" part="root base" role="region" aria-label="Коллекция">
         <slot name="heading" part="heading" v-if="slotted.heading"></slot>
         <div ref="items-container" class="items-container" part="items" aria-label="Элементы коллекции" :style="itemsContainerStyle">
             <slot></slot>
         </div>
         <coral-pager v-if="hasPager" :scale="pagerScale"
                      part="pager"
+                     exportparts="base:pager-base, scale:pager-scale, discrete-scale:pager-discrete-scale, continuous-scale:pager-continuous-scale, track:pager-track, dot:pager-dot, active-dot:pager-active-dot, thumb:pager-thumb, shift-button:pager-shift-button, shift-prev-button:pager-shift-prev-button, shift-next-button:pager-shift-next-button"
                      :items-state="discretePagerState"
                      :scroll-state="continuousPagerState"
                      @step="step"

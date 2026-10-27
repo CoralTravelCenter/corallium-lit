@@ -18,15 +18,20 @@ if (!isPlaygroundRoute()) {
 const appStyles = `
     #${APP_ID} {
         display: grid;
-        gap: 32px;
+        gap: 48px;
+        min-width: 0;
+        color: #172b45;
         font-size: ${font_size_body};
         line-height: ${font_line_height_body};
     }
 
     #${APP_ID} .playground-section {
         display: grid;
-        gap: 20px;
-        border-radius: 24px;
+        gap: 16px;
+        min-width: 0;
+        padding-top: 24px;
+        border-top: 1px solid #cbd5e1;
+        scroll-margin-top: 24px;
     }
 
     #${APP_ID} .playground-section > h2,
@@ -47,7 +52,7 @@ const appStyles = `
     }
 
     #${APP_ID} .playground-grid.two-columns {
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     }
 
     #${APP_ID} .playground-sample-image {
@@ -63,6 +68,7 @@ const appStyles = `
         gap: 16px;
         padding: 24px;
         border-radius: 24px;
+        min-width: 0;
         background: white;
         color: #000;
     }
@@ -72,11 +78,41 @@ const appStyles = `
         color: white;
     }
 
+    #${APP_ID} .playground-surface.playground-inline { display: flex; }
+
     #${APP_ID} .playground-surface h3,
     #${APP_ID} .playground-surface h4 { margin: 0; }
     #${APP_ID} .playground-variant-name { min-width: 64px; }
+    #${APP_ID} .playground-toolbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     #${APP_ID} .playground-control { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    #${APP_ID} .playground-control select { font: inherit; padding: 8px; }
+    #${APP_ID} .playground-control select {
+        font: inherit; padding: 8px; border: 1px solid #94a3b8;
+        border-radius: 8px; background: #fff; color: #172b45; max-width: 100%;
+    }
+    #${APP_ID} .playground-control input { accent-color: #006db3; }
+    #${APP_ID} .playground-header { display: grid; gap: 16px; }
+    #${APP_ID} .playground-header h1,
+    #${APP_ID} .playground-header p { margin: 0; }
+    #${APP_ID} .playground-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    #${APP_ID} .playground-nav a {
+        padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+        color: #174e78; background: #fff; text-decoration: none;
+    }
+    #${APP_ID} .playground-nav a:hover { background: #e8f4fc; }
+    #${APP_ID} .playground-parts { min-width: 0; color: #334155; }
+    #${APP_ID} .playground-parts summary { cursor: pointer; }
+    #${APP_ID} .playground-parts .playground-control { margin-top: 16px; }
+    #${APP_ID} .playground-parts pre {
+        margin: 16px 0 0; padding: 16px; border-radius: 8px;
+        background: #e8edf4; color: #172b45; white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    #${APP_ID} .parts-customized coral-bubble::part(trigger) { border-radius: 12px; outline: 2px solid #b45309; }
+    #${APP_ID} .parts-customized coral-nav-button::part(button) { border-radius: 8px; outline: 2px solid #b45309; }
+    #${APP_ID} .parts-customized coral-slider::part(nav-button) { border-radius: 8px; outline: 2px solid #b45309; }
+    #${APP_ID} .parts-customized coral-slider::part(pager-dot) { width: 16px; height: 16px; border-radius: 4px; }
+    @media (max-width: 600px) {
+        #${APP_ID} .playground-surface { padding: 16px; border-radius: 16px; }
+    }
     #${APP_ID} .playground-scroll { overflow-x: auto; }
     #${APP_ID} .playground-tile { box-sizing: border-box; min-height: 160px; padding: 24px; background: white; border: 1px solid #d9d9d9; border-radius: 16px; color: #000; }
 
@@ -127,6 +163,7 @@ function mount() {
     document.body.classList.add(`${APP_ID}-active`);
     const app = ensureAppRoot();
     app.innerHTML = playgroundMarkup;
+    setupPlayground(app);
     hydrateInteractiveProps(app);
     (globalThis as PlaygroundWindow).__coralliumPlaygroundCleanup__ = () => {
         document.getElementById(APP_ID)?.remove();
@@ -162,11 +199,61 @@ function ensureStyleTag(styleId: string, content: string) {
     document.head.append(style);
 }
 
+function setupPlayground(app: HTMLElement) {
+    const nav = app.querySelector('[data-playground-nav]');
+    app.querySelectorAll<HTMLElement>('.playground-section').forEach(section => {
+        const link = document.createElement('a');
+        link.href = `#${section.id}`;
+        link.textContent = section.querySelector('h2')?.textContent ?? section.id;
+        link.addEventListener('click', event => {
+            event.preventDefault();
+            section.scrollIntoView({ block: 'start' });
+        });
+        nav?.append(link);
+
+        const controls = Array.from(section.children).filter(element =>
+            element.matches('label.playground-control') ||
+            (element.matches('.playground-inline') && element.querySelector('select'))
+        );
+        if (controls.length) {
+            const toolbar = document.createElement('div');
+            toolbar.className = 'playground-toolbar';
+            controls[0].before(toolbar);
+            toolbar.append(...controls);
+        }
+    });
+
+    app.querySelectorAll<HTMLSelectElement>('[data-preview-theme]').forEach(select => {
+        select.add(new Option('Inherit', 'inherit'));
+        select.add(new Option('System', 'system'));
+        const target = app.querySelector<HTMLElement>(`#${select.dataset.previewTheme}`);
+        const surface = target?.closest<HTMLElement>('[data-theme-surface]');
+        if (!surface) return;
+        const label = document.createElement('label');
+        label.className = 'playground-control';
+        label.append('Фон ');
+        const background = document.createElement('select');
+        background.add(new Option('Светлый', 'light'));
+        background.add(new Option('Тёмный', 'dark'));
+        background.value = surface.classList.contains('dark') ? 'dark' : 'light';
+        background.addEventListener('change', () => surface.classList.toggle('dark', background.value === 'dark'));
+        label.append(background);
+        select.closest('label')?.after(label);
+    });
+
+    app.querySelectorAll<HTMLInputElement>('[data-preview-parts]').forEach(input => {
+        input.addEventListener('change', () => {
+            input.closest('.playground-section')?.classList.toggle('parts-customized', input.checked);
+        });
+    });
+}
+
 function hydrateInteractiveProps(app: HTMLElement) {
     type PlaygroundPopup = HTMLElement & { show(): Promise<void>; hide(): void };
+    const popups = new Map(Array.from(app.querySelectorAll<PlaygroundPopup>('coral-popup'), popup => [popup.id, popup]));
     app.querySelectorAll<HTMLElement>('[data-popup-open]').forEach(trigger => {
         trigger.addEventListener('click', () => {
-            const popup = app.querySelector<PlaygroundPopup>(`#${trigger.dataset.popupOpen}`);
+            const popup = popups.get(trigger.dataset.popupOpen ?? '');
             void popup?.show();
         });
     });
@@ -223,10 +310,10 @@ function hydrateInteractiveProps(app: HTMLElement) {
         });
     });
     app.querySelectorAll<HTMLSelectElement>('[data-preview-theme]').forEach(select => {
+        const targets = demoTargets(select.dataset.previewTheme);
         select.addEventListener('change', () => {
-            demoTargets(select.dataset.previewTheme).forEach(preview => preview.setAttribute('theme', select.value));
-            const preview = app.querySelector<HTMLElement>(`#${select.dataset.previewTheme}`);
-            preview?.closest('[data-theme-surface]')?.classList.toggle('dark', select.value === 'dark');
+            targets.forEach(preview => preview.setAttribute('theme', select.value));
+
         });
     });
 }

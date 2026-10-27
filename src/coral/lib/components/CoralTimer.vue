@@ -9,6 +9,7 @@ const props = withDefaults(defineProps<Props>(), { ...themedDefaults });
 const theme = useCommonTheme(props);
 const slotted = useSlottedContent();
 const timeLeft = shallowRef(0);
+const dayDigits = shallowRef(2);
 let interval: ReturnType<typeof setInterval> | undefined;
 
 function stop() {
@@ -35,6 +36,7 @@ watch(() => props.timer, (value) => {
         if (!timeLeft.value) stop();
     };
     update();
+    dayDigits.value = Math.max(2, String(Math.floor(Math.ceil(timeLeft.value / 1000) / 86400)).length);
     if (timeLeft.value) interval = setInterval(update, 1000);
 }, { immediate: true });
 onUnmounted(stop);
@@ -70,7 +72,7 @@ const timerLabel = computed(() => units.value.map(unit => `${unit.value} ${unit.
         <div class="countdown" part="countdown-block" role="timer" :aria-label="timerLabel">
             <template v-for="(unit, index) in units" :key="index">
                 <span v-if="index" class="colon" part="separator" aria-hidden="true">:</span>
-                <div class="item" part="item" aria-hidden="true">
+                <div class="item" part="item" :style="index === 0 ? { '--digits': dayDigits } : undefined" aria-hidden="true">
                     <span class="value" part="value">{{ String(unit.value).padStart(2, '0') }}</span>
                     <span class="label" part="label">{{ unit.label }}</span>
                 </div>
@@ -112,16 +114,25 @@ const timerLabel = computed(() => units.value.map(unit => `${unit.value} ${unit.
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    gap: clamp(@padding-x-x-x-s, 1cqi, @padding-s-m);
+    gap: @padding-x-x-s;
     padding: @padding-l-g @padding-s-m;
     color: var(--accent);
     background: var(--surface);
-    font-size: clamp(@font-size-heading-4, 7cqi, 52px);
+    font-size: @font-size-k-v-title-m;
     font-variant-numeric: tabular-nums;
 }
-.item { display: grid; justify-items: center; gap: @padding-x-s; min-width: 2ch; }
+.item {
+    display: grid;
+    grid-template-columns: calc(var(--digits, 2) * 1ch);
+    justify-items: center;
+    flex-shrink: 0;
+    gap: @padding-x-s;
+    font-weight: @font-weight-bold;
+}
 .value, .colon { font-weight: @font-weight-bold; line-height: 1; }
-.label { color: var(--text); font-size: clamp(@font-size-label, 3cqi, @font-size-heading-5); }
+.value { width: 100%; text-align: center; }
+.colon { flex-shrink: 0; }
+.label { width: max-content; color: var(--text); font-size: 14px; font-weight: normal; }
 ::slotted([slot='headline']) { margin: 0; color: var(--text); font-size: @font-size-heading-4; font-weight: @font-weight-semibold; line-height: @font-line-height-heading-4; text-wrap: balance; }
 ::slotted([slot='subline']) { margin: 0; color: var(--text); font-size: @font-size-body; line-height: @font-line-height-body; }
 .link {
@@ -130,20 +141,18 @@ const timerLabel = computed(() => units.value.map(unit => `${unit.value} ${unit.
     padding: 0 @padding-l-g @padding-l-g;
 }
 @container (min-width: 768px) {
-    .countdown { background: transparent; justify-content: flex-start; padding: 0 @padding-l-g @padding-l-g; }
+    .countdown { background: transparent; justify-content: flex-start; padding: 0 @padding-l-g @padding-l-g; font-size: 52px; }
+    .label { font-size: @font-size-heading-5; }
     .container:not(.dark) { background-image: url('https://b2ccdn.coral.ru/content/timer-bg/768_1.svg'); }
     .container:not(.dark) .content { background: none; }
 }
 @container (min-width: 1024px) {
-    .container:not(.dark) { background-image: url('https://b2ccdn.coral.ru/content/timer-bg/1024_1.svg'); }
-}
-@container (min-width: 1280px) {
+    .container:not(.dark) { background-image: url('https://b2ccdn.coral.ru/content/timer-bg/1280_1.svg'); }
     .container { flex-direction: row; align-items: center; gap: @padding-l-g; padding: @padding-l-g; }
     .content { display: contents; }
     .text { flex: 1; }
     .countdown { padding: 0; }
     .link { padding: 0; }
-    .container:not(.dark) { background-image: url('https://b2ccdn.coral.ru/content/timer-bg/1280_1.svg'); }
 }
 @container (min-width: 1440px) {
     .container:not(.dark) { background-image: url('https://b2ccdn.coral.ru/content/timer-bg/1440_1.svg'); }

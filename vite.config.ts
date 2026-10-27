@@ -40,6 +40,7 @@ export default defineConfig(({ mode }) => ({
             host: "127.0.0.1",
             port: 5173,
             strictPort: true,
+            open: "/__vite-plugin-monkey.install.user.js",
         }
         : undefined,
 }));
