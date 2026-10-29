@@ -38,11 +38,17 @@
         <coral-button data-preview-themed slot="link"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Выбрать тур</a></coral-button>
     </coral-timer>
     <p class="playground-note">Aside открывается триггером у левого края окна.</p>
-    <coral-aside data-preview-themed label="Боковое предложение" id="playground-aside">
-        <span slot="trigger">Раннее<br>бронирование</span>
-        <img slot="visual" src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="Раннее бронирование">
-        <span slot="erid">Пример маркировки</span><h3 slot="headline">Путешествие начинается здесь</h3><p slot="subline">Скидка на ваше следующее путешествие.</p>
-        <coral-button data-preview-themed slot="action" shape="rounded" size="medium"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Выбрать</a></coral-button>
+    <style>#playground-aside::part(trigger) { background: #fb8b85; }</style>
+    <coral-aside data-preview-themed label="Скидки на отели" id="playground-aside">
+        <span slot="trigger">
+            <img src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="" width="48" height="44" style="display: block; object-fit: cover;">
+            <span>Скидки<br>на отели</span>
+        </span>
+        <img slot="visual" src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="Иллюстрация предложения">
+        <span slot="erid">Пример маркировки</span>
+        <h3 slot="headline">Скидка до 12 000 ₽ на отели по всему миру</h3>
+        <p slot="subline">Бронируйте то, что вы так долго искали</p>
+        <coral-button data-preview-themed slot="action" shape="rounded" size="small"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Выбрать отель</a></coral-button>
     </coral-aside>
     </div>
     <details class="playground-parts">
