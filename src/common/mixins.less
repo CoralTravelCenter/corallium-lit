@@ -1,32 +1,4 @@
-
-@m-wide: 768px;
-@l-wide: 1024px;
-@xl-wide: 1280px;
-@xxl-wide: 1440px;
-
-@plugin "mixins.js";
-
-//@assumed-padding: 16px;
-//@content-breakpoints: 0px, (768px - 2 * @assumed-padding), (1024px - 2 * @assumed-padding), (1280px - 2 * @assumed-padding), 1368px;
-@content-breakpoints: content-breakpoints();
-
-
-.responsive-container-prop(@prop, @vars...) {
-    each(@content-breakpoints, {
-        @container (min-width: @value) {
-            @{prop}: extract(@vars, @index);
-        }
-    })
-}
-
-.responsive-container-mixin(@mixins...) {
-	each(@content-breakpoints, {
-		@container (min-width: @value) {
-			@m: extract(@mixins, @index);
-			@m();
-		}
-	})
-}
+@import "../coral/styling/responsive";
 
 .grid-stack() {
 	transform: translateZ(0);

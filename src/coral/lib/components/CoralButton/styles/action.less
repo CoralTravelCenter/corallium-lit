@@ -1,0 +1,41 @@
+@import "../../../../styling/motion";
+::slotted(button), ::slotted(a) {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: var(--spacing) !important;
+    box-sizing: border-box !important;
+    font-family: inherit !important;
+    font-weight: normal !important;
+    font-size: var(--font-size) !important;
+    line-height: calc(~"1em + 4px") !important;
+    text-decoration: var(--text-decoration) !important;
+    white-space: nowrap !important;
+    background: var(--bg) !important;
+    color: var(--color) !important;
+    border: 1px solid var(--border-color) !important;
+    height: var(--height) !important;
+    padding: 0 var(--padding) !important;
+    text-underline-offset: 4px !important;
+    border-radius: var(--roundness) !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    transition: color @motion-hover @motion-ease-color,
+        background-color @motion-hover @motion-ease-color,
+        border-color @motion-hover @motion-ease-color,
+        transform @motion-press @motion-ease-out !important;
+    &:before, &:after {
+        width: var(--icon-size) !important;
+        height: var(--icon-size) !important;
+        filter: var(--coral-button-icon-filter-unique-url) !important;
+    }
+    &:before {
+        content: var(--icon-prefix-content) !important;
+        background: var(--icon-prefix-url) center / cover no-repeat !important;
+    }
+    &:after {
+        content: var(--icon-suffix-content) !important;
+        background: var(--icon-suffix-url) center / cover no-repeat !important;
+    }
+}

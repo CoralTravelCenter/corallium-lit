@@ -1,0 +1,57 @@
+@import "../../../styling/motion";
+@import "../../../styling/figma-vars";
+@import "../../../../common/mixins";
+@import "../../../styling/typography";
+
+:host {
+    display: contents;
+}
+
+.coral-contact {
+    container-type: inline-size;
+    height: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: var(--coral-contact-back-color);
+    border-radius: @border-radius-l-g;
+    transition: background-color @motion-hover @motion-ease-color;
+    .info-action {
+        display: grid;
+        //grid-template-columns: 1fr auto;
+        grid-template-columns: 1fr;
+        align-content: space-between;
+        align-self: stretch;
+        .container-from(compact; {
+            grid-template-columns: 1fr auto;
+        });
+        align-items: center;
+        gap: 24px;
+        .info {
+            display: flex;
+            flex-direction: column;
+            gap: @padding-x-s;
+        }
+    }
+}
+::slotted([slot='icon']) {
+    align-self: start;
+    .container-from(compact; {
+        align-self: unset;
+    });
+}
+::slotted([slot='action-link']) {
+    .heading-4();
+    text-decoration: none;
+    color: var(--coral-contact-action-link-color);
+}
+::slotted([slot='action-button']) {
+    margin-top: auto;
+}
+::slotted([slot='details']) {
+    .reset-mp();
+    color: var(--coral-contact-text-color);
+}

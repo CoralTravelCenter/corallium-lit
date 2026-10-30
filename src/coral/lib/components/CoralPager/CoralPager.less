@@ -1,0 +1,63 @@
+@import "../../../styling/motion";
+@import "../../../styling/figma-vars";
+@import "../../../../common/mixins";
+
+:host {
+    display: contents;
+}
+.container {
+    container-type: inline-size;
+}
+.coral-pager {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: @padding-base;
+    .shift {
+        flex: 0 0 auto;
+    }
+    .scale {
+        &.discrete {
+            flex: 0 1 auto;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: @padding-x-s;
+            >* {
+                flex-shrink: 0;
+                display: inline-block;
+                width: 10px;
+                height: 10px;
+                padding: 0;
+                border: 0;
+                border-radius: 50%;
+                background-color: var(--coral-pager-dot-color);
+                cursor: pointer;
+                .motion-feedback();
+                &.active {
+                    background-color: var(--coral-pager-dot-active-color);
+                }
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        background-color: var(--coral-pager-dot-hover-color);
+                    }
+                }
+            }
+        }
+        &.continuous {
+            flex: 1;
+            display: flex;
+            height: 12px;
+            padding: 1px;
+            border-radius: 100px;
+            background-color: var(--coral-pager-dot-color);
+            >span {
+                flex: 0 0 auto;
+                border-radius: 100px;
+                background-color: var(--coral-pager-dot-active-color);
+                width: var(--coral-pager-scroll-thumb-width);
+                margin-left: var(--coral-pager-scroll-thumb-margin-left);
+            }
+        }
+    }
+}

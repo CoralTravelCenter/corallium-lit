@@ -1,3 +1,5 @@
+import breakpoints from './layout-breakpoints.json';
+
 export const validColorThemes = ['light', 'dark'] as const;
 export type ColorTheme = typeof validColorThemes[number];
 
@@ -43,13 +45,7 @@ export type CollectionItemsLayout = typeof validCollectionItemsLayouts[number];
 
 export * from './icons.ts';
 
-export const layoutBreakpoints: Record<LayoutKey, number> = {
-    phone: 0,
-    tablet: 768,
-    note: 1024,
-    desktop: 1280,
-    wide: 1370
-};
+export const layoutBreakpoints: Record<LayoutKey, number> = breakpoints.layoutBreakpoints;
 
 type ComponentsMeta = {
     CoralMainBanner: {
@@ -62,11 +58,3 @@ export const componentsMeta: ComponentsMeta = {
         visualAspectRatio: { phone: 396/520, tablet: 608/320, note: 864/380, desktop: 1120/420, wide: 1370/520 }
     }
 }
-
-// export const layoutBreakpoints: Record<string, number> = {
-//     s: 0,
-//     m: 768,
-//     l: 1024,
-//     xl: 1280,
-//     xxl: 1440
-// };

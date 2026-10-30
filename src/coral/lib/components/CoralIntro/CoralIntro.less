@@ -1,0 +1,29 @@
+@import "../../../styling/motion";
+@import "../../../styling/figma-vars";
+@import "../../../../common/mixins";
+@import "../../../styling/typography";
+
+:host {
+    display: contents;
+}
+
+.coral-intro {
+    container-name: coral-intro;
+    container-type: inline-size;
+
+    display: flex;
+    flex-direction: column;
+    gap: @padding-base;
+}
+
+::slotted([slot='heading']) {
+    .reset-mp();
+    .responsive-container-mixin({.heading-1}, {.heading-1}, {.heading-1}, {.heading-1}, {.heading-1});
+    color: var(--coral-intro-text-color);
+    transition: color @motion-hover @motion-ease-color;
+}
+::slotted([slot='body']) {
+    .reset-mp();
+    color: var(--coral-intro-text-color);
+    transition: color @motion-hover @motion-ease-color;
+}

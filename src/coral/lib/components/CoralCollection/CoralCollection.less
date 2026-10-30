@@ -1,0 +1,40 @@
+@import "../../../styling/motion";
+@import "../../../styling/figma-vars";
+@import "../../../../common/mixins";
+@import "../../../styling/typography";
+
+:host {
+    display: contents;
+}
+
+.container {
+    container-type: inline-size;
+}
+
+.coral-collection {
+    display: flex;
+    flex-direction: column;
+    gap: @padding-x-l;
+}
+
+.items-container {
+    overflow: auto;
+    gap: @padding-l-g;
+
+    scroll-snap-type: x mandatory;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+}
+
+::slotted([slot='heading']) {
+    .reset-mp();
+    .heading-2();
+    color: var(--coral-collection-text-color);
+    transition: color @motion-hover @motion-ease-color;
+}
+
+::slotted(:not([slot])) {
+    scroll-snap-align: start;
+}

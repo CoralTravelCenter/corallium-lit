@@ -1,0 +1,66 @@
+@import "../../../styling/responsive";
+
+:host {
+    display: block;
+}
+
+.container {
+    container-type: inline-size;
+    display: grid;
+    gap: 16px;
+}
+
+.coral-slider {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.nav {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: block;
+    transform: translateY(-50%);
+}
+
+.nav[preset='left'] {
+    left: -74px;
+}
+
+.nav[preset='right'] {
+    right: -74px;
+}
+
+.viewport {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--coral-slider-props-gap);
+}
+
+.slide {
+    display: flex;
+    flex: 0 0 var(--coral-slider-slide-basis);
+    min-width: 0;
+}
+
+.slide > slot {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.slide > slot::slotted(coral-slide) {
+    width: 100%;
+}
+
+.container-below(tablet; {
+    .nav {
+        display: none;
+    }
+});

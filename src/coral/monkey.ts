@@ -78,6 +78,10 @@ const appStyles = `
         color: white;
     }
 
+    #${APP_ID} #playground-overlays {
+        container: coral-bubble-placement / inline-size;
+    }
+
     #${APP_ID} .playground-surface.playground-inline { display: flex; }
 
     #${APP_ID} .playground-surface h3,
@@ -133,6 +137,10 @@ const appStyles = `
 `;
 
 const pageStyles = `
+    html.${APP_ID}-active [class*="HeaderTopBar_headerLimitedContainer__"] {
+        container: coral-bubble-header / inline-size;
+    }
+
     html.${APP_ID}-active {
         background: #f5f7fb;
     }
@@ -162,16 +170,51 @@ function mount() {
     document.documentElement.classList.add(`${APP_ID}-active`);
     document.body.classList.add(`${APP_ID}-active`);
     const app = ensureAppRoot();
-    app.innerHTML = playgroundMarkup;
+    const template = document.createElement('template');
+    template.innerHTML = playgroundMarkup;
+    const headerBubble = template.content.querySelector<HTMLElement>('coral-bubble[teleport-to]');
+    headerBubble?.removeAttribute('teleport-to');
+    app.replaceChildren(template.content);
     setupPlayground(app);
     hydrateInteractiveProps(app);
+    const cancelHeaderPlacement = placeHeaderBubble(headerBubble);
     (globalThis as PlaygroundWindow).__coralliumPlaygroundCleanup__ = () => {
+        cancelHeaderPlacement();
         document.getElementById(APP_ID)?.remove();
         document.getElementById(APP_STYLE_ID)?.remove();
         document.getElementById(PAGE_STYLE_ID)?.remove();
         document.documentElement.classList.remove(`${APP_ID}-active`);
         document.body.classList.remove(`${APP_ID}-active`);
     };
+}
+
+function placeHeaderBubble(bubble: HTMLElement | null) {
+    let observer: MutationObserver | undefined;
+    const place = () => {
+        if (!bubble?.isConnected) return false;
+        const selectors = [
+            '.header-mobile [class*="HeaderMobile_rightGroup__"]',
+            '[class*="HeaderTopBar_iconContainer__"]',
+        ];
+        for (const selector of selectors) {
+            const target = Array.from(document.querySelectorAll<HTMLElement>(selector)).find(element => {
+                const rect = element.getBoundingClientRect();
+                return rect.width > 0 && rect.height > 0 && getComputedStyle(element).visibility === 'visible';
+            });
+            if (!target) continue;
+            observer?.disconnect();
+            bubble.setAttribute('teleport-to', selector);
+            return true;
+        }
+        return false;
+    };
+    if (bubble && !place()) {
+        observer = new MutationObserver(place);
+        observer.observe(document.documentElement, {
+            childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'],
+        });
+    }
+    return () => observer?.disconnect();
 }
 
 function ensureAppRoot() {

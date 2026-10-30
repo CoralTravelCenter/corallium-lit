@@ -1,0 +1,145 @@
+:host([trait='vivid']), :host([trait='']), :host(:not([trait])) {
+    --bg: @color-btn-bg-default--light;
+    --bg-hover: @color-btn-bg-hover--light;
+    --bg-focus: @color-btn-bg-focused--light;
+    --bg-active: @color-btn-bg-pressed--light;
+    --bg-disabled: @color-btn-bg-disabled--light;
+    --color: @color-btn-text-light--light;
+    --color-hover: @color-btn-text-light--light;
+    --color-focus: @color-btn-text-light--light;
+    --color-active: @color-btn-text-light--light;
+    --color-disabled: @color-btn-text-disabled--light;
+    --border-color: @color-btn-bg-default--light;
+    --border-color-hover: @color-btn-bg-default--light;
+    --border-color-focus: @color-btn-border-focused--light;
+    --border-color-active: @color-btn-bg-pressed--light;
+    --border-color-disabled: @color-btn-border-disabled--light;
+}
+:host(.dark[trait='vivid']), :host(.dark[trait='']), :host(.dark:not([trait])) {
+    --bg: @color-btn-bg-default--dark;
+    --bg-hover: @color-btn-bg-hover--dark;
+    --bg-focus: @color-btn-bg-focused--dark;
+    --bg-active: @color-btn-bg-pressed--dark;
+    --bg-disabled: @color-btn-bg-disabled--dark;
+    --color: @color-btn-text-light--dark;
+    --color-hover: @color-btn-text-light--dark;
+    --color-focus: @color-btn-text-light--dark;
+    --color-active: @color-btn-text-light--dark;
+    --color-disabled: @color-btn-text-disabled--dark;
+    --border-color: @color-btn-bg-default--dark;
+    --border-color-hover: @color-btn-bg-default--dark;
+    --border-color-focus: @color-btn-border-focused--dark;
+    --border-color-active: @color-btn-bg-pressed--dark;
+    --border-color-disabled: @color-btn-border-disabled--dark;
+}
+
+:host([trait='pale']) {
+    --bg: @color-btn-bg-alt--light;
+    --bg-hover: @color-btn-bg-alt--light;
+    --bg-focus: @color-btn-bg-alt--light;
+    --bg-active: @color-btn-bg-alt--light;
+    --bg-disabled: @color-btn-bg-disabled--light;
+    --color: @color-btn-text-alt--light;
+    --color-hover: @color-btn-bg-hover--light;
+    --color-focus: @color-btn-text-ghost-focused--light;
+    --color-active: @color-btn-text-ghost-pressed--light;
+    --color-disabled: @color-btn-text-disabled--light;
+    --border-color: @color-btn-bg-alt--light;
+    --border-color-hover: @color-btn-bg-hover--light;
+    --border-color-focus: @color-btn-border-focused--light;
+    --border-color-active: @color-btn-border-pressed--light;
+    --border-color-disabled: @color-btn-border-disabled--light;
+}
+:host(.dark[trait='pale']) {
+    --bg: @color-btn-bg-alt--dark;
+    --bg-hover: @color-btn-bg-alt--dark;
+    --bg-focus: @color-btn-bg-alt--dark;
+    --bg-active: @color-btn-bg-alt--dark;
+    --bg-disabled: @color-btn-bg-disabled--dark;
+    --color: @color-btn-text-alt--dark;
+    --color-hover: @color-btn-bg-hover--dark;
+    --color-focus: @color-btn-text-ghost-focused--dark;
+    --color-active: @color-btn-text-ghost-pressed--dark;
+    --color-disabled: @color-btn-text-disabled--dark;
+    --border-color: @color-btn-bg-alt--dark;
+    --border-color-hover: @color-btn-bg-hover--dark;
+    --border-color-focus: @color-btn-border-focused--dark;
+    --border-color-active: @color-btn-border-pressed--dark;
+    --border-color-disabled: @color-btn-border-disabled--dark;
+}
+
+:host([trait='ghost']) {
+    --bg: transparent;
+    --bg-hover: transparent;
+    --bg-focus: transparent;
+    --bg-active: transparent;
+    --bg-disabled: transparent;
+    --color: @color-text-alt--light;
+    --color-hover: @color-btn-bg-hover--light;
+    --color-focus: @color-btn-text-ghost-focused--light;
+    --color-active: @color-btn-border-focused--light;
+    --color-disabled: @color-btn-text-disabled--light;
+    --border-color: @color-btn-border-ghost-default--light;
+    --border-color-hover: @color-btn-bg-hover--light;
+    --border-color-focus: @color-btn-border-focused--light;
+    --border-color-active: @color-btn-border-focused--light;
+    --border-color-disabled: @color-btn-border-disabled--light;
+}
+:host(.dark[trait='ghost']) {
+    --bg: transparent;
+    --bg-hover: transparent;
+    --bg-focus: transparent;
+    --bg-active: transparent;
+    --bg-disabled: transparent;
+    --color: @color-text-alt--dark;
+    --color-hover: @color-btn-bg-hover--dark;
+    --color-focus: @color-btn-text-ghost-focused--dark;
+    --color-active: @color-btn-border-focused--dark;
+    --color-disabled: @color-btn-text-disabled--dark;
+    --border-color: @color-btn-border-ghost-default--dark;
+    --border-color-hover: @color-btn-bg-hover--dark;
+    --border-color-focus: @color-btn-border-focused--dark;
+    --border-color-active: @color-btn-border-focused--dark;
+    --border-color-disabled: @color-btn-border-disabled--dark;
+}
+
+:host([trait='inline']) {
+    --height: unset;
+    --padding: 0;
+    --bg: transparent;
+    --bg-hover: transparent;
+    --bg-focus: transparent;
+    --bg-active: transparent;
+    --bg-disabled: transparent;
+    --color: @color-btn-text-clear--light;
+    --color-hover: @color-btn-bg-hover--light;
+    --color-focus: @color-btn-text-ghost-pressed--light;
+    --color-active: @color-tabs-text-dark--light;
+    --color-disabled: @color-btn-text-disabled--light;
+    --border-color: transparent;
+    --border-color-hover: transparent;
+    --border-color-focus: transparent;
+    --border-color-active: transparent;
+    --border-color-disabled: transparent;
+    --text-decoration-focus: underline @color-btn-border-clear-focused--light;
+}
+:host(.dark[trait='inline']) {
+    --height: unset;
+    --padding: 0;
+    --bg: transparent;
+    --bg-hover: transparent;
+    --bg-focus: transparent;
+    --bg-active: transparent;
+    --bg-disabled: transparent;
+    --color: @color-btn-text-clear--dark;
+    --color-hover: @color-btn-bg-hover--dark;
+    --color-focus: @color-btn-text-ghost-pressed--dark;
+    --color-active: @color-tabs-text-dark--dark;
+    --color-disabled: @color-btn-text-disabled--dark;
+    --border-color: transparent;
+    --border-color-hover: transparent;
+    --border-color-focus: transparent;
+    --border-color-active: transparent;
+    --border-color-disabled: transparent;
+    --text-decoration-focus: underline @color-btn-border-clear-focused--dark;
+}

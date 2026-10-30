@@ -1,0 +1,30 @@
+@import "../../../styling/motion";
+@import "../../../styling/figma-vars";
+@import "../../../../common/mixins";
+@import "../../../styling/typography";
+
+:host {
+    display: contents;
+}
+
+.list-container {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: @padding-x-l;
+    //.responsive-container-prop(gap, @padding-l-g, @padding-l-g, @padding-x-l, @padding-x-l, @padding-x-l);
+}
+
+.coral-contact-list {
+    display: grid;
+    //grid-template-columns: repeat(2, 1fr);
+    .responsive-container-prop(gap, @padding-base, @padding-base, @padding-base, @padding-l-g, @padding-l-g);
+    .responsive-container-prop(grid-template-columns, 1fr, 1fr, repeat(2, 1fr), repeat(2, 1fr), repeat(2, 1fr));
+}
+
+::slotted([slot='heading']) {
+    .reset-mp();
+    .heading-2();
+    color: var(--coral-contact-list-text-color);
+    transition: color @motion-hover @motion-ease-color;
+}

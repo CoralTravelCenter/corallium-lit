@@ -1,0 +1,10 @@
+{
+    "layoutBreakpoints": {
+        "phone": 0,
+        "tablet": 768,
+        "note": 1024,
+        "desktop": 1280,
+        "wide": 1370
+    },
+    "compact": 396
+}

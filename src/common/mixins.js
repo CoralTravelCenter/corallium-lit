@@ -1,14 +1,15 @@
-const { layoutBreakpoints } = require('./layout-breakpoints.cjs');
+const { layoutBreakpoints, compact } = require('./layout-breakpoints.json');
+const containerBreakpoints = { ...layoutBreakpoints, compact };
 
 registerPlugin({
     install: function(less, mgr, fns) {
         fns.add('content-breakpoints', function() {
-            const assumed_padding = 16;
-            return Object.values(layoutBreakpoints).map(bp => {
-                // return bp ? `${ bp - 2 * assumed_padding }px` : '0px';
-                return `${ bp }px`;
-            }).join(', ');
-            // return `0px, ${ 768 - 2 * assumed_padding }px, ${ 1024 - 2 * assumed_padding }px, ${ 1280 - 2 * assumed_padding }px, 1368px`;
+            return new less.tree.Value(Object.values(layoutBreakpoints).map(bp => new less.tree.Dimension(bp, 'px')));
+        });
+        fns.add('container-breakpoint', function(name) {
+            const value = containerBreakpoints[name.value];
+            if (value === undefined) throw new Error(`Unknown container breakpoint: ${ name.value }`);
+            return new less.tree.Dimension(value, 'px');
         });
     },
 });

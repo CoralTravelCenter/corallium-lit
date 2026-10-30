@@ -1,0 +1,31 @@
+:host {
+    display: contents;
+    --spacing: @padding-x-s;
+    --text-decoration: none;
+}
+
+:host([shape='pill']), :host([shape='']), :host(:not([shape])) {
+    --roundness: 25px;
+}
+:host([shape='rounded']) {
+    --roundness: @border-radius-s-m;
+}
+
+:host([size='large']), :host([size='']), :host(:not([size])) {
+    --font-size: @font-size-btn;
+    --height: 48px;
+    --padding: @padding-m-d;
+    --icon-size: @padding-l-g;
+}
+:host([size='medium']) {
+    --font-size: @font-size-label;
+    --height: 40px;
+    --padding: @padding-m-d;
+    --icon-size: @padding-base;
+}
+:host([size='small']) {
+    --font-size: @font-size-label;
+    --height: 32px;
+    --padding: @padding-base;
+    --icon-size: @padding-base;
+}

@@ -1,0 +1,36 @@
+@import "../../../styling/motion";
+@import "../../../styling/figma-vars";
+@import "../../../../common/mixins";
+
+:host {
+    display: contents;
+}
+
+@shade: 0 10px 20px #0000000d;
+
+button {
+    display: inline-grid;
+    place-content: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: #000000;
+    background-color: var(--coral-nav-button-bg-color);
+    box-shadow: @shade;
+    border: 1px solid var(--coral-nav-button-bg-color);
+    border-radius: var(--coral-nav-button-border-radius);
+    cursor: pointer;
+    .motion-feedback();
+    &[disabled] {
+        pointer-events: none;
+        cursor: default;
+        opacity: .4;
+    }
+    @media (hover: hover) and (pointer: fine) {
+        &:hover:not(:disabled) {
+            border-color: #66d1ff;
+            color: #66d1ff;
+        }
+    }
+}
