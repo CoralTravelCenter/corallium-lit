@@ -1,6 +1,7 @@
 import './lib/index.ts';
 import playgroundMarkup from './playground.html?raw';
 import { font_size_body, font_line_height_body } from './styling/figma-vars.js';
+import * as tokens from './styling/figma-vars.js';
 
 type PlaygroundWindow = typeof globalThis & {
     __coralliumPlaygroundCleanup__?: () => void;
@@ -18,7 +19,8 @@ if (!isPlaygroundRoute()) {
 const appStyles = `
     #${APP_ID} {
         display: grid;
-        gap: 48px;
+        --playground-section-gap: ${tokens.padding_x_x_x_l};
+        gap: var(--playground-section-gap);
         min-width: 0;
         color: #172b45;
         font-size: ${font_size_body};
@@ -26,12 +28,54 @@ const appStyles = `
     }
 
     #${APP_ID} .playground-section {
+        position: relative;
         display: grid;
         gap: 16px;
         min-width: 0;
         padding-top: 24px;
         border-top: 1px solid #cbd5e1;
         scroll-margin-top: 24px;
+    }
+
+    #${APP_ID} .playground-section + .playground-section::before {
+        content: '';
+        position: absolute;
+        top: calc(-1 * var(--playground-section-gap) - 1px);
+        left: 0;
+        right: 0;
+        height: var(--playground-section-gap);
+        background: repeating-linear-gradient(135deg, #0092d01a 0 6px, #0092d033 6px 12px);
+        pointer-events: none;
+    }
+
+    #${APP_ID} .playground-gap-label {
+        margin: 0;
+        color: #174e78;
+        font-size: ${font_size_body};
+        line-height: ${font_line_height_body};
+        overflow-wrap: anywhere;
+    }
+
+    #${APP_ID} .playground-text-sample {
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+        padding: 16px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        background: white;
+    }
+
+    #${APP_ID} .playground-text-sample p {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    #${APP_ID} .playground-text-sample .playground-text-metadata {
+        font-size: ${font_size_body};
+        line-height: ${font_line_height_body};
+        color: #516079;
     }
 
     #${APP_ID} .playground-section > h2,
@@ -243,6 +287,8 @@ function ensureStyleTag(styleId: string, content: string) {
 }
 
 function setupPlayground(app: HTMLElement) {
+    setupTypographySamples(app);
+    setupSectionGap(app);
     const nav = app.querySelector('[data-playground-nav]');
     app.querySelectorAll<HTMLElement>('.playground-section').forEach(section => {
         const link = document.createElement('a');
@@ -289,6 +335,47 @@ function setupPlayground(app: HTMLElement) {
             input.closest('.playground-section')?.classList.toggle('parts-customized', input.checked);
         });
     });
+}
+
+function setupTypographySamples(app: HTMLElement) {
+    const samples = app.querySelector('[data-typography-samples]');
+    for (const [name, style] of Object.entries(tokens)) {
+        if (!name.startsWith('text_style_') || typeof style !== 'object') continue;
+        const sample = document.createElement('div');
+        sample.className = 'playground-text-sample';
+        const metadata = document.createElement('p');
+        metadata.className = 'playground-text-metadata';
+        metadata.textContent = `${name} · ${style.fontSize} / ${style.lineHeight} · вес ${style.fontWeight} · интервал букв ${style.letterSpacing} · ${style.fontFamily}`;
+        const text = document.createElement('p');
+        text.textContent = 'Путешествия к морю';
+        Object.assign(text.style, style);
+        sample.append(metadata, text);
+        samples?.append(sample);
+    }
+}
+
+function setupSectionGap(app: HTMLElement) {
+    const select = app.querySelector<HTMLSelectElement>('[data-section-gap]');
+    if (!select) return;
+    const paddingTokens = Object.entries(tokens)
+        .flatMap(([name, value]) => name.startsWith('padding_') && typeof value === 'string' ? [{ name, value }] : [])
+        .sort((a, b) => parseFloat(a.value) - parseFloat(b.value));
+    for (const { name, value } of paddingTokens) {
+        select.add(new Option(`${value} · ${name}`, value));
+    }
+    select.value = tokens.padding_x_x_x_l;
+    const labels = Array.from(app.querySelectorAll<HTMLElement>('.playground-section + .playground-section'), section => {
+        const label = document.createElement('p');
+        label.className = 'playground-gap-label';
+        section.prepend(label);
+        return label;
+    });
+    const update = () => {
+        app.style.setProperty('--playground-section-gap', select.value);
+        labels.forEach(label => { label.textContent = `Интервал перед секцией: ${select.value}`; });
+    };
+    select.addEventListener('change', update);
+    update();
 }
 
 function hydrateInteractiveProps(app: HTMLElement) {

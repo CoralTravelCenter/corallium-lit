@@ -30,8 +30,30 @@ for (const k of dimensionTokenKeys) {
     js_lines.push(`export const ${ keyToJSVar(k) } = ${ unit && '"' }${ dimensionTokens[k]['desktop'] }${ unit }${ unit && '"' };`);
 }
 
-writeFileSync(less_output_path, less_lines.join("\n"), { encoding: 'utf8' });
-writeFileSync(js_output_path, js_lines.join("\n"), { encoding: 'utf8' });
+less_lines.push('// Text styles (paragraphSpacing is Figma metadata, not a CSS margin)');
+js_lines.push('// Text styles');
+for (const [name, style] of Object.entries(tokens['text-styles'])) {
+    const key = name.toLowerCase().replace(/[_ ]/g, '-');
+    const cssStyle = {
+        fontFamily: `"${ style.fontFamily }", sans-serif`,
+        fontSize: `${ resolveDimension(style.fontSize) }px`,
+        lineHeight: `${ resolveDimension(style.lineHeight) }px`,
+        fontWeight: resolveDimension(style.fontWeight),
+        letterSpacing: style.letterSpacing,
+    };
+    less_lines.push(`.text-style-${ key }() {`);
+    for (const [property, value] of Object.entries(cssStyle)) {
+        const cssProperty = property.replace(/[A-Z]/g, letter => `-${ letter.toLowerCase() }`);
+        const sourceValue = style[property];
+        const lessValue = sourceValue?.ref ? `@${ cleanupKey(sourceValue.ref) }` : value;
+        less_lines.push(`    ${ cssProperty }: ${ lessValue };`);
+    }
+    less_lines.push('}');
+    js_lines.push(`export const text_style_${ key.replaceAll('-', '_') } = ${ JSON.stringify(cssStyle, null, 4) };`);
+}
+
+writeFileSync(less_output_path, less_lines.join("\n") + "\n", { encoding: 'utf8' });
+writeFileSync(js_output_path, js_lines.join("\n") + "\n", { encoding: 'utf8' });
 
 //======================================================================
 function cleanupKey(k) {
@@ -39,4 +61,10 @@ function cleanupKey(k) {
 }
 function keyToJSVar(k) {
     return k.split('-').slice(1).join('_');
+}
+function resolveDimension(value) {
+    if (typeof value === 'number') return value;
+    const dimension = dimensionTokens[value.ref];
+    if (!dimension) throw new Error(`Unknown dimension token: ${ value.ref }`);
+    return dimension.desktop;
 }

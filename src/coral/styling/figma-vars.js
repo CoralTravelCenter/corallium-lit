@@ -9,6 +9,8 @@ export const color_arrow_disabled__light = "#00000026";
 export const color_arrow_disabled__dark = "#ffffff66";
 export const color_arrow_hover__light = "#33c2ff";
 export const color_arrow_hover__dark = "#33c2ff";
+export const color_base_dark__light = "#000000";
+export const color_base_dark__dark = "#124b78";
 export const color_base_hr_break__light = "#0000000a";
 export const color_base_hr_break__dark = "#ffffff19";
 export const color_base_item_bg_1__light = "#c2e4f6";
@@ -233,3 +235,165 @@ export const border_radius_x_x_l = "40px";
 export const border_radius_x_x_s = "4px";
 export const border_radius_x_x_x_l = "48px";
 export const border_radius_x_x_x_s = "2px";
+// Text styles
+export const text_style_heading_1 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "36px",
+    "lineHeight": "44px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_heading_2 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "32px",
+    "lineHeight": "40px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_heading_3 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "28px",
+    "lineHeight": "36px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_heading_4 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "24px",
+    "lineHeight": "32px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_heading_5 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "20px",
+    "lineHeight": "28px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_heading_6 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "20px",
+    "lineHeight": "32px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_body = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_body_medium = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 500,
+    "letterSpacing": "0em"
+};
+export const text_style_body_semibold = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_body_bold = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 700,
+    "letterSpacing": "0em"
+};
+export const text_style_body_extrabold = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 800,
+    "letterSpacing": "0em"
+};
+export const text_style_btn_500 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 500,
+    "letterSpacing": "0em"
+};
+export const text_style_btn_600 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_tabs_400 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_tabs_600 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_label = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "20px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_kv_title_l = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "56px",
+    "lineHeight": "64px",
+    "fontWeight": 300,
+    "letterSpacing": "0em"
+};
+export const text_style_kv_title_m = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "40px",
+    "lineHeight": "48px",
+    "fontWeight": 300,
+    "letterSpacing": "0em"
+};
+export const text_style_kv_title_s = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "32px",
+    "lineHeight": "40px",
+    "fontWeight": 300,
+    "letterSpacing": "0em"
+};
+export const text_style_kv_placeholder_l = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "24px",
+    "lineHeight": "32px",
+    "fontWeight": 400,
+    "letterSpacing": "0.04em"
+};
+export const text_style_kv_placeholder_m = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "20px",
+    "lineHeight": "28px",
+    "fontWeight": 400,
+    "letterSpacing": "0.04em"
+};
+export const text_style_kv_subline_l = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "20px",
+    "lineHeight": "28px",
+    "fontWeight": 400,
+    "letterSpacing": "0.04em"
+};
+export const text_style_kv_subline_m = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
