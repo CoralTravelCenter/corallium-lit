@@ -1,6 +1,7 @@
 <header class="playground-header">
     <h1>Corallium · Playground</h1>
-    <p>Компоненты на живом сайте. Тема компонента и фон примера переключаются независимо.</p>
+    <p>Компоненты на живом сайте. Одна тема для страницы и всех компонентов.</p>
+    <label class="playground-control">Тема <select data-page-theme><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label>
     <label class="playground-control">Интервал между секциями <select data-section-gap></select></label>
     <nav class="playground-nav" aria-label="Компоненты" data-playground-nav></nav>
 </header>
@@ -13,55 +14,53 @@
 
 <section id="playground-section-features" class="playground-section">
     <h2>Feature и Benefit</h2>
-    <label class="playground-control">Тема <select data-preview-theme="playground-features"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <div id="playground-features" class="playground-surface" data-theme-surface>
+
         <div class="playground-inline">
-            <coral-feature data-preview-themed theme="light">Мгновенное подтверждение</coral-feature>
-            <coral-feature data-preview-themed theme="light"><coral-icon slot="icon" icon="ui--check--regular" icon-size="24px" symbol-size="20px" back-color="transparent"></coral-icon>Поддержка на протяжении поездки</coral-feature>
-            <coral-feature data-preview-themed theme="light">Длинный текст преимущества переносится на следующую строку при ограниченной ширине</coral-feature>
+            <coral-feature data-preview-themed>Мгновенное подтверждение</coral-feature>
+            <coral-feature data-preview-themed><coral-icon slot="icon" icon="ui--check--regular" icon-size="24px" symbol-size="20px" back-color="transparent"></coral-icon>Поддержка на протяжении поездки</coral-feature>
+            <coral-feature data-preview-themed>Длинный текст преимущества переносится на следующую строку при ограниченной ширине</coral-feature>
         </div>
         <div class="playground-benefit-examples">
-            <coral-benefit data-preview-themed theme="light">
+            <coral-benefit data-preview-themed>
                 <coral-icon slot="icon" icon="ui--check--regular" icon-size="40px" symbol-size="24px" back-color="transparent"></coral-icon>
                 <p>Всё необходимое для спокойного отдыха — в одном путешествии.</p>
             </coral-benefit>
-            <coral-benefit data-preview-themed theme="light" variant="accent">
+            <coral-benefit data-preview-themed variant="accent">
                 <coral-icon slot="icon" icon="ui--check--regular" icon-size="40px" symbol-size="24px" back-color="transparent"></coral-icon>
                 <p>Поддержка на протяжении всей поездки.</p>
             </coral-benefit>
         </div>
-        <coral-benefit data-preview-themed theme="light">
+        <coral-benefit data-preview-themed>
             <h3 slot="headline">Подберите своё путешествие</h3>
             <p>Вариант с заголовком и без иконки. Сетка и размеры группы задаются страницей.</p>
         </coral-benefit>
-    </div>
+
 </section>
 
 <section id="playground-section-tabs" class="playground-section">
     <h2>Tabs</h2>
     <p class="playground-note">Стрелки, Home и End переключают вкладку и фокус. URL не меняется, содержимое скрытых панелей сохраняется.</p>
-    <label class="playground-control">Тема <select data-preview-theme="playground-tabs"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <div id="playground-tabs" class="playground-surface" data-theme-surface>
-        <coral-tabs data-preview-themed theme="light" label="Варианты путешествия">
+
+        <coral-tabs data-preview-themed label="Варианты путешествия">
             <coral-tab><span slot="label">На море</span><p>Отели рядом с пляжем и спокойный отдых у воды.</p><label>Ваше пожелание <input aria-label="Пожелание для отдыха на море" placeholder="Текст сохранится при переключении"></label></coral-tab>
             <coral-tab><span slot="label">В горах</span><p>Прогулки по горным маршрутам и свежий воздух.</p></coral-tab>
             <coral-tab><span slot="label">Семейные путешествия</span><p>Отдых, в котором учтены пожелания всей семьи.</p></coral-tab>
             <coral-tab label="Экскурсионные маршруты"><p>Новые города и знакомство с их историей.</p></coral-tab>
         </coral-tabs>
-        <coral-tabs data-preview-themed theme="light" label="Независимый пример">
+        <coral-tabs data-preview-themed label="Независимый пример">
             <coral-tab label="Первый"><p>Отдельный экземпляр сохраняет собственный выбор.</p></coral-tab>
             <coral-tab label="Второй"><p>Переключение не влияет на вкладки выше.</p></coral-tab>
         </coral-tabs>
-    </div>
+
 </section>
 
 <section id="playground-section-page-nav" class="playground-section">
     <h2>Page navigation</h2>
     <p class="playground-note">Липкая навигация со ссылками на разделы и активным пунктом при прокрутке страницы. Offset задаёт высоту шапки сайта.</p>
     <label class="playground-control">Отступ от верхнего края <select data-page-nav-offset><option value="0">0 px</option><option value="80">80 px</option><option value="120">120 px</option></select></label>
-    <label class="playground-control">Тема <select data-preview-theme="playground-page-nav-demo"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <div id="playground-page-nav-demo" class="playground-surface playground-page-demo" data-theme-surface>
-        <coral-page-nav id="playground-page-nav" data-preview-themed theme="light" label="Разделы примера">
+
+    <div id="playground-page-nav-demo" class="playground-page-demo">
+        <coral-page-nav id="playground-page-nav" data-preview-themed label="Разделы примера">
             <a href="#playground-page-hotels">Отели и размещение</a>
             <a href="#playground-page-services">Услуги для путешествия</a>
             <a href="#playground-page-details">Подробности поездки</a>
@@ -75,33 +74,32 @@
 <section id="playground-section-accordion" class="playground-section">
     <h2>Accordion</h2>
     <p class="playground-note">Нативные details/summary: Tab для фокуса, Enter или Space для переключения. В группе открыт один пункт.</p>
-    <label class="playground-control">Тема <select data-preview-theme="playground-accordion"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <div id="playground-accordion" class="playground-surface" data-theme-surface>
+
         <h3>Независимые пункты</h3>
-        <coral-accordion data-preview-themed theme="light" open>
+        <coral-accordion data-preview-themed open>
             <span slot="summary">Какие документы нужны для поездки?</span>
             <p>Проверьте срок действия паспорта и требования страны назначения. Оба независимых пункта могут оставаться открытыми.</p>
         </coral-accordion>
-        <coral-accordion data-preview-themed theme="light">
+        <coral-accordion data-preview-themed>
             <span slot="summary">Как подготовиться к путешествию с детьми, выбрать удобный перелёт и учесть все важные детали перед выездом?</span>
             <p>Длинный заголовок переносится, а иконка сохраняет размер. Подготовьте документы, лекарства и вещи для дороги.</p>
         </coral-accordion>
         <h3>Группа travel-faq</h3>
-        <coral-accordion data-preview-themed theme="light" name="playground-travel-faq" open>
+        <coral-accordion data-preview-themed name="playground-travel-faq" open>
             <span slot="summary">Можно ли изменить бронирование?</span>
             <p>Условия изменения зависят от выбранного тарифа.</p>
         </coral-accordion>
-        <coral-accordion data-preview-themed theme="light" name="playground-travel-faq">
+        <coral-accordion data-preview-themed name="playground-travel-faq">
             <span slot="summary">Когда будут готовы документы?</span>
             <p>Документы появятся в личном кабинете после подтверждения бронирования. Открытие этого пункта закроет предыдущий.</p>
         </coral-accordion>
         <h3>Своя иконка</h3>
-        <coral-accordion data-preview-themed theme="light">
+        <coral-accordion data-preview-themed>
             <span slot="summary">Что входит в стоимость тура?</span>
             <svg slot="icon" viewBox="0 0 24 24" fill="none"><path d="m5 8 7 7 7-7" stroke="currentColor" stroke-width="2" /></svg>
             <p>Состав услуг указан в описании выбранного предложения.</p>
         </coral-accordion>
-    </div>
+
     <details class="playground-parts">
         <summary>Стилизация через ::part</summary>
         <pre><code>coral-accordion::part(summary) { padding: 24px; }
@@ -111,8 +109,8 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
 
 <section id="playground-section-overlays" class="playground-section">
     <h2>Popup, timer, bubble и aside</h2>
-    <label class="playground-control">Тема <select data-preview-theme="playground-overlays"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <div id="playground-overlays" class="playground-surface" data-theme-surface>
+
+    <div id="playground-overlays" class="playground-grid">
 
     <div class="playground-inline">
         <coral-button data-preview-themed><button type="button" data-popup-open="playground-popup">Открыть попап</button></coral-button>
@@ -120,7 +118,7 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
         <coral-bubble data-preview-themed teleport-to='[class*="HeaderTopBar_iconContainer__"]' redirect-to="https://www.coral.ru/" label="Открыть сайт Coral"><span slot="icon">4%</span><span slot="text">Bubble-ссылка</span></coral-bubble>
     </div>
     <p class="playground-note" data-popup-status role="status">Событие show появится после открытия popup.</p>
-    <coral-popup data-preview-themed id="playground-popup" label="Предложение для путешествия">
+    <coral-popup id="playground-popup" label="Предложение для путешествия">
         <img slot="visual" src="https://b2ccdn.coral.ru/content/only_flight-popup.webp" alt="Путешествие самолётом">
         <span slot="erid">Пример рекламной маркировки</span>
         <h3 slot="headline">Добавим к отелю авиабилеты?</h3>
@@ -129,7 +127,7 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
         <coral-button data-preview-themed slot="action" shape="rounded"><button type="button" data-popup-close>Закрыть</button></coral-button>
         <small slot="attention">Закрытие также работает по Escape и нажатию на фон.</small>
     </coral-popup>
-    <coral-popup data-preview-themed id="playground-popup-text" variant="text" label="Предложение для путешествия">
+    <coral-popup id="playground-popup-text" variant="text" label="Предложение для путешествия">
         <img slot="visual" src="https://b2ccdn.coral.ru/content/only_flight-popup.webp" alt="Путешествие самолётом">
         <span slot="erid">Пример рекламной маркировки</span>
         <h3 slot="headline">Добавим к отелю авиабилеты?</h3>
@@ -138,7 +136,7 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
         <coral-button data-preview-themed slot="action" shape="rounded"><button type="button" data-popup-close>Закрыть</button></coral-button>
         <small slot="attention">Закрытие также работает по Escape и нажатию на фон.</small>
     </coral-popup>
-    <coral-timer data-preview-themed id="playground-timer" data-timer-relative="90061" timer="2000-01-01" theme="light">
+    <coral-timer data-preview-themed id="playground-timer" data-timer-relative="90061" timer="2000-01-01">
         <h3 slot="headline">До окончания предложения</h3><p slot="subline">Дни, часы, минуты и секунды.</p>
         <coral-button data-preview-themed slot="link"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Выбрать тур</a></coral-button>
     </coral-timer>
@@ -166,34 +164,34 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
 <section id="playground-section-buttons" class="playground-section">
     <h2>Кнопки и группы</h2>
     <p class="playground-note">Одна строка на вариант. Hover — наведением, active — удержанием, focus — клавишей Tab.</p>
-    <div class="playground-inline"><label class="playground-control">Тема <select data-preview-theme="playground-buttons"><option value="light">Light</option><option value="dark">Dark</option></select></label><label class="playground-control">Размер <select data-demo-target="playground-buttons" data-demo-attr="size"><option value="large">Large · 48 px</option><option value="medium">Medium · 40 px</option><option value="small">Small · 32 px</option></select></label><label class="playground-control">Форма <select data-demo-target="playground-buttons" data-demo-attr="shape"><option value="pill">Pill</option><option value="rounded">Rounded</option></select></label></div>
-    <div id="playground-buttons" class="playground-surface" data-theme-surface>
+    <div class="playground-inline"><label class="playground-control">Размер <select data-demo-target="playground-buttons" data-demo-attr="size"><option value="large">Large · 48 px</option><option value="medium">Medium · 40 px</option><option value="small">Small · 32 px</option></select></label><label class="playground-control">Форма <select data-demo-target="playground-buttons" data-demo-attr="shape"><option value="pill">Pill</option><option value="rounded">Rounded</option></select></label></div>
+    <div id="playground-buttons" class="playground-grid">
         <div class="playground-inline">
             <span class="playground-variant-name">vivid</span>
-            <coral-button data-preview-themed theme="light" trait="vivid"><button type="button">Кнопка</button></coral-button>
-            <coral-button data-preview-themed theme="light" trait="vivid" icon-suffix="ui--arrowupright--regular"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Ссылка</a></coral-button>
-            <coral-button data-preview-themed theme="light" trait="vivid" disabled><button type="button">Disabled</button></coral-button>
+            <coral-button data-preview-themed trait="vivid"><button type="button">Кнопка</button></coral-button>
+            <coral-button data-preview-themed trait="vivid" icon-suffix="ui--arrowupright--regular"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Ссылка</a></coral-button>
+            <coral-button data-preview-themed trait="vivid" disabled><button type="button">Disabled</button></coral-button>
         </div>
         <div class="playground-inline">
             <span class="playground-variant-name">pale</span>
-            <coral-button data-preview-themed theme="light" trait="pale"><button type="button">Кнопка</button></coral-button>
-            <coral-button data-preview-themed theme="light" trait="pale" icon-suffix="ui--arrowupright--regular"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Ссылка</a></coral-button>
-            <coral-button data-preview-themed theme="light" trait="pale" disabled><button type="button">Disabled</button></coral-button>
+            <coral-button data-preview-themed trait="pale"><button type="button">Кнопка</button></coral-button>
+            <coral-button data-preview-themed trait="pale" icon-suffix="ui--arrowupright--regular"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Ссылка</a></coral-button>
+            <coral-button data-preview-themed trait="pale" disabled><button type="button">Disabled</button></coral-button>
         </div>
         <div class="playground-inline">
             <span class="playground-variant-name">ghost</span>
-            <coral-button data-preview-themed theme="light" trait="ghost"><button type="button">Кнопка</button></coral-button>
-            <coral-button data-preview-themed theme="light" trait="ghost" icon-suffix="ui--arrowupright--regular"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Ссылка</a></coral-button>
-            <coral-button data-preview-themed theme="light" trait="ghost" disabled><button type="button">Disabled</button></coral-button>
+            <coral-button data-preview-themed trait="ghost"><button type="button">Кнопка</button></coral-button>
+            <coral-button data-preview-themed trait="ghost" icon-suffix="ui--arrowupright--regular"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Ссылка</a></coral-button>
+            <coral-button data-preview-themed trait="ghost" disabled><button type="button">Disabled</button></coral-button>
         </div>
         <div class="playground-inline">
             <span class="playground-variant-name">inline</span>
-            <coral-button data-preview-themed theme="light" trait="inline"><button type="button">Кнопка</button></coral-button>
-            <coral-button data-preview-themed theme="light" trait="inline" icon-suffix="ui--arrowupright--regular"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Ссылка</a></coral-button>
-            <coral-button data-preview-themed theme="light" trait="inline" disabled><button type="button">Disabled</button></coral-button>
+            <coral-button data-preview-themed trait="inline"><button type="button">Кнопка</button></coral-button>
+            <coral-button data-preview-themed trait="inline" icon-suffix="ui--arrowupright--regular"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Ссылка</a></coral-button>
+            <coral-button data-preview-themed trait="inline" disabled><button type="button">Disabled</button></coral-button>
         </div>
         <h3>Группа с primary-кнопкой</h3>
-        <coral-button-group data-preview-themed theme="light" trait="ghost" primary-trait="vivid">
+        <coral-button-group data-preview-themed trait="ghost" primary-trait="vivid">
             <coral-button primary icon-prefix="ui--cart--regular"><button type="button">Primary</button></coral-button>
             <coral-button><button type="button">Secondary</button></coral-button>
             <coral-button disabled><a href="https://www.coral.ru/">Disabled link</a></coral-button>
@@ -203,25 +201,25 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
 
 <section id="playground-section-theme" class="playground-section">
     <h2>Наследование темы</h2>
-    <label class="playground-control">Тема группы <select data-preview-theme="playground-theme-group"><option value="dark">Dark</option><option value="light">Light</option></select></label>
-    <div class="playground-surface dark" data-theme-surface><coral-button-group id="playground-theme-group" theme="dark" trait="vivid">
-        <coral-button theme="inherit"><button type="button">Inherit</button></coral-button><coral-button theme="light"><button type="button">Light</button></coral-button><coral-button theme="dark"><button type="button">Dark</button></coral-button><coral-button theme="system"><button type="button">System</button></coral-button>
-    </coral-button-group></div>
+    <p class="playground-note">Группа и вложенные кнопки наследуют общую тему страницы.</p>
+    <coral-button-group id="playground-theme-group" trait="vivid">
+        <coral-button theme="inherit"><button type="button">Inherit</button></coral-button><coral-button><button type="button">По умолчанию</button></coral-button><coral-button><button type="button">Тема группы</button></coral-button><coral-button><button type="button">Тема страницы</button></coral-button>
+    </coral-button-group>
 </section>
 
 <section id="playground-section-media" class="playground-section">
     <h2>Иконки, теги и изображения</h2>
-    <div class="playground-inline"><label class="playground-control">Тема <select data-preview-theme="playground-icons"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <div class="playground-inline">
         <label class="playground-control">Размер иконки <select data-demo-target="playground-icons" data-demo-attr="icon-size"><option value="32px">32 px</option><option value="48px">48 px</option><option value="64px">64 px</option></select></label>
     </div>
-    <div id="playground-icons" class="playground-surface" data-theme-surface>
-        <div class="playground-inline">
-            <coral-icon data-preview-themed theme="light" icon="ui--info--solid" icon-size="32px" symbol-size="24px" shape="pill"></coral-icon>
-            <coral-icon data-preview-themed theme="light" icon="ui--cart--regular" icon-size="32px" symbol-size="24px" shape="rounded"></coral-icon>
+
+    <div id="playground-icons" class="playground-inline">
+            <coral-icon data-preview-themed icon="ui--info--solid" icon-size="32px" symbol-size="24px" shape="pill"></coral-icon>
+            <coral-icon data-preview-themed icon="ui--cart--regular" icon-size="32px" symbol-size="24px" shape="rounded"></coral-icon>
             <coral-icon data-preview-themed icon="ui--cart--regular" icon-size="32px" symbol-size="24px" fore-color="#e84e0f" back-color="transparent"></coral-icon>
-            <coral-tag data-preview-themed theme="light" icon="ui--map--solid">С иконкой</coral-tag><coral-tag data-preview-themed theme="light">Без иконки</coral-tag>
+            <coral-tag data-preview-themed icon="ui--map--solid">С иконкой</coral-tag><coral-tag data-preview-themed>Без иконки</coral-tag>
         </div>
-    </div>
+
     <div class="playground-grid two-columns">
         <div class="playground-sample-image"><coral-image src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png" alt="Без геометки"></coral-image></div>
         <div class="playground-sample-image"><coral-image src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png" alt="С геометкой" geotag="Сочи, Россия" geotag-place="end end"></coral-image></div>
@@ -230,9 +228,9 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
 
 <section id="playground-section-navigation" class="playground-section">
     <h2>Кнопки навигации</h2>
-    <div class="playground-inline"><label class="playground-control">Тема <select data-preview-theme="playground-nav"><option value="light">Light</option><option value="dark">Dark</option></select></label><label class="playground-control">Форма <select data-demo-target="playground-nav" data-demo-attr="shape"><option value="pill">Pill</option><option value="rounded">Rounded</option></select></label></div>
-    <div id="playground-nav" class="playground-surface playground-inline" data-theme-surface>
-        <coral-nav-button data-preview-themed theme="light" preset="left"></coral-nav-button><coral-nav-button data-preview-themed theme="light" preset="right"></coral-nav-button><coral-nav-button data-preview-themed theme="light" preset="up"></coral-nav-button><coral-nav-button data-preview-themed theme="light" preset="down"></coral-nav-button><coral-nav-button data-preview-themed theme="light" preset="right" disabled></coral-nav-button>
+    <div class="playground-inline"><label class="playground-control">Форма <select data-demo-target="playground-nav" data-demo-attr="shape"><option value="pill">Pill</option><option value="rounded">Rounded</option></select></label></div>
+    <div id="playground-nav" class="playground-inline">
+        <coral-nav-button data-preview-themed preset="left"></coral-nav-button><coral-nav-button data-preview-themed preset="right"></coral-nav-button><coral-nav-button data-preview-themed preset="up"></coral-nav-button><coral-nav-button data-preview-themed preset="down"></coral-nav-button><coral-nav-button data-preview-themed preset="right" disabled></coral-nav-button>
     </div>
     <details class="playground-parts">
         <summary>Стилизация через ::part</summary>
@@ -244,9 +242,8 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
 <section id="playground-section-banner" class="playground-section">
     <h2>Главный баннер</h2>
     <p class="playground-note">Один баннер с изображениями для обеих тем и всех размеров контейнера.</p>
-    <label class="playground-control">Тема <select data-preview-theme="playground-banner"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <div class="playground-surface" data-theme-surface>
-    <coral-main-banner id="playground-banner" theme="light">
+
+    <coral-main-banner id="playground-banner">
         <coral-image slot="visual-phone-light" tone="dark" src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png" alt="Курорт у моря"></coral-image>
         <coral-image slot="visual-tablet-light" tone="dark" src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png" alt="Курорт у моря"></coral-image>
         <coral-image slot="visual-note-light" tone="dark" src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png" alt="Курорт у моря"></coral-image>
@@ -261,39 +258,37 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
         <coral-button-group slot="actions" trait="pale"><coral-button><button type="button">Выбрать тур</button></coral-button></coral-button-group>
         <span slot="geotag">Где-то за Полярным кругом</span>
     </coral-main-banner>
-    </div>
-
 
 </section>
 
 <section id="playground-section-intro" class="playground-section">
     <h2>Intro</h2>
-    <label class="playground-control">Тема <select data-preview-theme="playground-intro"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <div class="playground-surface" data-theme-surface><coral-intro id="playground-intro" theme="light">
+
+    <coral-intro id="playground-intro">
         <h2 slot="heading">Отели на любой вкус</h2><p slot="body">Семейные отели, курорты для активного отдыха и уединённые отели для спокойного путешествия.</p><coral-button slot="actions"><button type="button">Выбрать тур</button></coral-button>
-    </coral-intro></div>
+    </coral-intro>
 </section>
 
 <section id="playground-section-pictorial" class="playground-section">
     <h2>Pictorial · четыре варианта</h2>
-    <div class="playground-inline"><label class="playground-control">Тема <select data-preview-theme="playground-pictorials"><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
-    <div id="playground-pictorials" class="playground-surface playground-grid" data-theme-surface>
-        <coral-pictorial data-preview-themed theme="light" trait="plain" layout="normal">
+
+    <div id="playground-pictorials" class="playground-grid">
+        <coral-pictorial data-preview-themed trait="plain" layout="normal">
             <coral-image slot="visual-wide" src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png" alt="Курорт у моря" geotag="Сочи, Россия"></coral-image>
             <h3 slot="heading">plain / normal</h3><p slot="body">Отдых на берегу моря в отеле Mantera Resort &amp; Congress.</p><p slot="cta">Воспользуйтесь выгодным предложением</p>
             <coral-button-group slot="actions" trait="inline" primary-trait="vivid"><coral-button primary><button type="button">Забронировать</button></coral-button><coral-button><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Подробнее</a></coral-button></coral-button-group>
         </coral-pictorial>
-        <coral-pictorial data-preview-themed theme="light" trait="plain" layout="alt">
+        <coral-pictorial data-preview-themed trait="plain" layout="alt">
             <coral-image slot="visual-wide" src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png" alt="Курорт у моря" geotag="Сочи, Россия"></coral-image>
             <h3 slot="heading">plain / alt</h3><p slot="body">Отдых на берегу моря в отеле Mantera Resort &amp; Congress.</p><p slot="cta">Воспользуйтесь выгодным предложением</p>
             <coral-button-group slot="actions" trait="inline" primary-trait="vivid"><coral-button primary><button type="button">Забронировать</button></coral-button><coral-button><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Подробнее</a></coral-button></coral-button-group>
         </coral-pictorial>
-        <coral-pictorial data-preview-themed theme="light" trait="vivid" layout="normal">
+        <coral-pictorial data-preview-themed trait="vivid" layout="normal">
             <coral-image slot="visual-wide" src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png" alt="Курорт у моря" geotag="Сочи, Россия"></coral-image>
             <h3 slot="heading">vivid / normal</h3><p slot="body">Отдых на берегу моря в отеле Mantera Resort &amp; Congress.</p><p slot="cta">Воспользуйтесь выгодным предложением</p>
             <coral-button-group slot="actions" trait="inline" primary-trait="vivid"><coral-button primary><button type="button">Забронировать</button></coral-button><coral-button><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Подробнее</a></coral-button></coral-button-group>
         </coral-pictorial>
-        <coral-pictorial data-preview-themed theme="light" trait="vivid" layout="alt">
+        <coral-pictorial data-preview-themed trait="vivid" layout="alt">
             <coral-image slot="visual-wide" src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png" alt="Курорт у моря" geotag="Сочи, Россия"></coral-image>
             <h3 slot="heading">vivid / alt</h3><p slot="body">Отдых на берегу моря в отеле Mantera Resort &amp; Congress.</p><p slot="cta">Воспользуйтесь выгодным предложением</p>
             <coral-button-group slot="actions" trait="inline" primary-trait="vivid"><coral-button primary><button type="button">Забронировать</button></coral-button><coral-button><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Подробнее</a></coral-button></coral-button-group>
@@ -303,42 +298,42 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
 
 <section id="playground-section-contacts" class="playground-section">
     <h2>Контакты</h2>
-    <label class="playground-control">Тема <select data-preview-theme="playground-contacts"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <div id="playground-contacts" class="playground-surface playground-grid" data-theme-surface>
-        <coral-contact-list data-preview-themed theme="light"><h2 slot="heading">Контактный лист</h2>
+
+    <div id="playground-contacts" class="playground-grid">
+        <coral-contact-list data-preview-themed><h2 slot="heading">Контактный лист</h2>
             <coral-contact><coral-icon slot="icon" icon="ui--info--solid"></coral-icon><a slot="action-link" href="tel:+74955021206">+7 (495) 502-12-06</a><p slot="details">Частные клиенты</p><coral-button slot="action-button"><a href="tel:+74955021206">Позвонить</a></coral-button></coral-contact>
             <coral-contact><coral-icon slot="icon" icon="ui--headphone--solid"></coral-icon><a slot="action-link" href="mailto:support@coral.ru">support@coral.ru</a><p slot="details">Поддержка туристов</p><coral-button slot="action-button"><a href="mailto:support@coral.ru">Написать</a></coral-button></coral-contact>
         </coral-contact-list>
-        <coral-contact-generic data-preview-themed theme="light"></coral-contact-generic>
+        <coral-contact-generic data-preview-themed></coral-contact-generic>
     </div>
 </section>
 
 <section id="playground-section-collection" class="playground-section">
     <h2>Collection</h2>
-    <div class="playground-inline"><label class="playground-control">Тема <select data-preview-theme="playground-collection"><option value="light">Light</option><option value="dark">Dark</option></select></label><label class="playground-control">Раскладка <select data-demo-target="playground-collection" data-demo-attr="overflow"><option value="scroll">Scroll</option><option value="wrap">Wrap</option></select></label><label class="playground-control">Пагинация <select data-demo-target="playground-collection" data-demo-attr="pager-scale"><option value="continuous">Continuous</option><option value="discrete">Discrete</option><option value="off">Без шкалы</option></select></label></div>
-    <div class="playground-surface" data-theme-surface>
-    <coral-collection id="playground-collection" theme="light" overflow="scroll" layout="1 strict / 2 strict / 3 strict" pager-scale="continuous">
+    <div class="playground-inline"><label class="playground-control">Раскладка <select data-demo-target="playground-collection" data-demo-attr="overflow"><option value="scroll">Scroll</option><option value="wrap">Wrap</option></select></label><label class="playground-control">Пагинация <select data-demo-target="playground-collection" data-demo-attr="pager-scale"><option value="continuous">Continuous</option><option value="discrete">Discrete</option><option value="off">Без шкалы</option></select></label></div>
+
+    <coral-collection id="playground-collection" overflow="scroll" layout="1 strict / 2 strict / 3 strict" pager-scale="continuous">
         <div class="playground-tile">Элемент 1</div>
         <div class="playground-tile">Элемент 2</div>
         <div class="playground-tile">Элемент 3</div>
         <div class="playground-tile">Элемент 4</div>
         <div class="playground-tile">Элемент 5</div>
     </coral-collection>
-    </div>
+
 </section>
 
 <section id="playground-section-slider" class="playground-section">
     <h2>Slider</h2>
-    <div class="playground-inline"><label class="playground-control">Тема <select data-preview-theme="playground-slider"><option value="light">Light</option><option value="dark">Dark</option></select></label><label class="playground-control">Слайдов <select data-demo-target="playground-slider" data-demo-attr="slides"><option value="1.5">1.5</option><option value="1">1</option><option value="2">2</option><option value="1 / 2 / 3 / 4 / 4">Responsive</option></select></label><label class="playground-control">Выравнивание <select data-demo-target="playground-slider" data-demo-attr="align"><option value="start">Start</option><option value="center">Center</option><option value="end">End</option></select></label><label class="playground-control">Цикл <select data-demo-target="playground-slider" data-demo-attr="loop"><option value="off">Off</option><option value="on">On</option></select></label><label class="playground-control">Стрелки <select data-demo-target="playground-slider" data-demo-attr="nav"><option value="on">On</option><option value="off">Off</option></select></label><label class="playground-control">Пагинация <select data-demo-target="playground-slider" data-demo-attr="pager-scale"><option value="discrete">Discrete</option><option value="continuous">Continuous</option><option value="off">Off</option></select></label></div>
-    <div class="playground-surface" data-theme-surface>
-    <coral-slider id="playground-slider" theme="light" slides="1.5" align="start" nav="on" pager-scale="discrete">
+    <div class="playground-inline"><label class="playground-control">Слайдов <select data-demo-target="playground-slider" data-demo-attr="slides"><option value="1.5">1.5</option><option value="1">1</option><option value="2">2</option><option value="1 / 2 / 3 / 4 / 4">Responsive</option></select></label><label class="playground-control">Выравнивание <select data-demo-target="playground-slider" data-demo-attr="align"><option value="start">Start</option><option value="center">Center</option><option value="end">End</option></select></label><label class="playground-control">Цикл <select data-demo-target="playground-slider" data-demo-attr="loop"><option value="off">Off</option><option value="on">On</option></select></label><label class="playground-control">Стрелки <select data-demo-target="playground-slider" data-demo-attr="nav"><option value="on">On</option><option value="off">Off</option></select></label><label class="playground-control">Пагинация <select data-demo-target="playground-slider" data-demo-attr="pager-scale"><option value="discrete">Discrete</option><option value="continuous">Continuous</option><option value="off">Off</option></select></label></div>
+
+    <coral-slider id="playground-slider" slides="1.5" align="start" nav="on" pager-scale="discrete">
         <coral-slide><div class="playground-tile">Слайд 1</div></coral-slide>
         <coral-slide><div class="playground-tile">Слайд 2</div></coral-slide>
         <coral-slide><div class="playground-tile">Слайд 3</div></coral-slide>
         <coral-slide><div class="playground-tile">Слайд 4</div></coral-slide>
         <coral-slide><div class="playground-tile">Слайд 5</div></coral-slide>
     </coral-slider>
-    </div>
+
     <details class="playground-parts">
         <summary>Стилизация вложенных элементов через ::part</summary>
         <label class="playground-control"><input type="checkbox" data-preview-parts> Применить внешний CSS к примеру</label>
@@ -349,11 +344,9 @@ coral-slider::part(pager-dot) { width: 16px; height: 16px; border-radius: 4px; }
 
 <section id="playground-section-pager" class="playground-section">
     <h2>Pager</h2>
-    <label class="playground-control">Тема <select data-preview-theme="playground-pagers"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <div id="playground-pagers" class="playground-surface" data-theme-surface>
 
     <coral-pager data-preview-themed data-playground-pager="discrete" scale="discrete" shifters="on"></coral-pager>
     <label class="playground-control">Положение continuous <input type="range" min="0" max="100" value="40" data-playground-progress="playground-continuous"></label>
     <coral-pager data-preview-themed id="playground-continuous" data-playground-pager="continuous" scale="continuous" shifters="off"></coral-pager>
-    </div>
+
 </section>

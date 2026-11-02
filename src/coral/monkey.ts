@@ -22,7 +22,7 @@ const appStyles = `
         --playground-section-gap: ${tokens.padding_x_x_x_l};
         gap: var(--playground-section-gap);
         min-width: 0;
-        color: #172b45;
+        color: var(--playground-text);
         font-size: ${font_size_body};
         line-height: ${font_line_height_body};
     }
@@ -30,6 +30,7 @@ const appStyles = `
     #${APP_ID} .playground-section {
         position: relative;
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
         min-width: 0;
         padding-top: 24px;
@@ -50,7 +51,7 @@ const appStyles = `
 
     #${APP_ID} .playground-gap-label {
         margin: 0;
-        color: #174e78;
+        color: var(--playground-muted);
         font-size: ${font_size_body};
         line-height: ${font_line_height_body};
         overflow-wrap: anywhere;
@@ -63,7 +64,7 @@ const appStyles = `
         padding: 16px;
         border: 1px solid #cbd5e1;
         border-radius: 12px;
-        background: white;
+        background: var(--playground-surface);
     }
 
     #${APP_ID} .playground-text-sample p {
@@ -75,7 +76,7 @@ const appStyles = `
     #${APP_ID} .playground-text-sample .playground-text-metadata {
         font-size: ${font_size_body};
         line-height: ${font_line_height_body};
-        color: #516079;
+        color: var(--playground-muted);
     }
 
     #${APP_ID} .playground-section > h2,
@@ -91,6 +92,7 @@ const appStyles = `
     }
 
     #${APP_ID} .playground-grid {
+        min-width: 0;
         display: grid;
         gap: 20px;
     }
@@ -107,35 +109,18 @@ const appStyles = `
         overflow: hidden;
     }
 
-    #${APP_ID} .playground-surface {
-        display: grid;
-        gap: 16px;
-        padding: 24px;
-        border-radius: 24px;
-        min-width: 0;
-        background: white;
-        color: #000;
-    }
-
-    #${APP_ID} .playground-surface.dark {
-        background: #24242c;
-        color: white;
-    }
-
     #${APP_ID} #playground-overlays {
         container: coral-bubble-placement / inline-size;
     }
 
-    #${APP_ID} .playground-surface.playground-inline { display: flex; }
-
-    #${APP_ID} .playground-surface h3,
-    #${APP_ID} .playground-surface h4 { margin: 0; }
+    #${APP_ID} .playground-section h3,
+    #${APP_ID} .playground-section h4 { margin: 0; }
     #${APP_ID} .playground-variant-name { min-width: 64px; }
     #${APP_ID} .playground-toolbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     #${APP_ID} .playground-control { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     #${APP_ID} .playground-control select {
         font: inherit; padding: 8px; border: 1px solid #94a3b8;
-        border-radius: 8px; background: #fff; color: #172b45; max-width: 100%;
+        border-radius: 8px; background: var(--playground-surface); color: var(--playground-text); max-width: 100%;
     }
     #${APP_ID} .playground-control input { accent-color: #006db3; }
     #${APP_ID} .playground-header { display: grid; gap: 16px; }
@@ -144,28 +129,25 @@ const appStyles = `
     #${APP_ID} .playground-nav { display: flex; flex-wrap: wrap; gap: 8px; }
     #${APP_ID} .playground-nav a {
         padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-        color: #174e78; background: #fff; text-decoration: none;
+        color: var(--playground-text); background: var(--playground-surface); text-decoration: none;
     }
-    #${APP_ID} .playground-nav a:hover { background: #e8f4fc; }
-    #${APP_ID} .playground-parts { min-width: 0; color: #334155; }
+    #${APP_ID} .playground-nav a:hover { background: var(--playground-surface); }
+    #${APP_ID} .playground-parts { min-width: 0; color: var(--playground-text); }
     #${APP_ID} .playground-parts summary { cursor: pointer; }
     #${APP_ID} .playground-parts .playground-control { margin-top: 16px; }
     #${APP_ID} .playground-parts pre {
         margin: 16px 0 0; padding: 16px; border-radius: 8px;
-        background: #e8edf4; color: #172b45; white-space: pre-wrap; overflow-wrap: anywhere;
+        background: var(--playground-surface); color: var(--playground-text); white-space: pre-wrap; overflow-wrap: anywhere;
     }
     #${APP_ID} .parts-customized coral-bubble::part(trigger) { border-radius: 12px; outline: 2px solid #b45309; }
     #${APP_ID} .parts-customized coral-nav-button::part(button) { border-radius: 8px; outline: 2px solid #b45309; }
     #${APP_ID} .parts-customized coral-slider::part(nav-button) { border-radius: 8px; outline: 2px solid #b45309; }
     #${APP_ID} .parts-customized coral-slider::part(pager-dot) { width: 16px; height: 16px; border-radius: 4px; }
-    @media (max-width: 600px) {
-        #${APP_ID} .playground-surface { padding: 16px; border-radius: 16px; }
-    }
     #${APP_ID} .playground-scroll { overflow-x: auto; }
-    #${APP_ID} .playground-tile { box-sizing: border-box; min-height: 160px; padding: 24px; background: white; border: 1px solid #d9d9d9; border-radius: 16px; color: #000; }
+    #${APP_ID} .playground-tile { box-sizing: border-box; min-height: 160px; padding: 24px; background: var(--playground-surface); border: 1px solid #d9d9d9; border-radius: 16px; color: var(--playground-text); }
     #${APP_ID} .playground-benefit-examples { display: flex; flex-wrap: wrap; gap: 24px; }
     #${APP_ID} .playground-benefit-examples > coral-benefit { flex: 1 1 272px; }
-    #${APP_ID} .playground-page-demo { display: block; }
+    #${APP_ID} .playground-page-demo { display: block; min-width: 0; }
     #${APP_ID} .playground-page-target { min-height: 360px; box-sizing: border-box; padding: 24px 0; }
 
     /* The demo action is laid out by popup, and styled by coral-button. */
@@ -178,7 +160,7 @@ const appStyles = `
     }
 
     #${APP_ID} .playground-note {
-        color: #516079;
+        color: var(--playground-muted);
         font-size: ${font_size_body};
         line-height: ${font_line_height_body};
     }
@@ -190,15 +172,26 @@ const pageStyles = `
     }
 
     html.${APP_ID}-active {
-        background: #f5f7fb;
+        --playground-background: #f5f7fb;
+        --playground-surface: #fff;
+        --playground-text: #172b45;
+        --playground-muted: #516079;
+        color-scheme: light;
+        background: var(--playground-background);
+    }
+
+    html.${APP_ID}-active[data-page-theme="dark"] {
+        --playground-background: #18181e;
+        --playground-surface: #24242c;
+        --playground-text: #f5f7fb;
+        --playground-muted: #b8c5d6;
+        color-scheme: dark;
     }
 
     body.${APP_ID}-active {
         margin: 0;
         min-height: 100vh;
-        background:
-            radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 38%),
-            linear-gradient(180deg, #f5f7fb 0%, #ebf0f8 100%);
+        background: var(--playground-background);
     }
 `;
 
@@ -217,17 +210,20 @@ function mount() {
     ensureStyleTag(PAGE_STYLE_ID, pageStyles);
     document.documentElement.classList.add(`${APP_ID}-active`);
     document.body.classList.add(`${APP_ID}-active`);
+    const previousPageTheme = document.documentElement.getAttribute('data-page-theme');
     const app = ensureAppRoot();
     const template = document.createElement('template');
     template.innerHTML = playgroundMarkup;
     const headerBubble = template.content.querySelector<HTMLElement>('coral-bubble[teleport-to]');
     headerBubble?.removeAttribute('teleport-to');
     app.replaceChildren(template.content);
+    const restoreTheme = setupPageTheme(app, previousPageTheme);
     setupPlayground(app);
     hydrateInteractiveProps(app);
     const cancelHeaderPlacement = placeHeaderBubble(headerBubble);
     (globalThis as PlaygroundWindow).__coralliumPlaygroundCleanup__ = () => {
         cancelHeaderPlacement();
+        restoreTheme();
         document.getElementById(APP_ID)?.remove();
         document.getElementById(APP_STYLE_ID)?.remove();
         document.getElementById(PAGE_STYLE_ID)?.remove();
@@ -290,6 +286,19 @@ function ensureStyleTag(styleId: string, content: string) {
     document.head.append(style);
 }
 
+function setupPageTheme(app: HTMLElement, previousTheme: string | null) {
+    const root = document.documentElement;
+    const select = app.querySelector<HTMLSelectElement>('[data-page-theme]')!;
+    select.value = previousTheme === 'dark' || (previousTheme !== 'light' && root.classList.contains('dark')) ? 'dark' : 'light';
+    const update = () => root.setAttribute('data-page-theme', select.value);
+    select.addEventListener('change', update);
+    update();
+    return () => {
+        if (previousTheme === null) root.removeAttribute('data-page-theme');
+        else root.setAttribute('data-page-theme', previousTheme);
+    };
+}
+
 function setupPlayground(app: HTMLElement) {
     setupTypographySamples(app);
     setupSectionGap(app);
@@ -317,24 +326,6 @@ function setupPlayground(app: HTMLElement) {
             controls[0].before(toolbar);
             toolbar.append(...controls);
         }
-    });
-
-    app.querySelectorAll<HTMLSelectElement>('[data-preview-theme]').forEach(select => {
-        select.add(new Option('Inherit', 'inherit'));
-        select.add(new Option('System', 'system'));
-        const target = app.querySelector<HTMLElement>(`#${select.dataset.previewTheme}`);
-        const surface = target?.closest<HTMLElement>('[data-theme-surface]');
-        if (!surface) return;
-        const label = document.createElement('label');
-        label.className = 'playground-control';
-        label.append('Фон ');
-        const background = document.createElement('select');
-        background.add(new Option('Светлый', 'light'));
-        background.add(new Option('Тёмный', 'dark'));
-        background.value = surface.classList.contains('dark') ? 'dark' : 'light';
-        background.addEventListener('change', () => surface.classList.toggle('dark', background.value === 'dark'));
-        label.append(background);
-        select.closest('label')?.after(label);
     });
 
     app.querySelectorAll<HTMLInputElement>('[data-preview-parts]').forEach(input => {
@@ -444,13 +435,6 @@ function hydrateInteractiveProps(app: HTMLElement) {
                 if (attribute === 'loop') target.toggleAttribute('loop', select.value === 'on');
                 else target.setAttribute(attribute, select.value);
             });
-        });
-    });
-    app.querySelectorAll<HTMLSelectElement>('[data-preview-theme]').forEach(select => {
-        const targets = demoTargets(select.dataset.previewTheme);
-        select.addEventListener('change', () => {
-            targets.forEach(preview => preview.setAttribute('theme', select.value));
-
         });
     });
 }

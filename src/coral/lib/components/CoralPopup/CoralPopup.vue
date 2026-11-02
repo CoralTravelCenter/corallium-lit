@@ -21,14 +21,16 @@ const popupInstances = new WeakMap<HTMLElement, { show: () => Promise<void>; hid
 </script>
 
 <script setup lang="ts">
-import { useEventListener } from '@vueuse/core'
+import { useEventListener, useMutationObserver } from '@vueuse/core'
 import { nextTick, onBeforeUnmount, onMounted, onUnmounted, shallowRef, useHost, useTemplateRef, watch, watchEffect } from 'vue'
 import { usePageScrollToggle } from '@fluejs/noscroll/vue'
 import { type Themed, themedDefaults } from '../../../../common/component-props.ts'
 import { useBodyHost, useCommonTheme } from '../../../../common/useful.ts'
 
+// Native attributes belong to the custom element host, not either fragment root.
+defineOptions({ inheritAttrs: false })
+
 interface IProps extends Themed {
-    id: string
     autoShow?: string
     sessionTimeout?: string
     guardSelectors?: string
@@ -50,6 +52,7 @@ const mounted = shallowRef(false)
 const visible = shallowRef(false)
 const isPageScrollDisabled = shallowRef(false)
 const host = useHost()
+const popupId = () => host?.id ?? ''
 const dialog = useTemplateRef<HTMLElement>('dialog')
 let disposed = false
 let opening = 0
@@ -81,7 +84,7 @@ async function publicShow() {
     if (disposed || request !== opening || (host && !host.isConnected)) return
     visible.value = true
     isPageScrollDisabled.value = true
-    emit('show', { id: props.id })
+    emit('show', { id: popupId() })
 }
 
 function hide() {
@@ -96,7 +99,7 @@ function hide() {
 
 function onCloseClick() {
     hide()
-    emit('close-click', { id: props.id, reason: 'button' })
+    emit('close-click', { id: popupId(), reason: 'button' })
 }
 
 function afterLeave() {
@@ -178,10 +181,10 @@ function afterEnter() {
 
 async function setupAutoShow(session: PopupSession) {
     cancelAutoShow()
-    if (props.autoShow === undefined || !props.id || session.shown.includes(props.id) || visible.value || document.hidden) return
+    if (props.autoShow === undefined || !popupId() || session.shown.includes(popupId()) || visible.value || document.hidden) return
     const delay = Number(props.autoShow)
     if (!Number.isFinite(delay) || delay < 0) return
-    const id = props.id
+    const id = popupId()
     const controller = new AbortController()
     autoShowController = controller
     const { signal } = controller
@@ -236,7 +239,7 @@ function onVisibilityChange() {
 function onStorage(event: StorageEvent) {
     if (event.key !== popupSessionKey) return
     const session = readPopupSession()
-    if (!session || session.id !== observedSessionId || session.shown.includes(props.id)) cancelAutoShow()
+    if (!session || session.id !== observedSessionId || session.shown.includes(popupId())) cancelAutoShow()
 }
 
 function show() {
@@ -251,7 +254,11 @@ useEventListener(document, 'visibilitychange', onVisibilityChange)
 useEventListener(window, 'focus', () => { void recordActivity() })
 useEventListener(window, 'storage', onStorage)
 onMounted(() => { void recordActivity(true) })
-watch([() => props.id, () => props.autoShow, () => props.sessionTimeout], () => {
+useMutationObserver(host, () => {
+    cancelAutoShow()
+    void recordActivity(true)
+}, { attributes: true, attributeFilter: ['id'] })
+watch([() => props.autoShow, () => props.sessionTimeout], () => {
     cancelAutoShow()
     void recordActivity(true)
 })
