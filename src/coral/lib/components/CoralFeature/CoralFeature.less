@@ -1,0 +1,20 @@
+@import '../../../styling/figma-vars';
+:host { display: inline-block; min-width: 0; max-width: 100%; }
+.feature {
+    display: flex;
+    align-items: center;
+    gap: @padding-s-m;
+    box-sizing: border-box;
+    padding: @padding-x-s @padding-s-m;
+    border-radius: @border-radius-x-x-l;
+    background: @footer-color-header-bg-accent-alt--light;
+    color: @color-tabs-text-dark--light;
+    font-size: @font-size-body;
+    line-height: @font-line-height-body;
+    font-weight: @font-weight-regular;
+    &.dark { background: @footer-color-header-bg-accent-alt--dark; color: @color-tabs-text-dark--dark; }
+}
+.text { min-width: 0; overflow-wrap: anywhere; }
+.icon { display: flex; flex: 0 0 @padding-l-g; align-items: center; justify-content: center; width: @padding-l-g; height: @padding-l-g; }
+::slotted([slot='icon']) { width: 100%; height: 100%; }
+::slotted(p) { margin: 0; }

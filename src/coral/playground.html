@@ -11,6 +11,104 @@
     <div class="playground-grid two-columns" data-typography-samples></div>
 </section>
 
+<section id="playground-section-features" class="playground-section">
+    <h2>Feature и Benefit</h2>
+    <label class="playground-control">Тема <select data-preview-theme="playground-features"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <div id="playground-features" class="playground-surface" data-theme-surface>
+        <div class="playground-inline">
+            <coral-feature data-preview-themed theme="light">Мгновенное подтверждение</coral-feature>
+            <coral-feature data-preview-themed theme="light"><coral-icon slot="icon" icon="ui--check--regular" icon-size="24px" symbol-size="20px" back-color="transparent"></coral-icon>Поддержка на протяжении поездки</coral-feature>
+            <coral-feature data-preview-themed theme="light">Длинный текст преимущества переносится на следующую строку при ограниченной ширине</coral-feature>
+        </div>
+        <div class="playground-benefit-examples">
+            <coral-benefit data-preview-themed theme="light">
+                <coral-icon slot="icon" icon="ui--check--regular" icon-size="40px" symbol-size="24px" back-color="transparent"></coral-icon>
+                <p>Всё необходимое для спокойного отдыха — в одном путешествии.</p>
+            </coral-benefit>
+            <coral-benefit data-preview-themed theme="light" variant="accent">
+                <coral-icon slot="icon" icon="ui--check--regular" icon-size="40px" symbol-size="24px" back-color="transparent"></coral-icon>
+                <p>Поддержка на протяжении всей поездки.</p>
+            </coral-benefit>
+        </div>
+        <coral-benefit data-preview-themed theme="light">
+            <h3 slot="headline">Подберите своё путешествие</h3>
+            <p>Вариант с заголовком и без иконки. Сетка и размеры группы задаются страницей.</p>
+        </coral-benefit>
+    </div>
+</section>
+
+<section id="playground-section-tabs" class="playground-section">
+    <h2>Tabs</h2>
+    <p class="playground-note">Стрелки, Home и End переключают вкладку и фокус. URL не меняется, содержимое скрытых панелей сохраняется.</p>
+    <label class="playground-control">Тема <select data-preview-theme="playground-tabs"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <div id="playground-tabs" class="playground-surface" data-theme-surface>
+        <coral-tabs data-preview-themed theme="light" label="Варианты путешествия">
+            <coral-tab><span slot="label">На море</span><p>Отели рядом с пляжем и спокойный отдых у воды.</p><label>Ваше пожелание <input aria-label="Пожелание для отдыха на море" placeholder="Текст сохранится при переключении"></label></coral-tab>
+            <coral-tab><span slot="label">В горах</span><p>Прогулки по горным маршрутам и свежий воздух.</p></coral-tab>
+            <coral-tab><span slot="label">Семейные путешествия</span><p>Отдых, в котором учтены пожелания всей семьи.</p></coral-tab>
+            <coral-tab label="Экскурсионные маршруты"><p>Новые города и знакомство с их историей.</p></coral-tab>
+        </coral-tabs>
+        <coral-tabs data-preview-themed theme="light" label="Независимый пример">
+            <coral-tab label="Первый"><p>Отдельный экземпляр сохраняет собственный выбор.</p></coral-tab>
+            <coral-tab label="Второй"><p>Переключение не влияет на вкладки выше.</p></coral-tab>
+        </coral-tabs>
+    </div>
+</section>
+
+<section id="playground-section-page-nav" class="playground-section">
+    <h2>Page navigation</h2>
+    <p class="playground-note">Липкая навигация со ссылками на разделы и активным пунктом при прокрутке страницы. Offset задаёт высоту шапки сайта.</p>
+    <label class="playground-control">Отступ от верхнего края <select data-page-nav-offset><option value="0">0 px</option><option value="80">80 px</option><option value="120">120 px</option></select></label>
+    <label class="playground-control">Тема <select data-preview-theme="playground-page-nav-demo"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <div id="playground-page-nav-demo" class="playground-surface playground-page-demo" data-theme-surface>
+        <coral-page-nav id="playground-page-nav" data-preview-themed theme="light" label="Разделы примера">
+            <a href="#playground-page-hotels">Отели и размещение</a>
+            <a href="#playground-page-services">Услуги для путешествия</a>
+            <a href="#playground-page-details">Подробности поездки</a>
+        </coral-page-nav>
+        <section id="playground-page-hotels" class="playground-page-target"><h3>Отели и размещение</h3><p>Первый раздел примера. Прокрутите страницу или выберите следующий пункт.</p></section>
+        <section id="playground-page-services" class="playground-page-target"><h3>Услуги для путешествия</h3><p>Второй раздел: активная ссылка обновляется при прокрутке.</p></section>
+        <section id="playground-page-details" class="playground-page-target"><h3>Подробности поездки</h3><p>Третий раздел с дополнительной информацией о путешествии.</p></section>
+    </div>
+</section>
+
+<section id="playground-section-accordion" class="playground-section">
+    <h2>Accordion</h2>
+    <p class="playground-note">Нативные details/summary: Tab для фокуса, Enter или Space для переключения. В группе открыт один пункт.</p>
+    <label class="playground-control">Тема <select data-preview-theme="playground-accordion"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <div id="playground-accordion" class="playground-surface" data-theme-surface>
+        <h3>Независимые пункты</h3>
+        <coral-accordion data-preview-themed theme="light" open>
+            <span slot="summary">Какие документы нужны для поездки?</span>
+            <p>Проверьте срок действия паспорта и требования страны назначения. Оба независимых пункта могут оставаться открытыми.</p>
+        </coral-accordion>
+        <coral-accordion data-preview-themed theme="light">
+            <span slot="summary">Как подготовиться к путешествию с детьми, выбрать удобный перелёт и учесть все важные детали перед выездом?</span>
+            <p>Длинный заголовок переносится, а иконка сохраняет размер. Подготовьте документы, лекарства и вещи для дороги.</p>
+        </coral-accordion>
+        <h3>Группа travel-faq</h3>
+        <coral-accordion data-preview-themed theme="light" name="playground-travel-faq" open>
+            <span slot="summary">Можно ли изменить бронирование?</span>
+            <p>Условия изменения зависят от выбранного тарифа.</p>
+        </coral-accordion>
+        <coral-accordion data-preview-themed theme="light" name="playground-travel-faq">
+            <span slot="summary">Когда будут готовы документы?</span>
+            <p>Документы появятся в личном кабинете после подтверждения бронирования. Открытие этого пункта закроет предыдущий.</p>
+        </coral-accordion>
+        <h3>Своя иконка</h3>
+        <coral-accordion data-preview-themed theme="light">
+            <span slot="summary">Что входит в стоимость тура?</span>
+            <svg slot="icon" viewBox="0 0 24 24" fill="none"><path d="m5 8 7 7 7-7" stroke="currentColor" stroke-width="2" /></svg>
+            <p>Состав услуг указан в описании выбранного предложения.</p>
+        </coral-accordion>
+    </div>
+    <details class="playground-parts">
+        <summary>Стилизация через ::part</summary>
+        <pre><code>coral-accordion::part(summary) { padding: 24px; }
+coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
+    </details>
+</section>
+
 <section id="playground-section-overlays" class="playground-section">
     <h2>Popup, timer, bubble и aside</h2>
     <label class="playground-control">Тема <select data-preview-theme="playground-overlays"><option value="light">Light</option><option value="dark">Dark</option></select></label>

@@ -1,0 +1,35 @@
+@import '../../../styling/figma-vars';
+@import '../../../styling/motion';
+:host { display: block; position: sticky; top: var(--coral-page-nav-top-offset, 0px); z-index: 1; min-width: 0; }
+.page-nav {
+    --nav-text: @color-tabs-text-dark--light;
+    --nav-active: @color-tabs-bg-active--light;
+    --nav-active-text: @color-tabs-text-light--light;
+    display: flex;
+    gap: @padding-x-s;
+    overflow-x: auto;
+    padding: @padding-x-s;
+    background: @color-base-light--light;
+    &.dark {
+        --nav-text: @color-tabs-text-dark--dark;
+        --nav-active: @color-tabs-bg-active--dark;
+        --nav-active-text: @color-tabs-text-light--dark;
+        background: @color-base-light--dark;
+    }
+}
+::slotted(a) {
+    flex: 0 0 auto;
+    padding: @padding-s-m @padding-l-g;
+    border-radius: @padding-l-g;
+    color: var(--nav-text);
+    font-family: inherit;
+    font-size: @font-size-body;
+    line-height: @font-line-height-body;
+    font-weight: @font-weight-regular;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color @motion-hover @motion-ease-color, background-color @motion-hover @motion-ease-color;
+}
+::slotted(a[aria-current='location']) { background: var(--nav-active); color: var(--nav-active-text); font-weight: @font-weight-semibold; }
+::slotted(a:focus-visible) { outline: 2px solid @color-btn-bg-focused--light; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { ::slotted(a) { transition: none; } }

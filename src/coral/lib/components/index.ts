@@ -19,8 +19,19 @@ import CoralPopup from "./CoralPopup/CoralPopup.vue";
 import CoralTimer from "./CoralTimer/CoralTimer.vue";
 import CoralBubble from "./CoralBubble/CoralBubble.vue";
 import CoralAside from "./CoralAside/CoralAside.vue";
+import { CoralAccordionElement } from './CoralAccordion/CoralAccordion.ts';
+import CoralFeature from './CoralFeature/CoralFeature.vue';
+import CoralBenefit from './CoralBenefit/CoralBenefit.vue';
+import CoralTabs from './CoralTabs/CoralTabs.vue';
+import CoralTab from './CoralTab/CoralTab.vue';
+import CoralPageNav from './CoralPageNav/CoralPageNav.vue';
 
 const customElementsRegistry = [
+    ['coral-feature', CoralFeature],
+    ['coral-benefit', CoralBenefit],
+    ['coral-tabs', CoralTabs],
+    ['coral-tab', CoralTab],
+    ['coral-page-nav', CoralPageNav],
     ['coral-button', CoralButton],
     ['coral-button-group', CoralButtonGroup],
     ['coral-main-banner', CoralMainBanner],
@@ -44,6 +55,9 @@ const customElementsRegistry = [
 ] as const;
 
 export function defineCustomElements() {
+    if (!customElements.get('coral-accordion')) {
+        customElements.define('coral-accordion', CoralAccordionElement);
+    }
     for (const [tagName, component] of customElementsRegistry) {
         if (!customElements.get(tagName)) {
             customElements.define(tagName, defineCustomElement(component));

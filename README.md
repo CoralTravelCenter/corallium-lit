@@ -1,5 +1,114 @@
 # Corallium components library
 
+## Feature, benefit, tabs and page navigation
+
+```html
+<coral-feature>
+    <coral-icon slot="icon" icon="ui--check--regular" icon-size="24px" symbol-size="20px" back-color="transparent"></coral-icon>
+    Мгновенное подтверждение
+</coral-feature>
+<coral-benefit variant="light">
+    <coral-icon slot="icon" icon="ui--check--regular" icon-size="40px" symbol-size="24px" back-color="transparent"></coral-icon>
+    <h3 slot="headline">Путешествуйте спокойно</h3>
+    <p>Поддержка на протяжении всей поездки.</p>
+</coral-benefit>
+<coral-tabs label="Варианты отдыха">
+    <coral-tab>
+        <span slot="label">На море</span>
+        <p>Отели рядом с пляжем.</p>
+    </coral-tab>
+    <coral-tab label="В горах">
+        <p>Маршруты для активного отдыха.</p>
+    </coral-tab>
+</coral-tabs>
+<coral-page-nav label="На этой странице" top-offset="80">
+    <a href="#hotels">Отели</a>
+    <a href="#services">Услуги</a>
+</coral-page-nav>
+<section id="hotels"><h2>Отели</h2></section>
+<section id="services"><h2>Услуги</h2></section>
+```
+
+All themed components accept `theme="inherit|system|light|dark"`. A feature is an individual compact
+item with an optional decorative `icon` slot and default text. Its text wraps when needed.
+Parts: `base`, `icon`, `text`. A benefit is an individual card; arrange multiple cards with your own layout.
+Slots: optional decorative `icon`, optional `headline`, and default body. Parts: `base`, `content`,
+`headline`, `text`, `icon`. `variant="light|accent"` selects its surface. Card spacing responds to its
+own container width: compact spacing below 420 px, regular spacing from 420 px. This is an implementation
+breakpoint between the supplied card sizes. Icons carry no accessible meaning: include important information in the text.
+
+Tabs accept direct `coral-tab` children. Each panel has a `label` slot containing noninteractive label
+markup and a default content slot. The optional `label` attribute supplies a plain-text fallback;
+otherwise the fallback is “Вкладка N”. The first panel is selected initially. Click, Enter or Space
+activate a tab. Left/Right arrows (following text direction), Home and End move focus and activate;
+Tab leaves the tablist for the selected panel. Switching does not change the URL. Inactive panels are
+hidden and their content stays mounted. Parts on `coral-tabs`: `base`, `tablist`, `tab`, `panel`.
+
+For valid ARIA relationships, tab buttons and panel wrappers share the tabs shadow root. The original
+`coral-tab` elements remain in place; their `slot` attributes are managed internally. Label elements
+are temporarily projected as direct children of `coral-tabs`, preserving their DOM identity, markup
+and listeners. A marker retains each label's original place. Removing a panel or disconnecting tabs
+restores its labels and original panel slot. Do not depend on label parent selectors while tabs are
+connected, change the internal slot names, or put interactive controls inside labels. Text changes,
+new labels and added/removed direct panels are supported. Independent instances keep their own state.
+
+Page navigation supports window scrolling and accepts direct native `<a href="#id">` elements in its default slot. It stays sticky,
+scrolls the page to existing targets, updates the hash and marks the current section with
+`aria-current="location"` as the page scrolls. Modified clicks and links without an existing local
+target keep their native behavior. `top-offset` is a nonnegative pixel offset for a fixed site header;
+the navigation's own height is added to the target offset. Targets must share its document or containing
+shadow root. Keep the sticky element in a container spanning the sections, with ancestors that allow
+sticky positioning. Native links remain useful before registration. Parts: `base`.
+Narrow layouts scroll the link row horizontally. Page scrolling is smooth unless
+`prefers-reduced-motion: reduce` is set; links and tabs use the shared motion tokens.
+
+## Accordion
+
+```html
+<coral-accordion name="travel-faq" open theme="light">
+    <span slot="summary">Какие документы нужны для поездки?</span>
+    <p>Проверьте срок действия паспорта и требования страны назначения.</p>
+</coral-accordion>
+<coral-accordion name="travel-faq" theme="light">
+    <span slot="summary">Можно ли изменить бронирование?</span>
+    <p>Условия изменения зависят от выбранного тарифа.</p>
+</coral-accordion>
+<script>
+    customElements.whenDefined('coral-accordion').then(() => {
+        const accordion = document.querySelector('coral-accordion');
+        accordion.addEventListener('toggle', event => {
+            const [{ open }] = event.detail;
+            console.log('Accordion open:', open);
+        });
+        accordion.open = false;
+    });
+</script>
+```
+
+Each element contains native `details` / `summary` in its shadow root. Clicking the summary or activating it
+with Enter or Space toggles the content. The required `summary` slot supplies its accessible name;
+use noninteractive text there. The default slot contains the disclosed content. Optional `icon` replaces the
+decorative chevron; it is hidden from assistive technology and rotates with the default icon.
+Parts: `base` (details), `summary`, `content`, `icon`. `theme="inherit|system|light|dark"` follows the shared theme API.
+
+`open` is a native-style boolean attribute and property: `open="false"` also opens the element.
+Assign `element.open = true/false` or add/remove the attribute; user interaction and group changes reflect back
+to both. Wait for `customElements.whenDefined('coral-accordion')` before accessing the property.
+`toggle` is a nonbubbling `CustomEvent` on the host with `event.detail[0] = { open: boolean }`.
+It fires after a state change, including programmatic changes and group closure, but not for the initial state.
+Rapid changes may coalesce, as with native `details`.
+
+Without a nonempty `name`, elements are independent. Equal names within the same host `getRootNode()`
+(document or containing shadow root) create an exclusive group, even though each element has its own shadow root.
+The newly opened member wins; when multiple initially open elements register, the last registered wins.
+Changing `name` or moving a connected element to a different root updates its membership; an open joining member wins.
+Removing elements cleans up their membership. Separate documents and containing shadow roots have separate groups.
+This is a disclosure pattern, without additional accordion roles or arrow-key navigation.
+
+Expansion uses CSS `::details-content`, `interpolate-size: allow-keywords` and discrete `content-visibility`
+transitions when all are supported; other browsers open and close instantly. `prefers-reduced-motion: reduce`
+disables motion. Slotted content keeps its own styles; avoid overriding the native visibility behavior through `::part`.
+
 ## Popup, timer, bubble and aside
 
 These components are adapted from [vue-b2c-projects_2025](https://github.com/CoralTravelCenter/vue-b2c-projects_2025).

@@ -1,0 +1,25 @@
+@import '../../../styling/figma-vars';
+:host { display: block; min-width: 0; container-type: inline-size; }
+.benefit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    gap: @padding-base;
+    padding: @padding-base @padding-l-g;
+    border-radius: @border-radius-m-d;
+    background: @color-base-item-bg-4--light;
+    color: @color-text-dark--light;
+    font-size: @font-size-body;
+    line-height: @font-line-height-body;
+    font-weight: @font-weight-regular;
+    &.dark { background: @color-base-item-bg-4--dark; color: @color-text-dark--dark; }
+    &.accent { background: @footer-color-header-date-accent--light; color: @color-text-light--light; }
+    &.accent.dark { background: @footer-color-header-date-accent--dark; color: @color-text-dark--light; }
+}
+.content { display: flex; flex-direction: column; gap: @padding-x-s; min-width: 0; overflow-wrap: anywhere; }
+.headline { font-size: @font-size-heading-5; line-height: @font-line-height-heading-5; font-weight: @font-weight-semibold; }
+.icon { display: flex; flex: 0 0 @padding-x-x-x-l; width: @padding-x-x-x-l; height: @padding-x-x-x-l; box-sizing: border-box; padding: @padding-x-x-s; align-items: center; justify-content: center; border-radius: 50%; background: @color-base-light--light; }
+::slotted([slot='icon']) { width: 100%; height: 100%; }
+::slotted(p), ::slotted([slot='headline']) { margin: 0; }
+@container (min-width: 420px) { .benefit { padding: @padding-x-l; gap: @padding-l-g; } }

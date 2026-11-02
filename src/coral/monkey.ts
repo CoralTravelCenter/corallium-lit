@@ -163,6 +163,10 @@ const appStyles = `
     }
     #${APP_ID} .playground-scroll { overflow-x: auto; }
     #${APP_ID} .playground-tile { box-sizing: border-box; min-height: 160px; padding: 24px; background: white; border: 1px solid #d9d9d9; border-radius: 16px; color: #000; }
+    #${APP_ID} .playground-benefit-examples { display: flex; flex-wrap: wrap; gap: 24px; }
+    #${APP_ID} .playground-benefit-examples > coral-benefit { flex: 1 1 272px; }
+    #${APP_ID} .playground-page-demo { display: block; }
+    #${APP_ID} .playground-page-target { min-height: 360px; box-sizing: border-box; padding: 24px 0; }
 
     /* The demo action is laid out by popup, and styled by coral-button. */
     #${APP_ID} coral-popup > coral-button[slot='action'] {
@@ -289,6 +293,9 @@ function ensureStyleTag(styleId: string, content: string) {
 function setupPlayground(app: HTMLElement) {
     setupTypographySamples(app);
     setupSectionGap(app);
+    app.querySelector<HTMLSelectElement>('[data-page-nav-offset]')?.addEventListener('change', event => {
+        app.querySelector('#playground-page-nav')?.setAttribute('top-offset', (event.target as HTMLSelectElement).value);
+    });
     const nav = app.querySelector('[data-playground-nav]');
     app.querySelectorAll<HTMLElement>('.playground-section').forEach(section => {
         const link = document.createElement('a');

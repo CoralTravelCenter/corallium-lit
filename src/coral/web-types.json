@@ -7,6 +7,60 @@
         "html": {
             "elements": [
                 {
+                    "name": "coral-feature",
+                    "description": "Individual compact feature. Optional decorative icon and default text; text wraps. Parts: base, icon, text.",
+                    "attributes": [
+                        { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } }
+                    ],
+                    "slots": [
+                        { "name": "icon", "description": "Optional decorative icon; hidden from assistive technology" },
+                        { "name": "default", "description": "Feature text" }
+                    ]
+                },
+                {
+                    "name": "coral-benefit",
+                    "description": "Individual benefit card with container-responsive spacing. Arrange cards with your own layout. Parts: base, content, headline, text, icon.",
+                    "attributes": [
+                        { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } },
+                        { "name": "variant", "description": "light | accent; default light", "value": { "type": "string" } }
+                    ],
+                    "slots": [
+                        { "name": "icon", "description": "Optional decorative icon; hidden from assistive technology" },
+                        { "name": "headline", "description": "Optional heading" },
+                        { "name": "default", "description": "Benefit body" }
+                    ]
+                },
+                {
+                    "name": "coral-tabs",
+                    "description": "Accessible tabs without URL changes. Direct coral-tab panels; click, Left/Right arrows, Home and End activate. Inactive panels remain mounted and hidden. Original label elements are temporarily projected as direct tabs children and restored on removal or disconnect. Parts: base, tablist, tab, panel.",
+                    "attributes": [
+                        { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } },
+                        { "name": "label", "description": "Accessible tablist name; default Вкладки", "value": { "type": "string" } }
+                    ],
+                    "slots": [ { "name": "default", "description": "Direct coral-tab children" } ]
+                },
+                {
+                    "name": "coral-tab",
+                    "description": "Panel belonging to its direct coral-tabs parent. The parent manages slot attributes and label projection while connected.",
+                    "attributes": [
+                        { "name": "label", "description": "Plain-text fallback when the label slot is absent; otherwise Вкладка N", "value": { "type": "string" } }
+                    ],
+                    "slots": [
+                        { "name": "label", "description": "Noninteractive tab label markup; its DOM identity and listeners are preserved" },
+                        { "name": "default", "description": "Panel content" }
+                    ]
+                },
+                {
+                    "name": "coral-page-nav",
+                    "description": "Sticky section navigation for window scrolling with native anchor links, current-section tracking and reduced-motion-aware scrolling. Direct targets share its document or containing shadow root. The sticky container must span the sections. Parts: base.",
+                    "attributes": [
+                        { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } },
+                        { "name": "label", "description": "Accessible navigation name; default Разделы страницы", "value": { "type": "string" } },
+                        { "name": "top-offset", "description": "Nonnegative fixed header offset in pixels; navigation height is added automatically; default 0", "value": { "type": "number" } }
+                    ],
+                    "slots": [ { "name": "default", "description": "Direct native anchor links, such as <a href=\"#hotels\">Отели</a>" } ]
+                },
+                {
                     "name": "coral-button",
                     "description": "Styled action button or hyperlink\n\n---\n\n#### Content slots\n\n> default &mdash; `<a>` or `<button>` tag \n```html\n<!-- Styled hyperlink -->\n<coral-button>\n    <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n</coral-button>\n<!-- Styled action button -->\n<coral-button>\n    <button>Забронировать</button>\n</coral-button>\n```\n\n#### Exposed parts\nThe component styles the slotted native `<a>` or `<button>` directly, so it does not expose additional internal `part` targets.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-buttons--docs",
@@ -777,6 +831,58 @@
                             "value": {
                                 "type": "string"
                             }
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-accordion",
+                    "description": "Native details/summary disclosure. Slots: summary (required accessible heading), default (content), icon (optional decorative replacement). Parts: base, summary, content, icon. Native keyboard activation. The open boolean property and attribute reflect the current state. Equal nonempty names form an exclusive group within the host getRootNode(); the most recently opened or registered open member wins. Emits toggle CustomEvent with detail[0] = { open: boolean }, after a change (no initial event); rapid changes may coalesce. Progressive CSS height animation, instant fallback and reduced motion.",
+                    "attributes": [
+                        {
+                            "name": "theme",
+                            "description": "Color scheme: inherit, system, light or dark",
+                            "value": {
+                                "type": {
+                                    "module": "../common/types.ts",
+                                    "name": "Theme"
+                                },
+                                "default": "inherit"
+                            }
+                        },
+                        {
+                            "name": "open",
+                            "description": "Boolean attribute: presence opens, absence closes. JS property accepts boolean and reflects current state; open=\"false\" is still open.",
+                            "value": {
+                                "kind": "no-value",
+                                "type": "boolean"
+                            }
+                        },
+                        {
+                            "name": "name",
+                            "description": "Optional exclusive group in the same host root; empty or omitted means independent. Runtime changes are supported.",
+                            "value": {
+                                "type": "string"
+                            }
+                        }
+                    ],
+                    "events": [
+                        {
+                            "name": "toggle",
+                            "description": "CustomEvent: event.detail[0] = { open: boolean }. Does not bubble; listen on the element."
+                        }
+                    ],
+                    "slots": [
+                        {
+                            "name": "summary",
+                            "description": "Required noninteractive heading text and accessible name"
+                        },
+                        {
+                            "name": "default",
+                            "description": "Disclosed content"
+                        },
+                        {
+                            "name": "icon",
+                            "description": "Optional decorative icon, hidden from assistive technology"
                         }
                     ]
                 }

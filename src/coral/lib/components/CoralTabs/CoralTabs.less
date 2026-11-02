@@ -1,0 +1,37 @@
+@import '../../../styling/figma-vars';
+@import '../../../styling/motion';
+
+:host { display: block; min-width: 0; }
+.tabs {
+    --tab-text: @color-tabs-text-dark--light;
+    --tab-active: @color-tabs-bg-active--light;
+    --tab-active-text: @color-tabs-text-light--light;
+    color: @color-text-dark--light;
+    &.dark {
+        --tab-text: @color-tabs-text-dark--dark;
+        --tab-active: @color-tabs-bg-active--dark;
+        --tab-active-text: @color-tabs-text-light--dark;
+        color: @color-text-dark--dark;
+    }
+}
+.tablist { display: flex; gap: @padding-x-s; overflow-x: auto; padding: @padding-x-x-s; }
+button {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: @padding-l-g;
+    padding: @padding-s-m @padding-l-g;
+    color: var(--tab-text);
+    background: transparent;
+    font-family: inherit;
+    font-size: @font-size-body;
+    line-height: @font-line-height-body;
+    font-weight: @font-weight-regular;
+    cursor: pointer;
+    transition: color @motion-hover @motion-ease-color, background-color @motion-hover @motion-ease-color;
+    &[aria-selected='true'] { color: var(--tab-active-text); background: var(--tab-active); font-weight: @font-weight-semibold; }
+    &:focus-visible { outline: 2px solid @color-btn-bg-focused--light; outline-offset: 2px; }
+}
+.panel { padding-block-start: @padding-l-g; overflow-wrap: anywhere; }
+.panel[hidden] { display: none; }
+.panel:focus-visible { outline: 2px solid @color-btn-bg-focused--light; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }

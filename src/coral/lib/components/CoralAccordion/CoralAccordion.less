@@ -1,0 +1,68 @@
+@import '../../../styling/figma-vars';
+@import '../../../styling/motion';
+
+:host {
+    display: block;
+    min-width: 0;
+    font-size: @font-size-body;
+    line-height: @font-line-height-body;
+}
+.accordion {
+    --text: @color-text-dark--light;
+    --surface: @color-base-light--light;
+    --border: @color-btn-border-disabled--light;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: @border-radius-m-d;
+    &.dark {
+        --text: @color-text-dark--dark;
+        --surface: @color-base-light--dark;
+        --border: @color-btn-border-disabled--dark;
+    }
+}
+summary {
+    display: flex;
+    align-items: center;
+    gap: @padding-base;
+    padding: @padding-l-g @padding-x-l;
+    border-radius: inherit;
+    font-size: @font-size-heading-5;
+    line-height: @font-line-height-heading-5;
+    font-weight: @font-weight-semibold;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible { outline: 2px solid @color-btn-bg-focused--light; outline-offset: 2px; }
+}
+.label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.icon {
+    display: inline-flex;
+    flex: 0 0 @padding-x-l;
+    width: @padding-x-l;
+    height: @padding-x-l;
+    align-items: center;
+    justify-content: center;
+    transition: transform @motion-exit @motion-ease-out;
+    svg { width: 100%; height: 100%; }
+}
+[open] > summary .icon { transform: rotate(180deg); transition-duration: @motion-enter; }
+.content { padding: @padding-x-s @padding-x-l @padding-l-g; overflow-wrap: anywhere; }
+::slotted(p) { margin-block: 0 @padding-x-s; }
+::slotted([slot='icon']) { width: 100%; height: 100%; }
+
+@supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    .accordion {
+        interpolate-size: allow-keywords;
+        &::details-content {
+            height: 0;
+            overflow: clip;
+            transition: height @motion-exit @motion-ease-out,
+                content-visibility @motion-exit allow-discrete;
+        }
+        &[open]::details-content { height: auto; transition-duration: @motion-enter; }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .icon, [open] > summary .icon, .accordion::details-content, .accordion[open]::details-content { transition: none; }
+}
