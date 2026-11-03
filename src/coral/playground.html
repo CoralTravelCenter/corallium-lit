@@ -16,9 +16,14 @@
     <h2>Feature и Benefit</h2>
 
         <div class="playground-inline">
-            <coral-feature data-preview-themed>Мгновенное подтверждение</coral-feature>
-            <coral-feature data-preview-themed><coral-icon slot="icon" icon="ui--check--regular" icon-size="24px" symbol-size="20px" back-color="transparent"></coral-icon>Поддержка на протяжении поездки</coral-feature>
-            <coral-feature data-preview-themed>Длинный текст преимущества переносится на следующую строку при ограниченной ширине</coral-feature>
+            <coral-feature data-preview-themed>Песчаные пляжи</coral-feature>
+            <coral-feature data-preview-themed aria-label="Температура воздуха +25 °C">
+                <svg slot="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="6" />
+                    <path d="M12 1v1M12 22v1M1 12h1M22 12h1M4.22 4.22l.71.71M19.07 19.07l.71.71M4.22 19.78l.71-.71M19.07 4.93l.71-.71" />
+                </svg>
+                +25 °C
+            </coral-feature>
         </div>
         <div class="playground-benefit-examples">
             <coral-benefit data-preview-themed>
@@ -30,10 +35,6 @@
                 <p>Поддержка на протяжении всей поездки.</p>
             </coral-benefit>
         </div>
-        <coral-benefit data-preview-themed>
-            <h3 slot="headline">Подберите своё путешествие</h3>
-            <p>Вариант с заголовком и без иконки. Сетка и размеры группы задаются страницей.</p>
-        </coral-benefit>
 
 </section>
 
@@ -42,7 +43,7 @@
     <p class="playground-note">Стрелки, Home и End переключают вкладку и фокус. URL не меняется, содержимое скрытых панелей сохраняется.</p>
 
         <coral-tabs data-preview-themed label="Варианты путешествия">
-            <coral-tab><span slot="label">На море</span><p>Отели рядом с пляжем и спокойный отдых у воды.</p><label>Ваше пожелание <input aria-label="Пожелание для отдыха на море" placeholder="Текст сохранится при переключении"></label></coral-tab>
+            <coral-tab><span slot="label">На море</span><p>Отели рядом с пляжем и спокойный отдых у воды.</p></coral-tab>
             <coral-tab><span slot="label">В горах</span><p>Прогулки по горным маршрутам и свежий воздух.</p></coral-tab>
             <coral-tab><span slot="label">Семейные путешествия</span><p>Отдых, в котором учтены пожелания всей семьи.</p></coral-tab>
             <coral-tab label="Экскурсионные маршруты"><p>Новые города и знакомство с их историей.</p></coral-tab>

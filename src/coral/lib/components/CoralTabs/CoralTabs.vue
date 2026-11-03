@@ -67,18 +67,19 @@ async function activate(index: number, focus = false) {
     const tab = tabs.value[index];
     if (!tab) return;
     selected.value = tab.id;
-    if (focus) {
-        await nextTick();
-        const button = host?.shadowRoot?.getElementById(`${tab.id}-button`);
-        button?.focus({ preventScroll: true });
-        const list = button?.parentElement;
-        if (button && list) {
-            const itemRect = button.getBoundingClientRect();
-            const listRect = list.getBoundingClientRect();
-            const left = itemRect.left < listRect.left ? itemRect.left - listRect.left
-                : itemRect.right > listRect.right ? itemRect.right - listRect.right : 0;
-            list.scrollBy({ left, behavior: 'instant' });
-        }
+    await nextTick();
+    const button = host?.shadowRoot?.getElementById(`${tab.id}-button`);
+    if (focus) button?.focus({ preventScroll: true });
+    const list = button?.closest('.tablist');
+    if (button && list) {
+        const itemRect = button.getBoundingClientRect();
+        const listRect = list.getBoundingClientRect();
+        const listStyle = getComputedStyle(list);
+        const left = listStyle.direction === 'rtl'
+            ? itemRect.right - listRect.right + parseFloat(listStyle.paddingRight)
+            : itemRect.left - listRect.left - parseFloat(listStyle.paddingLeft);
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        list.scrollBy({ left, behavior: focus || reducedMotion ? 'instant' : 'smooth' });
     }
 }
 function onKeydown(event: KeyboardEvent, index: number) {
@@ -110,11 +111,14 @@ onBeforeUnmount(() => {
 <template>
     <div class="tabs" :class="{ dark: theme === 'dark' }" part="base">
         <div class="tablist" role="tablist" :aria-label="label" part="tablist">
-            <button v-for="(tab, index) in tabs" :id="`${tab.id}-button`" :key="tab.id" type="button" role="tab"
+            <coral-button v-for="(tab, index) in tabs" :key="tab.id" :theme="theme"
+                          :trait="selected === tab.id ? 'vivid' : 'pale'">
+                <button :id="`${tab.id}-button`" type="button" role="tab"
                     :aria-controls="`${tab.id}-panel`" :aria-selected="selected === tab.id"
                     :tabindex="selected === tab.id ? 0 : -1" part="tab" @click="activate(index)" @keydown="onKeydown($event, index)">
-                <slot :name="`${tab.id}-label`">{{ tab.fallback }}</slot>
-            </button>
+                    <slot :name="`${tab.id}-label`">{{ tab.fallback }}</slot>
+                </button>
+            </coral-button>
         </div>
         <div v-for="tab in tabs" :id="`${tab.id}-panel`" :key="tab.id" role="tabpanel" :aria-labelledby="`${tab.id}-button`"
              :hidden="selected !== tab.id" tabindex="0" part="panel" class="panel"><slot :name="tab.id"></slot></div>
