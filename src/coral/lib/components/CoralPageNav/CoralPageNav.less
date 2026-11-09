@@ -1,29 +1,77 @@
 @import '../../../styling/figma-vars';
-:host { display: block; position: sticky; top: var(--coral-page-nav-top-offset, 0px); z-index: 1; min-width: 0; }
+
+:host {
+  display: block;
+  z-index: 1;
+  min-width: 0;
+}
+
 .page-nav {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: @padding-s-m;
-    padding: @padding-s-m;
-    border-radius: @border-radius-x-x-x-l;
-    background: @color-base-light--light;
-    &.dark {
-        background: @color-base-light--dark;
-    }
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: @padding-s-m;
+  padding: @padding-s-m;
+  border-radius: @border-radius-x-x-x-l;
+  background: @color-base-light--light;
+  width: 100%;
+  box-sizing: border-box;
+
+  &.dark {
+    background: @color-base-light--dark;
+  }
+
+  // Когда внешние классы активируются на host, стилизуем внутренний nav
+  :host(.is-fixed) & {
+    position: fixed;
+    top: var(--coral-page-nav-top-offset, 0px);
+    left: 0;
+    z-index: 100;
+    border-radius: 0;
+  }
 }
+
 ::slotted(coral-button) {
-    display: grid;
-    flex: 1 0 0;
-    min-width: max-content;
-    scroll-snap-align: start;
+  display: grid;
+  flex: 1 0 0;
+  min-width: max-content;
+  scroll-snap-align: start;
+
+  &[trait] {
+    --coral-button-trait: pale;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  &:has(a:target) {
+    --coral-button-trait: vivid;
+    opacity: 1 !important;
+    font-weight: bold;
+  }
 }
+
 @media (width < 768px) {
-    .page-nav, .page-nav.dark { gap: @padding-x-s; background: transparent; border-radius: 0; }
+  .page-nav {
+    gap: @padding-x-s;
+    background: transparent;
+    border-radius: 0;
+  }
 }
+
 @media (width >= 768px) {
-    .page-nav {
-        scrollbar-width: none;
-        &::-webkit-scrollbar { display: none; }
+  .page-nav {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
     }
+  }
 }
