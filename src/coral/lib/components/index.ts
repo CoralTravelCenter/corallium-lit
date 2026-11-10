@@ -25,6 +25,8 @@ import CoralTabs from './CoralTabs/CoralTabs.ce.vue';
 import CoralTab from './CoralTab/CoralTab.ce.vue';
 import CoralPageNav from './CoralPageNav/CoralPageNav.ce.vue';
 import CoralAccordion from "./CoralAccordion/CoralAccordion.ce.vue";
+import CoralPromo from "./CoralPromo/CoralPromo.ce.vue";
+import CoralTooltip from "./CoralTooltip/CoralTooltip.ce.vue";
 
 
 const customElementsRegistry = [
@@ -53,7 +55,9 @@ const customElementsRegistry = [
     ['coral-timer', CoralTimer],
     ['coral-bubble', CoralBubble],
     ['coral-aside', CoralAside],
-    ['coral-accordion', CoralAccordion]
+    ['coral-accordion', CoralAccordion],
+    ['coral-promo', CoralPromo],
+    ['coral-tooltip', CoralTooltip]
 ] as const;
 
 export function defineCustomElements() {

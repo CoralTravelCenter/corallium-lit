@@ -44,7 +44,7 @@ summary {
     align-items: center;
     justify-content: center;
     transition: transform @motion-exit @motion-ease-out;
-    svg { width: 100%; height: 100%; }
+    .chevron { overflow: visible; transform: rotate(180deg); }
 }
 [open] > summary .icon { transform: rotate(180deg); transition-duration: @motion-enter; }
 .content { padding: @padding-x-s @padding-x-l @padding-l-g; overflow-wrap: anywhere; }

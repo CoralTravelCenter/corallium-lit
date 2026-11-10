@@ -1,0 +1,24 @@
+.copy-button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: var(--coral-color-text-muted, #535353);
+    background: var(--coral-color-surface, #fff);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+
+    &:focus-visible {
+        outline: 2px solid var(--coral-color-accent-hover, #66d1ff);
+        outline-offset: 2px;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .copy-button:hover {
+        background: rgb(0 0 0 / 6%);
+    }
+}

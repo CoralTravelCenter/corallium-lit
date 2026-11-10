@@ -44,6 +44,52 @@
 
 </section>
 
+<section id="playground-section-tooltip" class="playground-section">
+    <h2>Tooltip</h2>
+    <div class="playground-inline">
+        <coral-tooltip placement="right-start" panel-label="Условия бронирования">
+            <coral-button slot="trigger" size="small" trait="pale">
+                <button type="button">Подробнее</button>
+            </coral-button>
+            Оплатить бронирование можно после подтверждения отеля.
+        </coral-tooltip>
+        <coral-tooltip placement="bottom-end" panel-label="Рекламная информация"
+                       copy-value="2W5zFH4yUFU" copy-label="Скопировать ERID">
+            <coral-button slot="trigger" size="small" trait="pale">
+                <button type="button">Реклама</button>
+            </coral-button>
+            <strong>ООО «Центрбронь»</strong><br>
+            erid: <code>2W5zFH4yUFU</code>
+        </coral-tooltip>
+    </div>
+</section>
+
+<section id="playground-section-promo" class="playground-section">
+    <h2>Промоакция</h2>
+    <coral-promo>
+        <span slot="headline">Промокод </span>
+        <span slot="code">ИЮЬ</span>
+        <p slot="lead">Скидка до 12 500 рублей на бронирование пакетных туров и отелей</p>
+        <ul slot="discount">
+            <li>скидка 2&nbsp;000&nbsp;₽ на туры и отели от&nbsp;100&nbsp;000&nbsp;₽</li>
+            <li>скидка 4&nbsp;500&nbsp;₽ на туры и отели от&nbsp;200&nbsp;000&nbsp;₽</li>
+            <li>скидка 8&nbsp;000&nbsp;₽ на туры и отели от&nbsp;350&nbsp;000&nbsp;₽</li>
+            <li>скидка 12&nbsp;500&nbsp;₽ на туры и отели от&nbsp;550&nbsp;000&nbsp;₽</li>
+        </ul>
+        <h3 slot="detail-1-title">Сроки проведения акции</h3>
+        <p slot="detail-1-text">с&nbsp;20.02.2026 по&nbsp;07.03.2026&nbsp;г.</p>
+        <h3 slot="detail-2-title">Даты начала отдыха</h3>
+        <p slot="detail-2-text">апрель 2026 г.</p>
+        <h3 slot="detail-3-title">Направления</h3>
+        <p slot="detail-3-text">Турция, Египет</p>
+        <p slot="instructions">Чтобы воспользоваться промокодом, введите его в поле <strong>«Примечание к заказу»</strong>
+            или сообщите менеджеру</p>
+        <p slot="note">* Скидка не суммируется с действующими акциями и программой лояльности CoralBonus.
+            Скидка распространяется только на новые неоплаченные бронирования пакетных туров и отелей.
+            Скидка по промокоду действует только при самостоятельном бронировании тура или отеля на coral.ru</p>
+    </coral-promo>
+</section>
+
 <section id="playground-section-tabs" class="playground-section">
     <h2>Tabs</h2>
     <p class="playground-note">Стрелки, Home и End переключают вкладку и фокус. URL не меняется, содержимое скрытых

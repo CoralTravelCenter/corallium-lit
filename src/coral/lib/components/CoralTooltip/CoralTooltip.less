@@ -1,0 +1,114 @@
+@import "../CoralCopyButton/CoralCopyButton.less";
+@import (reference) "../../../styling/motion.less";
+
+:host {
+    display: inline-block;
+    max-inline-size: 100%;
+}
+
+.trigger {
+    display: inline-block;
+}
+
+.panel {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    display: none;
+    width: max-content;
+    max-width: min(280px, calc(100vw - 16px), var(--available-width, 280px));
+    margin: 0;
+    padding: 0;
+    color: var(--coral-color-text-muted, #535353);
+    background: var(--coral-color-surface, #fff);
+    border: 0;
+    border-radius: 8px;
+    overflow: visible;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+    opacity: 0;
+    transform: scale(.985);
+    pointer-events: none;
+    transition:
+        opacity @motion-press @motion-ease-out,
+        transform @motion-press @motion-ease-out,
+        display @motion-press allow-discrete,
+        overlay @motion-press allow-discrete;
+
+    &:popover-open {
+        display: block;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        transition-duration: @motion-hover;
+    }
+
+    &:not([data-side]) {
+        visibility: hidden;
+    }
+
+    &::before {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: inherit;
+        border-radius: 2px;
+        content: "";
+        transform: rotate(45deg);
+    }
+
+    &[data-side="top"]::before, &[data-side="bottom"]::before {
+        left: calc(var(--arrow-offset) - 4px);
+    }
+
+    &[data-side="left"]::before, &[data-side="right"]::before {
+        top: calc(var(--arrow-offset) - 4px);
+    }
+
+    &[data-side="top"] { transform-origin: var(--arrow-offset) bottom; }
+    &[data-side="right"] { transform-origin: left var(--arrow-offset); }
+    &[data-side="bottom"] { transform-origin: var(--arrow-offset) top; }
+    &[data-side="left"] { transform-origin: right var(--arrow-offset); }
+
+    &[data-side="top"]::before { bottom: -4px; }
+    &[data-side="right"]::before { left: -4px; }
+    &[data-side="bottom"]::before { top: -4px; }
+    &[data-side="left"]::before { right: -4px; }
+}
+
+@starting-style {
+    .panel:popover-open {
+        opacity: 0;
+        transform: scale(.985);
+    }
+}
+
+.content {
+    position: relative;
+    box-sizing: border-box;
+    max-height: var(--available-height, none);
+    padding: 12px;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 16px;
+
+    &.with-copy {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+    }
+}
+
+.status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel, .panel:popover-open, .copy-button { transition: none; }
+}
