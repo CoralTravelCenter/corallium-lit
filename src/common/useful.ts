@@ -101,18 +101,6 @@ export function useBodyHost() {
     });
 }
 
-export function useElementClassObserver(el: HTMLElement, klass: string): Ref<boolean> {
-    const hasKlass = ref(el.classList.contains(klass));
-    useMutationObserver(el, (list) => {
-        for (const mutation of list) {
-            if (mutation.type === 'attributes') {
-                set(hasKlass, get(el).classList.contains(klass));
-            }
-        }
-    }, { attributeFilter: ['class'] });
-    return hasKlass;
-}
-
 export function useHostElement() {
     const host = shallowRef(useHost());
     onUnmounted(() => set(host, null));
@@ -121,10 +109,6 @@ export function useHostElement() {
 
 export function iconUrlByName(name: string | undefined | null): string {
     return name ? `url(https://b2ccdn.coral.ru/content/lib/corallium/icons/${ name }.svg)` : 'none';
-}
-
-export function makeGetter(obj: any, prop: string) {
-    return ():any => !!obj && !!prop ? (obj.getPropertyValue ? obj.getPropertyValue(prop) : obj[prop]) : null;
 }
 
 export function useRafMonitor(getter: CallableFunction, fps?: number) {
@@ -210,11 +194,6 @@ export function useSlottedContent() {
         return slots;
     });
 }
-
-// export function useLayoutBreakpoints(breaks = layoutBreakpoints) {
-//     const breakpoints = useBreakpoints(breaks, { strategy: 'min-width' });
-//     return { activeLayout: breakpoints.active() }
-// }
 
 export function useContainerLayout(container:MaybeElementRef, breaks = layoutBreakpoints) {
     const { width } = useElementSize(container);

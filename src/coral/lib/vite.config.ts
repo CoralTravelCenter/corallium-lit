@@ -18,13 +18,17 @@ export default defineConfig({
             }
         })],
     build: {
+        cssCodeSplit: false,
         // minify: false,
         rollupOptions: {
             input: resolve(__dirname, './index.ts'),
             output: {
                 format: 'iife',
                 dir: 'dist/lib/coral',
-                entryFileNames: 'corallium.js'
+                entryFileNames: 'corallium.js',
+                assetFileNames: asset => asset.names.some(name => name.endsWith('.css'))
+                    ? 'corallium.css'
+                    : 'assets/[name]-[hash][extname]'
             }
         },
     }

@@ -22,7 +22,7 @@ const popupInstances = new WeakMap<HTMLElement, { show: () => Promise<void>; hid
 
 <script setup lang="ts">
 import { useEventListener, useMutationObserver } from '@vueuse/core'
-import { nextTick, onBeforeUnmount, onMounted, onUnmounted, shallowRef, useHost, useTemplateRef, watch, watchEffect } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, onUnmounted, shallowRef, useHost, useTemplateRef, watch } from 'vue'
 import { usePageScrollToggle } from '@fluejs/noscroll/vue'
 import { type Themed, themedDefaults } from '../../../../common/component-props.ts'
 import { useBodyHost, useCommonTheme } from '../../../../common/useful.ts'
@@ -262,11 +262,7 @@ watch([() => props.autoShow, () => props.sessionTimeout], () => {
     cancelAutoShow()
     void recordActivity(true)
 })
-watchEffect(onCleanup => {
-    if (!visible.value) return
-    document.addEventListener('keydown', onKeydown, true)
-    onCleanup(() => document.removeEventListener('keydown', onKeydown, true))
-})
+useEventListener(() => visible.value ? document : null, 'keydown', onKeydown, { capture: true })
 
 onBeforeUnmount(() => {
     disposed = true

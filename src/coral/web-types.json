@@ -52,13 +52,12 @@
                 },
                 {
                     "name": "coral-page-nav",
-                    "description": "Sticky section navigation for window scrolling with native anchor links, current-section tracking and reduced-motion-aware scrolling. Direct targets share its document or containing shadow root. The sticky container must span the sections. Parts: base.",
+                    "description": "Section navigation that fixes to the top of the viewport after scrolling to it. The host receives layout-container-limit and center while fixed. Native anchor links use document scroll-padding-top equal to the panel height plus 16 px.",
                     "attributes": [
                         { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } },
-                        { "name": "label", "description": "Accessible navigation name; default Разделы страницы", "value": { "type": "string" } },
-                        { "name": "top-offset", "description": "Nonnegative fixed header offset in pixels; navigation height is added automatically; default 0", "value": { "type": "number" } }
+                        { "name": "label", "description": "Accessible navigation name; default Разделы страницы", "value": { "type": "string" } }
                     ],
-                    "slots": [ { "name": "default", "description": "Direct native anchor links, such as <a href=\"#hotels\">Отели</a>" } ]
+                    "slots": [ { "name": "default", "description": "Native anchor links wrapped in coral-button, such as <coral-button><a href=\"#hotels\">Отели</a></coral-button>" } ]
                 },
                 {
                     "name": "coral-button",

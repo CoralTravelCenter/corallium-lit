@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onUnmounted, shallowRef, watch } from 'vue';
+import { useIntervalFn } from '@vueuse/core';
+import { computed, shallowRef, watch } from 'vue';
 import { type Themed, themedDefaults } from '../../../../common/component-props.ts';
 import { useCommonTheme, useSlottedContent } from '../../../../common/useful.ts';
 
@@ -10,12 +11,7 @@ const theme = useCommonTheme(props);
 const slotted = useSlottedContent();
 const timeLeft = shallowRef(0);
 const dayDigits = shallowRef(2);
-let interval: ReturnType<typeof setInterval> | undefined;
-
-function stop() {
-    clearInterval(interval);
-    interval = undefined;
-}
+let target = NaN;
 
 function deadline(value: string) {
     const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -28,18 +24,20 @@ function deadline(value: string) {
     return date.getTime();
 }
 
+const { pause, resume } = useIntervalFn(updateTimeLeft, 1000, { immediate: false });
+
+function updateTimeLeft() {
+    timeLeft.value = Number.isFinite(target) ? Math.max(0, target - Date.now()) : 0;
+    if (!timeLeft.value) pause();
+}
+
 watch(() => props.timer, (value) => {
-    stop();
-    const target = deadline(value ?? '');
-    const update = () => {
-        timeLeft.value = Number.isFinite(target) ? Math.max(0, target - Date.now()) : 0;
-        if (!timeLeft.value) stop();
-    };
-    update();
+    pause();
+    target = deadline(value ?? '');
+    updateTimeLeft();
     dayDigits.value = Math.max(2, String(Math.floor(Math.ceil(timeLeft.value / 1000) / 86400)).length);
-    if (timeLeft.value) interval = setInterval(update, 1000);
+    if (timeLeft.value) resume();
 }, { immediate: true });
-onUnmounted(stop);
 
 const remainingSeconds = computed(() => Math.ceil(timeLeft.value / 1000));
 const pluralRules = new Intl.PluralRules('ru');

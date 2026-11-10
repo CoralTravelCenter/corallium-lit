@@ -38,10 +38,12 @@
         "./coral/lib": "./dist/lib/coral/corallium.js",
         "./coral/icons": "./dist/lib/coral/icons",
         "./coral/styles": "./src/coral/styling/figma-vars.js",
+        "./coral/utilities.css": "./dist/lib/coral/corallium.css",
         "./common/types": "./src/common/types.ts"
     },
     "files": [
         "./dist/lib/coral/*.js",
+        "./dist/lib/coral/*.css",
         "./src/coral/styling/figma-vars.*",
         "./src/common/types.ts",
         "./src/common/layout-breakpoints.json",

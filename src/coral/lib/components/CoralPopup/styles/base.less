@@ -6,26 +6,6 @@
 
 }
 
-.popup-overlay {
-  position: fixed;
-  z-index: 1000;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 24px 16px;
-  overflow-y: auto;
-  inset: 0;
-
-}
-
-.popup-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: rgb(0 0 0 / 50%);
-  pointer-events: none;
-}
-
 .popup-dialog {
   container: coral-popup-dialog / inline-size;
   position: relative;
@@ -40,18 +20,6 @@
 
 .popup-visual {
   position: relative;
-}
-
-.popup-prime-button {
-  @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        background-color: var(--popup-action-hover);
-      }
-  }
-
-  &:active {
-    background-color: var(--popup-action-pressed);
-  }
 }
 
 .popup-content {

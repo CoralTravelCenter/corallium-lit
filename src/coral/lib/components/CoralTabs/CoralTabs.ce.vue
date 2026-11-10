@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { useMutationObserver } from '@vueuse/core';
 import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useHost } from 'vue';
 import { type Themed, themedDefaults } from '../../../../common/component-props.ts';
 import { useCommonTheme } from '../../../../common/useful.ts';
+import { useHorizontalItemScroll } from '../../../../common/useHorizontalItemScroll.ts';
 
 interface Props extends Themed { label?: string; }
 const props = withDefaults(defineProps<Props>(), { ...themedDefaults, label: 'Вкладки' });
 const theme = useCommonTheme(props);
 const host = useHost();
+const scrollToItem = useHorizontalItemScroll();
 interface TabLabel { element: Element; marker: Comment; }
 interface Tab {
     panel: Element;
@@ -18,7 +21,7 @@ interface Tab {
 const tabs = shallowRef<Tab[]>([]);
 const selected = ref('');
 let nextId = 0;
-let observer: MutationObserver | undefined;
+let stopObserving: (() => void) | undefined;
 
 function restore(tab: Tab) {
     for (const { element, marker } of tab.labels) {
@@ -70,17 +73,8 @@ async function activate(index: number, focus = false) {
     await nextTick();
     const button = host?.shadowRoot?.getElementById(`${tab.id}-button`);
     if (focus) button?.focus({ preventScroll: true });
-    const list = button?.closest('.tablist');
-    if (button && list) {
-        const itemRect = button.getBoundingClientRect();
-        const listRect = list.getBoundingClientRect();
-        const listStyle = getComputedStyle(list);
-        const left = listStyle.direction === 'rtl'
-            ? itemRect.right - listRect.right + parseFloat(listStyle.paddingRight)
-            : itemRect.left - listRect.left - parseFloat(listStyle.paddingLeft);
-        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        list.scrollBy({ left, behavior: focus || reducedMotion ? 'instant' : 'smooth' });
-    }
+    const list = button?.closest<HTMLElement>('.tablist');
+    if (button && list) scrollToItem(list, button, { immediate: focus });
 }
 function onKeydown(event: KeyboardEvent, index: number) {
     if (event.altKey || event.ctrlKey || event.metaKey || !tabs.value.length) return;
@@ -99,11 +93,12 @@ function onKeydown(event: KeyboardEvent, index: number) {
 onMounted(() => {
     if (!host) return;
     synchronize();
-    observer = new MutationObserver(synchronize);
-    observer.observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ['slot', 'label'] });
+    stopObserving = useMutationObserver(host, synchronize, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ['slot', 'label']
+    }).stop;
 });
 onBeforeUnmount(() => {
-    observer?.disconnect();
+    stopObserving?.();
     tabs.value.forEach(restore);
 });
 </script>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from "embla-carousel";
 import { computed, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from "vue";
-import { get, set, useMutationObserver, useEventListener, usePreferredReducedMotion, whenever } from "@vueuse/core";
+import { get, set, useMutationObserver, useEventListener, usePreferredReducedMotion } from "@vueuse/core";
 import { type Themed, themedDefaults } from "../../../../common/component-props.ts";
 import { type ContinuousPagerState, type PagerScale, validLayoutKeys } from "../../../../common/types.ts";
 import { useCommonTheme, useContainerLayout, useHostElement } from "../../../../common/useful.ts";
@@ -92,7 +92,6 @@ const viewportFraction = shallowRef(0);
 const scrollProgress = shallowRef(0);
 
 let embla: EmblaCarouselType | null = null;
-let hostObserver: MutationObserver | null = null;
 let nextSlideId = 0;
 
 const internalSlotNames = new WeakMap<HTMLElement, string>();
@@ -320,17 +319,8 @@ function selectSlide(event: Event) {
     }
 }
 
-onMounted(async () => {
-    await refreshSlider();
-
-    whenever($host, (host) => {
-        hostObserver?.disconnect();
-        hostObserver = new MutationObserver(() => {
-            void refreshSlider();
-        });
-        hostObserver.observe(host, { childList: true });
-    }, { immediate: true });
-});
+onMounted(refreshSlider);
+useMutationObserver($host, refreshSlider, { childList: true });
 
 watch([
     () => props.align,
@@ -344,7 +334,6 @@ watch([
 });
 
 onUnmounted(() => {
-    hostObserver?.disconnect();
     releaseExternalButton('prev');
     releaseExternalButton('next');
     destroyEmbla();

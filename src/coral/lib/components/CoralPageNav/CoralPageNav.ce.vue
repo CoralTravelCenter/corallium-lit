@@ -1,83 +1,191 @@
 <script setup lang="ts">
-import {computed, onBeforeUnmount, onMounted, ref, useHost, watch, watchEffect} from 'vue';
+import {useEventListener, useMutationObserver, useRafFn, useResizeObserver} from '@vueuse/core';
+import {onBeforeUnmount, onMounted, useHost, useTemplateRef} from 'vue';
 import {type Themed, themedDefaults} from '../../../../common/component-props.ts';
 import {useCommonTheme} from '../../../../common/useful.ts';
+import {useHorizontalItemScroll} from '../../../../common/useHorizontalItemScroll.ts';
+
+defineOptions({inheritAttrs: false});
 
 interface Props extends Themed {
 	label?: string;
-	topOffset?: number;
 }
 
 const props = withDefaults(defineProps<Props>(), {
 	...themedDefaults,
-	label: 'Разделы страницы',
-	topOffset: 0
+	label: 'Разделы страницы'
 });
 
 const theme = useCommonTheme(props);
 const host = useHost();
-const isFixed = ref(false);
+const panel = useTemplateRef<HTMLElement>('panel');
+const scrollToItem = useHorizontalItemScroll();
+const document = host?.ownerDocument;
+const view = document?.defaultView;
+const scrollStyle = document?.documentElement.style;
+const paddingProperty = 'scroll-padding-top';
+const fixedClasses = ['is-fixed', 'layout-container-limit', 'center'];
+const anchorGap = 16;
+let spacer: HTMLDivElement | undefined;
+let measuredHeight: number | undefined;
+let appliedPadding: string | undefined;
+let previousPadding = '';
+let previousPaddingPriority = '';
 
-const offsetCss = computed(() => `${Number.isFinite(Number(props.topOffset)) ? Math.max(0, Number(props.topOffset)) : 0}px`);
-const offsetProperty = '--coral-page-nav-top-offset';
-
-watchEffect(() => host?.style.setProperty(offsetProperty, offsetCss.value));
-
-let stickyObserver: IntersectionObserver | undefined;
-
-function initStickyObserver() {
-	if (!host) return;
-
-	const topMargin = parseFloat(offsetCss.value);
-
-	stickyObserver = new IntersectionObserver(
-			([entry]) => {
-				isFixed.value = entry.boundingClientRect.top <= topMargin && !entry.isIntersecting;
-			},
-			{
-				rootMargin: `-${topMargin}px 0px 0px 0px`,
-				threshold: [0, 1.0]
-			}
-	);
-
-	stickyObserver.observe(host);
+interface NavigationItem {
+	link: HTMLAnchorElement;
+	button: HTMLElement;
+	originalTrait: string | null;
+	originalCurrent: string | null;
 }
 
-onMounted(() => {
-	initStickyObserver();
+const items = new Map<HTMLAnchorElement, NavigationItem>();
+let activeItem: NavigationItem | undefined;
 
-	if (host) {
-		const rect = host.getBoundingClientRect();
-		if (rect.height > 0) {
-			document.documentElement.style.scrollPaddingTop = `${rect.height}px`;
+function restoreItem({link, button, originalTrait, originalCurrent}: NavigationItem) {
+	if (originalTrait === null) button.removeAttribute('trait');
+	else button.setAttribute('trait', originalTrait);
+	if (originalCurrent === null) link.removeAttribute('aria-current');
+	else link.setAttribute('aria-current', originalCurrent);
+}
+
+function syncItems() {
+	if (!host) return;
+	const links = [...host.querySelectorAll<HTMLAnchorElement>(':scope > coral-button > a[href^="#"]')];
+	for (const [link, item] of items) {
+		if (links.includes(link) && link.parentElement === item.button) continue;
+		restoreItem(item);
+		items.delete(link);
+		if (activeItem === item) activeItem = undefined;
+	}
+	for (const link of links) {
+		const button = link.parentElement;
+		if (!button || items.has(link)) continue;
+		items.set(link, {link, button, originalTrait: button.getAttribute('trait'), originalCurrent: link.getAttribute('aria-current')});
+		button.setAttribute('trait', 'pale');
+		link.removeAttribute('aria-current');
+	}
+}
+
+function getSection(link: HTMLAnchorElement) {
+	const fragment = link.getAttribute('href')?.slice(1);
+	if (!fragment) return;
+	try {
+		return document?.getElementById(decodeURIComponent(fragment)) ?? document?.getElementById(fragment);
+	} catch {
+		return document?.getElementById(fragment);
+	}
+}
+
+function setActiveItem(item: NavigationItem | undefined) {
+	if (activeItem === item) return;
+	activeItem?.button.setAttribute('trait', 'pale');
+	activeItem?.link.removeAttribute('aria-current');
+	activeItem = item;
+	if (!item) return;
+	item.button.setAttribute('trait', 'vivid');
+	item.link.setAttribute('aria-current', 'location');
+	if (panel.value) scrollToItem(panel.value, item.button, {onlyIfHidden: true});
+}
+
+function syncActiveItem(height: number) {
+	if (!document || !view) return;
+	const scroller = document.scrollingElement;
+	const atBottom = scroller && scroller.scrollTop > 0
+		&& scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop <= 1;
+	const activationLine = atBottom ? view.innerHeight - 1 : height + anchorGap + 1;
+	let current: NavigationItem | undefined;
+	let closestTop = -Infinity;
+	for (const item of items.values()) {
+		const section = getSection(item.link);
+		if (!section?.getClientRects().length) continue;
+		const {top} = section.getBoundingClientRect();
+		if (top <= activationLine && top > closestTop) {
+			closestTop = top;
+			current = item;
 		}
 	}
-});
+	setActiveItem(current);
+}
 
+function selectOnClick(event: MouseEvent) {
+	if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+	const link = event.target instanceof Element ? event.target.closest('a') : null;
+	if (!(link instanceof HTMLAnchorElement) || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+	const item = items.get(link);
+	if (item && getSection(link)) setActiveItem(item);
+}
+
+function syncLayout() {
+	if (!host?.isConnected || !document || !scrollStyle) return;
+
+	const bounds = (spacer ?? host).getBoundingClientRect();
+	const shouldFix = bounds.top <= 0 && bounds.height > 0;
+	if (shouldFix && !spacer) {
+		spacer = document.createElement('div');
+		spacer.setAttribute('aria-hidden', 'true');
+		spacer.style.height = `${bounds.height}px`;
+		host.before(spacer);
+		host.classList.add(...fixedClasses);
+	} else if (!shouldFix && spacer) {
+		host.classList.remove(...fixedClasses);
+		spacer.remove();
+		spacer = undefined;
+	}
+
+	const height = host.getBoundingClientRect().height;
+	if (spacer) spacer.style.height = `${height}px`;
+	syncScrollPadding(height);
+	syncActiveItem(height);
+}
+
+function syncScrollPadding(height: number) {
+	if (!scrollStyle) return;
+	if (measuredHeight === height) return;
+	measuredHeight = height;
+
+	if (!ownsScrollPadding()) {
+		previousPadding = scrollStyle.getPropertyValue(paddingProperty);
+		previousPaddingPriority = scrollStyle.getPropertyPriority(paddingProperty);
+	}
+	scrollStyle.setProperty(paddingProperty, `${height + anchorGap}px`);
+	appliedPadding = scrollStyle.getPropertyValue(paddingProperty);
+}
+
+function ownsScrollPadding() {
+	return scrollStyle && scrollStyle.getPropertyValue(paddingProperty) === appliedPadding
+		&& scrollStyle.getPropertyPriority(paddingProperty) === '';
+}
+
+const {resume: scheduleLayout} = useRafFn(syncLayout, {immediate: false, once: true, window: view ?? undefined});
+
+useEventListener(view, ['scroll', 'resize'], scheduleLayout, {passive: true});
+useEventListener(host, 'click', selectOnClick);
+useResizeObserver(host, scheduleLayout, {box: 'border-box'});
+useMutationObserver(host, () => {
+	syncItems();
+	scheduleLayout();
+}, {childList: true, subtree: true, attributes: true, attributeFilter: ['href']});
+onMounted(() => {
+	syncItems();
+	syncLayout();
+});
 onBeforeUnmount(() => {
-	stickyObserver?.disconnect();
-	document.documentElement.style.scrollPaddingTop = '';
-});
-
-watch(() => props.topOffset, () => {
-	stickyObserver?.disconnect();
-	initStickyObserver();
+	spacer?.remove();
+	host?.classList.remove(...fixedClasses);
+	for (const item of items.values()) restoreItem(item);
+	if (scrollStyle && ownsScrollPadding()) {
+		scrollStyle.setProperty(paddingProperty, previousPadding, previousPaddingPriority);
+	}
 });
 </script>
 
 <template>
 	<nav
+			ref="panel"
 			:aria-label="label"
-			role="navigation"
-			:class="[
-      'page-nav',
-      {
-        'dark': theme === 'dark',
-        'is-fixed': isFixed,
-        'layout-container-limit': isFixed,
-        'center': isFixed
-      }
-    ]"
+			class="page-nav"
+			:class="{dark: theme === 'dark'}"
 	>
 		<slot/>
 	</nav>

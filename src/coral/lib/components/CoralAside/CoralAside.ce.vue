@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, shallowRef, useTemplateRef } from 'vue';
+import { useMediaQuery, useTimeoutFn } from '@vueuse/core';
+import { shallowRef, useTemplateRef } from 'vue';
 import { type Themed, themedDefaults } from '../../../../common/component-props.ts';
 import { useBodyHost, useCommonTheme, useHostElement, useSlottedContent } from '../../../../common/useful.ts';
 
@@ -12,29 +13,24 @@ const slotted = useSlottedContent();
 const trigger = useTemplateRef<HTMLButtonElement>('trigger');
 const opened = shallowRef(false);
 const keyboardInput = shallowRef(false);
-let closeTimer: ReturnType<typeof setTimeout> | undefined;
+const canHover = useMediaQuery('(hover: hover) and (pointer: fine)');
+const { start: scheduleClose, stop: cancelClose } = useTimeoutFn(() => {
+    if (!host.value?.matches(':focus-within')) close();
+}, 100, { immediate: false });
 
-function clearCloseTimer() { clearTimeout(closeTimer); closeTimer = undefined; }
 function open(event: MouseEvent) {
-    if (event.type === 'mouseenter' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (event.type === 'mouseenter' && !canHover.value) return;
     keyboardInput.value = event.type === 'click' && event.detail === 0;
-    clearCloseTimer();
+    cancelClose();
     opened.value = true;
 }
-function close() { clearCloseTimer(); opened.value = false; }
-function scheduleClose() {
-    clearCloseTimer();
-    closeTimer = setTimeout(() => {
-        if (!host.value?.matches(':focus-within')) close();
-    }, 100);
-}
+function close() { cancelClose(); opened.value = false; }
 function onFocusOut(event: FocusEvent) {
     const target = event.relatedTarget;
     if (target instanceof Node && (host.value?.contains(target) || host.value?.shadowRoot?.contains(target))) return;
     close();
 }
 function closeAndFocus() { close(); trigger.value?.focus(); }
-onBeforeUnmount(clearCloseTimer);
 </script>
 
 <template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import {onMounted, onUnmounted, ref, useHost, watch} from 'vue';
+import {useMutationObserver} from '@vueuse/core';
+import {onMounted, useHost, useTemplateRef, watch} from 'vue';
 import {type Themed, themedDefaults} from '../../../../common/component-props.ts';
 import {useCommonTheme} from '../../../../common/useful.ts';
 
@@ -18,8 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{ toggle: [state: { open: boolean }] }>();
 const theme = useCommonTheme(props);
 const host = useHost();
-const details = ref<HTMLDetailsElement>();
-let observer: MutationObserver | undefined;
+const details = useTemplateRef<HTMLDetailsElement>('details');
 let lastEmitted = false;
 
 // Переключает состояние текущего аккордеона
@@ -75,20 +75,13 @@ onMounted(() => {
 	synchronize(lastEmitted);
 
 	// Отслеживаем программное изменение атрибута [open] извне
-	observer = new MutationObserver(records => {
+	useMutationObserver([host, details.value], records => {
 		const latest = records[records.length - 1];
 		if (latest) {
 			const isOpen = latest.target === host ? host.hasAttribute('open') : Boolean(details.value?.open);
 			synchronize(isOpen);
 		}
-	});
-
-	observer.observe(host, {attributes: true, attributeFilter: ['open']});
-	observer.observe(details.value, {attributes: true, attributeFilter: ['open']});
-});
-
-onUnmounted(() => {
-	observer?.disconnect();
+	}, {attributes: true, attributeFilter: ['open']});
 });
 </script>
 

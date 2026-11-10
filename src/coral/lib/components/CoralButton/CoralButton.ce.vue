@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { computed, ref, useTemplateRef, watchEffect } from "vue";
+import { computed, ref, useTemplateRef, watch, watchEffect } from "vue";
 import { useCommonTheme, useHostElement } from "../../../../common/useful.ts";
 import { get, useEventListener } from "@vueuse/core";
 
@@ -66,31 +66,29 @@ function exposeActionPart(actionEl: HTMLElement | undefined) {
     previousAction.value = actionEl;
 }
 
-function syncDisabledState(actionEl: HTMLElement | undefined) {
+watch([$action, () => props.disabled], ([actionEl, disabled], _, onCleanup) => {
     if (actionEl instanceof HTMLButtonElement) {
-        props.disabled ? actionEl.setAttribute('disabled', '') : actionEl.removeAttribute('disabled');
+        actionEl.disabled = Boolean(disabled);
         actionEl.removeAttribute('aria-disabled');
-        actionEl.removeAttribute('data-coral-original-tabindex');
         return;
     }
 
     if (actionEl instanceof HTMLAnchorElement) {
-        if (props.disabled) {
-            if (actionEl.hasAttribute('tabindex') && !actionEl.hasAttribute('data-coral-original-tabindex')) {
-                actionEl.setAttribute('data-coral-original-tabindex', actionEl.getAttribute('tabindex')!);
-            }
+        if (disabled) {
+            const originalTabindex = actionEl.getAttribute('tabindex');
             actionEl.setAttribute('disabled', '');
             actionEl.setAttribute('aria-disabled', 'true');
             actionEl.setAttribute('tabindex', '-1');
+            onCleanup(() => {
+                if (originalTabindex === null) actionEl.removeAttribute('tabindex');
+                else actionEl.setAttribute('tabindex', originalTabindex);
+            });
         } else {
             actionEl.removeAttribute('disabled');
             actionEl.removeAttribute('aria-disabled');
-            const originalTabindex = actionEl.getAttribute('data-coral-original-tabindex');
-            originalTabindex === null ? actionEl.removeAttribute('tabindex') : actionEl.setAttribute('tabindex', originalTabindex);
-            actionEl.removeAttribute('data-coral-original-tabindex');
         }
     }
-}
+}, { immediate: true });
 
 function preventDisabledAnchorAction(event: Event) {
     const actionEl = get($action);
@@ -108,7 +106,6 @@ function handleSlotChange() {
 watchEffect(() => {
     $host.value && $host.value.classList.toggle('dark', get(theme) === 'dark');
     exposeActionPart(get($action));
-    syncDisabledState(get($action));
 });
 
 useEventListener($host, 'click', preventDisabledAnchorAction, { capture: true });

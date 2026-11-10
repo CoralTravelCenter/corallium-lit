@@ -2,7 +2,6 @@
 import { computed, type ComputedRef } from "vue";
 import { useCommonTheme, useSlottedContent } from "../../../../common/useful.ts";
 import { get } from "@vueuse/core";
-// @ts-ignore
 import { color_text_dark__dark, color_text_dark__light } from "../../../styling/figma-vars";
 
 const props = defineProps({

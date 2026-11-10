@@ -302,9 +302,6 @@ function setupPageTheme(app: HTMLElement, previousTheme: string | null) {
 function setupPlayground(app: HTMLElement) {
     setupTypographySamples(app);
     setupSectionGap(app);
-    app.querySelector<HTMLSelectElement>('[data-page-nav-offset]')?.addEventListener('change', event => {
-        app.querySelector('#playground-page-nav')?.setAttribute('top-offset', (event.target as HTMLSelectElement).value);
-    });
     const nav = app.querySelector('[data-playground-nav]');
     app.querySelectorAll<HTMLElement>('.playground-section').forEach(section => {
         const link = document.createElement('a');

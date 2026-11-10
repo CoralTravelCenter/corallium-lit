@@ -1,0 +1,62 @@
+@import (reference) "typography.less";
+
+.coral-h1 { .heading-1(); }
+.coral-h2 { .heading-2(); }
+.coral-h3 { .heading-3(); }
+.coral-h4 { .heading-4(); }
+.coral-h5 { .heading-5(); }
+.coral-h6 { .heading-6(); }
+.coral-body { .body-text(); }
+.coral-body-strong { .body-text-strong(); }
+.coral-display-l { .kv-line-l(); }
+.coral-display-m { .kv-line-m(); }
+.coral-display-s { .kv-line-s(); }
+
+.coral-h1, .coral-h2, .coral-h3, .coral-h4, .coral-h5, .coral-h6,
+.coral-body, .coral-body-strong,
+.coral-display-l, .coral-display-m, .coral-display-s {
+    margin: 0;
+}
+
+@spacing: {
+    0: 0;
+    3xs: @padding-x-x-x-s;
+    2xs: @padding-x-x-s;
+    xs: @padding-x-s;
+    sm: @padding-s-m;
+    base: @padding-base;
+    md: @padding-m-d;
+    lg: @padding-l-g;
+    xl: @padding-x-l;
+    2xl: @padding-x-x-l;
+    3xl: @padding-x-x-x-l;
+    4xl: @padding-x-x-x-x-l;
+};
+
+each(@spacing, {
+    .coral-m-@{key} { margin: @value; }
+});
+each(@spacing, {
+    .coral-mx-@{key} { margin-left: @value; margin-right: @value; }
+});
+each(@spacing, {
+    .coral-my-@{key} { margin-top: @value; margin-bottom: @value; }
+});
+each(@spacing, {
+    .coral-mt-@{key} { margin-top: @value; }
+});
+each(@spacing, {
+    .coral-mb-@{key} { margin-bottom: @value; }
+});
+each(@spacing, {
+    .coral-p-@{key} { padding: @value; }
+});
+each(@spacing, {
+    .coral-px-@{key} { padding-left: @value; padding-right: @value; }
+});
+each(@spacing, {
+    .coral-py-@{key} { padding-top: @value; padding-bottom: @value; }
+});
+each(@spacing, {
+    .coral-gap-@{key} { gap: @value; }
+});

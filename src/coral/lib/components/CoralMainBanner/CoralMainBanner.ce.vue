@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { computed, type ComputedRef, ref, useTemplateRef } from "vue";
+import { computed, type ComputedRef, ref, shallowRef, useTemplateRef, watchPostEffect } from "vue";
 import { useCommonTheme, useContainerLayout, useOptionalAttrOf, useSlottedContent } from "../../../../common/useful.ts";
 import IconSvgFilter from "../IconSvgFilter/IconSvgFilter.vue";
 import { get } from "@vueuse/core";
@@ -32,10 +32,12 @@ const suitableVisualSlot = computed(() => {
     return `visual-${suitable_layout}-${get(theme)}`;
 });
 
-const $visualSlot = useTemplateRef('visual-slot');
-const $visualAssigned = computed(() => {
-    return (get($visualSlot) as HTMLSlotElement)?.assignedElements().at(0);
-});
+const $visualSlot = useTemplateRef<HTMLSlotElement>('visual-slot');
+const $visualAssigned = shallowRef<Element>();
+function syncVisualAssigned() {
+    $visualAssigned.value = $visualSlot.value?.assignedElements().at(0);
+}
+watchPostEffect(syncVisualAssigned);
 const visualTone = useOptionalAttrOf($visualAssigned, validToneAttributes, 'light');
 const wordingTone = computed(() => {
     return {
@@ -51,7 +53,7 @@ const wordingTone = computed(() => {
 <div ref="el" class="coral-main-banner" part="root base" role="region" aria-label="Главный баннер">
     <div class="stack" part="stack">
         <div class="layer visual" part="visual">
-            <component is="slot" ref="visual-slot" :key="suitableVisualSlot" :name="suitableVisualSlot"/>
+            <component is="slot" ref="visual-slot" :key="suitableVisualSlot" :name="suitableVisualSlot" @slotchange="syncVisualAssigned"/>
         </div>
         <div class="layer geotag" part="geotag" v-if="slotted.geotag">
             <Teleport to="body" :disabled="!$landmark">

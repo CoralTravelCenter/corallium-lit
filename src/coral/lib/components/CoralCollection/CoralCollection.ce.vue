@@ -53,7 +53,6 @@ const layoutConfig = computed(() => {
     });
     return config;
 });
-// const overflowConfig = computed(() => props.overflow || overflowDefault);
 const overflowConfig = computed(() => props.overflow);
 
 const theme = useCommonTheme(props);
@@ -110,8 +109,6 @@ const { x: itemsContainerScrollX } = useScroll($itemsContainer, {
     behavior: computed(() => keyboardInput.value || reducedMotion.value === 'reduce' ? 'auto' : 'smooth')
 });
 const { width: itemsContainerWidth } = useElementSize($itemsContainer);
-
-// const itemsCount = computed(() => (get(slotted)?.default ?? []).length);
 
 const itemsEls = shallowRef<HTMLElement[]>([]);
 watch(() => get(slotted)?.default, async (slottedDefault) => {
