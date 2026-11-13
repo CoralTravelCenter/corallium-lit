@@ -1,3 +1,4 @@
+@import (reference) "../../../styling/figma-vars.less";
 @import "../CoralCopyButton/CoralCopyButton.less";
 @import (reference) "../../../styling/motion.less";
 
@@ -89,8 +90,8 @@
     padding: 12px;
     overflow: auto;
     overflow-wrap: anywhere;
-    font-size: 12px;
-    line-height: 16px;
+    font-size: @font-size-label;
+    line-height: @font-line-height-compact;
 
     &.with-copy {
         display: grid;

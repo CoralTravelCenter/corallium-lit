@@ -158,7 +158,11 @@
 @color-text-light--light: #ffffff;
 @color-text-light--dark: #ffffff;
 // Dimensions
+@font-line-height-action-compact: 22px;
 @font-line-height-body: 24px;
+@font-line-height-bubble-label: 13.2px;
+@font-line-height-caption: 10px;
+@font-line-height-compact: 16px;
 @font-line-height-heading-1: 44px;
 @font-line-height-heading-2: 40px;
 @font-line-height-heading-3: 36px;
@@ -172,8 +176,12 @@
 @font-line-height-k-v-title-m: 48px;
 @font-line-height-k-v-title-s: 40px;
 @font-line-height-label: 20px;
+@font-line-height-small: 18px;
+@font-line-height-timer-value-l: 52px;
+@font-line-height-trigger: 12.5px;
 @font-size-body: 16px;
 @font-size-btn: 16px;
+@font-size-caption: 8px;
 @font-size-heading-1: 36px;
 @font-size-heading-2: 32px;
 @font-size-heading-3: 28px;
@@ -188,7 +196,10 @@
 @font-size-k-v-title-m: 40px;
 @font-size-k-v-title-s: 32px;
 @font-size-label: 12px;
+@font-size-small: 14px;
 @font-size-tabs: 16px;
+@font-size-timer-value-l: 52px;
+@font-size-trigger: 10px;
 @font-weight-bold: 700;
 @font-weight-extrabold: 800;
 @font-weight-medium: 500;
@@ -394,6 +405,83 @@
     font-family: "Manrope", sans-serif;
     font-size: @font-size-k-v-subline-m;
     line-height: @font-line-height-k-v-subline-m;
+    font-weight: @font-weight-regular;
+    letter-spacing: 0em;
+}
+.text-style-compact() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-label;
+    line-height: @font-line-height-compact;
+    font-weight: @font-weight-regular;
+    letter-spacing: 0em;
+}
+.text-style-caption() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-caption;
+    line-height: @font-line-height-caption;
+    font-weight: @font-weight-regular;
+    letter-spacing: 0em;
+}
+.text-style-trigger() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-trigger;
+    line-height: @font-line-height-trigger;
+    font-weight: @font-weight-regular;
+    letter-spacing: 0em;
+}
+.text-style-small() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-small;
+    line-height: @font-line-height-small;
+    font-weight: @font-weight-regular;
+    letter-spacing: 0em;
+}
+.text-style-title-compact() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-body;
+    line-height: @font-line-height-label;
+    font-weight: @font-weight-semibold;
+    letter-spacing: 0em;
+}
+.text-style-bubble-label() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-label;
+    line-height: @font-line-height-bubble-label;
+    font-weight: @font-weight-semibold;
+    letter-spacing: 0em;
+}
+.text-style-popup-title() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-heading-3;
+    line-height: @font-line-height-heading-4;
+    font-weight: @font-weight-semibold;
+    letter-spacing: 0em;
+}
+.text-style-timer-value-m() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-k-v-title-m;
+    line-height: @font-line-height-k-v-title-s;
+    font-weight: @font-weight-bold;
+    letter-spacing: 0em;
+}
+.text-style-timer-value-l() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-timer-value-l;
+    line-height: @font-line-height-timer-value-l;
+    font-weight: @font-weight-bold;
+    letter-spacing: 0em;
+}
+.text-style-button() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-body;
+    line-height: @font-line-height-label;
+    font-weight: @font-weight-regular;
+    letter-spacing: 0em;
+}
+.text-style-action-compact() {
+    font-family: "Manrope", sans-serif;
+    font-size: @font-size-body;
+    line-height: @font-line-height-action-compact;
     font-weight: @font-weight-regular;
     letter-spacing: 0em;
 }

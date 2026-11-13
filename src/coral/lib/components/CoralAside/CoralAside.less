@@ -31,8 +31,8 @@
     border: 0;
     border-radius: 0 @border-radius-s-m @border-radius-s-m 0;
     font: inherit;
-    font-size: 10px;
-    line-height: 1.25;
+    font-size: @font-size-trigger;
+    line-height: unit((@font-line-height-trigger / @font-size-trigger));
     overflow-wrap: anywhere;
     text-align: center;
     cursor: pointer;
@@ -102,12 +102,12 @@
     color: @color-text-light--light;
     background: rgb(0 0 0 / 40%);
     border-radius: 3px;
-    font-size: 8px;
-    line-height: 10px;
+    font-size: @font-size-caption;
+    line-height: @font-line-height-caption;
     overflow-wrap: anywhere;
 }
-::slotted([slot='headline']) { margin: 0; color: var(--text); font-size: 16px; font-weight: @font-weight-semibold; line-height: 20px; }
-::slotted([slot='subline']) { margin: 0; color: var(--text); font-size: 14px; line-height: 18px; }
+::slotted([slot='headline']) { margin: 0; color: var(--text); font-size: @font-size-body; font-weight: @font-weight-semibold; line-height: @font-line-height-label; }
+::slotted([slot='subline']) { margin: 0; color: var(--text); font-size: @font-size-small; line-height: @font-line-height-small; }
 .action { display: grid; }
 @media (prefers-reduced-motion: reduce) { .panel, .panel.closed { transition: none; } }
 

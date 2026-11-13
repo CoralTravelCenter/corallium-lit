@@ -1,20 +1,79 @@
 @import (reference) "typography.less";
 
-.coral-h1 { .heading-1(); }
-.coral-h2 { .heading-2(); }
-.coral-h3 { .heading-3(); }
-.coral-h4 { .heading-4(); }
-.coral-h5 { .heading-5(); }
-.coral-h6 { .heading-6(); }
-.coral-body { .body-text(); }
-.coral-body-strong { .body-text-strong(); }
-.coral-display-l { .kv-line-l(); }
-.coral-display-m { .kv-line-m(); }
-.coral-display-s { .kv-line-s(); }
+.coral-section {
+    padding-inline: var(--coral-section-padding-inline, @padding-base);
+    padding-block: calc(var(--coral-section-spacing, @padding-x-x-x-x-l) / 2);
+}
 
-.coral-h1, .coral-h2, .coral-h3, .coral-h4, .coral-h5, .coral-h6,
-.coral-body, .coral-body-strong,
-.coral-display-l, .coral-display-m, .coral-display-s {
+.coral-h1 { .text-style-heading-1(); }
+.coral-h2 { .text-style-heading-2(); }
+.coral-h3 { .text-style-heading-3(); }
+.coral-h4 { .text-style-heading-4(); }
+.coral-h5 { .text-style-heading-5(); }
+.coral-h6 { .text-style-heading-6(); }
+.coral-body { .text-style-body(); }
+.coral-body-medium { .text-style-body-medium(); }
+.coral-body-strong { .text-style-body-semibold(); }
+.coral-body-bold { .text-style-body-bold(); }
+.coral-body-extrabold { .text-style-body-extrabold(); }
+.coral-btn-500 { .text-style-btn-500(); }
+.coral-btn-600 { .text-style-btn-600(); }
+.coral-tabs-400 { .text-style-tabs-400(); }
+.coral-tabs-600 { .text-style-tabs-600(); }
+.coral-label { .text-style-label(); }
+.coral-display-l { .text-style-kv-title-l(); }
+.coral-display-m { .text-style-kv-title-m(); }
+.coral-display-s { .text-style-kv-title-s(); }
+.coral-kv-placeholder-l { .text-style-kv-placeholder-l(); }
+.coral-kv-placeholder-m { .text-style-kv-placeholder-m(); }
+.coral-kv-subline-l { .text-style-kv-subline-l(); }
+.coral-kv-subline-m { .text-style-kv-subline-m(); }
+.coral-compact { .text-style-compact(); }
+.coral-caption { .text-style-caption(); }
+.coral-trigger { .text-style-trigger(); }
+.coral-small { .text-style-small(); }
+.coral-title-compact { .text-style-title-compact(); }
+.coral-bubble-label { .text-style-bubble-label(); }
+.coral-popup-title { .text-style-popup-title(); }
+.coral-timer-value-m { .text-style-timer-value-m(); }
+.coral-timer-value-l { .text-style-timer-value-l(); }
+.coral-button { .text-style-button(); }
+.coral-action-compact { .text-style-action-compact(); }
+
+.coral-h1,
+.coral-h2,
+.coral-h3,
+.coral-h4,
+.coral-h5,
+.coral-h6,
+.coral-body,
+.coral-body-medium,
+.coral-body-strong,
+.coral-body-bold,
+.coral-body-extrabold,
+.coral-btn-500,
+.coral-btn-600,
+.coral-tabs-400,
+.coral-tabs-600,
+.coral-label,
+.coral-display-l,
+.coral-display-m,
+.coral-display-s,
+.coral-kv-placeholder-l,
+.coral-kv-placeholder-m,
+.coral-kv-subline-l,
+.coral-kv-subline-m,
+.coral-compact,
+.coral-caption,
+.coral-trigger,
+.coral-small,
+.coral-title-compact,
+.coral-bubble-label,
+.coral-popup-title,
+.coral-timer-value-m,
+.coral-timer-value-l,
+.coral-button,
+.coral-action-compact {
     margin: 0;
 }
 

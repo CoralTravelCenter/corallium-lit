@@ -12,11 +12,13 @@
 .tablist {
     display: flex;
     overflow-x: auto;
+    scrollbar-width: none;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: @padding-s-m;
     padding: @padding-s-m;
     border-radius: @border-radius-x-x-x-l;
     background: var(--tab-bg);
+    &::-webkit-scrollbar { display: none; }
 }
 button { flex: 1 0 0; min-width: max-content; scroll-snap-align: start; }
 .panel { padding-block-start: @padding-l-g; overflow-wrap: anywhere; }
@@ -24,12 +26,11 @@ button { flex: 1 0 0; min-width: max-content; scroll-snap-align: start; }
 .panel:focus-visible { outline: 2px solid @color-btn-bg-focused--light; outline-offset: 2px; }
 
 @media (width < 768px) {
-    .tablist { gap: @padding-x-s; background: transparent; border-radius: 0; }
-}
-
-@media (width >= 768px) {
     .tablist {
-        scrollbar-width: none;
-        &::-webkit-scrollbar { display: none; }
+        gap: @padding-x-s;
+        background: transparent;
+        border-radius: 0;
+        // Paint button silhouettes after scrolling clips the content, so shadows remain visible.
+        filter: drop-shadow(0px 8px 12px rgba(149, 157, 165, 0.2));
     }
 }

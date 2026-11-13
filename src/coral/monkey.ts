@@ -1,6 +1,5 @@
 import './lib/index.ts';
 import playgroundMarkup from './playground.html?raw';
-import { font_size_body, font_line_height_body } from './styling/figma-vars.js';
 import * as tokens from './styling/figma-vars.js';
 
 type PlaygroundWindow = typeof globalThis & {
@@ -19,42 +18,14 @@ if (!isPlaygroundRoute()) {
 const appStyles = `
     #${APP_ID} {
         display: grid;
-        --playground-section-gap: ${tokens.padding_x_x_x_l};
-        gap: var(--playground-section-gap);
         min-width: 0;
         color: var(--playground-text);
-        font-size: ${font_size_body};
-        line-height: ${font_line_height_body};
     }
 
     #${APP_ID} .playground-section {
-        position: relative;
         display: grid;
-        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
-        min-width: 0;
-        padding-top: 24px;
         border-top: 1px solid #cbd5e1;
-        scroll-margin-top: 24px;
-    }
-
-    #${APP_ID} .playground-section + .playground-section::before {
-        content: '';
-        position: absolute;
-        top: calc(-1 * var(--playground-section-gap) - 1px);
-        left: 0;
-        right: 0;
-        height: var(--playground-section-gap);
-        background: repeating-linear-gradient(135deg, #0092d01a 0 6px, #0092d033 6px 12px);
-        pointer-events: none;
-    }
-
-    #${APP_ID} .playground-gap-label {
-        margin: 0;
-        color: var(--playground-muted);
-        font-size: ${font_size_body};
-        line-height: ${font_line_height_body};
-        overflow-wrap: anywhere;
     }
 
     #${APP_ID} .playground-text-sample {
@@ -68,20 +39,12 @@ const appStyles = `
     }
 
     #${APP_ID} .playground-text-sample p {
-        margin: 0;
         min-width: 0;
         overflow-wrap: anywhere;
     }
 
     #${APP_ID} .playground-text-sample .playground-text-metadata {
-        font-size: ${font_size_body};
-        line-height: ${font_line_height_body};
         color: var(--playground-muted);
-    }
-
-    #${APP_ID} .playground-section > h2,
-    #${APP_ID} .playground-section > p {
-        margin: 0;
     }
 
     #${APP_ID} .playground-inline {
@@ -113,19 +76,15 @@ const appStyles = `
         container: coral-bubble-placement / inline-size;
     }
 
-    #${APP_ID} .playground-section h3,
-    #${APP_ID} .playground-section h4 { margin: 0; }
     #${APP_ID} .playground-variant-name { min-width: 64px; }
     #${APP_ID} .playground-toolbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     #${APP_ID} .playground-control { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     #${APP_ID} .playground-control select {
-        font: inherit; padding: 8px; border: 1px solid #94a3b8;
+        padding: 8px; border: 1px solid #94a3b8;
         border-radius: 8px; background: var(--playground-surface); color: var(--playground-text); max-width: 100%;
     }
     #${APP_ID} .playground-control input { accent-color: #006db3; }
     #${APP_ID} .playground-header { display: grid; gap: 16px; }
-    #${APP_ID} .playground-header h1,
-    #${APP_ID} .playground-header p { margin: 0; }
     #${APP_ID} .playground-nav { display: flex; flex-wrap: wrap; gap: 8px; }
     #${APP_ID} .playground-nav a {
         padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
@@ -161,8 +120,6 @@ const appStyles = `
 
     #${APP_ID} .playground-note {
         color: var(--playground-muted);
-        font-size: ${font_size_body};
-        line-height: ${font_line_height_body};
     }
 `;
 
@@ -272,6 +229,7 @@ function ensureAppRoot() {
         app.id = APP_ID;
         host.replaceChildren(app);
     }
+    app.classList.add('coral-body');
     return app;
 }
 
@@ -301,10 +259,10 @@ function setupPageTheme(app: HTMLElement, previousTheme: string | null) {
 
 function setupPlayground(app: HTMLElement) {
     setupTypographySamples(app);
-    setupSectionGap(app);
     const nav = app.querySelector('[data-playground-nav]');
     app.querySelectorAll<HTMLElement>('.playground-section').forEach(section => {
         const link = document.createElement('a');
+        link.className = 'coral-body';
         link.href = `#${section.id}`;
         link.textContent = section.querySelector('h2')?.textContent ?? section.id;
         link.addEventListener('click', event => {
@@ -334,43 +292,55 @@ function setupPlayground(app: HTMLElement) {
 
 function setupTypographySamples(app: HTMLElement) {
     const samples = app.querySelector('[data-typography-samples]');
-    for (const [name, style] of Object.entries(tokens)) {
-        if (!name.startsWith('text_style_') || typeof style !== 'object') continue;
+    const textStyles = [
+        ['text_style_heading_1', 'coral-h1'],
+        ['text_style_heading_2', 'coral-h2'],
+        ['text_style_heading_3', 'coral-h3'],
+        ['text_style_heading_4', 'coral-h4'],
+        ['text_style_heading_5', 'coral-h5'],
+        ['text_style_heading_6', 'coral-h6'],
+        ['text_style_body', 'coral-body'],
+        ['text_style_body_medium', 'coral-body-medium'],
+        ['text_style_body_semibold', 'coral-body-strong'],
+        ['text_style_body_bold', 'coral-body-bold'],
+        ['text_style_body_extrabold', 'coral-body-extrabold'],
+        ['text_style_btn_500', 'coral-btn-500'],
+        ['text_style_btn_600', 'coral-btn-600'],
+        ['text_style_tabs_400', 'coral-tabs-400'],
+        ['text_style_tabs_600', 'coral-tabs-600'],
+        ['text_style_label', 'coral-label'],
+        ['text_style_kv_title_l', 'coral-display-l'],
+        ['text_style_kv_title_m', 'coral-display-m'],
+        ['text_style_kv_title_s', 'coral-display-s'],
+        ['text_style_kv_placeholder_l', 'coral-kv-placeholder-l'],
+        ['text_style_kv_placeholder_m', 'coral-kv-placeholder-m'],
+        ['text_style_kv_subline_l', 'coral-kv-subline-l'],
+        ['text_style_kv_subline_m', 'coral-kv-subline-m'],
+        ['text_style_compact', 'coral-compact'],
+        ['text_style_caption', 'coral-caption'],
+        ['text_style_trigger', 'coral-trigger'],
+        ['text_style_small', 'coral-small'],
+        ['text_style_title_compact', 'coral-title-compact'],
+        ['text_style_bubble_label', 'coral-bubble-label'],
+        ['text_style_popup_title', 'coral-popup-title'],
+        ['text_style_timer_value_m', 'coral-timer-value-m'],
+        ['text_style_timer_value_l', 'coral-timer-value-l'],
+        ['text_style_button', 'coral-button'],
+        ['text_style_action_compact', 'coral-action-compact'],
+    ] as const;
+    for (const [name, className] of textStyles) {
+        const style = tokens[name];
         const sample = document.createElement('div');
         sample.className = 'playground-text-sample';
         const metadata = document.createElement('p');
-        metadata.className = 'playground-text-metadata';
+        metadata.className = 'playground-text-metadata coral-body';
         metadata.textContent = `${name} · ${style.fontSize} / ${style.lineHeight} · вес ${style.fontWeight} · интервал букв ${style.letterSpacing} · ${style.fontFamily}`;
         const text = document.createElement('p');
         text.textContent = 'Путешествия к морю';
-        Object.assign(text.style, style);
+        text.className = className;
         sample.append(metadata, text);
         samples?.append(sample);
     }
-}
-
-function setupSectionGap(app: HTMLElement) {
-    const select = app.querySelector<HTMLSelectElement>('[data-section-gap]');
-    if (!select) return;
-    const paddingTokens = Object.entries(tokens)
-        .flatMap(([name, value]) => name.startsWith('padding_') && typeof value === 'string' ? [{ name, value }] : [])
-        .sort((a, b) => parseFloat(a.value) - parseFloat(b.value));
-    for (const { name, value } of paddingTokens) {
-        select.add(new Option(`${value} · ${name}`, value));
-    }
-    select.value = tokens.padding_x_x_x_l;
-    const labels = Array.from(app.querySelectorAll<HTMLElement>('.playground-section + .playground-section'), section => {
-        const label = document.createElement('p');
-        label.className = 'playground-gap-label';
-        section.prepend(label);
-        return label;
-    });
-    const update = () => {
-        app.style.setProperty('--playground-section-gap', select.value);
-        labels.forEach(label => { label.textContent = `Интервал перед секцией: ${select.value}`; });
-    };
-    select.addEventListener('change', update);
-    update();
 }
 
 function hydrateInteractiveProps(app: HTMLElement) {

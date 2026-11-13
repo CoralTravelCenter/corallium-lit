@@ -14,7 +14,7 @@
   left: 50%;
   width: 100%;
   color: #FFF;
-  font-size: 8px;
+  font-size: @font-size-caption;
   text-align: center;
   transform: translateX(-50%);
 }
@@ -23,9 +23,9 @@
 ::slotted([slot='headline']) {
   margin: 0;
   color: var(--popup-text);
-  font-weight: 600;
-  font-size: 28px;
-  line-height: 32px;
+  font-weight: @font-weight-semibold;
+  font-size: @font-size-heading-3;
+  line-height: @font-line-height-heading-4;
   text-align: center;
 }
 
@@ -33,9 +33,9 @@
 ::slotted([slot='subline']) {
   margin: 0;
   color: var(--popup-text);
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
+  font-weight: @font-weight-regular;
+  font-size: @font-size-body;
+  line-height: @font-line-height-body;
   text-align: center;
 }
 
@@ -49,8 +49,8 @@
   width: 100%;
   padding: 13px 56px;
   color: var(--popup-action-text);
-  font-size: 16px;
-  line-height: 22px;
+  font-size: @font-size-body;
+  line-height: @font-line-height-action-compact;
   background: var(--popup-action-bg);
   border: none;
   border-radius: 8px;
@@ -61,7 +61,7 @@
 
 
 ::slotted([slot='attention']) {
-  font-size: 12px;
+  font-size: @font-size-label;
 }
 
 @media (hover: hover) and (pointer: fine) {

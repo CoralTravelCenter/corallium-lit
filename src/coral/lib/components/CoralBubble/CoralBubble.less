@@ -44,7 +44,7 @@
     color: var(--text);
     font-size: @font-size-label;
     font-weight: @font-weight-semibold;
-    line-height: 1.1;
+    line-height: unit((@font-line-height-bubble-label / @font-size-label));
     text-align: left;
 }
 // With no placement container the accessible compact presentation is retained.

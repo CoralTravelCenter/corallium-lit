@@ -158,7 +158,11 @@ export const color_text_highlight__dark = "#33c2ff";
 export const color_text_light__light = "#ffffff";
 export const color_text_light__dark = "#ffffff";
 // Dimensions
+export const font_line_height_action_compact = "22px";
 export const font_line_height_body = "24px";
+export const font_line_height_bubble_label = "13.2px";
+export const font_line_height_caption = "10px";
+export const font_line_height_compact = "16px";
 export const font_line_height_heading_1 = "44px";
 export const font_line_height_heading_2 = "40px";
 export const font_line_height_heading_3 = "36px";
@@ -172,8 +176,12 @@ export const font_line_height_k_v_title_l = "64px";
 export const font_line_height_k_v_title_m = "48px";
 export const font_line_height_k_v_title_s = "40px";
 export const font_line_height_label = "20px";
+export const font_line_height_small = "18px";
+export const font_line_height_timer_value_l = "52px";
+export const font_line_height_trigger = "12.5px";
 export const font_size_body = "16px";
 export const font_size_btn = "16px";
+export const font_size_caption = "8px";
 export const font_size_heading_1 = "36px";
 export const font_size_heading_2 = "32px";
 export const font_size_heading_3 = "28px";
@@ -188,7 +196,10 @@ export const font_size_k_v_title_l = "56px";
 export const font_size_k_v_title_m = "40px";
 export const font_size_k_v_title_s = "32px";
 export const font_size_label = "12px";
+export const font_size_small = "14px";
 export const font_size_tabs = "16px";
+export const font_size_timer_value_l = "52px";
+export const font_size_trigger = "10px";
 export const font_weight_bold = 700;
 export const font_weight_extrabold = 800;
 export const font_weight_medium = 500;
@@ -394,6 +405,83 @@ export const text_style_kv_subline_m = {
     "fontFamily": "\"Manrope\", sans-serif",
     "fontSize": "16px",
     "lineHeight": "24px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_compact = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "16px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_caption = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "8px",
+    "lineHeight": "10px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_trigger = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "10px",
+    "lineHeight": "12.5px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_small = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "14px",
+    "lineHeight": "18px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_title_compact = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_bubble_label = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "13.2px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_popup_title = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "28px",
+    "lineHeight": "32px",
+    "fontWeight": 600,
+    "letterSpacing": "0em"
+};
+export const text_style_timer_value_m = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "40px",
+    "lineHeight": "40px",
+    "fontWeight": 700,
+    "letterSpacing": "0em"
+};
+export const text_style_timer_value_l = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "52px",
+    "lineHeight": "52px",
+    "fontWeight": 700,
+    "letterSpacing": "0em"
+};
+export const text_style_button = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "20px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_action_compact = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "22px",
     "fontWeight": 400,
     "letterSpacing": "0em"
 };

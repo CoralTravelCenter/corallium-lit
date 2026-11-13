@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import {useEventListener, useMutationObserver, useRafFn, useResizeObserver} from '@vueuse/core';
-import {onBeforeUnmount, onMounted, useHost, useTemplateRef} from 'vue';
+import {useEventListener, useMediaQuery, useMutationObserver, useRafFn, useResizeObserver} from '@vueuse/core';
+import {computed, onBeforeUnmount, onMounted, useHost, useTemplateRef, watch} from 'vue';
 import {type Themed, themedDefaults} from '../../../../common/component-props.ts';
 import {useCommonTheme} from '../../../../common/useful.ts';
 import {useHorizontalItemScroll} from '../../../../common/useHorizontalItemScroll.ts';
@@ -22,6 +22,12 @@ const panel = useTemplateRef<HTMLElement>('panel');
 const scrollToItem = useHorizontalItemScroll();
 const document = host?.ownerDocument;
 const view = document?.defaultView;
+const isTabletOrWider = useMediaQuery('(min-width: 768px)', {window: view ?? undefined});
+const isDesktop = useMediaQuery('(min-width: 992px)', {window: view ?? undefined});
+const headerHeight = computed(() => isDesktop.value ? 0 : isTabletOrWider.value ? 41 : 57);
+const headerProperty = '--page-nav-header-height';
+const previousHeaderHeight = host?.style.getPropertyValue(headerProperty) ?? '';
+const previousHeaderPriority = host?.style.getPropertyPriority(headerProperty) ?? '';
 const scrollStyle = document?.documentElement.style;
 const paddingProperty = 'scroll-padding-top';
 const fixedClasses = ['is-fixed', 'layout-container-limit', 'center'];
@@ -120,7 +126,7 @@ function syncLayout() {
 	if (!host?.isConnected || !document || !scrollStyle) return;
 
 	const bounds = (spacer ?? host).getBoundingClientRect();
-	const shouldFix = bounds.top <= 0 && bounds.height > 0;
+	const shouldFix = bounds.top <= headerHeight.value && bounds.height > 0;
 	if (shouldFix && !spacer) {
 		spacer = document.createElement('div');
 		spacer.setAttribute('aria-hidden', 'true');
@@ -135,8 +141,9 @@ function syncLayout() {
 
 	const height = host.getBoundingClientRect().height;
 	if (spacer) spacer.style.height = `${height}px`;
-	syncScrollPadding(height);
-	syncActiveItem(height);
+	const totalHeight = height + headerHeight.value;
+	syncScrollPadding(totalHeight);
+	syncActiveItem(totalHeight);
 }
 
 function syncScrollPadding(height: number) {
@@ -159,6 +166,10 @@ function ownsScrollPadding() {
 
 const {resume: scheduleLayout} = useRafFn(syncLayout, {immediate: false, once: true, window: view ?? undefined});
 
+watch(headerHeight, height => {
+	host?.style.setProperty(headerProperty, `${height}px`);
+	scheduleLayout();
+}, {immediate: true, flush: 'post'});
 useEventListener(view, ['scroll', 'resize'], scheduleLayout, {passive: true});
 useEventListener(host, 'click', selectOnClick);
 useResizeObserver(host, scheduleLayout, {box: 'border-box'});
@@ -171,6 +182,7 @@ onMounted(() => {
 	syncLayout();
 });
 onBeforeUnmount(() => {
+	host?.style.setProperty(headerProperty, previousHeaderHeight, previousHeaderPriority);
 	spacer?.remove();
 	host?.classList.remove(...fixedClasses);
 	for (const item of items.values()) restoreItem(item);
