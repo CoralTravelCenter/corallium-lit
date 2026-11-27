@@ -1,6 +1,15 @@
+<script lang="ts">
+const sliderInstances = new WeakMap<HTMLElement, {
+    next: () => void;
+    prev: () => void;
+    select: (index: number) => void;
+}>();
+</script>
+
 <script setup lang="ts">
+import { useDefaultAttributes } from "../../../../common/useDefaultAttributes.ts";
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType } from "embla-carousel";
-import { computed, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from "vue";
 import { get, set, useMutationObserver, useEventListener, usePreferredReducedMotion } from "@vueuse/core";
 import { type Themed, themedDefaults } from "../../../../common/component-props.ts";
 import { type ContinuousPagerState, type PagerScale, validLayoutKeys } from "../../../../common/types.ts";
@@ -29,7 +38,11 @@ const props = withDefaults(defineProps<Props>(), {
     pagerScale: 'discrete'
 });
 
+const emit = defineEmits<{ change: [payload: { index: number }] }>();
 const $host = useHostElement();
+const host = get($host);
+let disposed = false;
+let lastReportedIndex = 0;
 const $container = useTemplateRef('container');
 const $viewport = useTemplateRef('viewport');
 const $track = useTemplateRef('track');
@@ -93,6 +106,9 @@ const scrollProgress = shallowRef(0);
 
 let embla: EmblaCarouselType | null = null;
 let nextSlideId = 0;
+let refreshing = false;
+let refreshRequest = 0;
+let selectedElement: HTMLElement | undefined;
 
 const internalSlotNames = new WeakMap<HTMLElement, string>();
 const originalSlotNames = new Map<HTMLElement, string | null>();
@@ -126,6 +142,7 @@ function getEmblaOptions(): EmblaOptionsType {
         dragFree: false,
         // Embla attraction duration is unitless; keep its existing fast settling.
         duration: reducedMotion.value === 'reduce' ? 0 : 16,
+        watchSlides: false,
         slidesToScroll: 1
     };
 }
@@ -176,6 +193,7 @@ function restoreOriginalSlot(element: HTMLElement) {
 }
 
 function updateEmblaState() {
+    if (refreshing) return;
     if (!embla) {
         selectedIndex.value = 0;
         snapCount.value = 0;
@@ -183,14 +201,20 @@ function updateEmblaState() {
         canScrollNext.value = false;
         viewportFraction.value = 0;
         scrollProgress.value = 0;
-        return;
+        selectedElement = undefined;
+    } else {
+        selectedIndex.value = embla.selectedScrollSnap();
+        snapCount.value = embla.scrollSnapList().length;
+        canScrollPrev.value = embla.canScrollPrev();
+        canScrollNext.value = embla.canScrollNext();
+        scrollProgress.value = embla.scrollProgress();
+        const slideIndex = embla.internalEngine().slideRegistry[selectedIndex.value]?.[0];
+        selectedElement = slideIndex === undefined ? undefined : slideRecords.value[slideIndex]?.element;
     }
-
-    selectedIndex.value = embla.selectedScrollSnap();
-    snapCount.value = embla.scrollSnapList().length;
-    canScrollPrev.value = embla.canScrollPrev();
-    canScrollNext.value = embla.canScrollNext();
-    scrollProgress.value = embla.scrollProgress();
+    if (selectedIndex.value !== lastReportedIndex) {
+        lastReportedIndex = selectedIndex.value;
+        emit('change', { index: selectedIndex.value });
+    }
 }
 
 function updateEmblaMetrics() {
@@ -208,7 +232,7 @@ function destroyEmbla() {
     updateEmblaState();
 }
 
-function initEmbla() {
+function initEmbla(previousIndex: number, previousElement: HTMLElement | undefined) {
     const viewport = get($viewport);
     const track = get($track);
     if (!viewport || !track || !slideRecords.value.length) {
@@ -216,38 +240,46 @@ function initEmbla() {
         return;
     }
 
-    destroyEmbla();
-    embla = EmblaCarousel(viewport, {
-        ...getEmblaOptions(),
-        container: track
-    });
-
-    embla.on('init', updateEmblaMetrics);
-    embla.on('reInit', updateEmblaMetrics);
-    embla.on('select', updateEmblaState);
-    embla.on('scroll', updateEmblaState);
-    embla.on('settle', updateEmblaState);
+    refreshing = true;
+    const options = { ...getEmblaOptions(), container: track };
+    if (embla) {
+        embla.reInit(options);
+    } else {
+        embla = EmblaCarousel(viewport, options);
+        embla.on('reInit', updateEmblaMetrics);
+        embla.on('select', updateEmblaState);
+        embla.on('scroll', updateEmblaState);
+        embla.on('settle', updateEmblaState);
+    }
+    const slideIndex = slideRecords.value.findIndex(record => record.element === previousElement);
+    const matchingSnap = slideIndex < 0 ? -1
+        : embla.internalEngine().slideRegistry.findIndex(indices => indices.includes(slideIndex));
+    const index = matchingSnap < 0 ? previousIndex : matchingSnap;
+    embla.scrollTo(Math.max(0, Math.min(index, embla.scrollSnapList().length - 1)), true);
+    refreshing = false;
     updateEmblaMetrics();
 }
 
 async function refreshSlider() {
+    const request = ++refreshRequest;
+    const previousIndex = selectedIndex.value;
+    const previousElement = selectedElement;
     syncSlideElements();
     await nextTick();
-    initEmbla();
+    if (!disposed && request === refreshRequest) initEmbla(previousIndex, previousElement);
 }
 
 function scrollPrev() {
-    embla?.scrollPrev(keyboardInput || reducedMotion.value === 'reduce');
+    if (!disposed && embla?.canScrollPrev()) embla.scrollPrev(keyboardInput || reducedMotion.value === 'reduce');
 }
 
 function scrollNext() {
-    embla?.scrollNext(keyboardInput || reducedMotion.value === 'reduce');
+    if (!disposed && embla?.canScrollNext()) embla.scrollNext(keyboardInput || reducedMotion.value === 'reduce');
 }
 
 type NavigationDirection = 'prev' | 'next';
 interface ExternalButtonBinding {
     element: HTMLElement;
-    originalDisabled: string | null;
     onClick: () => void;
 }
 const externalButtons = new Map<NavigationDirection, ExternalButtonBinding>();
@@ -256,16 +288,15 @@ function releaseExternalButton(direction: NavigationDirection) {
     const binding = externalButtons.get(direction);
     if (!binding) return;
     binding.element.removeEventListener('click', binding.onClick);
-    if (binding.originalDisabled === null) binding.element.removeAttribute('disabled');
-    else binding.element.setAttribute('disabled', binding.originalDisabled);
     externalButtons.delete(direction);
 }
 
+const syncExternalDefaults = useDefaultAttributes();
 function syncExternalButtonState() {
-    for (const [direction, { element }] of externalButtons) {
-        const disabled = !(direction === 'prev' ? canScrollPrev.value : canScrollNext.value);
-        if (element.hasAttribute('disabled') !== disabled) element.toggleAttribute('disabled', disabled);
-    }
+    syncExternalDefaults([...externalButtons].map(([direction, { element }]) => ({
+        element,
+        attributes: { disabled: (direction === 'prev' ? canScrollPrev.value : canScrollNext.value) ? null : '' }
+    })));
 }
 
 function syncExternalButtons() {
@@ -294,30 +325,64 @@ function syncExternalButtons() {
         const element = targets[direction];
         if (!element || externalButtons.has(direction)) continue;
         const onClick = () => {
-            if (element.hasAttribute('disabled')) return;
+            if (element.hasAttribute('disabled') || !(direction === 'prev' ? canScrollPrev.value : canScrollNext.value)) return;
             if (direction === 'prev') scrollPrev();
             else scrollNext();
         };
-        externalButtons.set(direction, { element, originalDisabled: element.getAttribute('disabled'), onClick });
+        externalButtons.set(direction, { element, onClick });
         element.addEventListener('click', onClick);
     }
     syncExternalButtonState();
 }
 
-watch([() => props.prevButton, () => props.nextButton], syncExternalButtons, { immediate: true, flush: 'post' });
+watch([() => props.prevButton, () => props.nextButton], (selectors, _, onCleanup) => {
+    syncExternalButtons();
+    const root = get($host)?.ownerDocument.documentElement;
+    const activeSelectors = selectors.map(selector => selector?.trim()).filter(Boolean) as string[];
+    if (!root || !activeSelectors.length) return;
+
+    // Arbitrary CSS selectors may depend on any ancestor or sibling attribute.
+    const idsOnly = activeSelectors.every(selector => /^#[a-zA-Z_][\w-]*$/.test(selector));
+    const containsButton = (node: Node) => node instanceof Element
+        && (node.matches('coral-nav-button') || !!node.querySelector('coral-nav-button'));
+    const observer = new MutationObserver(records => {
+        if (!idsOnly || records.some(record => record.type === 'attributes'
+            ? true
+            : [...record.addedNodes, ...record.removedNodes].some(containsButton))) {
+            syncExternalButtons();
+        }
+    });
+    observer.observe(root, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        ...(idsOnly ? { attributeFilter: ['id'] } : {})
+    });
+    onCleanup(() => observer.disconnect());
+}, { immediate: true, flush: 'post' });
 watch([canScrollPrev, canScrollNext], syncExternalButtonState);
-useMutationObserver(
-    () => props.prevButton || props.nextButton ? get($host)?.ownerDocument.documentElement : null,
-    syncExternalButtons,
-    { childList: true, subtree: true, attributes: true }
-);
+
+function select(index: number) {
+    if (disposed || !embla || !Number.isInteger(index) || index < 0 || index >= embla.scrollSnapList().length) return;
+    embla.scrollTo(index, keyboardInput || reducedMotion.value === 'reduce');
+}
 
 function selectSlide(event: Event) {
     const [index] = (event as CustomEvent<[number]>).detail ?? [];
-    if (typeof index === 'number') {
-        embla?.scrollTo(index, keyboardInput || reducedMotion.value === 'reduce');
-    }
+    select(index);
 }
+
+const methods = { next: scrollNext, prev: scrollPrev, select };
+if (host) sliderInstances.set(host, methods);
+defineExpose({
+    next: () => host && sliderInstances.get(host)?.next(),
+    prev: () => host && sliderInstances.get(host)?.prev(),
+    select: (index: number) => host && sliderInstances.get(host)?.select(index)
+});
+onBeforeUnmount(() => {
+    disposed = true;
+    if (host && sliderInstances.get(host) === methods) sliderInstances.delete(host);
+});
 
 onMounted(refreshSlider);
 useMutationObserver($host, refreshSlider, { childList: true });

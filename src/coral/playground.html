@@ -95,17 +95,23 @@
         панелей сохраняется.</p>
 
     <coral-tabs data-preview-themed label="Варианты путешествия">
-        <coral-tab><span slot="label">На море</span>
+        <coral-button slot="tabs"><button type="button">На море</button></coral-button>
+        <coral-button slot="tabs"><button type="button">В горах</button></coral-button>
+        <coral-button slot="tabs"><button type="button">Семейные путешествия</button></coral-button>
+        <coral-button slot="tabs"><button type="button">Экскурсионные маршруты</button></coral-button>
+        <coral-tab>
             <p class="coral-body">Отели рядом с пляжем и спокойный отдых у воды.</p></coral-tab>
-        <coral-tab><span slot="label">В горах</span>
+        <coral-tab>
             <p class="coral-body">Прогулки по горным маршрутам и свежий воздух.</p></coral-tab>
-        <coral-tab><span slot="label">Семейные путешествия</span>
+        <coral-tab>
             <p class="coral-body">Отдых, в котором учтены пожелания всей семьи.</p></coral-tab>
-        <coral-tab label="Экскурсионные маршруты"><p class="coral-body">Новые города и знакомство с их историей.</p></coral-tab>
+        <coral-tab><p class="coral-body">Новые города и знакомство с их историей.</p></coral-tab>
     </coral-tabs>
     <coral-tabs data-preview-themed label="Независимый пример">
-        <coral-tab label="Первый"><p class="coral-body">Отдельный экземпляр сохраняет собственный выбор.</p></coral-tab>
-        <coral-tab label="Второй"><p class="coral-body">Переключение не влияет на вкладки выше.</p></coral-tab>
+        <coral-button slot="tabs"><button type="button">Первый</button></coral-button>
+        <coral-button slot="tabs"><button type="button">Второй</button></coral-button>
+        <coral-tab><p class="coral-body">Отдельный экземпляр сохраняет собственный выбор.</p></coral-tab>
+        <coral-tab><p class="coral-body">Переключение не влияет на вкладки выше.</p></coral-tab>
     </coral-tabs>
 
 </section>
@@ -116,13 +122,13 @@
 
     <div id="playground-page-nav-demo" class="playground-page-demo">
         <coral-page-nav id="playground-page-nav" data-preview-themed label="Разделы примера">
-            <coral-button trait="pale" shape="pill">
+            <coral-button shape="pill">
                 <a href="#playground-page-hotels">Отели и размещение</a>
             </coral-button>
-            <coral-button trait="pale" shape="pill">
+            <coral-button shape="pill">
                 <a href="#playground-page-services">Услуги для путешествия</a>
             </coral-button>
-            <coral-button trait="pale" shape="pill">
+            <coral-button shape="pill">
                 <a href="#playground-page-details">Подробности поездки</a>
             </coral-button>
         </coral-page-nav>
@@ -152,11 +158,11 @@
             дороги.</p>
     </coral-accordion>
     <h3 class="coral-h3">Группа travel-faq</h3>
-    <coral-accordion data-preview-themed name="playground-travel-faq" open>
+    <coral-accordion data-preview-themed mode="single" name="playground-travel-faq" open>
         <span slot="summary">Можно ли изменить бронирование?</span>
         <p>Условия изменения зависят от выбранного тарифа.</p>
     </coral-accordion>
-    <coral-accordion data-preview-themed name="playground-travel-faq">
+    <coral-accordion data-preview-themed mode="single" name="playground-travel-faq">
         <span slot="summary">Когда будут готовы документы?</span>
         <p>Документы появятся в личном кабинете после подтверждения бронирования. Открытие этого пункта закроет
             предыдущий.</p>
@@ -323,6 +329,7 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
                 <button type="button">Secondary</button>
             </coral-button>
             <coral-button disabled><a href="https://www.coral.ru/">Disabled link</a></coral-button>
+            <coral-button trait="pale" shape="rounded" size="small"><button type="button">Свой стиль внутри группы</button></coral-button>
         </coral-button-group>
     </div>
 </section>
@@ -639,4 +646,22 @@ coral-slider::part(pager-dot) { width: 16px; height: 16px; border-radius: 4px; }
     <coral-pager data-preview-themed id="playground-continuous" data-playground-pager="continuous" scale="continuous"
                  shifters="off"></coral-pager>
 
+</section>
+
+<section class="playground-section coral-section">
+    <h2 class="coral-h2">Slider: внешний JS</h2>
+    <coral-slider id="playground-api-slider" slides="1" nav="on">
+        <coral-slide><p class="coral-body">Первый слайд: произвольная вёрстка.</p></coral-slide>
+        <coral-slide><p class="coral-body">Второй слайд.</p></coral-slide>
+        <coral-slide><p class="coral-body">Третий слайд.</p></coral-slide>
+    </coral-slider>
+    <pre class="coral-body"><code>await customElements.whenDefined(&#x27;coral-slider&#x27;);
+const slider = document.getElementById(&#x27;playground-api-slider&#x27;);
+slider.next();
+slider.prev();
+slider.select(2);
+slider.addEventListener(&#x27;change&#x27;, event =&gt; {
+    const [{ index }] = event.detail;
+    console.log(index);
+});</code></pre>
 </section>

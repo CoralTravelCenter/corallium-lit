@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useDefaultAttributes } from "../../../../common/useDefaultAttributes.ts";
 
 import { computed, useTemplateRef, watchEffect } from "vue";
 import { compute, useCommonTheme, useContainerLayout, useSlottedContent } from "../../../../common/useful.ts";
@@ -58,17 +59,12 @@ const geotagPlace = computed(() => {
         return (props.layout ?? 'normal') === 'normal' ? 'start start' : 'start end';
     }
 });
-watchEffect(() => {
-    const slottedContent = get(slotted);
-    for (const slotName in slottedContent) {
-        if (slotName.match(/^visual/)) {
-            const slottedVisual = slottedContent[slotName].at(0);
-            if (slottedVisual) {
-                slottedVisual.setAttribute('geotag-place', get(geotagPlace));
-            }
-        }
-    }
-});
+const syncVisualDefaults = useDefaultAttributes();
+watchEffect(() => syncVisualDefaults(Object.entries(get(slotted))
+    .filter(([name]) => name.startsWith('visual'))
+    .flatMap(([, elements]) => elements.slice(0, 1).map(element => ({
+        element, attributes: { 'geotag-place': get(geotagPlace) }
+    })))));
 
 const backColor = computed(() => {
     return get(isDarkTheme) ? footer_color_header_bg_elevation_level_2__dark : footer_color_header_bg_elevation_level_2__light;

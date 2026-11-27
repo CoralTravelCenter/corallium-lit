@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useDefaultAttributes } from "../../../../common/useDefaultAttributes.ts";
 import { computed, onUnmounted, ref, shallowRef, useTemplateRef, watch, watchEffect } from "vue";
 import { useEventListener, useMutationObserver } from "@vueuse/core";
 import { useSlottedContent } from "../../../../common/useful";
@@ -42,26 +43,21 @@ watch(trigger, (_, previous) => {
 });
 useMutationObserver(trigger, updateAction, { childList: true, subtree: true });
 
-watch(action, (element, _, onCleanup) => {
-    if (!element) return;
-    const needsSemantics = !element.matches(actionSelector);
-    const attributes = ["aria-haspopup", "aria-expanded"];
-    if (needsSemantics) attributes.push("role", "tabindex");
-    if (needsSemantics && props.label && !element.hasAttribute("aria-label")) attributes.push("aria-label");
-    const original = attributes.map(name => element.getAttribute(name));
-    element.setAttribute("aria-haspopup", "dialog");
-    if (needsSemantics) {
-        element.setAttribute("role", "button");
-        element.tabIndex = 0;
-        if (props.label && !element.hasAttribute("aria-label")) element.setAttribute("aria-label", props.label);
-    }
-    onCleanup(() => attributes.forEach((name, index) => {
-        const value = original[index];
-        if (value === null) element.removeAttribute(name);
-        else element.setAttribute(name, value);
-    }));
-}, { immediate: true, flush: "sync" });
-watchEffect(() => action.value?.setAttribute("aria-expanded", String(open.value)));
+const syncTriggerDefaults = useDefaultAttributes();
+const needsTriggerSemantics = computed(() => {
+    const element = action.value;
+    return !!element && !element.matches('button, a[href], input');
+});
+watchEffect(() => {
+    const element = action.value;
+    syncTriggerDefaults(element ? [{ element, attributes: {
+        'aria-haspopup': 'dialog',
+        'aria-expanded': String(open.value),
+        role: needsTriggerSemantics.value ? 'button' : null,
+        tabindex: needsTriggerSemantics.value ? '0' : null,
+        'aria-label': needsTriggerSemantics.value ? props.label || null : null
+    } }] : []);
+});
 
 function cancelHoverClose() {
     clearTimeout(hoverCloseTimer);

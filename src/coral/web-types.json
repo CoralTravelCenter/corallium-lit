@@ -32,23 +32,17 @@
                 },
                 {
                     "name": "coral-tabs",
-                    "description": "Accessible tabs without URL changes. Direct coral-tab panels; click, Left/Right arrows, Home and End activate. Inactive panels remain mounted and hidden. Original label elements are temporarily projected as direct tabs children and restored on removal or disconnect. Parts: base, tablist, tab, panel.",
+                    "description": "Tabs pair coral-button children in slot=\"tabs\" with default-slot coral-tab panels by order. First panel is active by default. select(index) uses a zero-based integer, ignores invalid indices and does not move focus. Click, arrows, Home and End activate. Inactive panels remain mounted. DOM and slot names are preserved. Parts: base, tablist, panel.",
                     "attributes": [
                         { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } },
                         { "name": "label", "description": "Accessible tablist name; default Вкладки", "value": { "type": "string" } }
                     ],
-                    "slots": [ { "name": "default", "description": "Direct coral-tab children" } ]
+                    "slots": [ { "name": "tabs", "description": "Direct coral-button children, each containing a native button; one per panel" }, { "name": "default", "description": "Direct coral-tab panels paired with buttons by order" } ]
                 },
                 {
                     "name": "coral-tab",
-                    "description": "Panel belonging to its direct coral-tabs parent. The parent manages slot attributes and label projection while connected.",
-                    "attributes": [
-                        { "name": "label", "description": "Plain-text fallback when the label slot is absent; otherwise Вкладка N", "value": { "type": "string" } }
-                    ],
-                    "slots": [
-                        { "name": "label", "description": "Noninteractive tab label markup; its DOM identity and listeners are preserved" },
-                        { "name": "default", "description": "Panel content" }
-                    ]
+                    "description": "Panel containing arbitrary default-slot content, paired by order with a coral-button in the parent tabs slot.",
+                    "slots": [ { "name": "default", "description": "Arbitrary panel content" } ]
                 },
                 {
                     "name": "coral-page-nav",
@@ -61,7 +55,7 @@
                 },
                 {
                     "name": "coral-button",
-                    "description": "Styled action button or hyperlink\n\n---\n\n#### Content slots\n\n> default &mdash; `<a>` or `<button>` tag \n```html\n<!-- Styled hyperlink -->\n<coral-button>\n    <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n</coral-button>\n<!-- Styled action button -->\n<coral-button>\n    <button>Забронировать</button>\n</coral-button>\n```\n\n#### Exposed parts\nThe component styles the slotted native `<a>` or `<button>` directly, so it does not expose additional internal `part` targets.",
+                    "description": "Styled action button or hyperlink\n\n---\n\n#### Content slots\n\n> default &mdash; `<a>` or `<button>` tag \n```html\n<!-- Styled hyperlink -->\n<coral-button>\n    <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n</coral-button>\n<!-- Styled action button -->\n<coral-button>\n    <button>Забронировать</button>\n</coral-button>\n```\n\n#### Exposed parts\nNo internal part targets.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-buttons--docs",
                     "attributes": [
                         {
@@ -138,11 +132,16 @@
                                 "type": "boolean"
                             }
                         }
+                    ],
+                    "slots": [
+                        {
+                            "name": "default"
+                        }
                     ]
                 },
                 {
                     "name": "coral-button-group",
-                    "description": "Group of <coral-button>'s\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-button>` tag(s) \n```html\n<coral-button-group>\n    <coral-button>\n        <button>Забронировать</button>\n    </coral-button>\n    <coral-button>\n        <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n    </coral-button>\n</coral-button-group>\n```\n\n#### Exposed parts\n- `base`\n- `group`",
+                    "description": "Group of <coral-button>'s\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-button>` tag(s) \n```html\n<coral-button-group>\n    <coral-button>\n        <button>Забронировать</button>\n    </coral-button>\n    <coral-button>\n        <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n    </coral-button>\n</coral-button-group>\n```\n\n#### Exposed parts\n- `base`\n- `group`\n\nGroup trait/shape/size are defaults for buttons owned by the nearest coral-button-group. Explicit child attributes win. Group-owned defaults update dynamically; removing an explicit child attribute resumes inheritance. primary-trait falls back to group trait. Removing or moving a button releases the defaults owned by the old group.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-buttons--docs",
                     "attributes": [
                         {
@@ -169,42 +168,44 @@
                         },
                         {
                             "name": "size",
-                            "description": "Button size",
+                            "description": "Default size for children without their own size; no JS default (button CSS falls back to large).",
                             "value": {
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "ButtonSize"
-                                },
-                                "default": "large"
+                                }
                             }
                         },
                         {
                             "name": "trait",
-                            "description": "Visual option of all buttons in group",
+                            "description": "Default trait for children without their own trait; no JS default (button CSS falls back to vivid).",
                             "value": {
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "ButtonTrait"
-                                },
-                                "default": "vivid"
+                                }
                             }
                         },
                         {
                             "name": "primary-trait",
-                            "description": "Visual option of primary button(s) in group",
+                            "description": "Default trait for primary children without their own trait; falls back to group trait.",
                             "value": {
                                 "type": {
                                     "module": "../common/types.ts",
                                     "name": "ButtonTrait"
-                                },
-                                "default": "vivid"
+                                }
                             }
+                        }
+                    ],
+                    "slots": [
+                        {
+                            "name": "default"
                         }
                     ]
                 },
                 {
                     "name": "coral-collection",
-                    "description": "Generic collection of info block organized as grid or slider\n\n---\n\n### Content slots\n> `heading` &mdash; header text above the collection grid\n\n> default &mdash; any `<coral-...>` component or arbitrary HTML block\n\n```html\n<coral-collection>\n    <h2 slot=\"heading\">Куда поехать в июне</h2>\n    <coral-pictorial>...</coral-pictorial>\n    <!-- ... -->\n</coral-collection>\n```\n\n#### Exposed parts\n- `container`\n- `base`\n- `items`\n- `viewport`\n- `pager`\n",
+                    "description": "Generic collection of info block organized as grid or slider\n\n---\n\n### Content slots\n> `heading` &mdash; header text above the collection grid\n\n> default &mdash; any `<coral-...>` component or arbitrary HTML block\n\n```html\n<coral-collection>\n    <h2 slot=\"heading\">Куда поехать в июне</h2>\n    <coral-pictorial>...</coral-pictorial>\n    <!-- ... -->\n</coral-collection>\n```\n\n#### Exposed parts\n- `container`\n- `root`\n- `base`\n- `heading`\n- `items`\n- `pager`\n- `pager-base`\n- `pager-scale`\n- `pager-discrete-scale`\n- `pager-continuous-scale`\n- `pager-track`\n- `pager-dot`\n- `pager-active-dot`\n- `pager-thumb`\n- `pager-shift-button`\n- `pager-shift-prev-button`\n- `pager-shift-next-button`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-collection--docs",
                     "attributes": [
                         {
@@ -220,7 +221,7 @@
                         },
                         {
                             "name": "layout",
-                            "description": "Items layout spec"
+                            "description": "Responsive columns: phone / tablet / note / desktop / wide; last entry repeats. Each entry accepts positive finite columns with auto or strict in either order; invalid columns fall back to 1 and unknown behaviour to auto. Default 1 strict / 2 auto / 3 auto / 4 auto / 4 auto."
                         },
                         {
                             "name": "overflow",
@@ -235,7 +236,7 @@
                         },
                         {
                             "name": "items-trait",
-                            "description": "Specify `trait` prop for all items in the collection",
+                            "description": "Default trait for items without an explicit trait. Consumer changes relinquish ownership; removing this group default releases owned attributes.",
                             "value": {
                                 "type": {
                                     "module": "../common/types.ts",
@@ -245,7 +246,7 @@
                         },
                         {
                             "name": "items-layout",
-                            "description": "Specify `layout` prop for all items in the collection",
+                            "description": "Default layout for items without an explicit layout; alternate alternates normal/alt. Consumer changes relinquish ownership.",
                             "value": {
                                 "type": {
                                     "module": "../common/types.ts",
@@ -266,7 +267,10 @@
                         }
                     ],
                     "slots": [
-                        {"name": "heading"}
+                        {"name": "heading"},
+                        {
+                            "name": "default"
+                        }
                     ]
                 },
                 {
@@ -329,12 +333,15 @@
                         }
                     ],
                     "slots": [
-                        {"name": "heading"}
+                        {"name": "heading"},
+                        {
+                            "name": "default"
+                        }
                     ]
                 },
                 {
                     "name": "coral-icon",
-                    "description": "Decorative icon with configurable symbol, colors and background shape\n\n---\n\n```html\n<coral-icon icon=\"ui--info--solid\"></coral-icon>\n```\n\n#### Exposed parts\nThe icon renders through host pseudo-elements and CSS variables, so it does not expose additional internal `part` targets.",
+                    "description": "Decorative icon with configurable symbol, colors and background shape\n\n---\n\n```html\n<coral-icon icon=\"ui--info--solid\"></coral-icon>\n```\n\n#### Exposed parts\nNo internal part targets.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-icons--docs",
                     "attributes": [
                         {
@@ -403,7 +410,7 @@
                 },
                 {
                     "name": "coral-image",
-                    "description": "Wrapper for `<img>` tag with lazy loading by default\n\n---\n\n#### Exposed parts\n- `base`\n- `image`\n- `media`\n- `overlay`\n- `geotag-region`\n- `geotag`",
+                    "description": "Wrapper for `<img>` tag with lazy loading by default\n\n---\n\n#### Exposed parts\n- `root`\n- `base`\n- `image`\n- `geotag`\n- `geotag-label`",
                     "attributes": [
                         {
                             "name": "src",
@@ -423,6 +430,14 @@
                         {
                             "name": "geotag-place",
                             "description": "Where `geotag` should be placed. Accepts value similar to CSS grid `place-items` prop"
+                        },
+                        {
+                            "name": "alt",
+                            "description": "Alternative text passed to the native img; default empty string. Other native image attributes are forwarded to img.",
+                            "value": {
+                                "type": "string",
+                                "default": ""
+                            }
                         }
                     ]
                 },
@@ -437,12 +452,24 @@
                             "value": {
                                 "type": "string"
                             }
+                        },
+                        {
+                            "name": "theme",
+                            "description": "inherit | system | light | dark; default inherit",
+                            "value": {
+                                "type": "string"
+                            }
+                        }
+                    ],
+                    "slots": [
+                        {
+                            "name": "default"
                         }
                     ]
                 },
                 {
                     "name": "coral-intro",
-                    "description": "Generic full-width info block with optional header, body and actions sections\n\n---\n#### Content slots\n\n> `heading` &mdash; header text\n\n> `body` &mdash; one or more text blocks \n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n```html\n\n<coral-intro>\n    <h2 slot=\"heading\">Отели на&nbsp;любой вкус</h2>\n    <p slot=\"body\">Хургада&nbsp;— великолепное направление для отдыха.</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button>\n            <button>Выбрать тур</button>\n        </coral-button>\n    </coral-button-group>\n</coral-intro>\n```\n\n#### Exposed parts\n- `base`",
+                    "description": "Generic full-width info block with optional header, body and actions sections\n\n---\n#### Content slots\n\n> `heading` &mdash; header text\n\n> `body` &mdash; one or more text blocks \n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n```html\n\n<coral-intro>\n    <h2 slot=\"heading\">Отели на&nbsp;любой вкус</h2>\n    <p slot=\"body\">Хургада&nbsp;— великолепное направление для отдыха.</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button>\n            <button>Выбрать тур</button>\n        </coral-button>\n    </coral-button-group>\n</coral-intro>\n```\n\n#### Exposed parts\n- `root`\n- `base`\n- `heading`\n- `body`\n- `actions`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-intro--docs",
                     "attributes": [
                         {
@@ -465,7 +492,7 @@
                 },
                 {
                     "name": "coral-main-banner",
-                    "description": "Main landing banner\n\n---\n\n#### Content slots\n> `preface` &mdash; intro text above main message\n\n> `line` &mdash; main banner message\n\n> `subline` &mdash; additional message or call-to-action below the main line\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `geotag` &mdash; geotag marker text \n\n> `visual-<breakpoint>-<theme>` &mdash; `<coral-image>` tag for specified container break and color theme\n> - \\<breakpoint> &mdash; `phone` | `tablet` | `note` | `desktop` | `wide`\n> - \\<theme> &mdash; `light` | `dark`\n\n```html\n<coral-main-banner>\n    <p slot=\"preface\">АКЦИЯ «РАННЕЕ БРОНИРОВАНИЕ»</p>\n    <h2 slot=\"line\">Экскурсионные туры в Мурманск</h2>\n    <p slot=\"subline\">Отправьтесь в край северного сияния</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button><button>Купить тур</button></coral-button>\n    </coral-button-group>\n    <span slot=\"geotag\">Где-то за Полярным Кругом</span>\n    <!-- Visuals -->\n    <coral-image slot=\"visual-wide-light\" src=\"//dummyimage.com/1280x720.jpg\"></coral-image>\n    <coral-image slot=\"visual-phone-light\" src=\"//dummyimage.com/768x1024.jpg\"></coral-image>\n</coral-main-banner>\n```\n\n#### Exposed parts\n- `base`\n- `banner`\n- `stack`\n- `visual`\n- `geotag-layer`\n- `geotag`\n- `landmark`\n- `info`\n- `wording`\n",
+                    "description": "Main landing banner\n\n---\n\n#### Content slots\n> `preface` &mdash; intro text above main message\n\n> `line` &mdash; main banner message\n\n> `subline` &mdash; additional message or call-to-action below the main line\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `geotag` &mdash; geotag marker text \n\n> `visual-<breakpoint>-<theme>` &mdash; `<coral-image>` tag for specified container break and color theme\n> - \\<breakpoint> &mdash; `phone` | `tablet` | `note` | `desktop` | `wide`\n> - \\<theme> &mdash; `light` | `dark`\n\n```html\n<coral-main-banner>\n    <p slot=\"preface\">АКЦИЯ «РАННЕЕ БРОНИРОВАНИЕ»</p>\n    <h2 slot=\"line\">Экскурсионные туры в Мурманск</h2>\n    <p slot=\"subline\">Отправьтесь в край северного сияния</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button><button>Купить тур</button></coral-button>\n    </coral-button-group>\n    <span slot=\"geotag\">Где-то за Полярным Кругом</span>\n    <!-- Visuals -->\n    <coral-image slot=\"visual-wide-light\" src=\"//dummyimage.com/1280x720.jpg\"></coral-image>\n    <coral-image slot=\"visual-phone-light\" src=\"//dummyimage.com/768x1024.jpg\"></coral-image>\n</coral-main-banner>\n```\n\n#### Exposed parts\n- `root`\n- `base`\n- `stack`\n- `visual`\n- `geotag`\n- `landmark`\n- `info`\n- `wording`\n- `actions`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-main-banner--docs",
                     "attributes": [
                         {
@@ -500,7 +527,7 @@
                 },
                 {
                     "name": "coral-nav-button",
-                    "description": "Icon-only navigation control used in sliders and pagers\n\n---\n\n```html\n<coral-nav-button preset=\"left\"></coral-nav-button>\n<coral-nav-button preset=\"right\"></coral-nav-button>\n```\n\n#### Exposed parts\n- `button`\n- `control`\n- `icon`",
+                    "description": "Icon-only navigation control used in sliders and pagers\n\n---\n\n```html\n<coral-nav-button preset=\"left\"></coral-nav-button>\n<coral-nav-button preset=\"right\"></coral-nav-button>\n```\n\n#### Exposed parts\n- `icon`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-pager--docs",
                     "attributes": [
                         {
@@ -535,10 +562,9 @@
                         },
                         {
                             "name": "preset",
-                            "description": "Built-in directional icon preset",
+                            "description": "left | right | up | down; no default. Unknown values are ignored.",
                             "value": {
-                                "type": "string",
-                                "default": "left | right | up | down"
+                                "type": "string"
                             }
                         },
                         {
@@ -547,12 +573,19 @@
                             "value": {
                                 "type": "string"
                             }
+                        },
+                        {
+                            "name": "label",
+                            "description": "Accessible button label; defaults to preset label, then Навигация. Unknown presets render the custom icon or no icon.",
+                            "value": {
+                                "type": "string"
+                            }
                         }
                     ]
                 },
                 {
                     "name": "coral-pager",
-                    "description": "Pager with discrete dots or continuous progress thumb\n\n---\n\nUsed to control horizontally scrollable collections.\n\n```html\n<coral-pager scale=\"discrete\"></coral-pager>\n<coral-pager scale=\"continuous\" shifters=\"off\"></coral-pager>\n```\n\n#### Exposed parts\n- `container`\n- `base`\n- `shift`\n- `shift-prev`\n- `shift-next`\n- `scale`\n- `discrete-scale`\n- `continuous-scale`\n- `dot`\n- `thumb`",
+                    "description": "Pager with discrete dots or continuous progress thumb\n\n---\n\nUsed to control horizontally scrollable collections.\n\n```html\n<coral-pager scale=\"discrete\"></coral-pager>\n<coral-pager scale=\"continuous\" shifters=\"off\"></coral-pager>\n```\n\n#### Exposed parts\n- `container`\n- `pager`\n- `base`\n- `shift`\n- `shift-prev`\n- `scale`\n- `discrete-scale`\n- `continuous-scale`\n- `track`\n- `thumb`\n- `shift-next`\n- `dot`\n- `active-dot`\n- `shift-button`\n- `shift-prev-button`\n- `shift-next-button`\n\nJavaScript-only state: itemsState: number[] = [] (visibility fractions, >= .5 means active); scrollState: { visibleFraction: number; shiftFraction: number } = { visibleFraction: 0, shiftFraction: 0 }. Assign arrays/objects as JS properties, not JSON HTML strings. step emits event.detail[0] = prev | next; select emits a zero-based index in event.detail[0]. These are requests; consumers update the state.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-pager--docs",
                     "attributes": [
                         {
@@ -584,6 +617,16 @@
                                 "type": "string",
                                 "default": "on"
                             }
+                        }
+                    ],
+                    "events": [
+                        {
+                            "name": "step",
+                            "description": "CustomEvent detail[0]: prev | next."
+                        },
+                        {
+                            "name": "select",
+                            "description": "CustomEvent detail[0]: zero-based item index."
                         }
                     ]
                 },
@@ -649,11 +692,16 @@
                 {
                     "name": "coral-slide",
                     "description": "Single slide item for `<coral-slider>`\n\n---\n\n#### Content slots\n> default &mdash; arbitrary slide content, for example `<coral-pictorial>` or any custom HTML block\n\n```html\n<coral-slide>\n    <coral-pictorial>...</coral-pictorial>\n</coral-slide>\n```\n\n#### Exposed parts\n- `base`",
-                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-slider--docs"
+                    "doc-url": "https://corallium.netlify.app/?path=/docs/coral-slider--docs",
+                    "slots": [
+                        {
+                            "name": "default"
+                        }
+                    ]
                 },
                 {
                     "name": "coral-slider",
-                    "description": "Responsive carousel component built on top of Embla Carousel\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-slide>` elements\n\n```html\n<coral-slider slides=\"1 / 2 / 3 / 4 / 4\" gap=\"24px\" nav=\"on\" pager-scale=\"discrete\" loop>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n</coral-slider>\n```\n\n#### Responsive attributes\nThe `slides` attribute follows the breakpoint order:\n- `phone`\n- `tablet`\n- `note`\n- `desktop`\n- `wide`\n\nExample: `slides=\"1 / 2 / 3 / 4 / 4\"`\n\n#### Exposed parts\n- `container`\n- `base`\n- `viewport`\n- `track`\n- `slide`\n- `pager`\n- `nav`\n- `nav-prev`\n- `nav-next`",
+                    "description": "Responsive carousel component built on top of Embla Carousel\n\n#### JavaScript API\n`next()`, `prev()`, `select(index)` (zero-based Embla snap index). Invalid indices are ignored. Without loop, navigation stops at boundaries. `change` fires only when the selected snap changes; `event.detail` is `[{ index }]`. No initial change event. Each direct coral-slide accepts arbitrary content.\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-slide>` elements\n\n```html\n<coral-slider slides=\"1 / 2 / 3 / 4 / 4\" gap=\"24px\" nav=\"on\" pager-scale=\"discrete\" loop>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n</coral-slider>\n```\n\n#### Responsive attributes\nThe `slides` attribute follows the breakpoint order:\n- `phone`\n- `tablet`\n- `note`\n- `desktop`\n- `wide`\n\nExample: `slides=\"1 / 2 / 3 / 4 / 4\"`\n\n#### Exposed parts\n- `container`\n- `base`\n- `nav`\n- `nav-prev`\n- `viewport`\n- `track`\n- `slide`\n- `nav-next`\n- `pager`\n- `nav-button`\n- `nav-prev-button`\n- `nav-next-button`\n- `pager-base`\n- `pager-scale`\n- `pager-discrete-scale`\n- `pager-continuous-scale`\n- `pager-track`\n- `pager-dot`\n- `pager-active-dot`\n- `pager-thumb`\n\nRefresh, responsive layout and option changes retain the selected slide when possible. If removed, the previous snap index is clamped to the new range. A change event fires only if the final snap index changes. External navigation is released when selectors change or the slider disconnects; consumer-owned disabled attributes are preserved.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-slider--docs",
                     "attributes": [
                         {
@@ -717,16 +765,30 @@
                                 },
                                 "default": "discrete"
                             }
+                        },
+                        {
+                            "name": "prev-button",
+                            "description": "CSS selector for the first matching external coral-nav-button in the owner document.",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "next-button",
+                            "description": "CSS selector for the first matching external coral-nav-button in the owner document. Must differ from prev-button. Invalid or missing targets are ignored.",
+                            "value": {
+                                "type": "string"
+                            }
                         }
                     ]
                 },
                 {
                     "name": "coral-popup",
-                    "description": "Popup with original overlay, transition and styles. Methods: show(): Promise<void>, hide(): void. Events: show and close-click; payload is CustomEvent.detail[0]. Slots: default, visual, erid, headline, subline, benefit, action, attention. Parts: popup-body, popup-dialog, popup-close, visual, erid, popup-content. Native action buttons and links receive original popup styles. auto-show persists once per id before scheduling; guard-selectors waits for matching elements to disappear. Analytics is handled through show; ym-metrika is not executed.",
+                    "description": "Popup with original overlay, transition and styles. Methods: show(): Promise<void>, hide(): void. Events: show and close-click; payload is CustomEvent.detail[0]. Slots: default, visual, erid, headline, subline, benefit, action, attention. Parts: popup-body, popup-dialog, popup-close, visual, erid, popup-content. Native action buttons and links receive original popup styles. auto-show persists once per native host id and shared origin visit only after the dialog becomes visible and finishes entering in a visible tab; cancelled or hidden attempts do not count. Manual show() bypasses persistence; guard-selectors waits for matching elements to disappear. Analytics is handled through show; ym-metrika is not executed.",
                     "attributes": [
                         {
                             "name": "id",
-                            "description": "Unique identifier; also keys auto-show persistence",
+                            "description": "Native HTMLElement id, not a Vue prop. Nonempty unique id keys auto-show persistence; manual show() also works without id.",
                             "value": {
                                 "type": "string"
                             }
@@ -751,6 +813,55 @@
                             "value": {
                                 "type": "string"
                             }
+                        },
+                        {
+                            "name": "theme",
+                            "description": "inherit | system | light | dark; default inherit",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "session-timeout",
+                            "description": "Idle time in milliseconds before a new shared localStorage visit; invalid, zero or negative uses 1800000.",
+                            "value": {
+                                "type": "string",
+                                "default": "1800000"
+                            }
+                        },
+                        {
+                            "name": "variant",
+                            "description": "default | text; text renders a Закрыть button.",
+                            "value": {
+                                "type": "string",
+                                "default": "default"
+                            }
+                        }
+                    ],
+                    "slots": [
+                        {
+                            "name": "visual"
+                        },
+                        {
+                            "name": "erid"
+                        },
+                        {
+                            "name": "default"
+                        },
+                        {
+                            "name": "headline"
+                        },
+                        {
+                            "name": "subline"
+                        },
+                        {
+                            "name": "benefit"
+                        },
+                        {
+                            "name": "action"
+                        },
+                        {
+                            "name": "attention"
                         }
                     ]
                 },
@@ -775,6 +886,17 @@
                             "value": {
                                 "type": "string"
                             }
+                        }
+                    ],
+                    "slots": [
+                        {
+                            "name": "headline"
+                        },
+                        {
+                            "name": "subline"
+                        },
+                        {
+                            "name": "link"
                         }
                     ]
                 },
@@ -806,6 +928,21 @@
                             "value": {
                                 "type": "string"
                             }
+                        },
+                        {
+                            "name": "teleport-to",
+                            "description": "CSS selector in the owner document; moves the host to the first matching target. Missing/invalid/self/descendant targets restore its original location.",
+                            "value": {
+                                "type": "string"
+                            }
+                        }
+                    ],
+                    "slots": [
+                        {
+                            "name": "icon"
+                        },
+                        {
+                            "name": "text"
                         }
                     ]
                 },
@@ -831,11 +968,31 @@
                                 "type": "string"
                             }
                         }
+                    ],
+                    "slots": [
+                        {
+                            "name": "trigger"
+                        },
+                        {
+                            "name": "visual"
+                        },
+                        {
+                            "name": "erid"
+                        },
+                        {
+                            "name": "headline"
+                        },
+                        {
+                            "name": "subline"
+                        },
+                        {
+                            "name": "action"
+                        }
                     ]
                 },
                 {
                     "name": "coral-accordion",
-                    "description": "Native details/summary disclosure. Slots: summary (required accessible heading), default (content), icon (optional decorative replacement). Parts: base, summary, content, icon. Native keyboard activation. The open boolean property and attribute reflect the current state. Equal nonempty names form an exclusive group within the host getRootNode(); the most recently opened or registered open member wins. Emits toggle CustomEvent with detail[0] = { open: boolean }, after a change (no initial event); rapid changes may coalesce. Progressive CSS height animation, instant fallback and reduced motion.",
+                    "description": "Native details/summary disclosure. Slots: summary (required accessible heading), default (content), icon (optional decorative replacement). Parts: base, summary, content, icon. Native keyboard activation. The open boolean property and attribute reflect the current state. Only mode=\"single\" members with equal nonempty names form an exclusive group within the host getRootNode(); the most recently opened or registered open member wins. Emits toggle CustomEvent with detail[0] = { open: boolean }, after a change (no initial event); rapid changes may coalesce. Progressive CSS height animation, instant fallback and reduced motion.",
                     "attributes": [
                         {
                             "name": "theme",
@@ -858,9 +1015,17 @@
                         },
                         {
                             "name": "name",
-                            "description": "Optional exclusive group in the same host root; empty or omitted means independent. Runtime changes are supported.",
+                            "description": "Exclusive group name only in mode=single, within the same host root. Empty or omitted means independent; mode=multi ignores name. Runtime changes supported.",
                             "value": {
                                 "type": "string"
+                            }
+                        },
+                        {
+                            "name": "mode",
+                            "description": "multi | single; default multi. Exclusivity requires mode=single and a nonempty name on all participating accordions.",
+                            "value": {
+                                "type": "string",
+                                "default": "multi"
                             }
                         }
                     ],
@@ -882,6 +1047,129 @@
                         {
                             "name": "icon",
                             "description": "Optional decorative icon, hidden from assistive technology"
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-promo",
+                    "description": "Promo code offer with optional discount list, detail cards and copy feedback. No component props, own public events or internal parts. Copy requires browser Clipboard support.",
+                    "slots": [
+                        {
+                            "name": "artwork",
+                            "description": "Optional decorative artwork"
+                        },
+                        {
+                            "name": "headline",
+                            "description": "Offer heading"
+                        },
+                        {
+                            "name": "code",
+                            "description": "Promo code text; copied by the built-in button"
+                        },
+                        {
+                            "name": "lead",
+                            "description": "Intro text"
+                        },
+                        {
+                            "name": "discount",
+                            "description": "A ul or ol with direct li children"
+                        },
+                        {
+                            "name": "detail-1-icon",
+                            "description": "Detail 1 icon"
+                        },
+                        {
+                            "name": "detail-1-title",
+                            "description": "Detail 1 title"
+                        },
+                        {
+                            "name": "detail-1-text",
+                            "description": "Detail 1 text"
+                        },
+                        {
+                            "name": "detail-2-icon",
+                            "description": "Detail 2 icon"
+                        },
+                        {
+                            "name": "detail-2-title",
+                            "description": "Detail 2 title"
+                        },
+                        {
+                            "name": "detail-2-text",
+                            "description": "Detail 2 text"
+                        },
+                        {
+                            "name": "detail-3-icon",
+                            "description": "Detail 3 icon"
+                        },
+                        {
+                            "name": "detail-3-title",
+                            "description": "Detail 3 title"
+                        },
+                        {
+                            "name": "detail-3-text",
+                            "description": "Detail 3 text"
+                        },
+                        {
+                            "name": "instructions",
+                            "description": "Instructions"
+                        },
+                        {
+                            "name": "note",
+                            "description": "Offer note"
+                        }
+                    ]
+                },
+                {
+                    "name": "coral-tooltip",
+                    "description": "Interactive native popover with mouse hover, click, keyboard and touch activation; Escape dismisses. Parts: trigger, panel, content. No theme prop or public show/hide API. Uses the first trigger action; defaults preserve explicit consumer attributes. Optional copy feedback requires browser Clipboard support.",
+                    "attributes": [
+                        {
+                            "name": "label",
+                            "description": "Fallback accessible trigger name and panel label",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "placement",
+                            "description": "top | right | bottom | left with optional -start/-end; flips and clamps to viewport.",
+                            "value": {
+                                "type": "string",
+                                "default": "bottom-end"
+                            }
+                        },
+                        {
+                            "name": "panel-label",
+                            "description": "Accessible dialog label; falls back to label then Подсказка",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "copy-value",
+                            "description": "Optional text for the copy button",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "copy-label",
+                            "description": "Accessible copy button label",
+                            "value": {
+                                "type": "string",
+                                "default": "Скопировать"
+                            }
+                        }
+                    ],
+                    "slots": [
+                        {
+                            "name": "trigger",
+                            "description": "First trigger action, preferably a native button or link"
+                        },
+                        {
+                            "name": "default",
+                            "description": "Popover content"
                         }
                     ]
                 }

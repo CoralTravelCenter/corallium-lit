@@ -19,6 +19,18 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{ toggle: [state: { open: boolean }] }>();
 const theme = useCommonTheme(props);
 const host = useHost();
+// The public host accessor keeps boolean semantics independently of Vue CE raw attribute values.
+if (host) {
+	const existing = Object.getOwnPropertyDescriptor(host, 'open');
+	const initiallyOpen = existing && 'value' in existing ? Boolean(existing.value) : host.hasAttribute('open');
+	Object.defineProperty(host, 'open', {
+		configurable: true,
+		enumerable: true,
+		get(this: HTMLElement) { return this.hasAttribute('open'); },
+		set(this: HTMLElement, value: boolean) { this.toggleAttribute('open', Boolean(value)); }
+	});
+	host.toggleAttribute('open', initiallyOpen);
+}
 const details = useTemplateRef<HTMLDetailsElement>('details');
 let lastEmitted = false;
 
@@ -43,7 +55,7 @@ function closeSiblingsInGroup() {
 	const allAccordions = Array.from(root.querySelectorAll('coral-accordion')) as HTMLElement[];
 
 	allAccordions.forEach(sibling => {
-		if (sibling !== host && sibling.getAttribute('name') === props.name) {
+		if (sibling !== host && sibling.getAttribute('name') === props.name && sibling.getAttribute('mode') === 'single') {
 			// Снимаем атрибут open, MutationObserver внутри соседа сам синхронизирует состояние
 			if (sibling.hasAttribute('open')) {
 				sibling.removeAttribute('open');

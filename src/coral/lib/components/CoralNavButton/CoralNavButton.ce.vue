@@ -50,11 +50,11 @@ const borderRadius = computed(() => {
 });
 
 const iconName = computed(() => {
-    return props.icon || (props.preset && presets[props.preset].icon);
+    return props.icon || (props.preset && presets[props.preset]?.icon);
 });
 
 const accessibleLabel = computed(() => {
-    return props.label || (props.preset && presets[props.preset].label) || 'Навигация';
+    return props.label || (props.preset && presets[props.preset]?.label) || 'Навигация';
 });
 
 </script>
@@ -62,7 +62,7 @@ const accessibleLabel = computed(() => {
 <template>
 <button type="button" :disabled="disabled" :aria-label="accessibleLabel"
         v-bind="$attrs" :part="['button', $attrs.part].filter(Boolean).join(' ')">
-    <coral-icon :theme="theme"
+    <coral-icon v-if="iconName" :theme="theme"
                 part="icon"
                 aria-hidden="true"
                 :icon="iconName"

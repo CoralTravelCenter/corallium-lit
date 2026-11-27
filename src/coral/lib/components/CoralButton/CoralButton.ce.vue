@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { useDefaultAttributes } from "../../../../common/useDefaultAttributes.ts";
 
-import { computed, ref, useTemplateRef, watch, watchEffect } from "vue";
+import { computed, onScopeDispose, ref, useTemplateRef, watchEffect } from "vue";
 import { useCommonTheme, useHostElement } from "../../../../common/useful.ts";
 import { get, useEventListener } from "@vueuse/core";
 
@@ -42,7 +43,7 @@ const $action = computed(() => {
 });
 const iconFilterUniqueUrl = ref('none');
 const previousAction = ref<HTMLElement>();
-const originalPartValues = new WeakMap<HTMLElement, string | null>();
+const addedActionParts = new WeakSet<HTMLElement>();
 
 function setPartToken(el: HTMLElement, token: string, enabled: boolean) {
     const parts = new Set((el.getAttribute('part') ?? '').split(/\s+/).filter(Boolean));
@@ -53,46 +54,38 @@ function setPartToken(el: HTMLElement, token: string, enabled: boolean) {
 function exposeActionPart(actionEl: HTMLElement | undefined) {
     const previous = get(previousAction);
     if (previous && previous !== actionEl) {
-        const originalPart = originalPartValues.get(previous);
-        originalPart === null ? previous.removeAttribute('part') : previous.setAttribute('part', originalPart!);
-        originalPartValues.delete(previous);
+        if (addedActionParts.has(previous)) setPartToken(previous, 'action', false);
+        addedActionParts.delete(previous);
     }
 
-    if (actionEl && !originalPartValues.has(actionEl)) {
-        originalPartValues.set(actionEl, actionEl.getAttribute('part'));
+    if (actionEl && !(actionEl.getAttribute('part') ?? '').split(/\s+/).includes('action')) {
+        addedActionParts.add(actionEl);
         setPartToken(actionEl, 'action', true);
     }
 
     previousAction.value = actionEl;
 }
 
-watch([$action, () => props.disabled], ([actionEl, disabled], _, onCleanup) => {
-    if (actionEl instanceof HTMLButtonElement) {
-        actionEl.disabled = Boolean(disabled);
-        actionEl.removeAttribute('aria-disabled');
-        return;
-    }
+onScopeDispose(() => exposeActionPart(undefined));
 
-    if (actionEl instanceof HTMLAnchorElement) {
-        if (disabled) {
-            const originalTabindex = actionEl.getAttribute('tabindex');
-            actionEl.setAttribute('disabled', '');
-            actionEl.setAttribute('aria-disabled', 'true');
-            actionEl.setAttribute('tabindex', '-1');
-            onCleanup(() => {
-                if (originalTabindex === null) actionEl.removeAttribute('tabindex');
-                else actionEl.setAttribute('tabindex', originalTabindex);
-            });
-        } else {
-            actionEl.removeAttribute('disabled');
-            actionEl.removeAttribute('aria-disabled');
-        }
-    }
-}, { immediate: true });
+const syncActionDefaults = useDefaultAttributes();
+watchEffect(() => {
+    const element = get($action);
+    const disabled = Boolean(props.disabled);
+    syncActionDefaults(element ? [{ element, attributes: {
+        disabled: disabled ? '' : null,
+        ...(element instanceof HTMLAnchorElement ? {
+            'aria-disabled': disabled ? 'true' : null,
+            tabindex: disabled ? '-1' : null
+        } : {})
+    } }] : []);
+});
 
 function preventDisabledAnchorAction(event: Event) {
     const actionEl = get($action);
-    if (!props.disabled || !(actionEl instanceof HTMLAnchorElement) || !event.composedPath().includes(actionEl)) {
+    if (!(actionEl instanceof HTMLAnchorElement)
+        || !(props.disabled || actionEl.hasAttribute('disabled') || actionEl.getAttribute('aria-disabled') === 'true')
+        || !event.composedPath().includes(actionEl)) {
         return;
     }
     event.preventDefault();

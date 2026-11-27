@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useDefaultAttributes} from '../../../../common/useDefaultAttributes.ts';
 import {useEventListener, useMediaQuery, useMutationObserver, useRafFn, useResizeObserver} from '@vueuse/core';
 import {computed, onBeforeUnmount, onMounted, useHost, useTemplateRef, watch} from 'vue';
 import {type Themed, themedDefaults} from '../../../../common/component-props.ts';
@@ -41,18 +42,17 @@ let previousPaddingPriority = '';
 interface NavigationItem {
 	link: HTMLAnchorElement;
 	button: HTMLElement;
-	originalTrait: string | null;
-	originalCurrent: string | null;
 }
 
 const items = new Map<HTMLAnchorElement, NavigationItem>();
 let activeItem: NavigationItem | undefined;
 
-function restoreItem({link, button, originalTrait, originalCurrent}: NavigationItem) {
-	if (originalTrait === null) button.removeAttribute('trait');
-	else button.setAttribute('trait', originalTrait);
-	if (originalCurrent === null) link.removeAttribute('aria-current');
-	else link.setAttribute('aria-current', originalCurrent);
+const syncNavigationDefaults = useDefaultAttributes();
+function syncItemAttributes() {
+    syncNavigationDefaults([...items.values()].flatMap((item): Parameters<typeof syncNavigationDefaults>[0] => [
+        {element: item.button, attributes: {trait: activeItem === item ? 'vivid' : 'pale'}},
+        {element: item.link, attributes: {'aria-current': activeItem === item ? 'location' : null}}
+    ]));
 }
 
 function syncItems() {
@@ -60,17 +60,15 @@ function syncItems() {
 	const links = [...host.querySelectorAll<HTMLAnchorElement>(':scope > coral-button > a[href^="#"]')];
 	for (const [link, item] of items) {
 		if (links.includes(link) && link.parentElement === item.button) continue;
-		restoreItem(item);
 		items.delete(link);
 		if (activeItem === item) activeItem = undefined;
 	}
 	for (const link of links) {
 		const button = link.parentElement;
 		if (!button || items.has(link)) continue;
-		items.set(link, {link, button, originalTrait: button.getAttribute('trait'), originalCurrent: link.getAttribute('aria-current')});
-		button.setAttribute('trait', 'pale');
-		link.removeAttribute('aria-current');
+		items.set(link, {link, button});
 	}
+	syncItemAttributes();
 }
 
 function getSection(link: HTMLAnchorElement) {
@@ -85,12 +83,9 @@ function getSection(link: HTMLAnchorElement) {
 
 function setActiveItem(item: NavigationItem | undefined) {
 	if (activeItem === item) return;
-	activeItem?.button.setAttribute('trait', 'pale');
-	activeItem?.link.removeAttribute('aria-current');
 	activeItem = item;
+	syncItemAttributes();
 	if (!item) return;
-	item.button.setAttribute('trait', 'vivid');
-	item.link.setAttribute('aria-current', 'location');
 	if (panel.value) scrollToItem(panel.value, item.button, {onlyIfHidden: true});
 }
 
@@ -185,7 +180,6 @@ onBeforeUnmount(() => {
 	host?.style.setProperty(headerProperty, previousHeaderHeight, previousHeaderPriority);
 	spacer?.remove();
 	host?.classList.remove(...fixedClasses);
-	for (const item of items.values()) restoreItem(item);
 	if (scrollStyle && ownsScrollPadding()) {
 		scrollStyle.setProperty(paddingProperty, previousPadding, previousPaddingPriority);
 	}

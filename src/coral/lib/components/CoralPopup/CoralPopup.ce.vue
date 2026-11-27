@@ -25,7 +25,7 @@ import { useEventListener, useMutationObserver } from '@vueuse/core'
 import { nextTick, onBeforeUnmount, onMounted, onUnmounted, shallowRef, useHost, useTemplateRef, watch } from 'vue'
 import { usePageScrollToggle } from '@fluejs/noscroll/vue'
 import { type Themed, themedDefaults } from '../../../../common/component-props.ts'
-import { useBodyHost, useCommonTheme } from '../../../../common/useful.ts'
+import { useCommonTheme } from '../../../../common/useful.ts'
 
 // Native attributes belong to the custom element host, not either fragment root.
 defineOptions({ inheritAttrs: false })
@@ -43,7 +43,6 @@ const props = withDefaults(defineProps<IProps>(), {
     sessionTimeout: '1800000',
     variant: 'default'
 })
-useBodyHost();
 const theme = useCommonTheme(props, true)
 const keyboardInput = shallowRef(false)
 useEventListener(document, 'keydown', () => { keyboardInput.value = true }, { capture: true })
@@ -53,7 +52,8 @@ const visible = shallowRef(false)
 const isPageScrollDisabled = shallowRef(false)
 const host = useHost()
 const popupId = () => host?.id ?? ''
-const dialog = useTemplateRef<HTMLElement>('dialog')
+const dialog = useTemplateRef<HTMLDialogElement>('dialog')
+const panel = useTemplateRef<HTMLElement>('panel')
 let disposed = false
 let opening = 0
 let autoShowController: AbortController | null = null
@@ -83,6 +83,9 @@ async function publicShow() {
     await nextTick()
     if (disposed || request !== opening || (host && !host.isConnected)) return
     visible.value = true
+    await nextTick()
+    if (disposed || request !== opening || !host?.isConnected) return
+    dialog.value?.showModal()
     isPageScrollDisabled.value = true
     emit('show', { id: popupId() })
 }
@@ -103,12 +106,9 @@ function onCloseClick() {
 }
 
 function afterLeave() {
+    dialog.value?.close()
     mounted.value = false
     isPageScrollDisabled.value = false
-}
-
-function onKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape') hide()
 }
 
 function waitForDelay(delay: number, signal: AbortSignal): Promise<boolean> {
@@ -144,7 +144,7 @@ function waitUntilGuardsGone(signal: AbortSignal): Promise<boolean> {
         }
         if (signal.aborted) return resolve(false)
         observer = new MutationObserver(check)
-        observer.observe(document.body, { childList: true, subtree: true })
+        observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true })
         signal.addEventListener('abort', cancel, { once: true })
         check()
     })
@@ -171,9 +171,10 @@ function showAutomatically(signal: AbortSignal): Promise<boolean> {
     })
 }
 
-function afterEnter() {
-    const element = dialog.value
-    const rendered = !!element && (element.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true })
+async function afterEnter() {
+    await nextTick()
+    const element = panel.value
+    const rendered = !!dialog.value?.open && !!element && (element.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true })
         ?? element.getClientRects().length > 0)
     finishAutoShow?.(rendered && !document.hidden && visible.value && !!host?.isConnected
         && !host.closest('[inert]') && getComputedStyle(element!).pointerEvents !== 'none')
@@ -262,12 +263,12 @@ watch([() => props.autoShow, () => props.sessionTimeout], () => {
     cancelAutoShow()
     void recordActivity(true)
 })
-useEventListener(() => visible.value ? document : null, 'keydown', onKeydown, { capture: true })
 
 onBeforeUnmount(() => {
     disposed = true
     ++opening
     cancelAutoShow()
+    dialog.value?.close()
 })
 onUnmounted(() => {
     isPageScrollDisabled.value = false
@@ -283,6 +284,7 @@ defineExpose({
 </script>
 
 <template>
+    <dialog v-if="mounted" ref="dialog" class="popup-modal" :aria-label="props.label" @cancel.prevent="hide()">
 	<transition name="backdrop-fade" :css="!keyboardInput">
         <div v-if="mounted" v-show="visible" class="popup-backdroppo"></div>
     </transition>
@@ -290,13 +292,10 @@ defineExpose({
 	<div v-if="mounted" part="popup-body" class="popup-body" :class="{ dark: theme === 'dark', 'popup-body-text': variant === 'text' }" @click.self="hide()">
 		<transition name="dialog-fade" :css="!keyboardInput" @after-enter="afterEnter()" @after-leave="afterLeave()">
 			<div
-					ref="dialog"
+                    ref="panel"
 					v-show="visible"
 					class="popup-dialog"
 					part="popup-dialog"
-					role="dialog"
-					aria-modal="true"
-                    :aria-label="props.label"
 			>
 				<coral-button v-if="variant === 'text'" size="small" trait="pale" :theme="theme">
 					<button class="popup-close-text" part="popup-close" type="button" @click="onCloseClick">Закрыть</button>
@@ -332,6 +331,7 @@ defineExpose({
 			</div>
 		</transition>
 	</div>
+    </dialog>
 </template>
 
 <style lang="less" src="./styles/index.less"></style>

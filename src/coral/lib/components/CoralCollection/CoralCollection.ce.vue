@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useHorizontalItemScroll } from "../../../../common/useHorizontalItemScroll.ts";
+import { useDefaultAttributes } from "../../../../common/useDefaultAttributes.ts";
 import { computed, nextTick, shallowRef, useTemplateRef, watch, watchEffect } from "vue";
 import {
     domRectsIntersectionArea,
@@ -42,13 +44,11 @@ const layoutConfig = computed(() => {
     const layout_specs = (props.layout || layoutDefault).split(/\s*[\/,]\s*/);
     const config: Record<string, ColumnsConfig> = {};
     validLayoutKeys.forEach((key, idx) => {
-        let columns: string | number, behaviour: string;
-        [columns, behaviour] = (layout_specs.at(idx) ?? layout_specs.at(-1) ?? '1').trim().split(/\s+/);
-        if (Number(columns)) {
-            [columns, behaviour] = [Number(columns), behaviour ?? 'auto'];
-        } else {
-            [columns, behaviour] = [Number(behaviour), columns];
-        }
+        const tokens = (layout_specs.at(idx) ?? layout_specs.at(-1) ?? '1').trim().split(/\s+/);
+        const behaviourFirst = tokens[0] === 'auto' || tokens[0] === 'strict';
+        const value = Number(tokens[behaviourFirst ? 1 : 0]);
+        const columns = Number.isFinite(value) && value > 0 ? value : 1;
+        const behaviour = tokens[behaviourFirst ? 0 : 1] === 'strict' ? 'strict' : 'auto';
         config[key] = { columns, behaviour };
     });
     return config;
@@ -64,22 +64,14 @@ const textColor = computed(() => {
     return get(isDarkTheme) ? color_text_dark__dark : color_text_dark__light;
 });
 
-watchEffect(() => {
-    if (props.itemsTrait) {
-        for (const el of (get(slotted)?.default ?? [])) {
-            el.setAttribute('trait', props.itemsTrait);
-        }
+const syncItemDefaults = useDefaultAttributes();
+watchEffect(() => syncItemDefaults((get(slotted)?.default ?? []).map((element, index) => ({
+    element,
+    attributes: {
+        trait: props.itemsTrait || null,
+        layout: props.itemsLayout === 'alternate' ? (index & 1 ? 'alt' : 'normal') : props.itemsLayout || null
     }
-    if (props.itemsLayout) {
-        for (const [idx, el] of (get(slotted)?.default ?? []).entries()) {
-            if (props.itemsLayout === 'alternate') {
-                el.setAttribute('layout', idx & 1 ? 'alt' : 'normal');
-            } else {
-                el.setAttribute('layout', props.itemsLayout);
-            }
-        }
-    }
-});
+}))));
 
 const $container = useTemplateRef('container');
 const currentLayout = useContainerLayout($container);
@@ -131,17 +123,10 @@ const hasPager = computed(() => {
 whenever(hasPager, () => itemsContainerScrollX.value = 0.0);
 
 const continuousPagerState = computed<ContinuousPagerState>(() => {
-    let visibleFraction = 0.0, shiftFraction = 0.0;
-    try {
-        visibleFraction = get(itemsContainerWidth) / get(itemsContainerScrollWidth);
-        shiftFraction = get(itemsContainerScrollX) / get(itemsContainerScrollWidth);
-    } catch {
-        visibleFraction = 0.0;
-        shiftFraction = 0.0;
-    }
+    const width = get(itemsContainerScrollWidth) ?? 0;
     return {
-        visibleFraction,
-        shiftFraction
+        visibleFraction: width > 0 ? Math.min(1, get(itemsContainerWidth) / width) : 0,
+        shiftFraction: width > 0 ? get(itemsContainerScrollX) / width : 0
     };
 });
 
@@ -153,26 +138,44 @@ watch([itemsEls, itemsContainerWidth, itemsContainerScrollX, layoutConfig, overf
         const icRect = ic.getBoundingClientRect();
         set(discretePagerState, items.map(el => {
             const elRect = el.getBoundingClientRect();
-            return domRectsIntersectionArea(elRect, icRect) / (elRect.width * elRect.height);
+            const area = elRect.width * elRect.height;
+            return area > 0 ? domRectsIntersectionArea(elRect, icRect) / area : 0;
         }));
     } else {
         set(discretePagerState, []);
     }
 });
 
+const scrollToItem = useHorizontalItemScroll();
+function scrollToCollectionItem(item: HTMLElement) {
+    const container = get($itemsContainer);
+    if (container) scrollToItem(container, item, { immediate: keyboardInput.value });
+}
+
 function step(e: CustomEvent) {
-    const [direction] = e.detail;
-    const stepDistance = get(itemsEls)?.at(0)?.clientWidth ?? 0;
-    if (direction === 'prev') {
-        itemsContainerScrollX.value -= stepDistance;
-    } else if (direction === 'next') {
-        itemsContainerScrollX.value += stepDistance;
-    }
+    const [direction] = e.detail ?? [];
+    const container = get($itemsContainer);
+    if (!container || (direction !== 'prev' && direction !== 'next')) return;
+    const rect = container.getBoundingClientRect();
+    const style = getComputedStyle(container);
+    const rtl = style.direction === 'rtl';
+    const edge = rtl ? rect.right - (parseFloat(style.paddingRight) || 0)
+        : rect.left + (parseFloat(style.paddingLeft) || 0);
+    const items = get(itemsEls);
+    const relativeStart = (item: HTMLElement) => {
+        const itemRect = item.getBoundingClientRect();
+        return rtl ? edge - itemRect.right : itemRect.left - edge;
+    };
+    const item = direction === 'next' ? items.find(item => relativeStart(item) > 1)
+        : [...items].reverse().find(item => relativeStart(item) < -1);
+    if (item) scrollToCollectionItem(item);
 }
 
 function select(e: CustomEvent) {
-    const [idx] = e.detail;
-    itemsContainerScrollX.value = (get(itemsEls)?.at(idx) as HTMLElement).offsetLeft!;
+    const [index] = e.detail ?? [];
+    if (!Number.isInteger(index) || index < 0) return;
+    const item = get(itemsEls)[index];
+    if (item) scrollToCollectionItem(item);
 }
 
 </script>

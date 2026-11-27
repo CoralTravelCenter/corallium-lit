@@ -1,3 +1,22 @@
+.popup-modal {
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+}
+
+// Keep the existing animated backdrop inside the native modal top layer.
+.popup-modal::backdrop { background: transparent; }
+
 :host {
 	position: relative;
 }
