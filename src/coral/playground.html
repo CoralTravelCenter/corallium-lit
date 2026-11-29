@@ -1,6 +1,5 @@
 <header class="playground-header">
     <h1 class="coral-h1">Corallium · Playground</h1>
-    <p class="coral-body">Компоненты на живом сайте. Одна тема для страницы и всех компонентов.</p>
     <label class="playground-control coral-body">Тема <select class="coral-body" data-page-theme>
         <option class="coral-body" value="light">Светлая</option>
         <option class="coral-body" value="dark">Тёмная</option>
@@ -8,36 +7,29 @@
     <nav class="playground-nav" aria-label="Компоненты" data-playground-nav></nav>
 </header>
 
-<section id="playground-section-typography" class="playground-section coral-section">
-    <h2 class="coral-h2">Типографика</h2>
-    <p class="playground-note coral-body">Текстовые стили Figma. Значения и образцы берутся из токенов.</p>
-    <div class="playground-grid two-columns" data-typography-samples></div>
-</section>
-
 <section id="playground-section-features" class="playground-section coral-section">
     <h2 class="coral-h2">Feature и Benefit</h2>
 
     <div class="playground-inline">
         <coral-feature data-preview-themed>Песчаные пляжи</coral-feature>
-        <coral-feature data-preview-themed aria-label="Температура воздуха +25 °C">
+        <coral-feature data-preview-themed>
             <svg slot="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="6"/>
                 <path d="M12 1v1M12 22v1M1 12h1M22 12h1M4.22 4.22l.71.71M19.07 19.07l.71.71M4.22 19.78l.71-.71M19.07 4.93l.71-.71"/>
             </svg>
-            +25 °C
+            Температура воздуха +25 °C
         </coral-feature>
     </div>
     <div class="playground-benefit-examples">
         <coral-benefit data-preview-themed>
             <coral-icon slot="icon" icon="ui--check--regular" icon-size="40px" symbol-size="24px"
                         back-color="transparent"></coral-icon>
+            <h3 slot="headline">Всё для спокойного отдыха</h3>
             <p class="coral-body">Всё необходимое для спокойного отдыха — в одном путешествии.</p>
         </coral-benefit>
         <coral-benefit data-preview-themed variant="accent">
-            <coral-icon slot="icon" icon="ui--check--regular" icon-size="40px" symbol-size="24px"
-                        back-color="transparent"></coral-icon>
-            <p class="coral-body">Поддержка на протяжении всей поездки.</p>
+            <p class="coral-body">Поможем на протяжении всей поездки: подскажем, как связаться с представителем на курорте и куда обратиться, если изменятся планы.</p>
         </coral-benefit>
     </div>
 
@@ -108,10 +100,10 @@
         <coral-tab><p class="coral-body">Новые города и знакомство с их историей.</p></coral-tab>
     </coral-tabs>
     <coral-tabs data-preview-themed label="Независимый пример">
-        <coral-button slot="tabs"><button type="button">Первый</button></coral-button>
+        <coral-button slot="tabs"><button type="button" disabled>Первый (недоступен)</button></coral-button>
         <coral-button slot="tabs"><button type="button">Второй</button></coral-button>
-        <coral-tab><p class="coral-body">Отдельный экземпляр сохраняет собственный выбор.</p></coral-tab>
-        <coral-tab><p class="coral-body">Переключение не влияет на вкладки выше.</p></coral-tab>
+        <coral-tab><p class="coral-body">Панель недоступной вкладки.</p></coral-tab>
+        <coral-tab><p class="coral-body">В независимом примере сразу выбирается первая доступная вкладка.</p></coral-tab>
     </coral-tabs>
 
 </section>
@@ -176,11 +168,6 @@
         <p>Состав услуг указан в описании выбранного предложения.</p>
     </coral-accordion>
 
-    <details class="playground-parts">
-        <summary class="coral-body">Стилизация через ::part</summary>
-        <pre class="coral-body"><code class="coral-body">coral-accordion::part(summary) { padding: 24px; }
-coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
-    </details>
 </section>
 
 <section id="playground-section-overlays" class="playground-section coral-section">
@@ -257,7 +244,6 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
         <summary class="coral-body">Стилизация через ::part</summary>
         <label class="playground-control coral-body"><input type="checkbox" data-preview-parts> Применить внешний CSS к
             примеру</label>
-        <pre class="coral-body"><code class="coral-body">coral-bubble::part(trigger) { border-radius: 12px; outline: 2px solid #b45309; }</code></pre>
     </details>
 </section>
 
@@ -320,6 +306,16 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
                 <button type="button">Disabled</button>
             </coral-button>
         </div>
+        <h3 class="coral-h3">Положение иконок</h3>
+        <div class="playground-inline">
+            <coral-button data-preview-themed><button type="button">Поиск</button></coral-button>
+            <coral-button data-preview-themed icon-prefix="ui--cart--regular"><button type="button">Поиск</button></coral-button>
+            <coral-button data-preview-themed icon-suffix="ui--arrowupright--regular"><button type="button">Поиск</button></coral-button>
+            <coral-button data-preview-themed icon-prefix="ui--cart--regular" icon-suffix="ui--arrowupright--regular">
+                <button type="button">Поиск</button>
+            </coral-button>
+        </div>
+
         <h3 class="coral-h3">Группа с primary-кнопкой</h3>
         <coral-button-group data-preview-themed trait="ghost" primary-trait="vivid">
             <coral-button primary icon-prefix="ui--cart--regular">
@@ -336,7 +332,6 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
 
 <section id="playground-section-theme" class="playground-section coral-section">
     <h2 class="coral-h2">Наследование темы</h2>
-    <p class="playground-note coral-body">Группа и вложенные кнопки наследуют общую тему страницы.</p>
     <coral-button-group id="playground-theme-group" trait="vivid">
         <coral-button theme="inherit">
             <button type="button">Inherit</button>
@@ -405,13 +400,11 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
         <summary class="coral-body">Стилизация через ::part</summary>
         <label class="playground-control coral-body"><input type="checkbox" data-preview-parts> Применить внешний CSS к
             примеру</label>
-        <pre class="coral-body"><code class="coral-body">coral-nav-button::part(button) { border-radius: 8px; outline: 2px solid #b45309; }</code></pre>
     </details>
 </section>
 
 <section id="playground-section-banner" class="playground-section coral-section">
     <h2 class="coral-h2">Главный баннер</h2>
-    <p class="playground-note coral-body">Один баннер с изображениями для обеих тем и всех размеров контейнера.</p>
 
     <coral-main-banner id="playground-banner">
         <coral-image slot="visual-phone-light" tone="dark"
@@ -632,8 +625,6 @@ coral-accordion::part(content) { padding-inline: 24px; }</code></pre>
         <summary class="coral-body">Стилизация вложенных элементов через ::part</summary>
         <label class="playground-control coral-body"><input type="checkbox" data-preview-parts> Применить внешний CSS к
             примеру</label>
-        <pre class="coral-body"><code class="coral-body">coral-slider::part(nav-button) { border-radius: 8px; outline: 2px solid #b45309; }
-coral-slider::part(pager-dot) { width: 16px; height: 16px; border-radius: 4px; }</code></pre>
     </details>
 </section>
 
@@ -646,22 +637,4 @@ coral-slider::part(pager-dot) { width: 16px; height: 16px; border-radius: 4px; }
     <coral-pager data-preview-themed id="playground-continuous" data-playground-pager="continuous" scale="continuous"
                  shifters="off"></coral-pager>
 
-</section>
-
-<section class="playground-section coral-section">
-    <h2 class="coral-h2">Slider: внешний JS</h2>
-    <coral-slider id="playground-api-slider" slides="1" nav="on">
-        <coral-slide><p class="coral-body">Первый слайд: произвольная вёрстка.</p></coral-slide>
-        <coral-slide><p class="coral-body">Второй слайд.</p></coral-slide>
-        <coral-slide><p class="coral-body">Третий слайд.</p></coral-slide>
-    </coral-slider>
-    <pre class="coral-body"><code>await customElements.whenDefined(&#x27;coral-slider&#x27;);
-const slider = document.getElementById(&#x27;playground-api-slider&#x27;);
-slider.next();
-slider.prev();
-slider.select(2);
-slider.addEventListener(&#x27;change&#x27;, event =&gt; {
-    const [{ index }] = event.detail;
-    console.log(index);
-});</code></pre>
 </section>

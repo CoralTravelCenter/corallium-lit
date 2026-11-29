@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { useDefaultAttributes } from "../../../../common/useDefaultAttributes.ts";
 
-import { computed, onScopeDispose, ref, useTemplateRef, watchEffect } from "vue";
+import { computed, onScopeDispose, ref, useTemplateRef, watch, watchEffect } from "vue";
 import { useCommonTheme, useHostElement } from "../../../../common/useful.ts";
 import { get, useEventListener } from "@vueuse/core";
 
 import IconSvgFilter from "../IconSvgFilter/IconSvgFilter.vue";
+import { buttonGroupThemes, groupThemeSources } from "./buttonGroupTheme.ts";
 import {
     type Disabled, disabledDefaults,
     type Shaped,
-    shapedDefaults,
     type Themed,
     themedDefaults
 } from "../../../../common/component-props.ts";
@@ -27,14 +27,20 @@ interface Props extends Themed, Shaped, Disabled {
 
 const props = withDefaults(defineProps<Props>(), {
     ...themedDefaults,
-    ...shapedDefaults,
     ...disabledDefaults,
     primary: false
 });
 
-const theme = useCommonTheme(props);
-
 const $host = useHostElement();
+const theme = useCommonTheme(props, inherited => {
+    const host = get($host);
+    const groupTheme = host && buttonGroupThemes.get(host);
+    if (groupTheme) return get(groupTheme);
+    // Vue may retain the previous group's injection when a button moves.
+    if (inherited && typeof inherited !== 'string' && groupThemeSources.has(inherited)) return null;
+    return get(inherited);
+});
+
 const $slot = useTemplateRef<HTMLSlotElement>('slot');
 const slotVersion = ref(0);
 const $action = computed(() => {
@@ -71,15 +77,47 @@ onScopeDispose(() => exposeActionPart(undefined));
 const syncActionDefaults = useDefaultAttributes();
 watchEffect(() => {
     const element = get($action);
-    const disabled = Boolean(props.disabled);
-    syncActionDefaults(element ? [{ element, attributes: {
-        disabled: disabled ? '' : null,
-        ...(element instanceof HTMLAnchorElement ? {
-            'aria-disabled': disabled ? 'true' : null,
-            tabindex: disabled ? '-1' : null
-        } : {})
-    } }] : []);
+    syncActionDefaults(element ? [{
+        element, attributes: { disabled: props.disabled ? '' : null }
+    }] : []);
 });
+
+watch([$action, () => props.disabled], ([element, disabled], _, onCleanup) => {
+    if (!(element instanceof HTMLAnchorElement) || !disabled) return;
+
+    const anchor = element;
+    const disabledAttributes = new Map([['aria-disabled', 'true'], ['tabindex', '-1']]);
+    const original = new Map([...disabledAttributes.keys()].map(name => [name, element.getAttribute(name)]));
+
+    function rememberChanges(records: MutationRecord[]) {
+        for (const { attributeName } of records) {
+            if (attributeName) original.set(attributeName, anchor.getAttribute(attributeName));
+        }
+    }
+
+    function applyDisabledAttributes() {
+        for (const [name, value] of disabledAttributes) {
+            if (anchor.getAttribute(name) !== value) anchor.setAttribute(name, value);
+        }
+    }
+
+    applyDisabledAttributes();
+    const observer = new MutationObserver(records => {
+        rememberChanges(records);
+        applyDisabledAttributes();
+        observer.takeRecords();
+    });
+    observer.observe(element, { attributes: true, attributeFilter: [...disabledAttributes.keys()] });
+
+    onCleanup(() => {
+        rememberChanges(observer.takeRecords());
+        observer.disconnect();
+        for (const [name, value] of original) {
+            if (value === null) element.removeAttribute(name);
+            else element.setAttribute(name, value);
+        }
+    });
+}, { immediate: true });
 
 function preventDisabledAnchorAction(event: Event) {
     const actionEl = get($action);
@@ -101,7 +139,7 @@ watchEffect(() => {
     exposeActionPart(get($action));
 });
 
-useEventListener($host, 'click', preventDisabledAnchorAction, { capture: true });
+useEventListener($host, ['click', 'auxclick'], preventDisabledAnchorAction, { capture: true });
 
 </script>
 

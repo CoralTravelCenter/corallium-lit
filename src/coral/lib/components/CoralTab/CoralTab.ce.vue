@@ -7,5 +7,6 @@ defineOptions({ inheritAttrs: false });
 </template>
 
 <style>
-:host { display: block; min-width: 0; }
+:host { min-width: 0; }
+:host(:not([hidden])) { display: block; }
 </style>

@@ -1,6 +1,5 @@
 @import "../../../styling/motion";
 @import "../../../styling/figma-vars";
-@import "../../../../common/mixins";
 @import "../../../styling/typography";
 
 :host {
@@ -13,12 +12,18 @@
 
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: @padding-base;
+}
+
+::slotted([slot='heading']), ::slotted([slot='body']) {
+    align-self: stretch;
 }
 
 ::slotted([slot='heading']) {
     .reset-mp();
-    .responsive-container-mixin({.heading-1}, {.heading-1}, {.heading-1}, {.heading-1}, {.heading-1});
+    .heading-1();
+    text-wrap: balance;
     color: var(--coral-intro-text-color);
     transition: color @motion-hover @motion-ease-color;
 }

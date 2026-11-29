@@ -1,23 +1,25 @@
 @import "../../../../styling/motion";
 ::slotted(button), ::slotted(a) {
+    --action-block-padding: max(4px, 0.25em);
     display: inline-flex !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: var(--spacing) !important;
+    gap: var(--spacing);
     box-sizing: border-box !important;
     font-family: inherit !important;
     font-weight: normal !important;
-    font-size: var(--font-size) !important;
-    line-height: calc(~"1em + 4px") !important;
+    font-size: var(--font-size);
+    line-height: calc(~"1em + 4px");
     text-decoration: var(--text-decoration) !important;
     white-space: nowrap !important;
     background: var(--bg) !important;
     color: var(--color) !important;
     border: 1px solid var(--border-color) !important;
-    height: var(--height) !important;
-    padding: 0 var(--padding) !important;
+    min-block-size: var(--height);
+    padding-block: var(--action-block-padding);
+    padding-inline: var(--padding-icon-start) var(--padding-icon-end);
     text-underline-offset: 4px !important;
-    border-radius: var(--roundness) !important;
+    border-radius: var(--roundness);
     cursor: pointer !important;
     user-select: none !important;
     -webkit-user-select: none !important;
@@ -25,9 +27,26 @@
         background-color @motion-hover @motion-ease-color,
         border-color @motion-hover @motion-ease-color,
         transform @motion-press @motion-ease-out !important;
+
+    @supports (inline-size: 1cap) and (block-size: 1lh) {
+        // Include the free space created by the minimum height, excluding the two 1px borders.
+        --action-content-height: max(1lh, var(--action-icon-block-size), calc(var(--height) - 2px - 2 * var(--action-block-padding)));
+        --action-optical-padding: calc(var(--action-block-padding) + (var(--action-content-height) - 1cap) / 2);
+        padding-inline: var(--action-optical-padding);
+        gap: var(--action-optical-padding);
+    }
+
     &:before, &:after {
-        width: var(--icon-size) !important;
-        height: var(--icon-size) !important;
+        flex: none;
+        inline-size: var(--icon-size) !important;
+        block-size: var(--icon-size) !important;
+        @supports (inline-size: 1cap) {
+            inline-size: var(--icon-size-cap) !important;
+            block-size: var(--icon-size-cap) !important;
+        }
+        @supports (inline-size: 1cap) and (block-size: 1lh) {
+            margin-inline: calc((1cap - var(--icon-size-cap)) / 2);
+        }
         filter: var(--coral-button-icon-filter-unique-url) !important;
     }
     &:before {

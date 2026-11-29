@@ -59,12 +59,20 @@ export function makeSvgFilterId(container: object) {
     return id;
 }
 
-export function useCommonTheme(componentProps: Reactive<any>, inheritFromPage = false) {
-    const inheritedTheme = inject<ComputedRef<string> | string | null>(commonThemeKey, null);
+type InheritedTheme = ComputedRef<string> | string | null;
+
+export function useCommonTheme(
+    componentProps: Reactive<any>,
+    inheritance: boolean | ((inheritedTheme: InheritedTheme) => string | null | undefined) = false
+) {
+    const inheritedTheme = inject<InheritedTheme>(commonThemeKey, null);
     const theme = computed(() => {
         const requestedTheme = componentProps.theme ?? 'inherit';
         if (requestedTheme === 'inherit') {
-            return (!inheritFromPage ? get(inheritedTheme) : null) ?? get(siteTheme);
+            const inherited = typeof inheritance === 'function'
+                ? inheritance(inheritedTheme)
+                : inheritance ? null : get(inheritedTheme);
+            return inherited ?? get(siteTheme);
         }
         return requestedTheme === 'system' ? (get(systemPreferredDark) ? 'dark' : 'light') : requestedTheme;
     });

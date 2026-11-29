@@ -15,6 +15,15 @@
     &.dark { background: @footer-color-header-bg-accent-alt--dark; color: @color-tabs-text-dark--dark; }
 }
 .text { min-width: 0; overflow-wrap: anywhere; }
-.icon { display: flex; flex: 0 0 @padding-l-g; align-items: center; justify-content: center; width: @padding-l-g; height: @padding-l-g; }
+.icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.5em;
+    block-size: 1.5em;
+    inline-size: 2.1cap;
+    block-size: 2.1cap;
+}
 ::slotted([slot='icon']) { width: 100%; height: 100%; }
 ::slotted(p) { margin: 0; }

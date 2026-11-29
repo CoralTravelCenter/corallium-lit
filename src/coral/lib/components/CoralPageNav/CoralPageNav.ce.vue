@@ -57,9 +57,9 @@ function syncItemAttributes() {
 
 function syncItems() {
 	if (!host) return;
-	const links = [...host.querySelectorAll<HTMLAnchorElement>(':scope > coral-button > a[href^="#"]')];
+	const links = new Set(host.querySelectorAll<HTMLAnchorElement>(':scope > coral-button > a[href^="#"]'));
 	for (const [link, item] of items) {
-		if (links.includes(link) && link.parentElement === item.button) continue;
+		if (links.has(link) && link.parentElement === item.button) continue;
 		items.delete(link);
 		if (activeItem === item) activeItem = undefined;
 	}
@@ -168,7 +168,24 @@ watch(headerHeight, height => {
 useEventListener(view, ['scroll', 'resize'], scheduleLayout, {passive: true});
 useEventListener(host, 'click', selectOnClick);
 useResizeObserver(host, scheduleLayout, {box: 'border-box'});
-useMutationObserver(host, () => {
+function isNavigationButton(node: Node | null): node is HTMLElement {
+	return node instanceof HTMLElement && node.localName === 'coral-button';
+}
+
+function affectsItems({type, target, addedNodes, removedNodes}: MutationRecord) {
+	if (type === 'attributes') {
+		return target instanceof HTMLAnchorElement
+			&& isNavigationButton(target.parentElement) && target.parentElement?.parentElement === host;
+	}
+	if (target === host) {
+		return [...addedNodes, ...removedNodes].some(isNavigationButton);
+	}
+	return isNavigationButton(target) && target.parentElement === host
+		&& [...addedNodes, ...removedNodes].some(node => node instanceof HTMLAnchorElement);
+}
+
+useMutationObserver(host, records => {
+	if (!records.some(affectsItems)) return;
 	syncItems();
 	scheduleLayout();
 }, {childList: true, subtree: true, attributes: true, attributeFilter: ['href']});

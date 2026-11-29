@@ -4,6 +4,7 @@ import { onScopeDispose, useHost, watchEffect } from "vue";
 import { useCommonTheme } from "../../../../common/useful.ts";
 import type { ButtonSize, ButtonTrait } from "../../../../common/types.ts";
 import { type Shaped, shapedDefaults, type Themed, themedDefaults } from "../../../../common/component-props.ts";
+import { buttonGroupThemes, groupThemeSources } from "../CoralButton/buttonGroupTheme.ts";
 
 interface Props extends Themed, Shaped {
     trait?: ButtonTrait;
@@ -16,11 +17,35 @@ const props = withDefaults(defineProps<Props>(), {
     ...shapedDefaults
 });
 
-useCommonTheme(props);
+const theme = useCommonTheme(props);
+groupThemeSources.add(theme);
 const host = useHost();
 
 const owned = new Map<Element, Map<string, string>>();
-const observer = new MutationObserver(records => inheritProps(records));
+const observer = new MutationObserver(records => {
+    if (records.some(affectsButtons)) inheritProps(records);
+});
+
+function containsButton(node: Node) {
+    return node instanceof Element
+        && (node.matches('coral-button') || node.querySelector('coral-button') !== null);
+}
+
+function affectsButtons({ type, target, addedNodes, removedNodes }: MutationRecord) {
+    if (type === 'attributes') {
+        return target instanceof Element && target.matches('coral-button')
+            && (owned.has(target) || target.closest('coral-button-group') === host);
+    }
+    return [...addedNodes, ...removedNodes].some(containsButton);
+}
+
+function releaseButton(button: Element, attributes: Map<string, string>) {
+    for (const [name, value] of attributes) {
+        if (button.getAttribute(name) === value) button.removeAttribute(name);
+    }
+    if (buttonGroupThemes.get(button) === theme) buttonGroupThemes.delete(button);
+}
+
 function inheritProps(records: MutationRecord[] = []) {
     for (const { target, attributeName } of [...records, ...observer.takeRecords()]) {
         if (attributeName) owned.get(target as Element)?.delete(attributeName);
@@ -31,12 +56,11 @@ function inheritProps(records: MutationRecord[] = []) {
     const active = new Set(buttons);
     for (const [button, attributes] of owned) {
         if (active.has(button)) continue;
-        for (const [name, value] of attributes) {
-            if (button.getAttribute(name) === value) button.removeAttribute(name);
-        }
+        releaseButton(button, attributes);
         owned.delete(button);
     }
     for (const button of buttons) {
+        buttonGroupThemes.set(button, theme);
         let attributes = owned.get(button);
         if (!attributes) owned.set(button, attributes = new Map());
         const defaults = {
@@ -68,9 +92,7 @@ onScopeDispose(() => {
     }
     observer.disconnect();
     for (const [button, attributes] of owned) {
-        for (const [name, value] of attributes) {
-            if (button.getAttribute(name) === value) button.removeAttribute(name);
-        }
+        releaseButton(button, attributes);
     }
 });
 

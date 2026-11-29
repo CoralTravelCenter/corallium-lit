@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed, type ComputedRef } from "vue";
-import { useCommonTheme, useSlottedContent } from "../../../../common/useful.ts";
-import { get } from "@vueuse/core";
+import { computed } from "vue";
+import { useCommonTheme } from "../../../../common/useful.ts";
 import { color_text_dark__dark, color_text_dark__light } from "../../../styling/figma-vars";
 
 const props = defineProps({
@@ -12,24 +11,19 @@ const props = defineProps({
 });
 const theme = useCommonTheme(props);
 
-const slotted: ComputedRef = useSlottedContent();
-
-const isDarkTheme = computed(() => get(theme) === 'dark');
-const textColor = computed(() => {
-    return get(isDarkTheme) ? color_text_dark__dark : color_text_dark__light;
-});
+const textColor = computed(() => theme.value === 'dark' ? color_text_dark__dark : color_text_dark__light);
 
 </script>
 
 <template>
 <div class="coral-intro" part="root base" role="region" aria-label="Вводный блок">
-    <slot name="heading" part="heading" v-if="slotted.heading">Heading</slot>
-    <slot name="body" part="body" v-if="slotted.body">Bodies</slot>
-    <slot name="actions" part="actions" v-if="slotted.actions"></slot>
+    <slot name="heading" part="heading"></slot>
+    <slot name="body" part="body"></slot>
+    <slot name="actions" part="actions"></slot>
 </div>
 </template>
 
-<style scoped lang="less" src="./CoralIntro.less"></style>
+<style lang="less" src="./CoralIntro.less"></style>
 
 <style lang="less">
 :host {

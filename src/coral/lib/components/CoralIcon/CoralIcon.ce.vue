@@ -35,6 +35,7 @@ const theme = useCommonTheme(props);
 const $host = useHostElement();
 
 const iconFilterUniqueUrl = ref('none');
+const repaintTransform = ref('none');
 
 const foreColor = useCssVar('--fore-color', $host);
 const backColor = useCssVar('--back-color', $host);
@@ -56,11 +57,8 @@ watchEffect(() => {
 });
 
 useEventListener($host, 'transitionend', (e: TransitionEvent) => {
-    if (e.propertyName === 'color') {
-        const h = get($host);
-        if (h) {
-            h.style.transform = h.style.transform ? '' : 'translateZ(0)';
-        }
+    if (e.target === get($host) && !e.pseudoElement && e.propertyName === 'color') {
+        repaintTransform.value = repaintTransform.value === 'none' ? 'translateZ(0)' : 'none';
     }
 });
 
@@ -89,5 +87,6 @@ const backBorderRadius = computed(() => {
 :host {
     --coral-icon-back-border-radius: v-bind(backBorderRadius);
     --coral-icon-icon-filter-unique-url: v-bind(iconFilterUniqueUrl);
+    --coral-icon-repaint-transform: v-bind(repaintTransform);
 }
 </style>

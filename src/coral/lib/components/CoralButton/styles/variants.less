@@ -1,4 +1,4 @@
-:host([trait='vivid']), :host([trait='']), :host(:not([trait])) {
+:host {
     --bg: @color-btn-bg-default--light;
     --bg-hover: @color-btn-bg-hover--light;
     --bg-focus: @color-btn-bg-focused--light;
@@ -15,7 +15,7 @@
     --border-color-active: @color-btn-bg-pressed--light;
     --border-color-disabled: @color-btn-border-disabled--light;
 }
-:host(.dark[trait='vivid']), :host(.dark[trait='']), :host(.dark:not([trait])) {
+:host(.dark) {
     --bg: @color-btn-bg-default--dark;
     --bg-hover: @color-btn-bg-hover--dark;
     --bg-focus: @color-btn-bg-focused--dark;

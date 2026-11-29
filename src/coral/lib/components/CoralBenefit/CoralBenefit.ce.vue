@@ -1,19 +1,29 @@
 <script setup lang="ts">
 import { type Themed, themedDefaults } from '../../../../common/component-props.ts';
-import { useCommonTheme, useSlottedContent } from '../../../../common/useful.ts';
+import { ref } from 'vue';
+import { useCommonTheme } from '../../../../common/useful.ts';
 interface Props extends Themed { variant?: 'light' | 'accent'; }
 const props = withDefaults(defineProps<Props>(), { ...themedDefaults, variant: 'light' });
 const theme = useCommonTheme(props);
-const slotted = useSlottedContent();
+const hasHeadline = ref(false);
+const hasIcon = ref(false);
+
+function hasAssignedElements(event: Event) {
+    return (event.currentTarget as HTMLSlotElement).assignedElements().length > 0;
+}
 </script>
 
 <template>
-    <div class="benefit" :class="[variant, { dark: theme === 'dark' }]" part="base">
+    <div class="benefit" :class="{ accent: variant === 'accent', dark: theme === 'dark' }" part="base">
         <div class="content" part="content">
-            <div v-if="slotted.headline" class="headline" part="headline"><slot name="headline"></slot></div>
+            <div v-show="hasHeadline" class="headline" part="headline">
+                <slot name="headline" @slotchange="hasHeadline = hasAssignedElements($event)"></slot>
+            </div>
             <div class="text" part="text"><slot></slot></div>
         </div>
-        <span v-if="slotted.icon" class="icon" part="icon" aria-hidden="true"><slot name="icon"></slot></span>
+        <span v-show="hasIcon" class="icon" part="icon" aria-hidden="true">
+            <slot name="icon" @slotchange="hasIcon = hasAssignedElements($event)"></slot>
+        </span>
     </div>
 </template>
 

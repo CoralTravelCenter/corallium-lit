@@ -1,6 +1,5 @@
 import './lib/index.ts';
 import playgroundMarkup from './playground.html?raw';
-import * as tokens from './styling/figma-vars.js';
 
 type PlaygroundWindow = typeof globalThis & {
     __coralliumPlaygroundCleanup__?: () => void;
@@ -18,6 +17,7 @@ if (!isPlaygroundRoute()) {
 const appStyles = `
     #${APP_ID} {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         min-width: 0;
         color: var(--playground-text);
     }
@@ -26,25 +26,6 @@ const appStyles = `
         display: grid;
         gap: 16px;
         border-top: 1px solid #cbd5e1;
-    }
-
-    #${APP_ID} .playground-text-sample {
-        display: grid;
-        gap: 12px;
-        min-width: 0;
-        padding: 16px;
-        border: 1px solid #cbd5e1;
-        border-radius: 12px;
-        background: var(--playground-surface);
-    }
-
-    #${APP_ID} .playground-text-sample p {
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-
-    #${APP_ID} .playground-text-sample .playground-text-metadata {
-        color: var(--playground-muted);
     }
 
     #${APP_ID} .playground-inline {
@@ -94,10 +75,6 @@ const appStyles = `
     #${APP_ID} .playground-parts { min-width: 0; color: var(--playground-text); }
     #${APP_ID} .playground-parts summary { cursor: pointer; }
     #${APP_ID} .playground-parts .playground-control { margin-top: 16px; }
-    #${APP_ID} .playground-parts pre {
-        margin: 16px 0 0; padding: 16px; border-radius: 8px;
-        background: var(--playground-surface); color: var(--playground-text); white-space: pre-wrap; overflow-wrap: anywhere;
-    }
     #${APP_ID} .parts-customized coral-bubble::part(trigger) { border-radius: 12px; outline: 2px solid #b45309; }
     #${APP_ID} .parts-customized coral-nav-button::part(button) { border-radius: 8px; outline: 2px solid #b45309; }
     #${APP_ID} .parts-customized coral-slider::part(nav-button) { border-radius: 8px; outline: 2px solid #b45309; }
@@ -258,7 +235,6 @@ function setupPageTheme(app: HTMLElement, previousTheme: string | null) {
 }
 
 function setupPlayground(app: HTMLElement) {
-    setupTypographySamples(app);
     const nav = app.querySelector('[data-playground-nav]');
     app.querySelectorAll<HTMLElement>('.playground-section').forEach(section => {
         const link = document.createElement('a');
@@ -288,59 +264,6 @@ function setupPlayground(app: HTMLElement) {
             input.closest('.playground-section')?.classList.toggle('parts-customized', input.checked);
         });
     });
-}
-
-function setupTypographySamples(app: HTMLElement) {
-    const samples = app.querySelector('[data-typography-samples]');
-    const textStyles = [
-        ['text_style_heading_1', 'coral-h1'],
-        ['text_style_heading_2', 'coral-h2'],
-        ['text_style_heading_3', 'coral-h3'],
-        ['text_style_heading_4', 'coral-h4'],
-        ['text_style_heading_5', 'coral-h5'],
-        ['text_style_heading_6', 'coral-h6'],
-        ['text_style_body', 'coral-body'],
-        ['text_style_body_medium', 'coral-body-medium'],
-        ['text_style_body_semibold', 'coral-body-strong'],
-        ['text_style_body_bold', 'coral-body-bold'],
-        ['text_style_body_extrabold', 'coral-body-extrabold'],
-        ['text_style_btn_500', 'coral-btn-500'],
-        ['text_style_btn_600', 'coral-btn-600'],
-        ['text_style_tabs_400', 'coral-tabs-400'],
-        ['text_style_tabs_600', 'coral-tabs-600'],
-        ['text_style_label', 'coral-label'],
-        ['text_style_kv_title_l', 'coral-display-l'],
-        ['text_style_kv_title_m', 'coral-display-m'],
-        ['text_style_kv_title_s', 'coral-display-s'],
-        ['text_style_kv_placeholder_l', 'coral-kv-placeholder-l'],
-        ['text_style_kv_placeholder_m', 'coral-kv-placeholder-m'],
-        ['text_style_kv_subline_l', 'coral-kv-subline-l'],
-        ['text_style_kv_subline_m', 'coral-kv-subline-m'],
-        ['text_style_compact', 'coral-compact'],
-        ['text_style_caption', 'coral-caption'],
-        ['text_style_trigger', 'coral-trigger'],
-        ['text_style_small', 'coral-small'],
-        ['text_style_title_compact', 'coral-title-compact'],
-        ['text_style_bubble_label', 'coral-bubble-label'],
-        ['text_style_popup_title', 'coral-popup-title'],
-        ['text_style_timer_value_m', 'coral-timer-value-m'],
-        ['text_style_timer_value_l', 'coral-timer-value-l'],
-        ['text_style_button', 'coral-button'],
-        ['text_style_action_compact', 'coral-action-compact'],
-    ] as const;
-    for (const [name, className] of textStyles) {
-        const style = tokens[name];
-        const sample = document.createElement('div');
-        sample.className = 'playground-text-sample';
-        const metadata = document.createElement('p');
-        metadata.className = 'playground-text-metadata coral-body';
-        metadata.textContent = `${name} · ${style.fontSize} / ${style.lineHeight} · вес ${style.fontWeight} · интервал букв ${style.letterSpacing} · ${style.fontFamily}`;
-        const text = document.createElement('p');
-        text.textContent = 'Путешествия к морю';
-        text.className = className;
-        sample.append(metadata, text);
-        samples?.append(sample);
-    }
 }
 
 function hydrateInteractiveProps(app: HTMLElement) {

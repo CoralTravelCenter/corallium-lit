@@ -12,7 +12,7 @@
     height: 100%;
     box-sizing: border-box;
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: 16px;
     padding: 24px;
@@ -21,13 +21,9 @@
     transition: background-color @motion-hover @motion-ease-color;
     .info-action {
         display: grid;
-        //grid-template-columns: 1fr auto;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         align-content: space-between;
         align-self: stretch;
-        .container-from(compact; {
-            grid-template-columns: 1fr auto;
-        });
         align-items: center;
         gap: 24px;
         .info {
@@ -37,6 +33,14 @@
         }
     }
 }
+.coral-contact.has-icon {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+.coral-contact.has-action .info-action {
+    .container-from(compact; {
+        grid-template-columns: minmax(0, 1fr) auto;
+    });
+}
 ::slotted([slot='icon']) {
     align-self: start;
     .container-from(compact; {
@@ -45,6 +49,7 @@
 }
 ::slotted([slot='action-link']) {
     .heading-4();
+    overflow-wrap: anywhere;
     text-decoration: none;
     color: var(--coral-contact-action-link-color);
 }
@@ -53,5 +58,6 @@
 }
 ::slotted([slot='details']) {
     .reset-mp();
+    overflow-wrap: anywhere;
     color: var(--coral-contact-text-color);
 }

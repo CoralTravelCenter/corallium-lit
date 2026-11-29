@@ -2,30 +2,41 @@
     display: contents;
     --spacing: @padding-x-s;
     --text-decoration: none;
+    --roundness: 999px;
+    --font-size: @font-size-btn;
+    --height: 48px;
+    --padding: @padding-m-d;
+    --padding-icon-start: var(--padding);
+    --padding-icon-end: var(--padding);
+    --icon-size: 1.5em;
+    --icon-size-cap: 2.1cap;
+    --action-icon-block-size: 0px;
 }
 
-:host([shape='pill']), :host([shape='']), :host(:not([shape])) {
-    --roundness: 25px;
+:host([icon-prefix]:not([icon-prefix=''])), :host([icon-suffix]:not([icon-suffix=''])) {
+    --action-icon-block-size: var(--icon-size-cap);
 }
+
 :host([shape='rounded']) {
     --roundness: @border-radius-s-m;
 }
 
-:host([size='large']), :host([size='']), :host(:not([size])) {
-    --font-size: @font-size-btn;
-    --height: 48px;
-    --padding: @padding-m-d;
-    --icon-size: @padding-l-g;
-}
-:host([size='medium']) {
+:host([size='medium']), :host([size='small']) {
     --font-size: @font-size-label;
     --height: 40px;
-    --padding: @padding-m-d;
-    --icon-size: @padding-base;
+    --icon-size: 1.3333em;
+    --icon-size-cap: 1.87cap;
 }
+
 :host([size='small']) {
-    --font-size: @font-size-label;
     --height: 32px;
     --padding: @padding-base;
-    --icon-size: @padding-base;
+}
+
+:host(:not([shape='rounded'])[icon-prefix]:not([icon-prefix='']):not([icon-suffix]:not([icon-suffix='']))) {
+    --padding-icon-start: calc(var(--padding) - @padding-x-x-s);
+}
+
+:host(:not([shape='rounded'])[icon-suffix]:not([icon-suffix='']):not([icon-prefix]:not([icon-prefix='']))) {
+    --padding-icon-end: calc(var(--padding) - @padding-x-x-s);
 }

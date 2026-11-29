@@ -32,7 +32,7 @@
                 },
                 {
                     "name": "coral-tabs",
-                    "description": "Tabs pair coral-button children in slot=\"tabs\" with default-slot coral-tab panels by order. First panel is active by default. select(index) uses a zero-based integer, ignores invalid indices and does not move focus. Click, arrows, Home and End activate. Inactive panels remain mounted. DOM and slot names are preserved. Parts: base, tablist, panel.",
+                    "description": "Tabs pair coral-button children in slot=\"tabs\" with default-slot coral-tab panels by order. The first enabled tab is selected on initialization or when the selected tab becomes unavailable. If all tabs are disabled, all paired panels are hidden. select(index) uses a zero-based index among valid pairs, ignores disabled tabs and invalid indices, and does not move focus or scroll. Click, arrows, Home and End activate enabled tabs. Inactive panels remain mounted. Tabs manages the paired roles, ARIA state and relationships, tabindex and hidden. Author-provided id and trait are preserved. DOM and slot names are preserved. Parts: base, tablist, panel.",
                     "attributes": [
                         { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } },
                         { "name": "label", "description": "Accessible tablist name; default Вкладки", "value": { "type": "string" } }
@@ -46,7 +46,7 @@
                 },
                 {
                     "name": "coral-page-nav",
-                    "description": "Section navigation that fixes to the top of the viewport after scrolling to it. The host receives layout-container-limit and center while fixed. Native anchor links use document scroll-padding-top equal to the panel height plus 16 px.",
+                    "description": "Section navigation for one instance per document. It fixes below the site header after reaching its top offset. The host receives layout-container-limit and center while fixed. Native anchor links use document scroll-padding-top equal to the panel height plus the header offset and a 16 px gap. The header offset is 57 px below 768 px, 41 px from 768 to 991 px and 0 px from 992 px.",
                     "attributes": [
                         { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } },
                         { "name": "label", "description": "Accessible navigation name; default Разделы страницы", "value": { "type": "string" } }
@@ -55,7 +55,7 @@
                 },
                 {
                     "name": "coral-button",
-                    "description": "Styled action button or hyperlink\n\n---\n\n#### Content slots\n\n> default &mdash; `<a>` or `<button>` tag \n```html\n<!-- Styled hyperlink -->\n<coral-button>\n    <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n</coral-button>\n<!-- Styled action button -->\n<coral-button>\n    <button>Забронировать</button>\n</coral-button>\n```\n\n#### Exposed parts\nNo internal part targets.",
+                    "description": "Styled action button or hyperlink\n\n---\n\n#### Content slots\n\n> default &mdash; one direct native `<a>` or `<button>` \n```html\n<!-- Styled hyperlink -->\n<coral-button>\n    <a href=\"/top-tours/\" target=\"_blank\">Выбрать тур</a>\n</coral-button>\n<!-- Styled action button -->\n<coral-button>\n    <button>Забронировать</button>\n</coral-button>\n```\n\n#### Exposed parts\nStyle the light DOM action with `coral-button > a` or `coral-button > button`. The action token on the slotted element is not a shadow part. Unknown shape, size and trait use pill, large and vivid.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-buttons--docs",
                     "attributes": [
                         {
@@ -118,7 +118,7 @@
                         },
                         {
                             "name": "disabled",
-                            "description": "Is button disabled",
+                            "description": "Disables a native button. For a link, preserves href, removes it from sequential focus, and suppresses click and auxclick. Restores authored aria-disabled and tabindex when enabled.",
                             "value": {
                                 "kind": "no-value",
                                 "type": "boolean"
@@ -410,7 +410,7 @@
                 },
                 {
                     "name": "coral-image",
-                    "description": "Wrapper for `<img>` tag with lazy loading by default\n\n---\n\n#### Exposed parts\n- `root`\n- `base`\n- `image`\n- `geotag`\n- `geotag-label`",
+                    "description": "Image that crops to fill a positioned container. Give the parent an explicit size or aspect ratio to reserve space before loading. The native width and height attributes do not size that frame. Lazy loads by default. For a priority image, pass loading=\"eager\" and fetchpriority=\"high\".\n \n```html\n<div style=\"position: relative; aspect-ratio: 16 / 9\">\n    <coral-image src=\"/images/hero.webp\" alt=\"Курорт у моря\"></coral-image>\n</div>\n```\n\n---\n\n#### Exposed parts\n- `root`\n- `base`\n- `image`\n- `geotag`\n- `geotag-label`",
                     "attributes": [
                         {
                             "name": "src",
@@ -433,7 +433,7 @@
                         },
                         {
                             "name": "alt",
-                            "description": "Alternative text passed to the native img; default empty string. Other native image attributes are forwarded to img.",
+                            "description": "Alternative text passed to the native img; default empty string. Native image attributes such as srcset, sizes, loading and fetchpriority are forwarded to img. The slot, part and exportparts attributes stay on the host.",
                             "value": {
                                 "type": "string",
                                 "default": ""
@@ -469,7 +469,7 @@
                 },
                 {
                     "name": "coral-intro",
-                    "description": "Generic full-width info block with optional header, body and actions sections\n\n---\n#### Content slots\n\n> `heading` &mdash; header text\n\n> `body` &mdash; one or more text blocks \n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n```html\n\n<coral-intro>\n    <h2 slot=\"heading\">Отели на&nbsp;любой вкус</h2>\n    <p slot=\"body\">Хургада&nbsp;— великолепное направление для отдыха.</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button>\n            <button>Выбрать тур</button>\n        </coral-button>\n    </coral-button-group>\n</coral-intro>\n```\n\n#### Exposed parts\n- `root`\n- `base`\n- `heading`\n- `body`\n- `actions`",
+                    "description": "Generic full-width info block with optional header, body and actions sections\n\n---\n#### Content slots\n\n> `heading` &mdash; header text\n\n> `body` &mdash; one or more text blocks \n\n> `actions` &mdash; a `<coral-button>` or a `<coral-button-group>` with action buttons and/or links\n\n```html\n\n<coral-intro>\n    <h2 slot=\"heading\">Отели на&nbsp;любой вкус</h2>\n    <p slot=\"body\">Хургада&nbsp;— великолепное направление для отдыха.</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button>\n            <button>Выбрать тур</button>\n        </coral-button>\n    </coral-button-group>\n</coral-intro>\n```\n\n#### Exposed parts\n- `root`\n- `base`\n- `heading`\n- `body`\n- `actions`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-intro--docs",
                     "attributes": [
                         {

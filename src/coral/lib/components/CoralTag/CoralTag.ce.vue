@@ -11,7 +11,7 @@ const theme = useCommonTheme(props);
 
 <template>
 <div class="coral-tag" :class="{ dark: theme === 'dark' }" part="base">
-    <coral-icon v-if="icon" part="icon" :theme="theme" :icon="icon" icon-size="24px" symbol-size="24px" fore-color="currentColor" back-color="transparent"></coral-icon>
+    <coral-icon v-if="icon" part="icon" :theme="theme" :icon="icon" icon-size="24px" symbol-size="24px" fore-color="currentColor" back-color="transparent" aria-hidden="true"></coral-icon>
     <slot></slot>
 </div>
 </template>

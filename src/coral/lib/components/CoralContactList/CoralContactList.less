@@ -12,14 +12,18 @@
     display: flex;
     flex-direction: column;
     gap: @padding-x-l;
-    //.responsive-container-prop(gap, @padding-l-g, @padding-l-g, @padding-x-l, @padding-x-l, @padding-x-l);
 }
 
 .coral-contact-list {
     display: grid;
-    //grid-template-columns: repeat(2, 1fr);
-    .responsive-container-prop(gap, @padding-base, @padding-base, @padding-base, @padding-l-g, @padding-l-g);
-    .responsive-container-prop(grid-template-columns, 1fr, 1fr, repeat(2, 1fr), repeat(2, 1fr), repeat(2, 1fr));
+    gap: @padding-base;
+    grid-template-columns: minmax(0, 1fr);
+    .container-from(note; {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    });
+    .container-from(desktop; {
+        gap: @padding-l-g;
+    });
 }
 
 ::slotted([slot='heading']) {

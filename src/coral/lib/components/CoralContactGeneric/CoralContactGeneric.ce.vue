@@ -10,25 +10,32 @@ const props = withDefaults(defineProps<Props>(), { ...themedDefaults })
 
 useCommonTheme(props);
 
+const contacts = [
+    {
+        icon: 'ui--info--solid',
+        phone: '+7 (495) 502-12-06',
+        details: 'Отдел по\u00a0работе с\u00a0частными клиентами, вопросы по\u00a0заказу',
+        callLabel: 'Позвонить в отдел по работе с частными клиентами',
+    },
+    {
+        icon: 'ui--headphone--solid',
+        phone: '+7 (495) 258-67-08',
+        details: 'Горячая линия для туристов 24/7, экстренные ситуации',
+        callLabel: 'Позвонить на горячую линию для туристов',
+    },
+].map(contact => ({ ...contact, href: `tel:${contact.phone.replace(/[^+\d]/g, '')}` }));
+
 </script>
 
 <template>
     <coral-collection layout="1/1/2/2/2">
         <h2 slot="heading">Всегда на&nbsp;связи с&nbsp;вами</h2>
-        <coral-contact>
-            <coral-icon slot="icon" icon="ui--info--solid"></coral-icon>
-            <a slot="action-link" href="tel:+74955021206">+7 (495) 502-12-06</a>
-            <p slot="details">Отдел по&nbsp;работе с&nbsp;частными клиентами, вопросы по&nbsp;заказу</p>
+        <coral-contact v-for="contact in contacts" :key="contact.href">
+            <coral-icon slot="icon" :icon="contact.icon"></coral-icon>
+            <a slot="action-link" :href="contact.href">{{ contact.phone }}</a>
+            <p slot="details">{{ contact.details }}</p>
             <coral-button slot="action-button">
-                <a href="tel:+74955021206">Позвонить</a>
-            </coral-button>
-        </coral-contact>
-        <coral-contact>
-            <coral-icon slot="icon" icon="ui--headphone--solid"></coral-icon>
-            <a slot="action-link" href="tel:+74952586708">+7 (495) 258-67-08</a>
-            <p slot="details">Горячая линия для туристов 24/7, экстренные ситуации</p>
-            <coral-button slot="action-button">
-                <a href="tel:+74952586708">Позвонить</a>
+                <a :href="contact.href" :aria-label="contact.callLabel">Позвонить</a>
             </coral-button>
         </coral-contact>
     </coral-collection>

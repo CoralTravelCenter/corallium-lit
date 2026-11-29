@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { useCommonTheme, useSlottedContent } from "../../../../common/useful.ts";
-import { get } from "@vueuse/core";
+import { useCommonTheme } from "../../../../common/useful.ts";
 import { color_text_dark__dark, color_text_dark__light } from "../../../styling/figma-vars";
 
 const props = defineProps({
@@ -13,18 +12,13 @@ const props = defineProps({
 
 const theme = useCommonTheme(props);
 
-const slotted = useSlottedContent();
-
-const isDarkTheme = computed(() => get(theme) === 'dark');
-const textColor = computed(() => {
-    return get(isDarkTheme) ? color_text_dark__dark : color_text_dark__light;
-});
+const textColor = computed(() => theme.value === 'dark' ? color_text_dark__dark : color_text_dark__light);
 
 </script>
 
 <template>
     <div class="list-container" part="base container">
-        <slot name="heading" v-if="slotted.heading"></slot>
+        <slot name="heading"></slot>
         <div class="coral-contact-list" part="list">
             <slot></slot>
         </div>
