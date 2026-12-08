@@ -2,7 +2,7 @@
 
 import { type Themed, themedDefaults } from "../../../../common/component-props.ts";
 import { useCommonTheme } from "../../../../common/useful.ts";
-import { computed } from "vue";
+import { computed, useTemplateRef, watchPostEffect } from "vue";
 import { get } from "@vueuse/core";
 import {
     color_pagination_bg_active__dark,
@@ -19,6 +19,7 @@ defineOptions({ inheritAttrs: false });
 interface Props extends Themed {
     scale?: PagerScale;
     shifters?: 'on' | 'off';
+    shiftDisabled?: { prev: boolean; next: boolean };
     itemsState?: number[];
     scrollState?: ContinuousPagerState
 }
@@ -62,6 +63,30 @@ function isItemActive(i: number | undefined) {
     return Number(i) >= .5;
 }
 
+const discreteScale = useTemplateRef('discreteScale');
+const firstActiveIndex = computed(() => props.itemsState.findIndex(isItemActive));
+
+watchPostEffect(() => {
+    const scale = discreteScale.value;
+    const dot = scale?.children[firstActiveIndex.value];
+    if (!scale || !dot) return;
+    const bounds = scale.getBoundingClientRect();
+    const active = dot.getBoundingClientRect();
+    const padding = parseFloat(getComputedStyle(scale).paddingLeft);
+    if (active.left < bounds.left + padding) scale.scrollLeft += active.left - bounds.left - padding;
+    else if (active.right > bounds.right - padding) scale.scrollLeft += active.right - bounds.right + padding;
+});
+
+function isShiftDisabled(direction: 'prev' | 'next') {
+    if (props.shiftDisabled) return props.shiftDisabled[direction];
+    if (props.scale === 'continuous' && !props.itemsState.length) {
+        const { visibleFraction, shiftFraction } = props.scrollState;
+        if (visibleFraction <= 0 || visibleFraction >= 1) return true;
+        return direction === 'prev' ? shiftFraction <= 0 : shiftFraction >= 1 - visibleFraction;
+    }
+    return isItemActive(props.itemsState.at(direction === 'prev' ? 0 : -1));
+}
+
 function dotPart(itemVisibilityFraction: number | undefined) {
     return isItemActive(itemVisibilityFraction) ? 'dot active-dot' : 'dot';
 }
@@ -74,12 +99,12 @@ const scrollThumbMarginLeft = computed(() => `${ props.scrollState.shiftFraction
 <template>
 <div class="container" part="container">
     <div class="coral-pager" part="pager base" role="navigation" aria-label="Пагинация">
-        <coral-nav-button v-if="isShiftersVisible" preset="left" :disabled="isItemActive(itemsState?.at(0))"
+        <coral-nav-button v-if="isShiftersVisible" preset="left" :disabled="isShiftDisabled('prev')"
                           part="shift shift-prev"
                           exportparts="button:shift-button, button:shift-prev-button"
                           label="Предыдущий элемент"
                           @click="emit('step', 'prev')"></coral-nav-button>
-        <div class="scale discrete" part="scale discrete-scale" v-if="scaleMode === 'discrete'">
+        <div ref="discreteScale" class="scale discrete" part="scale discrete-scale" v-if="scaleMode === 'discrete'">
             <button v-for="(itemVisibilityFraction, idx) in itemsState"
                     type="button"
                     :part="dotPart(itemVisibilityFraction)"
@@ -91,7 +116,7 @@ const scrollThumbMarginLeft = computed(() => `${ props.scrollState.shiftFraction
         <div class="scale continuous" part="scale continuous-scale track" v-else-if="scaleMode === 'continuous'">
             <span part="thumb"></span>
         </div>
-        <coral-nav-button v-if="isShiftersVisible" preset="right" :disabled="isItemActive(itemsState?.at(-1))"
+        <coral-nav-button v-if="isShiftersVisible" preset="right" :disabled="isShiftDisabled('next')"
                           part="shift shift-next"
                           exportparts="button:shift-button, button:shift-next-button"
                           label="Следующий элемент"

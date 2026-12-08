@@ -39,3 +39,8 @@
 ::slotted(:not([slot])) {
     scroll-snap-align: start;
 }
+
+.items-container > slot::slotted(coral-pictorial) {
+    display: grid;
+    min-width: 0;
+}

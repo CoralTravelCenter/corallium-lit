@@ -29,6 +29,7 @@
         }
         .textual {
             .grid-stack();
+            min-inline-size: 0;
             //flex-grow: 1;
             .responsive-container-prop(flex-grow, 1, 1, unset, unset, unset);
             flex-basis: var(--coral-pictorial-info-section-percent);
@@ -84,6 +85,7 @@
     .info-actions {
         display: flex;
         flex-direction: column;
+        overflow-wrap: anywhere;
         gap: @padding-base;
         //.responsive-container-prop(gap, @padding-x-s, @padding-s-m, @padding-base, @padding-base, @padding-base);
         .responsive-container-prop(padding, @padding-base @padding-l-g, @padding-base @padding-l-g, @padding-x-l @padding-x-x-l, @padding-x-l @padding-x-x-l, @padding-x-l @padding-x-x-l);

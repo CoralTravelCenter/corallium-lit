@@ -13,6 +13,8 @@ import {
 import { layoutBreakpoints, type PictorialLayout, type PictorialTrait } from "../../../../common/types.ts";
 import { type Themed, themedDefaults } from "../../../../common/component-props.ts";
 
+const layouts = Object.keys(layoutBreakpoints);
+
 interface Props extends Themed {
     trait?: PictorialTrait;
     layout?: PictorialLayout;
@@ -28,11 +30,10 @@ const isDarkTheme = computed(() => get(theme) === 'dark');
 
 const slotted = useSlottedContent();
 
-const infoFractionDefault = computed(() => {
-    return { plain: '1/2', vivid: '.382' }[(props.trait ?? 'plain')];
-});
 const infoSectionFraction = computed(() => {
-    return compute(props.infoFraction!) ?? compute(get(infoFractionDefault)) ?? 0.5;
+    const fraction = compute(props.infoFraction);
+    if (fraction !== undefined && fraction > 0 && fraction < 1) return fraction;
+    return props.trait === 'vivid' ? 0.382 : 0.5;
 });
 const infoSectionPercent = computed(() => {
     return `${ get(infoSectionFraction) * 100 }%`;
@@ -60,9 +61,8 @@ const geotagPlace = computed(() => {
     }
 });
 const syncVisualDefaults = useDefaultAttributes();
-watchEffect(() => syncVisualDefaults(Object.entries(get(slotted))
-    .filter(([name]) => name.startsWith('visual'))
-    .flatMap(([, elements]) => elements.slice(0, 1).map(element => ({
+watchEffect(() => syncVisualDefaults(layouts
+    .flatMap(layout => (slotted.value[`visual-${layout}`] ?? []).slice(0, 1).map(element => ({
         element, attributes: { 'geotag-place': get(geotagPlace) }
     })))));
 
@@ -74,11 +74,11 @@ const textColor = computed(() => {
 });
 
 const suitableVisualSlot = computed(() => {
-    const slottedContent = get(slotted);
-    const layout_keys = Object.keys(layoutBreakpoints);
-    const layouts2check = layout_keys.slice(layout_keys.indexOf(get(currentLayout)!));
-    const suitable_layout = layouts2check.find(layout_key => !!slottedContent[`visual-${layout_key}`]);
-    return `visual-${suitable_layout}`;
+    const currentIndex = layouts.indexOf(currentLayout.value ?? 'phone');
+    const available = (layout: string) => Boolean(slotted.value[`visual-${layout}`]?.length);
+    const layout = layouts.slice(currentIndex).find(available)
+        ?? layouts.slice(0, currentIndex).reverse().find(available);
+    return layout ? `visual-${layout}` : undefined;
 });
 
 </script>
@@ -87,15 +87,15 @@ const suitableVisualSlot = computed(() => {
 <div ref="container" class="container" part="container">
     <div class="coral-pictorial" :class="klass" part="base card">
         <div class="layer visual" part="visual">
-            <component is="slot" :key="suitableVisualSlot" :name="suitableVisualSlot"/>
+            <component is="slot" v-if="suitableVisualSlot" :name="suitableVisualSlot"/>
         </div>
         <div class="layer textual" part="textual">
             <div class="info-actions" part="info">
-                <slot name="heading" v-if="slotted.heading"></slot>
-                <slot name="body" v-if="slotted.body"></slot>
+                <slot name="heading"></slot>
+                <slot name="body"></slot>
                 <div class="actions-with-cta" v-if="slotted.actions || slotted.cta" part="actions">
-                    <slot name="cta" v-if="slotted.cta"></slot>
-                    <slot name="actions" v-if="slotted.actions"></slot>
+                    <slot name="cta"></slot>
+                    <slot name="actions"></slot>
                 </div>
             </div>
         </div>

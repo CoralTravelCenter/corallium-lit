@@ -60,8 +60,8 @@ const accessibleLabel = computed(() => {
 </script>
 
 <template>
-<button type="button" :disabled="disabled" :aria-label="accessibleLabel"
-        v-bind="$attrs" :part="['button', $attrs.part].filter(Boolean).join(' ')">
+<button :aria-label="accessibleLabel" v-bind="$attrs" type="button" :disabled="disabled"
+        :part="['button', $attrs.part].filter(Boolean).join(' ')">
     <coral-icon v-if="iconName" :theme="theme"
                 part="icon"
                 aria-hidden="true"

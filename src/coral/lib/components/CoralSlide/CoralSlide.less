@@ -6,6 +6,7 @@
 
 .coral-slide {
     display: flex;
+    overflow-wrap: anywhere;
     flex: 1 1 auto;
     min-width: 0;
     width: 100%;
@@ -15,6 +16,10 @@
     flex: 1 1 auto;
     min-width: 0;
     width: 100%;
+}
+
+::slotted(img) {
+    align-self: flex-start;
 }
 
 ::slotted(coral-pictorial) {

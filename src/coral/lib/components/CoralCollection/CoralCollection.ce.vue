@@ -122,6 +122,12 @@ const hasPager = computed(() => {
 
 whenever(hasPager, () => itemsContainerScrollX.value = 0.0);
 
+const shiftDisabled = computed(() => {
+    const offset = Math.abs(get(itemsContainerScrollX));
+    const maxOffset = (get(itemsContainerScrollWidth) ?? 0) - get(itemsContainerWidth);
+    return { prev: offset <= 1, next: maxOffset - offset <= 1 };
+});
+
 const continuousPagerState = computed<ContinuousPagerState>(() => {
     const width = get(itemsContainerScrollWidth) ?? 0;
     return {
@@ -190,6 +196,7 @@ function select(e: CustomEvent) {
         <coral-pager v-if="hasPager" :scale="pagerScale"
                      part="pager"
                      exportparts="base:pager-base, scale:pager-scale, discrete-scale:pager-discrete-scale, continuous-scale:pager-continuous-scale, track:pager-track, dot:pager-dot, active-dot:pager-active-dot, thumb:pager-thumb, shift-button:pager-shift-button, shift-prev-button:pager-shift-prev-button, shift-next-button:pager-shift-next-button"
+                     :shift-disabled="shiftDisabled"
                      :items-state="discretePagerState"
                      :scroll-state="continuousPagerState"
                      @step="step"

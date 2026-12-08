@@ -1,4 +1,5 @@
 <script lang="ts">
+const slideSlots = new WeakMap<HTMLElement, { owner: HTMLElement; original: string | null }>();
 const sliderInstances = new WeakMap<HTMLElement, {
     next: () => void;
     prev: () => void;
@@ -111,7 +112,6 @@ let refreshRequest = 0;
 let selectedElement: HTMLElement | undefined;
 
 const internalSlotNames = new WeakMap<HTMLElement, string>();
-const originalSlotNames = new Map<HTMLElement, string | null>();
 
 const isNavVisible = computed(() => props.nav === 'on' && snapCount.value > 1);
 const isPagerVisible = computed(() => props.pagerScale !== 'off' && snapCount.value > 1);
@@ -158,15 +158,18 @@ function syncSlideElements() {
     );
     const activeElements = new Set(elements);
 
-    for (const element of originalSlotNames.keys()) {
+    for (const { element } of slideRecords.value) {
         if (!activeElements.has(element)) {
             restoreOriginalSlot(element);
         }
     }
 
     const records = elements.map((element) => {
-        if (!originalSlotNames.has(element)) {
-            originalSlotNames.set(element, element.getAttribute('slot'));
+        const slot = slideSlots.get(element);
+        if (slot) {
+            slot.owner = host;
+        } else {
+            slideSlots.set(element, { owner: host, original: element.getAttribute('slot') });
         }
 
         let slotName = internalSlotNames.get(element);
@@ -183,13 +186,15 @@ function syncSlideElements() {
 }
 
 function restoreOriginalSlot(element: HTMLElement) {
-    const originalSlotName = originalSlotNames.get(element);
+    const slot = slideSlots.get(element);
+    if (!slot || slot.owner !== host) return;
+    const originalSlotName = slot.original;
     if (originalSlotName === null) {
         element.removeAttribute('slot');
-    } else if (originalSlotName !== undefined) {
+    } else {
         element.setAttribute('slot', originalSlotName);
     }
-    originalSlotNames.delete(element);
+    slideSlots.delete(element);
 }
 
 function updateEmblaState() {
@@ -279,6 +284,8 @@ function scrollNext() {
 
 type NavigationDirection = 'prev' | 'next';
 interface ExternalButtonBinding {
+    selector: string;
+    disabledBySlider: boolean;
     element: HTMLElement;
     onClick: () => void;
 }
@@ -293,15 +300,25 @@ function releaseExternalButton(direction: NavigationDirection) {
 
 const syncExternalDefaults = useDefaultAttributes();
 function syncExternalButtonState() {
+    const previouslyEnabled = new Set([...externalButtons.values()].filter(binding => !binding.element.hasAttribute('disabled')));
     syncExternalDefaults([...externalButtons].map(([direction, { element }]) => ({
         element,
         attributes: { disabled: (direction === 'prev' ? canScrollPrev.value : canScrollNext.value) ? null : '' }
     })));
+    for (const binding of externalButtons.values()) {
+        binding.disabledBySlider = binding.element.hasAttribute('disabled')
+            && (binding.disabledBySlider || (previouslyEnabled.has(binding) && !binding.element.matches(binding.selector)));
+    }
 }
 
 function syncExternalButtons() {
     const document = get($host)?.ownerDocument;
-    const findButton = (selector: string | undefined) => {
+    const findButton = (direction: NavigationDirection) => {
+        const selector = direction === 'prev' ? props.prevButton : props.nextButton;
+        const binding = externalButtons.get(direction);
+        // Our disabled state can temporarily exclude this button from its selector.
+        if (binding?.disabledBySlider && binding.selector === selector && binding.element.isConnected
+            && binding.element.ownerDocument === document && binding.element.hasAttribute('disabled')) return binding.element;
         if (!document || !selector?.trim()) return null;
         try {
             const element = document.querySelector(selector);
@@ -310,8 +327,8 @@ function syncExternalButtons() {
             return null;
         }
     };
-    const prev = findButton(props.prevButton);
-    const next = findButton(props.nextButton);
+    const prev = findButton('prev');
+    const next = findButton('next');
     const targets: Record<NavigationDirection, HTMLElement | null> = {
         prev: prev === next ? null : prev,
         next: prev === next ? null : next
@@ -323,13 +340,19 @@ function syncExternalButtons() {
     }
     for (const direction of ['prev', 'next'] as const) {
         const element = targets[direction];
-        if (!element || externalButtons.has(direction)) continue;
+        if (!element) continue;
+        const selector = (direction === 'prev' ? props.prevButton : props.nextButton)!;
+        const existing = externalButtons.get(direction);
+        if (existing) {
+            existing.selector = selector;
+            continue;
+        }
         const onClick = () => {
             if (element.hasAttribute('disabled') || !(direction === 'prev' ? canScrollPrev.value : canScrollNext.value)) return;
             if (direction === 'prev') scrollPrev();
             else scrollNext();
         };
-        externalButtons.set(direction, { element, onClick });
+        externalButtons.set(direction, { element, onClick, selector, disabledBySlider: false });
         element.addEventListener('click', onClick);
     }
     syncExternalButtonState();
@@ -402,7 +425,7 @@ onUnmounted(() => {
     releaseExternalButton('prev');
     releaseExternalButton('next');
     destroyEmbla();
-    for (const element of originalSlotNames.keys()) {
+    for (const { element } of slideRecords.value) {
         restoreOriginalSlot(element);
     }
 });
