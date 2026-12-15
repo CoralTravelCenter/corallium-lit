@@ -82,11 +82,11 @@
                         },
                         {
                             "name": "size",
-                            "description": "Button size",
+                            "description": "One to five sizes (small, medium, large) separated by / for viewport widths 0, 768, 1024, 1280 and 1370px. The last size carries forward. Invalid values use large.",
                             "value": {
                                 "type": {
                                     "module": "../common/types.ts",
-                                    "name": "ButtonSize"
+                                    "name": "ResponsiveButtonSize"
                                 },
                                 "default": "large"
                             }
@@ -168,11 +168,11 @@
                         },
                         {
                             "name": "size",
-                            "description": "Default size for children without their own size; no JS default (button CSS falls back to large).",
+                            "description": "Default for children without their own size. Use a single size or a viewport sequence such as small/medium/large. The last size carries forward.",
                             "value": {
                                 "type": {
                                     "module": "../common/types.ts",
-                                    "name": "ButtonSize"
+                                    "name": "ResponsiveButtonSize"
                                 }
                             }
                         },
@@ -1047,76 +1047,6 @@
                         {
                             "name": "icon",
                             "description": "Optional decorative icon, hidden from assistive technology"
-                        }
-                    ]
-                },
-                {
-                    "name": "coral-promo",
-                    "description": "Promo code offer with optional discount list, detail cards and copy feedback. No component props, own public events or internal parts. Copy requires browser Clipboard support.",
-                    "slots": [
-                        {
-                            "name": "artwork",
-                            "description": "Optional decorative artwork"
-                        },
-                        {
-                            "name": "headline",
-                            "description": "Offer heading"
-                        },
-                        {
-                            "name": "code",
-                            "description": "Promo code text; copied by the built-in button"
-                        },
-                        {
-                            "name": "lead",
-                            "description": "Intro text"
-                        },
-                        {
-                            "name": "discount",
-                            "description": "A ul or ol with direct li children"
-                        },
-                        {
-                            "name": "detail-1-icon",
-                            "description": "Detail 1 icon"
-                        },
-                        {
-                            "name": "detail-1-title",
-                            "description": "Detail 1 title"
-                        },
-                        {
-                            "name": "detail-1-text",
-                            "description": "Detail 1 text"
-                        },
-                        {
-                            "name": "detail-2-icon",
-                            "description": "Detail 2 icon"
-                        },
-                        {
-                            "name": "detail-2-title",
-                            "description": "Detail 2 title"
-                        },
-                        {
-                            "name": "detail-2-text",
-                            "description": "Detail 2 text"
-                        },
-                        {
-                            "name": "detail-3-icon",
-                            "description": "Detail 3 icon"
-                        },
-                        {
-                            "name": "detail-3-title",
-                            "description": "Detail 3 title"
-                        },
-                        {
-                            "name": "detail-3-text",
-                            "description": "Detail 3 text"
-                        },
-                        {
-                            "name": "instructions",
-                            "description": "Instructions"
-                        },
-                        {
-                            "name": "note",
-                            "description": "Offer note"
                         }
                     ]
                 },

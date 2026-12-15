@@ -6,20 +6,20 @@ import { useCommonTheme, useHostElement } from "../../../../common/useful.ts";
 import { get, useEventListener } from "@vueuse/core";
 
 import IconSvgFilter from "../IconSvgFilter/IconSvgFilter.vue";
-import { buttonGroupThemes, groupThemeSources } from "./buttonGroupTheme.ts";
+import { groupThemeFor, groupThemeSources } from "./buttonGroupTheme.ts";
 import {
     type Disabled, disabledDefaults,
     type Shaped,
     type Themed,
     themedDefaults
 } from "../../../../common/component-props.ts";
-import type { ButtonSize, ButtonTrait } from "../../../../common/types.ts";
+import { validButtonSizes, validLayoutKeys, type ButtonTrait, type ResponsiveButtonSize } from "../../../../common/types.ts";
 
 defineOptions({ inheritAttrs: false });
 
 interface Props extends Themed, Shaped, Disabled {
     trait?: ButtonTrait;
-    size?: ButtonSize;
+    size?: ResponsiveButtonSize;
     iconPrefix?: string;
     iconSuffix?: string;
     primary?: boolean
@@ -32,9 +32,22 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const $host = useHostElement();
+watchEffect(() => {
+    const host = $host.value;
+    if (!host) return;
+    const sizes = typeof props.size === 'string' ? props.size.trim().split(/\s*\/\s*/) : [];
+    const allowed: readonly string[] = validButtonSizes;
+    if (!sizes.length || sizes.length > validLayoutKeys.length || !sizes.every(size => allowed.includes(size))) {
+        host.removeAttribute('data-coral-sizes');
+        return;
+    }
+    // Later media queries override earlier ones, so the last size carries forward.
+    host.dataset.coralSizes = sizes.map((size, index) => `${index + 1}-${size}`).join(' ');
+});
+
 const theme = useCommonTheme(props, inherited => {
     const host = get($host);
-    const groupTheme = host && buttonGroupThemes.get(host);
+    const groupTheme = host && groupThemeFor(host).value;
     if (groupTheme) return get(groupTheme);
     // Vue may retain the previous group's injection when a button moves.
     if (inherited && typeof inherited !== 'string' && groupThemeSources.has(inherited)) return null;
@@ -144,12 +157,7 @@ useEventListener($host, ['click', 'auxclick'], preventDisabledAnchorAction, { ca
 </script>
 
 <template>
-    <Teleport to="body" :disabled="!$host">
-        <IconSvgFilter v-if="$host && $action && (iconPrefix || iconSuffix)" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$action"/>
-    </Teleport>
-    <Teleport :to="$host" :disabled="!$host">
-        <IconSvgFilter v-if="$host && $action && (iconPrefix || iconSuffix)" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$action"/>
-    </Teleport>
+    <IconSvgFilter v-if="$host && $action && (iconPrefix || iconSuffix)" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$action"/>
     <slot ref="slot" @slotchange="handleSlotChange">[Missing &quot;action&quot; element <strong>&lt;button&gt;</strong> or <strong>&lt;a&gt;</strong>]</slot>
 </template>
 

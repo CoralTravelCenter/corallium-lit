@@ -36,7 +36,7 @@
     transition: color @motion-hover @motion-ease-color;
 }
 
-::slotted(:not([slot])) {
+.items-container > slot::slotted(*) {
     scroll-snap-align: start;
 }
 

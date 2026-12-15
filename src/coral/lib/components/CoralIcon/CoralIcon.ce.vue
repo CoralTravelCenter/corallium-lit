@@ -3,7 +3,7 @@
 import { computed, ref, watchEffect } from "vue";
 import { useCommonTheme, useHostElement } from "../../../../common/useful.ts";
 import IconSvgFilter from "../IconSvgFilter/IconSvgFilter.vue";
-import { get, set, useCssVar, useEventListener } from "@vueuse/core";
+import { get, useEventListener } from "@vueuse/core";
 
 import {
     border_radius_s_m,
@@ -37,23 +37,21 @@ const $host = useHostElement();
 const iconFilterUniqueUrl = ref('none');
 const repaintTransform = ref('none');
 
-const foreColor = useCssVar('--fore-color', $host);
-const backColor = useCssVar('--back-color', $host);
-const foreDefaultColor = useCssVar('--fore-default-color', $host);
-const backDefaultColor = useCssVar('--back-default-color', $host);
-const iconSize = useCssVar('--icon-size', $host, { initialValue: 'unset' });
-const symbolSize = useCssVar('--symbol-size', $host, { initialValue: 'unset' });
-
 watchEffect(() => {
-    set(foreColor, props.foreColor);
-    set(backColor, props.backColor);
-    set(iconSize, props.iconSize);
-    set(symbolSize, props.symbolSize);
+    const style = $host.value?.style;
+    if (!style) return;
+    style.setProperty('--fore-color', props.foreColor ?? '');
+    style.setProperty('--back-color', props.backColor ?? '');
+    style.setProperty('--icon-size', props.iconSize ?? '');
+    style.setProperty('--symbol-size', props.symbolSize ?? '');
 });
 
 watchEffect(() => {
-    set(foreDefaultColor, get(theme) === 'dark' ? color_text_highlight__dark : color_text_highlight__light);
-    set(backDefaultColor, get(theme) === 'dark' ? footer_color_header_bg_accent_alt__dark : footer_color_header_bg_accent_alt__light);
+    const style = $host.value?.style;
+    if (!style) return;
+    const dark = theme.value === 'dark';
+    style.setProperty('--fore-default-color', dark ? color_text_highlight__dark : color_text_highlight__light);
+    style.setProperty('--back-default-color', dark ? footer_color_header_bg_accent_alt__dark : footer_color_header_bg_accent_alt__light);
 });
 
 useEventListener($host, 'transitionend', (e: TransitionEvent) => {
@@ -73,12 +71,7 @@ const backBorderRadius = computed(() => {
 </script>
 
 <template>
-    <Teleport to="body" :disabled="!$host">
-        <IconSvgFilter v-if="$host && icon" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$host"/>
-    </Teleport>
-    <Teleport :to="$host" :disabled="!$host">
-        <IconSvgFilter v-if="$host && icon" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$host"/>
-    </Teleport>
+    <IconSvgFilter v-if="$host && icon" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$host" :target="$host"/>
 </template>
 
 <style lang="less" src="./CoralIcon.less"></style>

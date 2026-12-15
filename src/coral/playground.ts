@@ -6,12 +6,13 @@ type PlaygroundWindow = typeof globalThis & {
 };
 
 const PLAYGROUND_PATH = '/monkey';
-const HOST_ID = 'monkey-app';
+const isMonkey = import.meta.env.MODE === 'monkey';
+const HOST_ID = isMonkey ? 'monkey-app' : 'app';
 const APP_ID = 'corallium-playground-app';
 const APP_STYLE_ID = `${APP_ID}-styles`;
 const PAGE_STYLE_ID = `${APP_ID}-page-styles`;
 
-if (!isPlaygroundRoute()) {
+if (isMonkey && !isPlaygroundRoute()) {
     throw new Error(`Corallium playground must run only on ${PLAYGROUND_PATH}`);
 }
 const appStyles = `
@@ -154,9 +155,9 @@ function mount() {
     const restoreTheme = setupPageTheme(app, previousPageTheme);
     setupPlayground(app);
     hydrateInteractiveProps(app);
-    const cancelHeaderPlacement = placeHeaderBubble(headerBubble);
+    const cancelHeaderPlacement = isMonkey ? placeHeaderBubble(headerBubble) : undefined;
     (globalThis as PlaygroundWindow).__coralliumPlaygroundCleanup__ = () => {
-        cancelHeaderPlacement();
+        cancelHeaderPlacement?.();
         restoreTheme();
         document.getElementById(APP_ID)?.remove();
         document.getElementById(APP_STYLE_ID)?.remove();

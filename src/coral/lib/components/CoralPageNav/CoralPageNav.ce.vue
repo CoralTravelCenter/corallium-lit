@@ -120,7 +120,8 @@ function selectOnClick(event: MouseEvent) {
 function syncLayout() {
 	if (!host?.isConnected || !document || !scrollStyle) return;
 
-	const bounds = (spacer ?? host).getBoundingClientRect();
+	const anchor = spacer ?? host;
+	const bounds = anchor.getBoundingClientRect();
 	const shouldFix = bounds.top <= headerHeight.value && bounds.height > 0;
 	if (shouldFix && !spacer) {
 		spacer = document.createElement('div');
@@ -134,8 +135,8 @@ function syncLayout() {
 		spacer = undefined;
 	}
 
-	const height = host.getBoundingClientRect().height;
-	if (spacer) spacer.style.height = `${height}px`;
+	const height = anchor === host && !spacer ? bounds.height : host.getBoundingClientRect().height;
+	if (spacer && spacer.style.height !== `${height}px`) spacer.style.height = `${height}px`;
 	const totalHeight = height + headerHeight.value;
 	syncScrollPadding(totalHeight);
 	syncActiveItem(totalHeight);
@@ -189,10 +190,8 @@ useMutationObserver(host, records => {
 	syncItems();
 	scheduleLayout();
 }, {childList: true, subtree: true, attributes: true, attributeFilter: ['href']});
-onMounted(() => {
-	syncItems();
-	syncLayout();
-});
+// The immediate headerHeight watcher schedules layout after the buttons mount.
+onMounted(syncItems);
 onBeforeUnmount(() => {
 	host?.style.setProperty(headerProperty, previousHeaderHeight, previousHeaderPriority);
 	spacer?.remove();

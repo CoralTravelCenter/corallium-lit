@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => ({
         vue({
             features: {
                 optionsAPI: false,
-                customElement: mode === "monkey"
+                customElement: true
             },
             template: {
                 compilerOptions: {
@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => ({
         }),
         ...(mode === "monkey"
             ? monkey({
-                entry: "src/coral/monkey.ts",
+                entry: "src/coral/playground.ts",
                 userscript: {
                     name: "Corallium Dev",
                     namespace: "https://github.com/CoralTravelCenter/corallium",

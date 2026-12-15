@@ -2,14 +2,14 @@
 
 import { onScopeDispose, useHost, watchEffect } from "vue";
 import { useCommonTheme } from "../../../../common/useful.ts";
-import type { ButtonSize, ButtonTrait } from "../../../../common/types.ts";
+import type { ResponsiveButtonSize, ButtonTrait } from "../../../../common/types.ts";
 import { type Shaped, shapedDefaults, type Themed, themedDefaults } from "../../../../common/component-props.ts";
-import { buttonGroupThemes, groupThemeSources } from "../CoralButton/buttonGroupTheme.ts";
+import { groupThemeFor, groupThemeSources } from "../CoralButton/buttonGroupTheme.ts";
 
 interface Props extends Themed, Shaped {
     trait?: ButtonTrait;
     primaryTrait?: ButtonTrait;
-    size?: ButtonSize;
+    size?: ResponsiveButtonSize;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -43,7 +43,8 @@ function releaseButton(button: Element, attributes: Map<string, string>) {
     for (const [name, value] of attributes) {
         if (button.getAttribute(name) === value) button.removeAttribute(name);
     }
-    if (buttonGroupThemes.get(button) === theme) buttonGroupThemes.delete(button);
+    const source = groupThemeFor(button);
+    if (source.value === theme) source.value = undefined;
 }
 
 function inheritProps(records: MutationRecord[] = []) {
@@ -60,7 +61,7 @@ function inheritProps(records: MutationRecord[] = []) {
         owned.delete(button);
     }
     for (const button of buttons) {
-        buttonGroupThemes.set(button, theme);
+        groupThemeFor(button).value = theme;
         let attributes = owned.get(button);
         if (!attributes) owned.set(button, attributes = new Map());
         const defaults = {

@@ -56,12 +56,7 @@ const wordingTone = computed(() => {
             <component is="slot" ref="visual-slot" :name="suitableVisualSlot" @slotchange="syncVisualAssigned"/>
         </div>
         <div class="layer geotag" part="geotag" v-if="slotted.geotag">
-            <Teleport to="body" :disabled="!$landmark">
-                <IconSvgFilter v-if="$landmark" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$landmark!" :target="$landmark!"/>
-            </Teleport>
-            <Teleport :to="$landmark" :disabled="!$landmark">
-                <IconSvgFilter v-if="$landmark" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$landmark!" :target="$landmark!"/>
-            </Teleport>
+            <IconSvgFilter v-if="$landmark" @update:filter-id="id => iconFilterUniqueUrl = `url(#${ id })`" :host="$landmark!" :target="$landmark!"/>
             <div class="landmark" part="landmark" ref="landmark" icon-prefix="ui--map--solid" aria-label="Геометка">
                 <slot name="geotag"></slot>
             </div>

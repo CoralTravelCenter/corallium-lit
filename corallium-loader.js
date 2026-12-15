@@ -8,7 +8,7 @@
         'coral-contact', 'coral-contact-generic', 'coral-contact-list', 'coral-pictorial',
         'coral-nav-button', 'coral-slider', 'coral-slide', 'coral-pager',
         'coral-collection', 'coral-popup', 'coral-timer', 'coral-bubble',
-        'coral-aside', 'coral-accordion', 'coral-promo', 'coral-tooltip',
+        'coral-aside', 'coral-accordion', 'coral-tooltip',
     ];
     if (document.querySelector(tags.join(','))) {
         const script = document.createElement('script');

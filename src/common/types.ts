@@ -26,6 +26,12 @@ export type ButtonShape = typeof validButtonShapes[number];
 
 export const validButtonSizes = ['large', 'medium', 'small'] as const;
 export type ButtonSize = typeof validButtonSizes[number];
+type SizeStep = `${'/' | ' / '}${ButtonSize}`;
+export type ResponsiveButtonSize = ButtonSize
+    | `${ButtonSize}${SizeStep}`
+    | `${ButtonSize}${SizeStep}${SizeStep}`
+    | `${ButtonSize}${SizeStep}${SizeStep}${SizeStep}`
+    | `${ButtonSize}${SizeStep}${SizeStep}${SizeStep}${SizeStep}`;
 
 export const validLayoutKeys = ['phone', 'tablet', 'note', 'desktop', 'wide'] as const;
 export type LayoutKey = typeof validLayoutKeys[number];

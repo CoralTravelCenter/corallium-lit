@@ -1,36 +1,46 @@
+@import "../../../../styling/responsive";
+
+.large-button-size() {
+    --font-size: @font-size-btn;
+    --action-block-padding: 13px;
+    --padding: @padding-m-d;
+}
+
 :host {
     display: contents;
     --spacing: @padding-x-s;
     --text-decoration: none;
     --roundness: 999px;
-    --font-size: @font-size-btn;
-    --height: 48px;
-    --padding: @padding-m-d;
+    .large-button-size();
     --padding-icon-start: var(--padding);
     --padding-icon-end: var(--padding);
-    --icon-size: 1.5em;
-    --icon-size-cap: 2.1cap;
-    --action-icon-block-size: 0px;
-}
-
-:host([icon-prefix]:not([icon-prefix=''])), :host([icon-suffix]:not([icon-suffix=''])) {
-    --action-icon-block-size: var(--icon-size-cap);
+    --icon-size: 1lh;
 }
 
 :host([shape='rounded']) {
     --roundness: @border-radius-s-m;
 }
 
-:host([size='medium']), :host([size='small']) {
-    --font-size: @font-size-label;
-    --height: 40px;
-    --icon-size: 1.3333em;
-    --icon-size-cap: 1.87cap;
-}
+each(@content-breakpoints, {
+    @media (min-width: @value) {
+        :host([data-coral-sizes~="@{index}-large"]) {
+            .large-button-size();
+        }
+        :host([data-coral-sizes~="@{index}-medium"]) {
+            --font-size: @font-size-label;
+            --action-block-padding: 11px;
+            --padding: @padding-m-d;
+        }
+        :host([data-coral-sizes~="@{index}-small"]) {
+            --font-size: @font-size-label;
+            --action-block-padding: 7px;
+            --padding: @padding-base;
+        }
+    }
+});
 
-:host([size='small']) {
-    --height: 32px;
-    --padding: @padding-base;
+:host([trait='inline']) {
+    --action-block-padding: max(4px, 0.25em);
 }
 
 :host(:not([shape='rounded'])[icon-prefix]:not([icon-prefix='']):not([icon-suffix]:not([icon-suffix='']))) {

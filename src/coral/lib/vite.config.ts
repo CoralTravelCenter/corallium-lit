@@ -18,13 +18,15 @@ export default defineConfig({
             }
         })],
     build: {
+        outDir: resolve(__dirname, '../../../dist/lib/coral'),
+        // SVG files are exported independently into the icons subdirectory.
+        emptyOutDir: false,
         cssCodeSplit: false,
         // minify: false,
         rollupOptions: {
             input: resolve(__dirname, './index.ts'),
             output: {
                 format: 'iife',
-                dir: 'dist/lib/coral',
                 entryFileNames: 'corallium.js',
                 assetFileNames: asset => asset.names.some(name => name.endsWith('.css'))
                     ? 'corallium.css'

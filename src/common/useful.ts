@@ -1,8 +1,6 @@
 import {
     computed,
     type ComputedRef,
-    effectScope,
-    type EffectScope,
     inject,
     onMounted,
     onUnmounted,
@@ -19,6 +17,7 @@ import {
     type MaybeElementRef,
     set,
     useElementSize,
+    useIntersectionObserver,
     useMutationObserver,
     usePreferredDark,
     useRafFn
@@ -60,53 +59,65 @@ export function makeSvgFilterId(container: object) {
 }
 
 type InheritedTheme = ComputedRef<string> | string | null;
+const hostThemes = new WeakMap<Element, { theme: ComputedRef<string>; inherited: Ref<InheritedTheme> }>();
+
+// Synchronous moves preserve the Vue instance, so inject() won't run again.
+export function refreshInheritedTheme(host: HTMLElement) {
+    const binding = hostThemes.get(host);
+    if (!binding) return;
+    let node: Node | null = host;
+    while (node) {
+        node = node instanceof ShadowRoot ? node.host
+            : (node instanceof Element && node.assignedSlot) || node.parentNode;
+        const parent = node instanceof Element && hostThemes.get(node);
+        if (parent) {
+            binding.inherited.value = parent.theme;
+            return;
+        }
+    }
+    binding.inherited.value = null;
+}
 
 export function useCommonTheme(
     componentProps: Reactive<any>,
     inheritance: boolean | ((inheritedTheme: InheritedTheme) => string | null | undefined) = false
 ) {
-    const inheritedTheme = inject<InheritedTheme>(commonThemeKey, null);
+    const inheritedTheme = shallowRef<InheritedTheme>(null);
+    inheritedTheme.value = inject<InheritedTheme>(commonThemeKey, null);
     const theme = computed(() => {
         const requestedTheme = componentProps.theme ?? 'inherit';
         if (requestedTheme === 'inherit') {
             const inherited = typeof inheritance === 'function'
-                ? inheritance(inheritedTheme)
-                : inheritance ? null : get(inheritedTheme);
+                ? inheritance(inheritedTheme.value)
+                : inheritance ? null : get(inheritedTheme.value);
             return inherited ?? get(siteTheme);
         }
         return requestedTheme === 'system' ? (get(systemPreferredDark) ? 'dark' : 'light') : requestedTheme;
     });
     provide(commonThemeKey, theme);
+    const host = useHost();
+    if (host) {
+        hostThemes.set(host, { theme, inherited: inheritedTheme });
+        onUnmounted(() => hostThemes.delete(host));
+    }
     return theme;
 }
 
-// Keep ownership at the insertion point while rendering overlays outside page containers.
-export function useBodyHost() {
+const hostMoveHandlers = new WeakMap<HTMLElement, () => void>();
+
+export function notifyHostMove(host: HTMLElement) {
+    hostMoveHandlers.get(host)?.();
+}
+
+// Vue keeps the instance mounted during synchronous moves, but the browser drops top-layer state.
+export function useHostPlacement(restore: () => void) {
     const host = useHost();
-    let origin: Comment | undefined;
-    let observer: MutationObserver | undefined;
+    if (!host) return;
     onMounted(() => {
-        // Let callers finish binding elements inserted in the same task.
-        queueMicrotask(() => {
-            if (!host?.isConnected) return;
-            const doc = host.ownerDocument;
-            if (!doc.body || host.parentNode === doc.body) return;
-            origin = doc.createComment(`${host.localName} origin`);
-            host.before(origin);
-            observer = new MutationObserver(() => {
-                if (!origin?.isConnected) {
-                    observer?.disconnect();
-                    host.remove();
-                }
-            });
-            observer.observe(doc, { childList: true, subtree: true });
-            doc.body.append(host);
-        });
+        hostMoveHandlers.set(host, restore);
+        restore();
     });
-    onUnmounted(() => {
-        observer?.disconnect();
-        origin?.remove();
-    });
+    onUnmounted(() => hostMoveHandlers.delete(host));
 }
 
 export function useHostElement() {
@@ -127,41 +138,59 @@ export function useRafMonitor(getter: CallableFunction, fps?: number) {
     return { trackedValue, pause, resume }
 }
 
-const svgTargetColors = new WeakMap<HTMLElement, {
-    color: Ref<string>;
-    scope: EffectScope;
-    users: number;
-}>();
+const iconAttributes = ['icon', 'icon-prefix', 'icon-suffix'];
 
-export function useSvgFilterColor(target: () => HTMLElement | undefined) {
-    const color = ref('transparent');
+export function useSvgFilter(host: HTMLElement, target: () => HTMLElement) {
+    function syncIcons() {
+        const element = target();
+        for (const attr of iconAttributes) {
+            const name = host.getAttribute(attr);
+            element.style.setProperty(`--${attr}-url`, iconUrlByName(name));
+            element.style.setProperty(`--${attr}-content`, name ? "''" : 'none');
+        }
+    }
+    useMutationObserver(host, syncIcons, { attributeFilter: iconAttributes });
+
+    // Fragment URLs resolve in the painted element's tree, including nested shadow roots.
+    const container = shallowRef<ShadowRoot | HTMLElement>();
+    const color = ref<string>();
+    function updateContainer(element: HTMLElement) {
+        const root = element.getRootNode();
+        container.value = root instanceof ShadowRoot ? root : element.ownerDocument.body;
+    }
+    function updateColor() {
+        const element = target();
+        updateContainer(element);
+        color.value = getComputedStyle(element).color;
+    }
+    const monitor = useRafFn(updateColor, { immediate: false, fpsLimit: 20 });
     watch(target, (element, _, onCleanup) => {
-        if (!element) {
-            color.value = 'transparent';
-            return;
-        }
-
-        let shared = svgTargetColors.get(element);
-        if (!shared) {
-            // Both SVG copies need the same color; its monitor must outlive either copy.
-            const scope = effectScope(true);
-            const monitor = scope.run(() => useRafMonitor(() => getComputedStyle(element).color, 20))!;
-            shared = { color: monitor.trackedValue, scope, users: 0 };
-            svgTargetColors.set(element, shared);
-        }
-
-        const subscription = shared;
-        subscription.users += 1;
-        const stop = watch(subscription.color, value => { color.value = value; }, { immediate: true, flush: 'sync' });
+        syncIcons();
+        updateContainer(element);
+        // Read after the current batch of DOM writes, before the first paint.
+        let active = true;
+        queueMicrotask(() => {
+            if (active) updateColor();
+        });
         onCleanup(() => {
-            stop();
-            if (--subscription.users === 0) {
-                subscription.scope.stop();
-                svgTargetColors.delete(element);
+            active = false;
+            for (const attr of iconAttributes) {
+                element.style.removeProperty(`--${attr}-url`);
+                element.style.removeProperty(`--${attr}-content`);
             }
         });
-    }, { immediate: true, flush: 'sync' });
-    return color;
+    }, { immediate: true });
+    const visibility = useIntersectionObserver(target, entries => {
+        // A queued notification can arrive after the filter was removed.
+        if (!visibility.isActive.value) return;
+        if (entries[entries.length - 1]?.isIntersecting) {
+            updateColor();
+            monitor.resume();
+        } else {
+            monitor.pause();
+        }
+    });
+    return { container, color };
 }
 
 export function useHostChildren() {
@@ -193,11 +222,12 @@ export function useHostChildren() {
 export function useSlottedContent() {
     const hostChildren = useHostChildren();
     return computed(() => {
-        const slots:Record<string, HTMLElement[]> = {};
-        for (const slottedEl of get(hostChildren)) {
-            const target_slot = slottedEl.getAttribute('slot') ?? 'default';
-            slots[target_slot] ||= [];
-            slots[target_slot].push(slottedEl);
+        const slots: Record<string, HTMLElement[]> = Object.create(null);
+        for (const element of get(hostChildren)) {
+            // "default" is our alias for the unnamed slot, not a literal slot name.
+            if (element.slot === 'default') continue;
+            const name = element.slot || 'default';
+            (slots[name] ??= []).push(element);
         }
         return slots;
     });

@@ -11,13 +11,13 @@
         "access": "public"
     },
     "scripts": {
-        "build-lib-coral": "vite build src/coral/lib --emptyOutDir",
+        "build-lib-coral": "vite build src/coral/lib",
         "tools:figma2less": "node tools/figma-tokens-to-less-vars.js src/coral/figma/tokens.json src/coral/styling/figma-vars.less src/coral/styling/figma-vars.js",
         "tools:import-icons": "node tools/import-from-figma.js",
         "dev": "vite",
         "dev:monkey": "vite --mode monkey",
-        "build": "vue-tsc -b && vite build",
-        "preview": "vite preview"
+        "build": "vue-tsc -b && npm run build-lib-coral",
+        "preview": "vite build --outDir dist/playground && vite preview --outDir dist/playground"
     },
     "devDependencies": {
         "@iconify/tools": "^4.1.1",
@@ -36,7 +36,7 @@
     },
     "exports": {
         "./coral/lib": "./dist/lib/coral/corallium.js",
-        "./coral/icons": "./dist/lib/coral/icons",
+        "./coral/icons": "./src/common/icons.ts",
         "./coral/styles": "./src/coral/styling/figma-vars.js",
         "./coral/utilities.css": "./dist/lib/coral/corallium.css",
         "./common/types": "./src/common/types.ts"
