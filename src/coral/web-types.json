@@ -788,7 +788,7 @@
                     "attributes": [
                         {
                             "name": "id",
-                            "description": "Native HTMLElement id, not a Vue prop. Nonempty unique id keys auto-show persistence; manual show() also works without id.",
+                            "description": "Native HTMLElement id. Nonempty unique id keys auto-show persistence; manual show() also works without id.",
                             "value": {
                                 "type": "string"
                             }

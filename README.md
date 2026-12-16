@@ -24,7 +24,7 @@ Cookie и Authorization. Используйте тестовые данные, �
 
 На странице `/monkey/` работает только Lit. Если Chrome сообщает о повторной
 регистрации тега, проверьте в Network старые скрипты Coral для Aside, Popup,
-Bubble и Timer. Подробности в [отчёте](docs/testing/vue-lit-comparison.md).
+Bubble и Timer.
 
 ## Сборка
 
@@ -36,7 +36,7 @@ Bubble и Timer. Подробности в [отчёте](docs/testing/vue-lit-c
 Для реактивных свойств используйте experimental decorators TypeScript и `accessor`.
 
 Локальный сервер в поставку не входит.
-[План миграции](MIGRATION.md) описывает переход на LitElement.
+[Матрица контрактов](docs/component-contracts.md) и [чек-лист](docs/testing/checklist.md) описывают API и проверку компонентов.
 [Правила для разработчиков и агентов](AGENTS.md) содержат ссылки на документацию Lit.
 
 ## Документация Lit
