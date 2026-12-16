@@ -1,26 +1,21 @@
-import './lib/index.ts';
+import { preservePlayground } from '../../tools/dev/preserve-dom.ts';
 import playgroundMarkup from './playground.html?raw';
 
 type PlaygroundWindow = typeof globalThis & {
     __coralliumPlaygroundCleanup__?: () => void;
 };
 
-const PLAYGROUND_PATH = '/monkey';
-const isMonkey = import.meta.env.MODE === 'monkey';
-const HOST_ID = isMonkey ? 'monkey-app' : 'app';
 const APP_ID = 'corallium-playground-app';
 const APP_STYLE_ID = `${APP_ID}-styles`;
 const PAGE_STYLE_ID = `${APP_ID}-page-styles`;
 
-if (isMonkey && !isPlaygroundRoute()) {
-    throw new Error(`Corallium playground must run only on ${PLAYGROUND_PATH}`);
-}
 const appStyles = `
     #${APP_ID} {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         min-width: 0;
         color: var(--playground-text);
+        background: var(--playground-background);
     }
 
     #${APP_ID} .playground-section {
@@ -133,20 +128,25 @@ const pageStyles = `
 const existingCleanup = (globalThis as PlaygroundWindow).__coralliumPlaygroundCleanup__;
 existingCleanup?.();
 
-mount();
+let stopPreview: (() => void) | undefined;
+void import('./lib/index.ts').then(() => {
+    if (import.meta.env.DEV) {
+        stopPreview = preservePlayground(mount);
+    } else {
+        mount(document.getElementById('app')!);
+    }
+});
 
-function isPlaygroundRoute() {
-    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
-    return pathname === PLAYGROUND_PATH;
-}
-
-function mount() {
+function mount(host: HTMLElement) {
     ensureStyleTag(APP_STYLE_ID, appStyles);
     ensureStyleTag(PAGE_STYLE_ID, pageStyles);
     document.documentElement.classList.add(`${APP_ID}-active`);
     document.body.classList.add(`${APP_ID}-active`);
     const previousPageTheme = document.documentElement.getAttribute('data-page-theme');
-    const app = ensureAppRoot();
+    const app = document.createElement('div');
+    app.id = APP_ID;
+    app.classList.add('coral-body');
+    host.replaceChildren(app);
     const template = document.createElement('template');
     template.innerHTML = playgroundMarkup;
     const headerBubble = template.content.querySelector<HTMLElement>('coral-bubble[teleport-to]');
@@ -155,8 +155,9 @@ function mount() {
     const restoreTheme = setupPageTheme(app, previousPageTheme);
     setupPlayground(app);
     hydrateInteractiveProps(app);
-    const cancelHeaderPlacement = isMonkey ? placeHeaderBubble(headerBubble) : undefined;
+    const cancelHeaderPlacement = import.meta.env.DEV ? placeHeaderBubble(headerBubble) : undefined;
     (globalThis as PlaygroundWindow).__coralliumPlaygroundCleanup__ = () => {
+        stopPreview?.();
         cancelHeaderPlacement?.();
         restoreTheme();
         document.getElementById(APP_ID)?.remove();
@@ -165,6 +166,7 @@ function mount() {
         document.documentElement.classList.remove(`${APP_ID}-active`);
         document.body.classList.remove(`${APP_ID}-active`);
     };
+    return app;
 }
 
 function placeHeaderBubble(bubble: HTMLElement | null) {
@@ -194,21 +196,6 @@ function placeHeaderBubble(bubble: HTMLElement | null) {
         });
     }
     return () => observer?.disconnect();
-}
-
-function ensureAppRoot() {
-    let app = document.getElementById(APP_ID);
-    if (!app) {
-        const host = document.getElementById(HOST_ID);
-        if (!host) {
-            throw new Error(`Corallium playground host #${HOST_ID} not found`);
-        }
-        app = document.createElement('div');
-        app.id = APP_ID;
-        host.replaceChildren(app);
-    }
-    app.classList.add('coral-body');
-    return app;
 }
 
 function ensureStyleTag(styleId: string, content: string) {
@@ -273,11 +260,11 @@ function hydrateInteractiveProps(app: HTMLElement) {
     app.querySelectorAll<HTMLElement>('[data-popup-open]').forEach(trigger => {
         trigger.addEventListener('click', () => {
             const popup = popups.get(trigger.dataset.popupOpen ?? '');
-            void popup?.show();
+            void popup?.show?.();
         });
     });
     app.querySelectorAll<HTMLElement>('[data-popup-close]').forEach(trigger => {
-        trigger.addEventListener('click', () => trigger.closest<PlaygroundPopup>('coral-popup')?.hide());
+        trigger.addEventListener('click', () => trigger.closest<PlaygroundPopup>('coral-popup')?.hide?.());
     });
     app.querySelectorAll('coral-popup').forEach(popup => {
         popup.addEventListener('show', () => {

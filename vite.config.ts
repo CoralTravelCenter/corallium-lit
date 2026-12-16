@@ -1,46 +1,52 @@
-import vue from "@vitejs/plugin-vue";
-import { defineConfig } from "vite";
-import monkey from "vite-plugin-monkey";
+import { defineConfig } from 'vite'
+import { coralPreview } from './tools/dev/shell'
 
-// https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
-    appType: mode === "monkey" ? "custom" : "spa",
-    plugins: [
-        vue({
-            features: {
-                optionsAPI: false,
-                customElement: true
-            },
-            template: {
-                compilerOptions: {
-                    isCustomElement: tag => tag.startsWith("coral-")
+export default defineConfig(({ command, isPreview, mode }) => {
+    // Lower Lit auto-accessors before Rollup parses the modules.
+    const esbuild = { target: 'es2022' }
+    if (command === 'build' && mode === 'library') {
+        return {
+            esbuild,
+            publicDir: false,
+            build: {
+                outDir: 'dist/lib/coral',
+                emptyOutDir: false, // Keep independently exported icons.
+                lib: {
+                    entry: 'src/coral/lib/index.ts',
+                    formats: ['iife'],
+                    name: 'Corallium',
+                    fileName: () => 'corallium.js',
+                    cssFileName: 'corallium'
                 }
             }
-        }),
-        ...(mode === "monkey"
-            ? monkey({
-                entry: "src/coral/playground.ts",
-                userscript: {
-                    name: "Corallium Dev",
-                    namespace: "https://github.com/CoralTravelCenter/corallium",
-                    description: "Dev userscript for testing Corallium Web Components on live pages",
-                    match: ["https://www.coral.ru/monkey/"],
-                    "run-at": "document-end",
-                    grant: "none",
-                },
-                server: {
-                    prefix: false,
-                    open: true,
-                },
-            })
-            : []),
-    ],
-    server: mode === "monkey"
-        ? {
-            host: "127.0.0.1",
-            port: 5173,
-            strictPort: true,
-            open: "/__vite-plugin-monkey.install.user.js",
         }
-        : undefined,
-}));
+    }
+
+    const live = command === 'serve' && !isPreview
+    return {
+        esbuild,
+        appType: live ? 'custom' : 'spa',
+        plugins: [live && coralPreview()],
+        server: {
+            host: '127.0.0.1',
+            port: 5173,
+            open: '/monkey/',
+            proxy: live ? {
+                '/endpoints/': {
+                    target: 'https://www.coral.ru',
+                    changeOrigin: true,
+                    configure(proxy) {
+                        proxy.on('proxyReq', request => {
+                            for (const key of ['cookie', 'authorization', 'proxy-authorization']) {
+                                request.removeHeader(key)
+                            }
+                        })
+                        proxy.on('proxyRes', response => {
+                            delete response.headers['set-cookie']
+                        })
+                    }
+                }
+            } : undefined
+        }
+    }
+})

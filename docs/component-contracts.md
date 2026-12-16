@@ -1,8 +1,10 @@
 # Матрица контрактов Corallium
 
-Срез исходников на 27 октября 2026 года. Это описание текущей реализации, а не утверждённый новый API. README и `web-types.json` не использованы как источник истины. Матрица учитывает реализованные темы popup/tag, источник `data-page-theme`, совместимые aliases parts и exportparts. Остальные описанные ограничения сохраняются.
-
-Основания: [реестр custom elements](../src/coral/lib/components/index.ts), [общие типы](../src/common/types.ts), [общие props и defaults](../src/common/component-props.ts), [общие утилиты](../src/common/useful.ts) и исходники компонентов по ссылкам ниже. Матрица получена статическим анализом; она не заменяет проверку в браузере.
+Матрица фиксирует исходные контракты Vue на 16 декабря 2026 года для проверки
+совместимости. Описания внутренних механизмов относятся к ветке
+`refactor/vue-web-components`. Ссылки ведут на текущие реализации Lit,
+[реестр](../src/coral/lib/components/index.ts) и [общие типы](../src/common/types.ts).
+Статический анализ не заменяет проверку в браузере.
 
 ## Обозначения и общие значения
 
@@ -20,6 +22,7 @@
 | Контракт | Значения |
 | --- | --- |
 | ButtonTrait | `vivid`, `pale`, `ghost`, `inline` |
+| ResponsiveButtonSize | От 1 до 5 значений ButtonSize через `/`, последнее действует и на следующих порогах |
 | ButtonSize | `large`, `medium`, `small` |
 | PictorialTrait | `plain`, `vivid` |
 | PictorialLayout | `normal`, `alt` |
@@ -33,27 +36,33 @@
 
 | Компонент / исходник | Общие | Собственные атрибуты и defaults |
 | --- | --- | --- |
-| [coral-button](../src/coral/lib/components/CoralButton.vue) | T, S, D | `trait: ButtonTrait`, `size: ButtonSize`, `icon-prefix: string`, `icon-suffix: string`, `primary: boolean = false`. В CSS при отсутствии атрибутов: `trait=vivid`, `size=large`; высоты large/medium/small — 48/40/32 px. |
-| [coral-button-group](../src/coral/lib/components/CoralButtonGroup.vue) | T, S | `trait: ButtonTrait`, `primary-trait: ButtonTrait`, `size: ButtonSize`. Значения передаются дочерним кнопкам изменением атрибутов; см. ограничения ниже. |
-| [coral-main-banner](../src/coral/lib/components/CoralMainBanner.vue) | T | — |
-| [coral-image](../src/coral/lib/components/CoralImage.vue) | — | `src*: string`, `alt: string = ''`, `geotag: string`, `geotag-place: string`. На внутреннем img задан `loading=lazy`; дополнительные attrs передаются в img через `v-bind="attrs"`. |
-| [coral-intro](../src/coral/lib/components/CoralIntro.vue) | T | `theme` объявлен как runtime `String`, а не через общий интерфейс `Themed`. |
-| [coral-icon](../src/coral/lib/components/CoralIcon.vue) | T, S | `icon*: string`, `icon-size: string`, `symbol-size: string`, `back-color: string`, `fore-color: string`. Цветовые fallback зависят от темы. CSS содержит fallback 56/24 px для размеров, но переменные также записываются через `useCssVar`; фактические размеры без props требуют проверки в браузере. |
-| [coral-tag](../src/coral/lib/components/CoralTag.vue) | T | `icon: string`. Фон и текст используют тематические токены; внутренняя иконка получает вычисленную тему и `currentColor`. |
-| [coral-contact](../src/coral/lib/components/CoralContact.vue) | T | — |
-| [coral-contact-generic](../src/coral/lib/components/CoralContactGeneric.vue) | T | —. Готовый блок контактов с внутренней collection, а не настраиваемая слотами оболочка. |
-| [coral-contact-list](../src/coral/lib/components/CoralContactList.vue) | T | `theme` объявлен как runtime `String`, а не через общий интерфейс `Themed`. |
-| [coral-pictorial](../src/coral/lib/components/CoralPictorial.vue) | T | `trait: PictorialTrait`, `layout: PictorialLayout`, `info-fraction: string`. Computed fallback: `plain`, `normal`; доля info — `1/2` для plain, `.382` для vivid. Числа и дроби разбирает `compute`. |
-| [coral-nav-button](../src/coral/lib/components/CoralNavButton.vue) | T, S, D | `preset: left/right/up/down`, `icon: string`, `label: string`. Непустой `icon` приоритетнее preset; `label` приоритетнее подписи preset, затем fallback «Навигация». |
-| [coral-slider](../src/coral/lib/components/CoralSlider.vue) | T | `slides: string = '1 / 2 / 3 / 4 / 4'`, `gap: string = '24px'`, `loop: boolean = false`, `align: start/center/end = start`, `nav: on/off = on`, `pager-scale: PagerScale = discrete`, `prev-button: string`, `next-button: string` — CSS-селекторы внешних coral-nav-button, см. ниже. |
-| [coral-slide](../src/coral/lib/components/CoralSlide.vue) | — | — |
-| [coral-pager](../src/coral/lib/components/CoralPager.vue) | T | `scale: PagerScale = discrete`, `shifters: on/off = on`. Состояние задаётся JS-свойствами, см. раздел 3. |
-| [coral-collection](../src/coral/lib/components/CoralCollection.vue) | T | `layout: string`, `overflow: CollectionOverflow = wrap`, `items-trait: string`, `items-layout: CollectionItemsLayout`, `pager-scale: PagerScale = discrete`. Fallback layout: `'1 strict / 2 auto / 3 auto / 4 auto / 4 auto'`. |
-| [coral-popup](../src/coral/lib/components/CoralPopup/CoralPopup.ce.vue) | T | `id*: string`, `auto-show: string`, `session-timeout: string = '1800000'` (мс без активности), `guard-selectors: string`, `label: string`, `variant: default \| text = default`. Фон диалога, текст, кнопка закрытия и нативный action используют тематические токены. |
-| [coral-timer](../src/coral/lib/components/CoralTimer.vue) | T | `timer*: string`. Дата `YYYY-MM-DD` означает конец указанного дня в локальной зоне браузера; остальные строки разбираются `Date.parse`. Некорректный или истёкший срок скрывает содержимое. |
-| [coral-bubble](../src/coral/lib/components/CoralBubble.vue) | T | `redirect-to: string`, `label: string`, `teleport-to: string` (CSS-селектор). Непустой redirect-to создаёт ссылку с `target=_blank` и `rel="noopener noreferrer"`; иначе создаётся button. Teleport перемещает сам host в конец первого совпадения в DOM документа; MutationObserver отслеживает появление и замену цели, изменения её атрибутов. Нет цели, селектор некорректен, указывает на сам bubble/его потомка или атрибут снят — возврат на исходное место. При удалении исходного владельца перемещённый bubble удаляется; явное удаление bubble не отменяется observer. |
-| coral-accordion | T | `open: boolean = false` — синхронизируемые JS-свойство и boolean-атрибут, `name: string`, `mode: multi/single = multi`. Эксклюзивность требует `mode="single"` и одинакового непустого name у всех участников в одном корне; mode=multi сохраняет независимость. `open="false"` означает открытое состояние. |
-| [coral-aside](../src/coral/lib/components/CoralAside/CoralAside.ce.vue) | T | `label: string = 'Предложение'`. |
+| [coral-button](../src/coral/lib/components/button.ts) | T, D | `shape: ButtonShape` (варианты S, без JS-default), `trait: ButtonTrait`, `size: ResponsiveButtonSize`, `icon-prefix: string`, `icon-suffix: string`, `primary: boolean = false`. В CSS при отсутствии атрибутов: `trait=vivid`, `size=large`; высоты large/medium/small — 48/40/32 px. |
+| [coral-button-group](../src/coral/lib/components/button-group.ts) | T, S | `trait: ButtonTrait`, `primary-trait: ButtonTrait`, `size: ResponsiveButtonSize`. Значения передаются дочерним кнопкам изменением атрибутов; см. ограничения ниже. |
+| [coral-main-banner](../src/coral/lib/components/main-banner.ts) | T | — |
+| [coral-image](../src/coral/lib/components/image.ts) | — | `src*: string`, `alt: string = ''`, `geotag: string`, `geotag-place: string`. На внутреннем img задан `loading=lazy`; дополнительные attrs передаются в img за исключением `slot`, `part`, `exportparts`. |
+| [coral-intro](../src/coral/lib/components/intro.ts) | T | `theme` объявлен как runtime `String`, а не через общий интерфейс `Themed`. |
+| [coral-icon](../src/coral/lib/components/icon.ts) | T, S | `icon*: string`, `icon-size: string`, `symbol-size: string`, `back-color: string`, `fore-color: string`. Цветовые fallback зависят от темы. CSS содержит fallback 56/24 px для размеров, но переменные также записываются через `useCssVar`; фактические размеры без props требуют проверки в браузере. |
+| [coral-tag](../src/coral/lib/components/tag.ts) | T | `icon: string`. Фон и текст используют тематические токены; внутренняя иконка получает вычисленную тему и `currentColor`. |
+| [coral-contact](../src/coral/lib/components/contact.ts) | T | — |
+| [coral-contact-generic](../src/coral/lib/components/contact-generic.ts) | T | —. Готовый блок контактов с внутренней collection, а не настраиваемая слотами оболочка. |
+| [coral-contact-list](../src/coral/lib/components/contact-list.ts) | T | `theme` объявлен как runtime `String`, а не через общий интерфейс `Themed`. |
+| [coral-pictorial](../src/coral/lib/components/pictorial.ts) | T | `trait: PictorialTrait`, `layout: PictorialLayout`, `info-fraction: string`. Computed fallback: `plain`, `normal`; доля info — `1/2` для plain, `.382` для vivid. Числа и дроби разбирает `compute`. |
+| [coral-nav-button](../src/coral/lib/components/nav-button.ts) | T, S, D | `preset: left/right/up/down`, `icon: string`, `label: string`. Непустой `icon` приоритетнее preset; `label` приоритетнее подписи preset, затем fallback «Навигация». |
+| [coral-slider](../src/coral/lib/components/slider.ts) | T | `slides: string = '1 / 2 / 3 / 4 / 4'`, `gap: string = '24px'`, `loop: boolean = false`, `align: start/center/end = start`, `nav: on/off = on`, `pager-scale: PagerScale = discrete`, `prev-button: string`, `next-button: string` — CSS-селекторы внешних coral-nav-button, см. ниже. |
+| [coral-slide](../src/coral/lib/components/slide.ts) | — | — |
+| [coral-pager](../src/coral/lib/components/pager.ts) | T | `scale: PagerScale = discrete`, `shifters: on/off = on`. Состояние задаётся JS-свойствами, см. раздел 3. |
+| [coral-collection](../src/coral/lib/components/collection.ts) | T | `layout: string`, `overflow: CollectionOverflow = wrap`, `items-trait: string`, `items-layout: CollectionItemsLayout`, `pager-scale: PagerScale = discrete`. Fallback layout: `'1 strict / 2 auto / 3 auto / 4 auto / 4 auto'`. |
+| [coral-popup](../src/coral/lib/components/popup.ts) | T | `id*: string`, `auto-show: string`, `session-timeout: string = '1800000'` (мс без активности), `guard-selectors: string`, `label: string`, `variant: default \| text = default`. Фон диалога, текст, кнопка закрытия и нативный action используют тематические токены. |
+| [coral-timer](../src/coral/lib/components/timer.ts) | T | `timer*: string`. Дата `YYYY-MM-DD` означает конец указанного дня в локальной зоне браузера; остальные строки разбираются `Date.parse`. Некорректный или истёкший срок скрывает содержимое. |
+| [coral-bubble](../src/coral/lib/components/bubble.ts) | T | `redirect-to: string`, `label: string`, `teleport-to: string` (CSS-селектор). Непустой redirect-to создаёт ссылку с `target=_blank` и `rel="noopener noreferrer"`; иначе создаётся button. Teleport перемещает сам host в конец первого совпадения в DOM документа; MutationObserver отслеживает появление и замену цели, изменения её атрибутов. Нет цели, селектор некорректен, указывает на сам bubble/его потомка или атрибут снят — возврат на исходное место. При удалении исходного владельца перемещённый bubble удаляется; явное удаление bubble не отменяется observer. |
+| [coral-accordion](../src/coral/lib/components/accordion.ts) | T | `open: boolean = false` — синхронизируемые JS-свойство и boolean-атрибут, `name: string`, `mode: multi/single = multi`. Эксклюзивность требует `mode="single"` и одинакового непустого name у всех участников в одном корне; mode=multi сохраняет независимость. `open="false"` означает открытое состояние. |
+| [coral-aside](../src/coral/lib/components/aside.ts) | T | `label: string = 'Предложение'`. |
+| [coral-feature](../src/coral/lib/components/feature.ts) | T | — |
+| [coral-benefit](../src/coral/lib/components/benefit.ts) | T | `variant: light/accent = light` |
+| [coral-tabs](../src/coral/lib/components/tabs.ts) | T | `label: string = Вкладки` |
+| [coral-tab](../src/coral/lib/components/tab.ts) | — | — |
+| [coral-page-nav](../src/coral/lib/components/page-nav.ts) | T | `label: string = Разделы страницы` |
+| [coral-tooltip](../src/coral/lib/components/tooltip.ts) | — | Строки `label`, `placement = bottom-end`, `panel-label`, `copy-value`, `copy-label = Скопировать` |
 
 ## 2. Слоты и реально объявленные parts
 
@@ -81,6 +90,13 @@
 | coral-timer | `headline`, `subline`, `link` | `container`, `base`, `content`, `text-block`, `countdown-block`, `separator`, `item`, `value`, `label`, `link` |
 | coral-bubble | `icon`, `text` | `base`, `trigger`, `icon`, `text` |
 | coral-aside | `trigger` (fallback «Предложение»), `visual`, `erid`, `headline`, `subline`, `action` | `trigger`, `container`, `close`, `visual`, `erid`, `content`, `action` |
+| coral-accordion | `summary`, `icon`, `default` | `base`, `summary`, `icon`, `content` |
+| coral-feature | `icon`, `default` | `base`, `icon`, `text` |
+| coral-benefit | `headline`, `icon`, `default` | `base`, `content`, `headline`, `text`, `icon` |
+| coral-tabs | `tabs` для прямых coral-button, `default` для прямых coral-tab без имени слота | `base`, `tablist`, `panel` (общая обёртка) |
+| coral-tab | `default` | — |
+| coral-page-nav | `default` для прямых coral-button с дочерним `a[href^="#"]` | — |
+| coral-tooltip | `trigger`, `default` | `trigger`, `panel`, `content` |
 
 Особенности доступа:
 
@@ -156,14 +172,23 @@ Popup auto-show:
 - Ручной `show()` обходит guards, задержку и отметку сессии, отменяет ожидающий автопоказ; сам ручной показ не записывается как автопоказ.
 - Пока идёт ожидание, popup повторно проверяет селекторы в DOM документа при добавлении или удалении узлов и при изменении атрибутов, включая `class`. Скрытый через CSS элемент по-прежнему учитывается, если он соответствует селектору. После начала задержки повторное появление такого элемента не отменяет запланированный показ. Некорректный селектор отменяет эту попытку автопоказа. Изменение guard-selectors само по себе не перезапускает ожидание.
 
+У остальных элементов дополнительных методов и собственных событий через defineExpose/defineEmits нет. Событие status внутренней CoralCopyButton не входит в API tooltip.
+
+### Зависимости при регистрации и использовании
+
+- Slider использует Embla, slide, nav-button и pager. Collection использует pager. Pager создаёт nav-button, а nav-button и tag используют icon. Image выводит геометку через tag.
+- Contact-generic собирает collection, contact, icon и button. Popup в варианте text использует button. Button-group управляет ближайшими кнопками. Collection и pictorial назначают атрибуты содержимому слотов.
+- Tabs и page-nav используют useHorizontalItemScroll и useDefaultAttributes. Tabs сопоставляет кнопки и панели по порядку, page-nav обновляет aria-current на ссылке раздела. Tab самостоятельно выбором не управляет.
+- Feature и benefit определяют наличие элементов именованных слотов по slotchange. Tooltip использует нативный popover и внутреннюю CoralCopyButton. Main-banner и button используют IconSvgFilter. Для прочих элементов состав потребительской разметки указан в таблице слотов.
+
 ## 4. Тема и приоритеты: текущее поведение
 
 1. `useCommonTheme` при `inherit` сначала использует значение Vue provide/inject; без него читает `html[data-page-theme="light|dark"]`. При отсутствии или неизвестном значении атрибута используется класс `html.dark`, затем light.
 2. `system` использует системное предпочтение тёмной темы; `light` и `dark` задают явную тему. Изменения источников учитываются реактивно.
 3. Общий helper предоставляет вычисленную тему потомкам через provide. Гарантии для всех сочетаний slotted-контента, вложенных custom elements и повторного подключения требуют отдельных browser-проверок.
 4. Произвольный тёмный фон контейнера не является источником темы. `data-page-theme` на html имеет приоритет над классом dark; значения на других DOM-контейнерах не учитываются.
-5. Image и slide не объявляют собственного theme-контракта. Это не означает, что их вложенный контент не может иметь свою тему. У image оформление геометки принадлежит внутреннему tag.
-6. Button-group задаёт `trait`, `shape`, `size` только как defaults кнопкам, для которых он ближайшая группа. Явные атрибуты кнопки приоритетнее; после удаления явного атрибута наследование возобновляется. Defaults обновляются с группой и снимаются при удалении/переносе кнопки. Для `[primary]` используется primary-trait, затем trait группы. Вложенные группы управляют своими кнопками самостоятельно.
+5. Image, slide, tab и tooltip не объявляют собственного theme-контракта. Это не означает, что их вложенный контент не может иметь свою тему. У image оформление геометки принадлежит внутреннему tag.
+6. Button-group задаёт `trait`, `shape`, `size` только как defaults кнопкам, для которых он ближайшая группа. Явные атрибуты кнопки приоритетнее; после удаления явного атрибута наследование возобновляется. При наличии кнопок на первом обходе defaults обновляются с группой (см. [исключение](vue-known-issues.md)) и снимаются при удалении/переносе кнопки. Для `[primary]` используется primary-trait, затем trait группы. Вложенные группы управляют своими кнопками самостоятельно.
 7. Collection задаёт items-trait/items-layout только как defaults отсутствующих атрибутов default-элементов. Явные значения приоритетнее; внешняя мутация передаёт управление потребителю. Снятие настройки удаляет только принадлежащие collection defaults. Pictorial аналогично задаёт default geotag-place первому элементу visual-слота.
 8. У button defaults trait/size находятся в CSS по host-атрибутам. Их нельзя автоматически приравнивать к defaults props или считать эквивалентными при установке через JS-свойства без browser-проверки.
 
@@ -182,7 +207,7 @@ Popup auto-show:
 
 ## 6. Границы проверки
 
-Исходная историческая матрица включала 20 элементов; текущий реестр содержит 28. Эта точечная актуализация добавляет Accordion и уточняет исправленные контракты; полный актуальный перечень доступен в `src/coral/web-types.json`. IconSvgFilter — внутренняя Vue-компонента, в публичный реестр не входит. Проверяемые статически данные: объявления props/defaults, явные события и методы, слоты, токены part, вызовы общего helper темы и изменения атрибутов потомков.
+В реестре 27 элементов. CoralCopyButton и IconSvgFilter внутренние. [Сценарии](testing/checklist.md) и [результаты спринта 2](testing/vue-baseline.md) отделены от исторических проверок ниже.
 
 Исходная матрица составлялась статически. В рамках шага темы в Chrome прошли 20 browser-проверок: приоритет data-page-theme, fallback html.dark, реактивное переключение, эмуляция системного предпочтения, наследование tag/button/popup через slots, явное переопределение и повторное открытие popup. За рамками этих проверок: полная визуальная приёмка на живом сайте и mobile, все сочетания наследования и переподключения, runtime-преобразования атрибутов и свойств, event propagation, поведение в других браузерах. Для их проверки используется существующий playground без расширения его в матрицу всех возможных кейсов.
 

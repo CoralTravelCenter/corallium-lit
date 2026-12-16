@@ -1,0 +1,50 @@
+import { html, unsafeCSS, nothing, LitElement } from 'lit';
+import { customElement, property, query } from 'lit/decorators.js';
+import styles from './CoralImage/CoralImage.less?inline';
+
+@customElement('coral-image')
+export class CoralImage extends LitElement {
+    static styles = unsafeCSS(styles);
+    @property({ reflect: true }) accessor src: string | undefined;
+    @property({ reflect: true, useDefault: true }) accessor alt = '';
+    @property({ reflect: true }) accessor geotag: string | undefined;
+    @property({ attribute: 'geotag-place', reflect: true }) accessor geotagPlace: string | undefined;
+    @query('img') private accessor image!: HTMLImageElement;
+    private readonly observer = new MutationObserver(() => this.forwardAttributes());
+    private forwarded = new Set<string>();
+
+    connectedCallback() {
+        super.connectedCallback();
+        this.observer.observe(this, { attributes: true });
+        this.requestUpdate();
+    }
+
+    disconnectedCallback() {
+        this.observer.disconnect();
+        super.disconnectedCallback();
+    }
+
+    private forwardAttributes() {
+        if (!this.image) return;
+        const names = new Set(this.getAttributeNames().filter(name =>
+            !CoralImage.observedAttributes.includes(name) && !['slot', 'part', 'exportparts'].includes(name)));
+        for (const name of this.forwarded) if (!names.has(name)) this.image.removeAttribute(name);
+        if (!names.has('loading')) this.image.setAttribute('loading', 'lazy');
+        for (const name of names) this.image.setAttribute(name, this.getAttribute(name)!);
+        this.forwarded = names;
+    }
+
+    protected updated() {
+        this.forwardAttributes();
+        this.image.parentElement!.style.setProperty('--coral-image-geotag-place', this.geotagPlace ?? '');
+    }
+
+    protected render() {
+        return html`<div class="coral-image" part="root base">
+            <img part="image" loading="lazy" src=${this.src ?? nothing} alt=${this.alt}>
+            ${this.geotag ? html`<div class="tags-grid" part="geotag" aria-label=${`Геометка: ${this.geotag}`}>
+                <coral-tag part="geotag-label" icon="ui--map--solid">${this.geotag}</coral-tag>
+            </div>` : nothing}
+        </div>`;
+    }
+}

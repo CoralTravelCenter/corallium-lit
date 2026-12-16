@@ -1,5 +1,2 @@
-
-import { defineCustomElements } from "./components";
-import "../styling/utilities.less";
-
-defineCustomElements();
+import './components/index.ts';
+import '../styling/utilities.less';
