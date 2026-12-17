@@ -4,7 +4,7 @@ interface AttributeDefaults {
 }
 
 // Defaults own only initially absent attributes. Any consumer mutation relinquishes ownership.
-export function createDefaults() {
+export function createDefaults(reflectedProperties: readonly string[] = []) {
     const owned = new Map<Element, Map<string, string>>();
     const external = new WeakMap<Element, Set<string>>();
     const observer = new MutationObserver(relinquish);
@@ -43,7 +43,11 @@ export function createDefaults() {
             if (!values) owned.set(element, values = new Map());
             for (const [name, value] of Object.entries(attributes)) {
                 if (value === null || external.get(element)?.has(name)) continue;
-                if (!values.has(name) && element.hasAttribute(name)) continue;
+                if (!values.has(name)) {
+                    if (element.hasAttribute(name)) continue;
+                    // Lit may not have reflected a property set before connection yet.
+                    if (reflectedProperties.includes(name) && Reflect.get(element, name) != null) continue;
+                }
                 if (element.getAttribute(name) !== value) element.setAttribute(name, value);
                 values.set(name, value);
             }

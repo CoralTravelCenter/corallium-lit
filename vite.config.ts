@@ -1,5 +1,15 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import { coralPreview } from './tools/dev/shell'
+
+const resolve = {
+    alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@lib': fileURLToPath(new URL('./src/coral/lib', import.meta.url)),
+        '@components': fileURLToPath(new URL('./src/coral/lib/components', import.meta.url)),
+        '@styles': fileURLToPath(new URL('./src/coral/styling', import.meta.url))
+    }
+}
 
 export default defineConfig(({ command, isPreview, mode }) => {
     // Lower Lit auto-accessors before Rollup parses the modules.
@@ -7,6 +17,7 @@ export default defineConfig(({ command, isPreview, mode }) => {
     if (command === 'build' && mode === 'library') {
         return {
             esbuild,
+            resolve,
             publicDir: false,
             build: {
                 outDir: 'dist/lib/coral',
@@ -25,6 +36,7 @@ export default defineConfig(({ command, isPreview, mode }) => {
     const live = command === 'serve' && !isPreview
     return {
         esbuild,
+        resolve,
         appType: live ? 'custom' : 'spa',
         plugins: [live && coralPreview()],
         server: {

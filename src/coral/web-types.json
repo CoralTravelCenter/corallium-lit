@@ -411,6 +411,9 @@
                 {
                     "name": "coral-image",
                     "description": "Image that crops to fill a positioned container. Give the parent an explicit size or aspect ratio to reserve space before loading. The native width and height attributes do not size that frame. Lazy loads by default. For a priority image, pass loading=\"eager\" and fetchpriority=\"high\".\n \n```html\n<div style=\"position: relative; aspect-ratio: 16 / 9\">\n    <coral-image src=\"/images/hero.webp\" alt=\"Курорт у моря\"></coral-image>\n</div>\n```\n\n---\n\n#### Exposed parts\n- `root`\n- `base`\n- `image`\n- `geotag`\n- `geotag-label`",
+                    "slots": [
+                        {"name": "features", "description": "Stack coral-feature elements over the image with an 8px gap."}
+                    ],
                     "attributes": [
                         {
                             "name": "src",
@@ -426,6 +429,11 @@
                             "value": {
                                 "type": "string"
                             }
+                        },
+                        {
+                            "name": "features-place",
+                            "description": "Grid alignment of the features column, independent of geotag-place.",
+                            "value": {"type": "string", "default": "start start"}
                         },
                         {
                             "name": "geotag-place",

@@ -6,7 +6,8 @@
 }
 .coral-image {
 	container-type: inline-size;
-	display: block;
+	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -21,6 +22,15 @@ img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+}
+
+slot[name="features"] {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: @padding-x-s;
+	margin: 10px;
+	place-self: var(--coral-image-features-place, start start);
+	place-items: var(--coral-image-features-place, start start);
 }
 
 .tags-grid {

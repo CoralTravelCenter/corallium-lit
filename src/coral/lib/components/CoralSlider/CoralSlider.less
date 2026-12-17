@@ -1,5 +1,3 @@
-@import "../../../styling/responsive";
-
 :host {
     display: block;
 }
@@ -20,8 +18,14 @@
     position: absolute;
     top: 50%;
     z-index: 1;
-    display: block;
+    display: none;
     transform: translateY(-50%);
+}
+
+@media (min-width: 1201px) {
+    .nav {
+        display: block;
+    }
 }
 
 .nav[preset='left'] {
@@ -58,9 +62,3 @@
 .slide > slot::slotted(coral-slide) {
     width: 100%;
 }
-
-.container-below(tablet; {
-    .nav {
-        display: none;
-    }
-});

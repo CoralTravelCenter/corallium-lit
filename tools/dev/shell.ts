@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs'
 
 const origin = 'https://www.coral.ru'
 const path = '/monkey/'
+const publishedLibrary = /^\/content\/lib\/corallium\/corallium[^/]*\.js$/
+const legacyComponent = /^\/content\/user-scripts\/coral-(?:aside|popup|bubble|timer)-component-\d+(?:[._]\d+)*\.js$/
 const routing = readFileSync(new URL('./endpoints.js', import.meta.url), 'utf8')
 
 // Adapted from b2c-landing-vite/src/vite/shell.mjs. Splice at parser offsets
@@ -27,7 +29,7 @@ export function injectPlayground(source: string) {
             if (name === 'script' && attrs.src) {
                 const src = new URL(attrs.src, origin)
                 if (src.origin === 'https://b2ccdn.coral.ru' &&
-                    /^\/content\/lib\/corallium\/corallium[^/]*\.js$/.test(src.pathname)) {
+                    (publishedLibrary.test(src.pathname) || legacyComponent.test(src.pathname))) {
                     remoteScript = parser.startIndex
                 }
             }

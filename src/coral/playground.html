@@ -1,9 +1,14 @@
 <header class="playground-header">
     <h1 class="coral-heading-2xl">Corallium · Playground</h1>
-    <label class="playground-control coral-body">Тема <select class="coral-body" data-page-theme>
-        <option class="coral-body" value="light">Светлая</option>
-        <option class="coral-body" value="dark">Тёмная</option>
-    </select></label>
+    <div class="playground-toolbar">
+        <label class="playground-control coral-body">Тема <select class="coral-body" data-page-theme>
+            <option class="coral-body" value="light">Светлая</option>
+            <option class="coral-body" value="dark">Тёмная</option>
+        </select></label>
+        <label class="playground-control coral-body">
+            <input type="checkbox" id="playground-show-aside" aria-controls="playground-aside"> Показать Aside
+        </label>
+    </div>
     <nav class="playground-nav" aria-label="Компоненты" data-playground-nav></nav>
 </header>
 
@@ -19,6 +24,10 @@
                 <path d="M12 1v1M12 22v1M1 12h1M22 12h1M4.22 4.22l.71.71M19.07 19.07l.71.71M4.22 19.78l.71-.71M19.07 4.93l.71-.71"/>
             </svg>
             Температура воздуха +25 °C
+        </coral-feature>
+        <coral-feature data-preview-themed>
+            <span slot="icon" style="background: currentColor; mask: url('/feature-save-money.svg') 53.846% center / 86.458% 70.833% no-repeat"></span>
+            Стоимость подъема от 140 ₽
         </coral-feature>
     </div>
     <div class="playground-benefit-examples">
@@ -38,7 +47,7 @@
 <section id="playground-section-tooltip" class="playground-section coral-section">
     <h2 class="coral-heading-xl">Tooltip</h2>
     <div class="playground-inline">
-        <coral-tooltip placement="right-start" panel-label="Условия бронирования">
+        <coral-tooltip placement="right" panel-label="Условия бронирования">
             <coral-button slot="trigger" size="small" trait="pale">
                 <button type="button">Подробнее</button>
             </coral-button>
@@ -49,8 +58,8 @@
             <coral-button slot="trigger" size="small" trait="pale">
                 <button type="button">Реклама</button>
             </coral-button>
-            <strong>ООО «Центрбронь»</strong><br>
-            erid: <code>2W5zFH4yUFU</code>
+            <span>ООО «Центрбронь»</span>
+            <span>erid: 2W5zFH4yUFU</span>
         </coral-tooltip>
     </div>
 </section>
@@ -124,11 +133,11 @@
             дороги.</p>
     </coral-accordion>
     <h3 class="coral-heading-lg">Группа travel-faq</h3>
-    <coral-accordion data-preview-themed mode="single" name="playground-travel-faq" open>
+    <coral-accordion data-preview-themed faq mode="single" name="playground-travel-faq" open>
         <span slot="summary">Можно ли изменить бронирование?</span>
         <p>Условия изменения зависят от выбранного тарифа.</p>
     </coral-accordion>
-    <coral-accordion data-preview-themed mode="single" name="playground-travel-faq">
+    <coral-accordion data-preview-themed faq mode="single" name="playground-travel-faq">
         <span slot="summary">Когда будут готовы документы?</span>
         <p>Документы появятся в личном кабинете после подтверждения бронирования. Открытие этого пункта закроет
             предыдущий.</p>
@@ -189,12 +198,12 @@
             <small slot="attention">Закрытие также работает по Escape и нажатию на фон.</small>
         </coral-popup>
         <coral-timer data-preview-themed id="playground-timer" data-timer-relative="90061" timer="2000-01-01">
-            <h3 slot="headline">До окончания предложения</h3>
-            <p slot="subline">Дни, часы, минуты и секунды.</p>
+            <h3 slot="headline">Первый этап акции «Раннее бронирование» закончится в эту пятницу!</h3>
+            <p slot="subline">Приобретайте туры в Турцию и другие морские страны с максимальной выгодой до 50%. С 1 февраля цены на ряд отелей вырастут!</p>
             <coral-button data-preview-themed slot="link"><a href="https://www.coral.ru/" target="_blank"
-                                                             rel="noopener noreferrer">Выбрать тур</a></coral-button>
+                                                             rel="noopener noreferrer">Забронировать</a></coral-button>
         </coral-timer>
-        <p class="playground-note coral-body">Aside открывается триггером у левого края окна.</p>
+        <p class="playground-note coral-body">Включите «Показать Aside» рядом с выбором темы, затем нажмите на плашку у левого края окна.</p>
         <style>#playground-aside::part(trigger) {
             background: #fb8b85;
         }</style>
@@ -438,13 +447,39 @@
 </section>
 
 <section id="playground-section-pictorial" class="playground-section coral-section">
-    <h2 class="coral-heading-xl">Pictorial · четыре варианта</h2>
+    <h2 class="coral-heading-xl">Pictorial · пять примеров</h2>
+    <style>
+        @container (min-width: 1024px) {
+            #playground-pictorials .cruise-card::part(visual) {
+                aspect-ratio: auto;
+            }
+        }
+    </style>
 
     <div id="playground-pictorials" class="playground-grid">
         <coral-pictorial data-preview-themed trait="plain" layout="normal">
             <coral-image slot="visual-wide"
                          src="https://b2ccdn.coral.ru/content/img/russia/mantera%20Resort%20Congress.png"
-                         alt="Курорт у моря" geotag="Сочи, Россия"></coral-image>
+                         alt="Курорт у моря">
+                <coral-feature slot="features" data-preview-themed>
+                    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                        <path d="M2 12a10 10 0 0 1 19-6L2 12Zm5-1.6Q6 0 9 2q4 0 7 5.6M11 9l3 10M2 21q10-4 20 0"/>
+                    </svg>
+                    Песчано-галечные пляжи
+                </coral-feature>
+                <coral-feature slot="features" data-preview-themed>
+                    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                        <path d="M4 8h9a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-3-3M4 16h9a3 3 0 1 1-3 3"/>
+                    </svg>
+                    Воздух +14°
+                </coral-feature>
+                <coral-feature slot="features" data-preview-themed>
+                    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+                        <path d="M6 13a6 6 0 0 1 12 0M12 2v2M4 5l2 2m14-2-2 2M1 12h2m18 0h2M2 16q2.5-2 5 0t5 0 5 0 5 0M2 20q2.5-2 5 0t5 0 5 0 5 0"/>
+                    </svg>
+                    Море +18°
+                </coral-feature>
+            </coral-image>
             <h3 slot="heading">plain / normal</h3>
             <p slot="body">Отдых на берегу моря в отеле Mantera Resort &amp; Congress.</p>
             <p slot="cta">Воспользуйтесь выгодным предложением</p>
@@ -501,6 +536,16 @@
                 </coral-button>
             </coral-button-group>
         </coral-pictorial>
+        <coral-pictorial class="cruise-card" data-preview-themed trait="plain" layout="alt">
+            <coral-image slot="visual-wide"
+                         src="https://b2ccdn.coral.ru/content/landing-pages/vip-cruise-2026/card_2_images/card-2-1.webp"
+                         alt="Круизный лайнер среди айсбергов и заснеженных гор"></coral-image>
+            <h3 slot="heading">РЕДКАЯ ГЕОГРАФИЯ</h3>
+            <p slot="body">Забудьте о стереотипах, что экстрим требует жертв. Swan Hellenic предлагает маршруты туда,
+                куда не доходят стандартные лайнеры: в сердце Арктики, к берегам Антарктики, в неизведанные заливы
+                и к удаленным островам. Мы гарантируем высокие стандарты сервиса и безопасности даже в самых
+                отдаленных точках мира.</p>
+        </coral-pictorial>
     </div>
 </section>
 
@@ -539,13 +584,40 @@
         <option class="coral-body" value="off">Без шкалы</option>
     </select></label></div>
 
-    <coral-collection id="playground-collection" overflow="scroll" layout="1 strict / 2 strict / 3 strict"
+    <coral-collection id="playground-collection" overflow="scroll" layout="1 strict / 2 strict / 3 strict / 4 strict"
                       pager-scale="continuous">
-        <div class="playground-tile coral-body">Элемент 1</div>
-        <div class="playground-tile coral-body">Элемент 2</div>
-        <div class="playground-tile coral-body">Элемент 3</div>
-        <div class="playground-tile coral-body">Элемент 4</div>
-        <div class="playground-tile coral-body">Элемент 5</div>
+        <coral-pictorial class="resort-card" trait="plain">
+            <coral-image slot="visual-wide"
+                         src="https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_6.webp"
+                         alt=""></coral-image>
+            <h3 slot="heading">Паландокен</h3>
+            <p slot="body">Самый молодой горнолыжный курорт в Турции. Здесь тренируется сборная Турции по горным лыжам.</p>
+            <coral-button slot="actions"><button type="button">Узнать больше</button></coral-button>
+        </coral-pictorial>
+        <coral-pictorial class="resort-card" trait="plain">
+            <coral-image slot="visual-wide"
+                         src="https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_7.webp"
+                         alt=""></coral-image>
+            <h3 slot="heading">Эрджиес</h3>
+            <p slot="body">Один из самых популярных горнолыжных курортов на высоте 3916 метров над уровнем моря. Здесь выпадает очень много снега.</p>
+            <coral-button slot="actions"><button type="button">Узнать больше</button></coral-button>
+        </coral-pictorial>
+        <coral-pictorial class="resort-card" trait="plain">
+            <coral-image slot="visual-wide"
+                         src="https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_5.webp"
+                         alt=""></coral-image>
+            <h3 slot="heading">Улудаг</h3>
+            <p slot="body">Курорт с необычным ландшафтом и подземными городами, вулканами, каменными долинами и комплексом из двух десятков скальных церквей.</p>
+            <coral-button slot="actions"><button type="button">Узнать больше</button></coral-button>
+        </coral-pictorial>
+        <coral-pictorial class="resort-card" trait="plain">
+            <coral-image slot="visual-wide"
+                         src="https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_1.webp"
+                         alt=""></coral-image>
+            <h3 slot="heading">Карталкая</h3>
+            <p slot="body">Часть национального парка Кероглу в районе Черноморского побережья. Курорт окружен хвойными лесами и красивейшими озерами.</p>
+            <coral-button slot="actions"><button type="button">Выбрать тур</button></coral-button>
+        </coral-pictorial>
     </coral-collection>
 
 </section>
@@ -557,7 +629,7 @@
         <option class="coral-body" value="1.5">1.5</option>
         <option class="coral-body" value="1">1</option>
         <option class="coral-body" value="2">2</option>
-        <option class="coral-body" value="1 / 2 / 3 / 4 / 4">Responsive</option>
+        <option class="coral-body" value="1 / 2 / 3 / 4 / 4" selected>Responsive</option>
     </select></label><label class="playground-control coral-body">Выравнивание <select class="coral-body" data-demo-target="playground-slider"
                                                                             data-demo-attr="align">
         <option class="coral-body" value="start">Start</option>
@@ -578,23 +650,7 @@
         <option class="coral-body" value="off">Off</option>
     </select></label></div>
 
-    <coral-slider id="playground-slider" slides="1.5" align="start" nav="on" pager-scale="discrete">
-        <coral-slide>
-            <div class="playground-tile coral-body">Слайд 1</div>
-        </coral-slide>
-        <coral-slide>
-            <div class="playground-tile coral-body">Слайд 2</div>
-        </coral-slide>
-        <coral-slide>
-            <div class="playground-tile coral-body">Слайд 3</div>
-        </coral-slide>
-        <coral-slide>
-            <div class="playground-tile coral-body">Слайд 4</div>
-        </coral-slide>
-        <coral-slide>
-            <div class="playground-tile coral-body">Слайд 5</div>
-        </coral-slide>
-    </coral-slider>
+    <coral-slider id="playground-slider" slides="1 / 2 / 3 / 4 / 4" align="start" nav="on" pager-scale="discrete"></coral-slider>
 
     <details class="playground-parts">
         <summary class="coral-body">Стилизация вложенных элементов через ::part</summary>

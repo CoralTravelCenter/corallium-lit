@@ -23,9 +23,12 @@
     color: var(--coral-color-text-muted, #535353);
     background: var(--coral-color-surface, #fff);
     border: 0;
-    border-radius: 8px;
+    border-radius: 6px;
     overflow: visible;
-    box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+    box-shadow:
+        0 6px 16px #00000014,
+        0 3px 6px -4px #0000001f,
+        0 9px 28px 8px #0000000d;
     opacity: 0;
     transform: scale(.985);
     pointer-events: none;
@@ -49,20 +52,20 @@
 
     &::before {
         position: absolute;
-        width: 8px;
+        width: 16px;
         height: 8px;
         background: inherit;
-        border-radius: 2px;
+        mask: url('./arrow.svg') center top no-repeat;
         content: "";
-        transform: rotate(45deg);
+        transform-origin: center top;
     }
 
     &[data-side="top"]::before, &[data-side="bottom"]::before {
-        left: calc(var(--arrow-offset) - 4px);
+        left: calc(var(--arrow-offset) - 8px);
     }
 
     &[data-side="left"]::before, &[data-side="right"]::before {
-        top: calc(var(--arrow-offset) - 4px);
+        top: var(--arrow-offset);
     }
 
     &[data-side="top"] { transform-origin: var(--arrow-offset) bottom; }
@@ -70,10 +73,10 @@
     &[data-side="bottom"] { transform-origin: var(--arrow-offset) top; }
     &[data-side="left"] { transform-origin: right var(--arrow-offset); }
 
-    &[data-side="top"]::before { bottom: -4px; }
-    &[data-side="right"]::before { left: -4px; }
-    &[data-side="bottom"]::before { top: -4px; }
-    &[data-side="left"]::before { right: -4px; }
+    &[data-side="top"]::before { top: 100%; }
+    &[data-side="right"]::before { left: -8px; transform: rotate(90deg); }
+    &[data-side="bottom"]::before { top: 0; transform: rotate(180deg); }
+    &[data-side="left"]::before { right: -8px; transform: rotate(-90deg); }
 }
 
 @starting-style {
@@ -87,11 +90,11 @@
     position: relative;
     box-sizing: border-box;
     max-height: var(--available-height, none);
-    padding: 12px;
+    padding: 6px @padding-x-s;
     overflow: auto;
     overflow-wrap: anywhere;
-    font-size: @font-size-label;
-    line-height: @font-line-height-compact;
+    font: @font-weight-regular @font-size-trigger / 14px "Manrope", sans-serif;
+    letter-spacing: 0;
 
     &.with-copy {
         display: grid;
@@ -99,6 +102,11 @@
         align-items: center;
         gap: 8px;
     }
+}
+
+.body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .status {

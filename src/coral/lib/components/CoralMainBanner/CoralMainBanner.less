@@ -14,8 +14,6 @@
         .responsive-container-prop(aspect-ratio, 396/520, 608/320, 864/380, 1120/420, 1370/520);
         border-radius: @border-radius-m-d;
         overflow: hidden;
-        //display: grid;
-        //grid-template: 1fr / 1fr;
         > .layer {
             //grid-area: 1 / 1 / -1 / -1;
             &.visual {
@@ -68,6 +66,21 @@
                 }
             }
         }
+        .container-below(tablet, {
+            // Let the image set the minimum height while the content can grow.
+            aspect-ratio: auto;
+            grid-template: 1fr auto / minmax(0, 1fr);
+            > .layer.visual {
+                width: 100%;
+                aspect-ratio: 396/520;
+                align-self: stretch;
+            }
+            > .layer.info { grid-row: 1; }
+            > .layer.geotag {
+                grid-row: 2;
+                padding-top: 0;
+            }
+        });
     }
 }
 

@@ -7,6 +7,12 @@
     "types": [],
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@lib/*": ["./src/coral/lib/*"],
+      "@components/*": ["./src/coral/lib/components/*"],
+      "@styles/*": ["./src/coral/styling/*"]
+    },
     "moduleDetection": "force",
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,

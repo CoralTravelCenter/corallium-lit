@@ -36,7 +36,7 @@
 | [coral-button](../src/coral/lib/components/button.ts) | T, D | `shape: ButtonShape` (варианты S, без JS-default), `trait: ButtonTrait`, `size: ResponsiveButtonSize`, `icon-prefix: string`, `icon-suffix: string`, `primary: boolean = false`. В CSS при отсутствии атрибутов: `trait=vivid`, `size=large`; высоты large/medium/small — 48/40/32 px. |
 | [coral-button-group](../src/coral/lib/components/button-group.ts) | T, S | `trait: ButtonTrait`, `primary-trait: ButtonTrait`, `size: ResponsiveButtonSize`. Значения передаются дочерним кнопкам изменением атрибутов; см. ограничения ниже. |
 | [coral-main-banner](../src/coral/lib/components/main-banner.ts) | T | — |
-| [coral-image](../src/coral/lib/components/image.ts) | — | `src*: string`, `alt: string = ''`, `geotag: string`, `geotag-place: string`. На внутреннем img задан `loading=lazy`; дополнительные attrs передаются в img за исключением `slot`, `part`, `exportparts`. |
+| [coral-image](../src/coral/lib/components/CoralImage/CoralImage.ts) | — | `src*: string`, `alt: string = ''`, `geotag: string`, `geotag-place: string`, `features-place: string` (по умолчанию `start start`). На внутреннем img задан `loading=lazy`; дополнительные attrs передаются в img за исключением `slot`, `part`, `exportparts`. |
 | [coral-intro](../src/coral/lib/components/intro.ts) | T | — |
 | [coral-icon](../src/coral/lib/components/icon.ts) | T, S | `icon*: string`, `icon-size: string`, `symbol-size: string`, `back-color: string`, `fore-color: string`. Цветовые fallback зависят от темы. Резервные размеры в CSS — 56/24 px. |
 | [coral-tag](../src/coral/lib/components/tag.ts) | T | `icon: string`. Фон и текст используют тематические токены; внутренняя иконка получает вычисленную тему и `currentColor`. |
@@ -52,14 +52,14 @@
 | [coral-popup](../src/coral/lib/components/popup.ts) | T | `id*: string`, `auto-show: string`, `session-timeout: string = '1800000'` (мс без активности), `guard-selectors: string`, `label: string`, `variant: default \| text = default`. Фон диалога, текст, кнопка закрытия и нативный action используют тематические токены. |
 | [coral-timer](../src/coral/lib/components/timer.ts) | T | `timer*: string`. Дата `YYYY-MM-DD` означает конец указанного дня в локальной зоне браузера; остальные строки разбираются `Date.parse`. Некорректный или истёкший срок скрывает содержимое. |
 | [coral-bubble](../src/coral/lib/components/bubble.ts) | T | `redirect-to: string`, `label: string`, `teleport-to: string` (CSS-селектор). Непустой redirect-to создаёт ссылку с `target=_blank` и `rel="noopener noreferrer"`; иначе создаётся button. Teleport перемещает сам host в конец первого совпадения в DOM документа; MutationObserver отслеживает появление и замену цели, изменения её атрибутов. Нет цели, селектор некорректен, указывает на сам bubble/его потомка или атрибут снят — возврат на исходное место. При удалении исходного владельца перемещённый bubble удаляется; явное удаление bubble не отменяется observer. |
-| [coral-accordion](../src/coral/lib/components/accordion.ts) | T | `open: boolean = false` — синхронизируемые JS-свойство и boolean-атрибут, `name: string`, `mode: multi/single = multi`. Эксклюзивность требует `mode="single"` и одинакового непустого name у всех участников в одном корне; mode=multi сохраняет независимость. `open="false"` означает открытое состояние. |
+| [coral-accordion](../src/coral/lib/components/CoralAccordion/CoralAccordion.ts) | T | `open: boolean = false`, `faq: boolean = false` (включает разметку FAQPage), `name: string`, `mode: multi/single = multi`. В режиме `single` у пунктов с одинаковым непустым `name` в одном корне DOM может быть открыт только один пункт. В режиме `multi` пункты независимы. Наличие булевого атрибута включает его даже при значении `"false"`. |
 | [coral-aside](../src/coral/lib/components/aside.ts) | T | `label: string = 'Предложение'`. |
 | [coral-feature](../src/coral/lib/components/feature.ts) | T | — |
 | [coral-benefit](../src/coral/lib/components/benefit.ts) | T | `variant: light/accent = light` |
 | [coral-tabs](../src/coral/lib/components/tabs.ts) | T | `label: string = Вкладки` |
 | [coral-tab](../src/coral/lib/components/tab.ts) | — | — |
 | [coral-page-nav](../src/coral/lib/components/page-nav.ts) | T | `label: string = Разделы страницы` |
-| [coral-tooltip](../src/coral/lib/components/tooltip.ts) | — | Строки `label`, `placement = bottom-end`, `panel-label`, `copy-value`, `copy-label = Скопировать` |
+| [coral-tooltip](../src/coral/lib/components/CoralTooltip/CoralTooltip.ts) | — | Строки `label`, `placement = bottom-end`, `panel-label`, `copy-value`, `copy-label = Скопировать` |
 
 ## 2. Слоты и реально объявленные parts
 
@@ -70,7 +70,7 @@
 | coral-button | `default`: нативный `button` или `a`; для синхронизации состояния выбирается первый подходящий assigned element | Внутренних targets нет. Скрипт добавляет `action` на slotted-элемент в Light DOM; это не делает его доступным через `coral-button::part(action)`. |
 | coral-button-group | `default`: кнопки | `base`, `group` |
 | coral-main-banner | `visual-<breakpoint>-<theme>`, `preface`, `line`, `subline`, `actions`, `geotag` | `root`, `base`, `stack`, `visual`, `geotag`, `landmark`, `info`, `wording`, `actions` |
-| coral-image | — | `root`, `base`, `image`, `geotag`, `geotag-label` |
+| coral-image | `features` — колонка из `coral-feature` с интервалом 8 px. При совместном использовании с `geotag` задавайте разные позиции. | `root`, `base`, `image`, `geotag`, `geotag-label` |
 | coral-intro | `heading`, `body`, `actions` | `root`, `base`, `heading`, `body`, `actions` |
 | coral-icon | — | —. Отрисовка на host и псевдоэлементе, служебные SVG-фильтры. |
 | coral-tag | `default` | `base`, `icon` |
@@ -93,7 +93,7 @@
 | coral-tabs | `tabs` для прямых coral-button, `default` для прямых coral-tab без имени слота | `base`, `tablist`, `panel` (общая обёртка) |
 | coral-tab | `default` | — |
 | coral-page-nav | `default` для прямых coral-button с дочерним `a[href^="#"]` | — |
-| coral-tooltip | `trigger`, `default` | `trigger`, `panel`, `content` |
+| coral-tooltip | `trigger`, `default` | `trigger`, `panel`, `content`, `body` |
 
 Особенности доступа:
 
@@ -170,12 +170,30 @@ Popup auto-show:
 - Пока идёт ожидание, popup повторно проверяет селекторы в DOM документа при добавлении или удалении узлов и при изменении атрибутов, включая `class`. Скрытый через CSS элемент по-прежнему учитывается, если он соответствует селектору. После начала задержки повторное появление такого элемента не отменяет запланированный показ. Некорректный селектор отменяет эту попытку автопоказа. Изменение guard-selectors само по себе не перезапускает ожидание.
 
 
+### FAQ и JSON-LD в coral-accordion
+
+```html
+<coral-accordion faq mode="single" name="playground-travel-faq">
+    <span slot="summary">Можно ли изменить бронирование?</span>
+    <p>Условия изменения зависят от выбранного тарифа.</p>
+</coral-accordion>
+```
+
+Укажите `faq` на каждом пункте, который должен попасть в разметку. Свойство `element.faq` отражается в атрибуте. Чтобы исключить пункт, удалите атрибут или присвойте `element.faq = false`.
+
+В браузере Corallium создаёт в `<head>` один собственный `<script type="application/ld+json">` с типом `FAQPage` на документ. В `mainEntity` входят все отмеченные пункты независимо от `name`, `mode` и `open`, включая закрытые ответы.
+
+- `Question.name` содержит текст слота `summary`, а `Question.acceptedAnswer.text` — текст основного слота. Тип ответа — `Answer`.
+- HTML-теги, слот `icon`, скрытые атрибутом `hidden` элементы и вложенные аккордеоны исключаются. Пробельные символы нормализуются. Пункты без вопроса или ответа пропускаются.
+- При изменении содержимого, переключении `faq`, добавлении и удалении пунктов разметка обновляется асинхронно. Когда полных пар больше нет, Corallium удаляет свой скрипт. Существующие JSON-LD страницы остаются без изменений.
+
 ### Зависимости при регистрации и использовании
 
 - Slider использует Embla, slide, nav-button и pager. Collection использует pager. Pager создаёт nav-button, а nav-button и tag используют icon. Image выводит геометку через tag.
 - Contact-generic собирает collection, contact, icon и button. Popup в варианте text использует button. Button-group управляет ближайшими кнопками. Collection и pictorial назначают атрибуты содержимому слотов.
 - Tabs сопоставляет кнопки и панели по порядку, page-nav обновляет aria-current на ссылке раздела. Tab самостоятельно выбором не управляет.
-- Feature и benefit определяют наличие элементов именованных слотов по slotchange. Tooltip использует нативный popover и кнопку копирования. Main-banner и button используют SVG-фильтр. Для прочих элементов состав потребительской разметки указан в таблице слотов.
+- Tooltip использует нативный popover. В слот по умолчанию можно передать текст или отдельный `span` для каждой строки. Контейнер `::part(body)` задаёт сетку в одну колонку без зазора. Кнопка копирования при наличии `copy-value` находится справа от сетки, по центру высоты содержимого.
+- Feature и benefit определяют наличие элементов именованных слотов по slotchange. Main-banner и button используют SVG-фильтр. Для прочих элементов состав потребительской разметки указан в таблице слотов.
 
 ## 4. Тема и приоритеты: текущее поведение
 

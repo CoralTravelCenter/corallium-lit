@@ -16,6 +16,19 @@ test('keeps Next data and unrelated scripts, replaces only the published library
     assert.ok(html.includes('/@vite/client'))
 })
 
+test('removes legacy component scripts only from the Coral CDN, preserving Next data', () => {
+    const base = 'https://b2ccdn.coral.ru/content/user-scripts/'
+    const urls = ['aside', 'popup', 'bubble', 'timer'].map(name =>
+        base + 'coral-' + name + '-component-12_3_45.js?v=1')
+    const script = src => '<script defer src="' + src + '"></script>'
+    const keep = '<script id="__NEXT_DATA__" type="application/json">' + JSON.stringify(urls) + '</script>'
+        + script(urls[0].replace('b2ccdn.coral.ru', 'example.org'))
+        + script(base + 'coral-other-component-1_0_0.js')
+        + script(base + 'coral-popup-component-helper.js')
+    const html = injectPlayground(page(container + urls.map(script).join('') + keep))
+    assert.ok(html.includes(container + keep))
+})
+
 test('fails explicitly when the host is missing, incomplete or inside a template', () => {
     for (const body of ['', '<div id="monkey-app">', '<template>'+container+'</template>']) {
         assert.throws(() => injectPlayground(page(body)), /monkey-app/)

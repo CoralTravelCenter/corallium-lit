@@ -18,14 +18,21 @@ const appStyles = `
         background: var(--playground-background);
     }
 
+    #${APP_ID}:not(:has(#playground-show-aside:checked)) #playground-aside {
+        display: none;
+    }
+
     #${APP_ID} .playground-section {
+        --coral-section-padding-inline: 0px;
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
         border-top: 1px solid #cbd5e1;
     }
 
     #${APP_ID} .playground-inline {
         display: flex;
+        min-width: 0;
         flex-wrap: wrap;
         gap: 16px;
         align-items: center;
@@ -100,15 +107,17 @@ const appStyles = `
 
     #${APP_ID} .playground-variant-name { min-width: 64px; }
     #${APP_ID} .playground-toolbar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    #${APP_ID} .playground-control { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    #${APP_ID} .playground-control { display: flex; flex-wrap: wrap; min-width: 0; gap: 12px; align-items: center; }
     #${APP_ID} .playground-control select {
         padding: 8px; border: 1px solid #94a3b8;
         border-radius: 8px; background: var(--playground-surface); color: var(--playground-text); max-width: 100%;
     }
     #${APP_ID} .playground-control input { accent-color: #006db3; }
     #${APP_ID} .playground-header { display: grid; gap: 16px; }
+    /* Coral's shell has no side gutters below 992px. Keep demos at full width. */
     @media (width < 992px) {
-        #${APP_ID} .playground-section > .playground-utilities {
+        #${APP_ID} .playground-header,
+        #${APP_ID} .playground-section > :is(h2, .playground-utilities, .playground-note, .playground-toolbar, .playground-parts) {
             padding-inline: 16px;
         }
     }
@@ -126,7 +135,16 @@ const appStyles = `
     #${APP_ID} .parts-customized coral-slider::part(nav-button) { border-radius: 8px; outline: 2px solid #b45309; }
     #${APP_ID} .parts-customized coral-slider::part(pager-dot) { width: 16px; height: 16px; border-radius: 4px; }
     #${APP_ID} .playground-scroll { overflow-x: auto; }
-    #${APP_ID} .playground-tile { box-sizing: border-box; min-height: 160px; padding: 24px; background: var(--playground-surface); border: 1px solid #d9d9d9; border-radius: 16px; color: var(--playground-text); }
+    #${APP_ID} .resort-card::part(card) { flex-direction: column; }
+    #${APP_ID} .resort-card::part(visual) { flex: none; aspect-ratio: 2 / 1; }
+    #${APP_ID} .resort-card::part(textual) { flex: 1 0 auto; }
+    #${APP_ID} .resort-card::part(info) { padding: 24px; gap: 8px; }
+    #${APP_ID} .resort-card::part(actions) { padding-top: 8px; }
+    #${APP_ID} .resort-card button { width: 100%; }
+    @container (width < 200px) {
+        #${APP_ID} .resort-card::part(info) { padding: 12px; }
+        #${APP_ID} .resort-card button { padding-inline: 8px; }
+    }
     #${APP_ID} .playground-benefit-examples { display: flex; flex-wrap: wrap; gap: 24px; }
     #${APP_ID} .playground-benefit-examples > coral-benefit { flex: 1 1 272px; }
     #${APP_ID} .playground-page-demo { display: block; min-width: 0; }
@@ -199,6 +217,14 @@ function mount(host: HTMLElement) {
     host.replaceChildren(app);
     const template = document.createElement('template');
     template.innerHTML = playgroundMarkup;
+    const collection = template.content.querySelector('#playground-collection')!;
+    const slider = template.content.querySelector('#playground-slider')!;
+    collection.querySelectorAll(':scope > coral-pictorial').forEach(card => collection.append(card.cloneNode(true)));
+    for (const card of collection.children) {
+        const slide = template.content.ownerDocument.createElement('coral-slide');
+        slide.append(card.cloneNode(true));
+        slider.append(slide);
+    }
     const headerBubble = template.content.querySelector<HTMLElement>('coral-bubble[teleport-to]');
     headerBubble?.removeAttribute('teleport-to');
     app.replaceChildren(template.content);
@@ -220,32 +246,43 @@ function mount(host: HTMLElement) {
 }
 
 function placeHeaderBubble(bubble: HTMLElement | null) {
-    let observer: MutationObserver | undefined;
+    if (!bubble) return;
+    const selectors = [
+        '.header-mobile [class*="HeaderMobile_rightGroup__"]',
+        '[class*="HeaderTopBar_iconContainer__"]',
+    ];
+    let target: HTMLElement | undefined;
     const place = () => {
-        if (!bubble?.isConnected) return false;
-        const selectors = [
-            '.header-mobile [class*="HeaderMobile_rightGroup__"]',
-            '[class*="HeaderTopBar_iconContainer__"]',
-        ];
-        for (const selector of selectors) {
-            const target = Array.from(document.querySelectorAll<HTMLElement>(selector)).find(element => {
-                const rect = element.getBoundingClientRect();
-                return rect.width > 0 && rect.height > 0 && getComputedStyle(element).visibility === 'visible';
-            });
-            if (!target) continue;
-            observer?.disconnect();
-            bubble.setAttribute('teleport-to', selector);
-            return true;
-        }
-        return false;
-    };
-    if (bubble && !place()) {
-        observer = new MutationObserver(place);
-        observer.observe(document.documentElement, {
-            childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'],
+        const next = Array.from(document.querySelectorAll<HTMLElement>(selectors.join(','))).find(element => {
+            const rect = element.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0 && getComputedStyle(element).visibility === 'visible';
         });
-    }
-    return () => observer?.disconnect();
+        if (next !== target) {
+            target?.removeAttribute('data-playground-bubble-target');
+            target = next;
+            if (target) {
+                target.setAttribute('data-playground-bubble-target', '');
+                bubble.setAttribute('teleport-to', '[data-playground-bubble-target]');
+            } else {
+                bubble.removeAttribute('teleport-to');
+            }
+        }
+        // Coral can append more controls after the initial teleport.
+        if (target && bubble.parentElement === target && bubble.nextElementSibling) target.append(bubble);
+    };
+    const observer = new MutationObserver(records => {
+        if (!target?.isConnected || records.some(record => record.target === target)) place();
+    });
+    observer.observe(document.documentElement, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'],
+    });
+    window.addEventListener('resize', place);
+    place();
+    return () => {
+        observer.disconnect();
+        window.removeEventListener('resize', place);
+        target?.removeAttribute('data-playground-bubble-target');
+    };
 }
 
 function ensureStyleTag(styleId: string, content: string) {
