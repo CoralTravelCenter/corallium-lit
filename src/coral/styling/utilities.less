@@ -1,16 +1,11 @@
 @import (reference) "typography.less";
+@import (reference) "responsive.less";
 
 .coral-section {
     padding-inline: var(--coral-section-padding-inline, @padding-base);
     padding-block: calc(var(--coral-section-spacing, @padding-x-x-x-x-l) / 2);
 }
 
-.coral-h1 { .text-style-heading-1(); }
-.coral-h2 { .text-style-heading-2(); }
-.coral-h3 { .text-style-heading-3(); }
-.coral-h4 { .text-style-heading-4(); }
-.coral-h5 { .text-style-heading-5(); }
-.coral-h6 { .text-style-heading-6(); }
 .coral-body { .text-style-body(); }
 .coral-body-medium { .text-style-body-medium(); }
 .coral-body-strong { .text-style-body-semibold(); }
@@ -40,12 +35,11 @@
 .coral-button { .text-style-button(); }
 .coral-action-compact { .text-style-action-compact(); }
 
-.coral-h1,
-.coral-h2,
-.coral-h3,
-.coral-h4,
-.coral-h5,
-.coral-h6,
+.coral-heading-sm,
+.coral-heading-md,
+.coral-heading-lg,
+.coral-heading-xl,
+.coral-heading-2xl,
 .coral-body,
 .coral-body-medium,
 .coral-body-strong,
@@ -77,45 +71,57 @@
     margin: 0;
 }
 
-@spacing: {
-    0: 0;
-    3xs: @padding-x-x-x-s;
-    2xs: @padding-x-x-s;
-    xs: @padding-x-s;
-    sm: @padding-s-m;
-    base: @padding-base;
-    md: @padding-m-d;
-    lg: @padding-l-g;
-    xl: @padding-x-l;
-    2xl: @padding-x-x-l;
-    3xl: @padding-x-x-x-l;
-    4xl: @padding-x-x-x-x-l;
+@size-unit: 4px;
+@spacing-properties: {
+    m: margin;
+    mx: margin-inline;
+    my: margin-block;
+    mt: margin-top;
+    mb: margin-bottom;
+    ml: margin-left;
+    mr: margin-right;
+    p: padding;
+    px: padding-inline;
+    py: padding-block;
+    pt: padding-top;
+    pb: padding-bottom;
+    pl: padding-left;
+    pr: padding-right;
+    gap: gap;
+    gap-x: column-gap;
+    gap-y: row-gap;
 };
 
-each(@spacing, {
-    .coral-m-@{key} { margin: @value; }
-});
-each(@spacing, {
-    .coral-mx-@{key} { margin-left: @value; margin-right: @value; }
-});
-each(@spacing, {
-    .coral-my-@{key} { margin-top: @value; margin-bottom: @value; }
-});
-each(@spacing, {
-    .coral-mt-@{key} { margin-top: @value; }
-});
-each(@spacing, {
-    .coral-mb-@{key} { margin-bottom: @value; }
-});
-each(@spacing, {
-    .coral-p-@{key} { padding: @value; }
-});
-each(@spacing, {
-    .coral-px-@{key} { padding-left: @value; padding-right: @value; }
-});
-each(@spacing, {
-    .coral-py-@{key} { padding-top: @value; padding-bottom: @value; }
-});
-each(@spacing, {
-    .coral-gap-@{key} { gap: @value; }
-});
+.utilities(@prefix: ~"") {
+    // Responsive headings must preserve explicit margins from smaller widths.
+    & when not (@prefix = ~"") {
+      :where(
+        .@{prefix}coral-heading-sm,
+        .@{prefix}coral-heading-md,
+        .@{prefix}coral-heading-lg,
+        .@{prefix}coral-heading-xl,
+        .@{prefix}coral-heading-2xl
+      ) {
+        margin: 0;
+      }
+    }
+
+    .@{prefix}coral-heading-sm { .text-style-heading-5(); }
+    .@{prefix}coral-heading-md { .text-style-heading-4(); }
+    .@{prefix}coral-heading-lg { .text-style-heading-3(); }
+    .@{prefix}coral-heading-xl { .text-style-heading-2(); }
+    .@{prefix}coral-heading-2xl { .text-style-heading-1(); }
+
+    // Generate broad rules first so individual sides can override them.
+    each(@spacing-properties, .(@property, @name) {
+        each(range(0, 64, unit(@size-unit)), .(@size) {
+            .@{prefix}coral-@{name}-@{size} { @{property}: unit(@size, px); }
+        });
+    });
+}
+
+.utilities();
+@media (min-width: @m-wide) { .utilities(~"md\:"); }
+@media (min-width: @l-wide) { .utilities(~"lg\:"); }
+@media (min-width: @xl-wide) { .utilities(~"xl\:"); }
+@media (min-width: @xxl-wide) { .utilities(~"\32 xl\:"); }

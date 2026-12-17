@@ -41,6 +41,51 @@ const appStyles = `
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     }
 
+    #${APP_ID} .playground-utilities {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        overflow-wrap: anywhere;
+    }
+    #${APP_ID} .playground-utilities code {
+        color: var(--playground-muted);
+        font: 14px/20px monospace;
+        white-space: normal;
+    }
+    #${APP_ID} .playground-type-list {
+        display: grid;
+        gap: 16px;
+        align-content: start;
+        background: var(--playground-surface);
+    }
+    #${APP_ID} .playground-spacing-scale {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    }
+    #${APP_ID} .playground-spacing-scale > div {
+        display: grid;
+        grid-template-columns: 108px auto;
+        align-items: center;
+        justify-items: start;
+    }
+    #${APP_ID} .playground-spacing-scale span {
+        height: 12px;
+        background: currentColor;
+    }
+    #${APP_ID} .playground-utility-examples {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    }
+    #${APP_ID} .playground-spacing-demo {
+        display: grid;
+        background: color-mix(in srgb, currentColor 16%, transparent);
+    }
+    #${APP_ID} .playground-spacing-demo span {
+        padding: 8px;
+        background: var(--playground-surface);
+        text-align: center;
+    }
+
     #${APP_ID} .playground-sample-image {
         position: relative;
         isolation: isolate;
@@ -62,6 +107,11 @@ const appStyles = `
     }
     #${APP_ID} .playground-control input { accent-color: #006db3; }
     #${APP_ID} .playground-header { display: grid; gap: 16px; }
+    @media (width < 992px) {
+        #${APP_ID} .playground-section > .playground-utilities {
+            padding-inline: 16px;
+        }
+    }
     #${APP_ID} .playground-nav { display: flex; flex-wrap: wrap; gap: 8px; }
     #${APP_ID} .playground-nav a {
         padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
