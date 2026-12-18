@@ -213,7 +213,7 @@ function mount(host: HTMLElement) {
     const previousPageTheme = document.documentElement.getAttribute('data-page-theme');
     const app = document.createElement('div');
     app.id = APP_ID;
-    app.classList.add('coral-body');
+    app.classList.add('coral-text-base');
     host.replaceChildren(app);
     const template = document.createElement('template');
     template.innerHTML = playgroundMarkup;
@@ -313,7 +313,7 @@ function setupPlayground(app: HTMLElement) {
     const nav = app.querySelector('[data-playground-nav]');
     app.querySelectorAll<HTMLElement>('.playground-section').forEach(section => {
         const link = document.createElement('a');
-        link.className = 'coral-body';
+        link.className = 'coral-text-base';
         link.href = `#${section.id}`;
         link.textContent = section.querySelector('h2')?.textContent ?? section.id;
         link.addEventListener('click', event => {

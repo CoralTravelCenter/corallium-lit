@@ -6,7 +6,6 @@
     padding-block: calc(var(--coral-section-spacing, @padding-x-x-x-x-l) / 2);
 }
 
-.coral-body { .text-style-body(); }
 .coral-body-medium { .text-style-body-medium(); }
 .coral-body-strong { .text-style-body-semibold(); }
 .coral-body-bold { .text-style-body-bold(); }
@@ -16,17 +15,10 @@
 .coral-tabs-400 { .text-style-tabs-400(); }
 .coral-tabs-600 { .text-style-tabs-600(); }
 .coral-label { .text-style-label(); }
-.coral-display-l { .text-style-kv-title-l(); }
-.coral-display-m { .text-style-kv-title-m(); }
-.coral-display-s { .text-style-kv-title-s(); }
 .coral-kv-placeholder-l { .text-style-kv-placeholder-l(); }
 .coral-kv-placeholder-m { .text-style-kv-placeholder-m(); }
 .coral-kv-subline-l { .text-style-kv-subline-l(); }
 .coral-kv-subline-m { .text-style-kv-subline-m(); }
-.coral-compact { .text-style-compact(); }
-.coral-caption { .text-style-caption(); }
-.coral-trigger { .text-style-trigger(); }
-.coral-small { .text-style-small(); }
 .coral-title-compact { .text-style-title-compact(); }
 .coral-bubble-label { .text-style-bubble-label(); }
 .coral-popup-title { .text-style-popup-title(); }
@@ -35,12 +27,6 @@
 .coral-button { .text-style-button(); }
 .coral-action-compact { .text-style-action-compact(); }
 
-.coral-heading-sm,
-.coral-heading-md,
-.coral-heading-lg,
-.coral-heading-xl,
-.coral-heading-2xl,
-.coral-body,
 .coral-body-medium,
 .coral-body-strong,
 .coral-body-bold,
@@ -50,17 +36,10 @@
 .coral-tabs-400,
 .coral-tabs-600,
 .coral-label,
-.coral-display-l,
-.coral-display-m,
-.coral-display-s,
 .coral-kv-placeholder-l,
 .coral-kv-placeholder-m,
 .coral-kv-subline-l,
 .coral-kv-subline-m,
-.coral-compact,
-.coral-caption,
-.coral-trigger,
-.coral-small,
 .coral-title-compact,
 .coral-bubble-label,
 .coral-popup-title,
@@ -93,24 +72,35 @@
 };
 
 .utilities(@prefix: ~"") {
-    // Responsive headings must preserve explicit margins from smaller widths.
-    & when not (@prefix = ~"") {
-      :where(
-        .@{prefix}coral-heading-sm,
-        .@{prefix}coral-heading-md,
-        .@{prefix}coral-heading-lg,
-        .@{prefix}coral-heading-xl,
-        .@{prefix}coral-heading-2xl
-      ) {
-        margin: 0;
-      }
+    // A responsive style must not reset margins set at a smaller width.
+    .type(@name, @style) {
+        .@{prefix}coral-@{name} {
+            @style();
+            & when (@prefix = ~"") { margin: 0; }
+        }
+        & when not (@prefix = ~"") {
+            :where(.@{prefix}coral-@{name}) { margin: 0; }
+        }
     }
 
-    .@{prefix}coral-heading-sm { .text-style-heading-5(); }
-    .@{prefix}coral-heading-md { .text-style-heading-4(); }
-    .@{prefix}coral-heading-lg { .text-style-heading-3(); }
-    .@{prefix}coral-heading-xl { .text-style-heading-2(); }
-    .@{prefix}coral-heading-2xl { .text-style-heading-1(); }
+    .type(text-base, { .text-style-body(); });
+    .type(text-8, { .text-style-caption(); });
+    .type(text-10, { .text-style-trigger(); });
+    .type(text-12, { .text-style-compact(); });
+    .type(text-14, { .text-style-small(); });
+    .type(text-16, { .text-style-text-16(); });
+    .type(text-20, { .text-style-text-20(); });
+    .type(text-24, { .text-style-text-24(); });
+
+    .type(heading-20, { .text-style-heading-5(); });
+    .type(heading-24, { .text-style-heading-4(); });
+    .type(heading-28, { .text-style-heading-3(); });
+    .type(heading-32, { .text-style-heading-2(); });
+    .type(heading-36, { .text-style-heading-1(); });
+
+    .type(display-32, { .text-style-kv-title-s(); });
+    .type(display-40, { .text-style-kv-title-m(); });
+    .type(display-56, { .text-style-kv-title-l(); });
 
     // Generate broad rules first so individual sides can override them.
     each(@spacing-properties, .(@property, @name) {

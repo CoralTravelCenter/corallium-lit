@@ -202,6 +202,7 @@ export const font_size_timer_value_l = "52px";
 export const font_size_trigger = "10px";
 export const font_weight_bold = 700;
 export const font_weight_extrabold = 800;
+export const font_weight_light = 300;
 export const font_weight_medium = 500;
 export const font_weight_regular = 400;
 export const font_weight_semibold = 600;
@@ -293,6 +294,27 @@ export const text_style_body = {
     "fontFamily": "\"Manrope\", sans-serif",
     "fontSize": "16px",
     "lineHeight": "24px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_text_16 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_text_20 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "20px",
+    "lineHeight": "28px",
+    "fontWeight": 400,
+    "letterSpacing": "0em"
+};
+export const text_style_text_24 = {
+    "fontFamily": "\"Manrope\", sans-serif",
+    "fontSize": "24px",
+    "lineHeight": "32px",
     "fontWeight": 400,
     "letterSpacing": "0em"
 };
