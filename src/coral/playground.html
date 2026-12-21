@@ -5,14 +5,11 @@
             <option class="coral-text-base" value="light">Светлая</option>
             <option class="coral-text-base" value="dark">Тёмная</option>
         </select></label>
-        <label class="playground-control coral-text-base">
-            <input type="checkbox" id="playground-show-aside" aria-controls="playground-aside"> Показать Aside
-        </label>
     </div>
     <nav class="playground-nav" aria-label="Компоненты" data-playground-nav></nav>
 </header>
 
-<section id="playground-section-features" class="playground-section coral-section">
+<section id="playground-section-features" class="playground-section corallium">
     <h2 class="coral-heading-32">Feature и Benefit</h2>
 
     <div class="playground-inline">
@@ -40,11 +37,20 @@
         <coral-benefit data-preview-themed variant="accent">
             <p class="coral-text-base">Поможем на протяжении всей поездки: подскажем, как связаться с представителем на курорте и куда обратиться, если изменятся планы.</p>
         </coral-benefit>
+        <coral-benefit data-preview-themed variant="white" layout="header">
+            <coral-icon slot="icon" icon="ui--shoppingbag--solid"></coral-icon>
+            <h3 slot="headline">DeFacto</h3>
+            <p>Одежда для взрослых и детей на четырёх этажах.</p>
+        </coral-benefit>
+        <coral-benefit data-preview-themed layout="header">
+            <h3 slot="headline">Лето</h3>
+            <p>Днём до +33 °C, вечером до +29 °C.</p>
+        </coral-benefit>
     </div>
 
 </section>
 
-<section id="playground-section-tooltip" class="playground-section coral-section">
+<section id="playground-section-tooltip" class="playground-section corallium">
     <h2 class="coral-heading-32">Tooltip</h2>
     <div class="playground-inline">
         <coral-tooltip placement="right" panel-label="Условия бронирования">
@@ -64,7 +70,7 @@
     </div>
 </section>
 
-<section id="playground-section-tabs" class="playground-section coral-section">
+<section id="playground-section-tabs" class="playground-section corallium">
     <h2 class="coral-heading-32">Tabs</h2>
     <p class="playground-note coral-text-base">Стрелки, Home и End переключают вкладку и фокус. URL не меняется, содержимое скрытых
         панелей сохраняется.</p>
@@ -91,7 +97,7 @@
 
 </section>
 
-<section id="playground-section-page-nav" class="playground-section coral-section">
+<section id="playground-section-page-nav" class="playground-section corallium">
     <h2 class="coral-heading-32">Page navigation</h2>
     <p class="playground-note coral-text-base">Панель закрепляется у верхнего края окна. Якорные ссылки оставляют 16 px между панелью и разделом.</p>
 
@@ -116,7 +122,7 @@
     </div>
 </section>
 
-<section id="playground-section-accordion" class="playground-section coral-section">
+<section id="playground-section-accordion" class="playground-section corallium">
     <h2 class="coral-heading-32">Accordion</h2>
     <p class="playground-note coral-text-base">Нативные details/summary: Tab для фокуса, Enter или Space для переключения. В группе
         открыт один пункт.</p>
@@ -153,7 +159,7 @@
 
 </section>
 
-<section id="playground-section-overlays" class="playground-section coral-section">
+<section id="playground-section-overlays" class="playground-section corallium">
     <h2 class="coral-heading-32">Popup, timer, bubble и aside</h2>
 
     <div id="playground-overlays" class="playground-grid">
@@ -203,16 +209,11 @@
             <coral-button data-preview-themed slot="link"><a href="https://www.coral.ru/" target="_blank"
                                                              rel="noopener noreferrer">Забронировать</a></coral-button>
         </coral-timer>
-        <p class="playground-note coral-text-base">Включите «Показать Aside» рядом с выбором темы, затем нажмите на плашку у левого края окна.</p>
-        <style>#playground-aside::part(trigger) {
-            background: #fb8b85;
-        }</style>
-        <coral-aside data-preview-themed label="Скидки на отели" id="playground-aside">
-        <span slot="trigger">
-            <img src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="" width="48" height="44"
-                 style="display: block; object-fit: cover;">
-            <span>Скидки<br>на отели</span>
-        </span>
+        <coral-aside data-preview-themed label="Надо брать — скидки на отели" id="playground-aside"
+                     style="--trigger-image-width: 64px; --trigger-image-height: 56px;
+                            --trigger-image-x: 8px; --trigger-image-y: -12px;">
+            <img slot="trigger-image" src="/aside-gift.svg" alt="">
+            <span slot="trigger">Надо<br>брать</span>
             <img slot="visual" src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="Иллюстрация предложения">
             <span slot="erid">Пример маркировки</span>
             <h3 slot="headline">Скидка до 12 000 ₽ на отели по всему миру</h3>
@@ -230,7 +231,7 @@
     </details>
 </section>
 
-<section id="playground-section-buttons" class="playground-section coral-section">
+<section id="playground-section-buttons" class="playground-section corallium">
     <h2 class="coral-heading-32">Кнопки и группы</h2>
     <p class="playground-note coral-text-base">Одна строка на вариант. Hover — наведением, active — удержанием, focus — клавишей
         Tab.</p>
@@ -314,7 +315,7 @@
     </div>
 </section>
 
-<section id="playground-section-theme" class="playground-section coral-section">
+<section id="playground-section-theme" class="playground-section corallium">
     <h2 class="coral-heading-32">Наследование темы</h2>
     <coral-button-group id="playground-theme-group" trait="vivid">
         <coral-button theme="inherit">
@@ -332,7 +333,7 @@
     </coral-button-group>
 </section>
 
-<section id="playground-section-media" class="playground-section coral-section">
+<section id="playground-section-media" class="playground-section corallium">
     <h2 class="coral-heading-32">Иконки, теги и изображения</h2>
     <div class="playground-inline">
         <label class="playground-control coral-text-base">Размер иконки <select class="coral-text-base" data-demo-target="playground-icons"
@@ -366,7 +367,7 @@
     </div>
 </section>
 
-<section id="playground-section-navigation" class="playground-section coral-section">
+<section id="playground-section-navigation" class="playground-section corallium">
     <h2 class="coral-heading-32">Кнопки навигации</h2>
     <div class="playground-inline"><label class="playground-control coral-text-base">Форма <select class="coral-text-base" data-demo-target="playground-nav"
                                                                                    data-demo-attr="shape">
@@ -387,7 +388,7 @@
     </details>
 </section>
 
-<section id="playground-section-banner" class="playground-section coral-section">
+<section id="playground-section-banner" class="playground-section corallium">
     <h2 class="coral-heading-32">Главный баннер</h2>
 
     <coral-main-banner id="playground-banner">
@@ -434,7 +435,7 @@
 
 </section>
 
-<section id="playground-section-intro" class="playground-section coral-section">
+<section id="playground-section-intro" class="playground-section corallium">
     <h2 class="coral-heading-32">Intro</h2>
 
     <coral-intro id="playground-intro">
@@ -446,15 +447,8 @@
     </coral-intro>
 </section>
 
-<section id="playground-section-pictorial" class="playground-section coral-section">
+<section id="playground-section-pictorial" class="playground-section corallium">
     <h2 class="coral-heading-32">Pictorial · пять примеров</h2>
-    <style>
-        @container (min-width: 1024px) {
-            #playground-pictorials .cruise-card::part(visual) {
-                aspect-ratio: auto;
-            }
-        }
-    </style>
 
     <div id="playground-pictorials" class="playground-grid">
         <coral-pictorial data-preview-themed trait="plain" layout="normal">
@@ -536,7 +530,7 @@
                 </coral-button>
             </coral-button-group>
         </coral-pictorial>
-        <coral-pictorial class="cruise-card" data-preview-themed trait="plain" layout="alt">
+        <coral-pictorial data-preview-themed trait="plain" layout="alt" auto-height>
             <coral-image slot="visual-wide"
                          src="https://b2ccdn.coral.ru/content/landing-pages/vip-cruise-2026/card_2_images/card-2-1.webp"
                          alt="Круизный лайнер среди айсбергов и заснеженных гор"></coral-image>
@@ -549,7 +543,7 @@
     </div>
 </section>
 
-<section id="playground-section-contacts" class="playground-section coral-section">
+<section id="playground-section-contacts" class="playground-section corallium">
     <h2 class="coral-heading-32">Контакты</h2>
 
     <div id="playground-contacts" class="playground-grid">
@@ -571,7 +565,7 @@
     </div>
 </section>
 
-<section id="playground-section-collection" class="playground-section coral-section">
+<section id="playground-section-collection" class="playground-section corallium">
     <h2 class="coral-heading-32">Collection</h2>
     <div class="playground-inline"><label class="playground-control coral-text-base">Раскладка <select class="coral-text-base"
             data-demo-target="playground-collection" data-demo-attr="overflow">
@@ -622,10 +616,10 @@
 
 </section>
 
-<section id="playground-section-slider" class="playground-section coral-section">
+<section id="playground-section-slider" class="playground-section corallium">
     <h2 class="coral-heading-32">Slider</h2>
     <div class="playground-inline"><label class="playground-control coral-text-base">Слайдов <select class="coral-text-base"
-            data-demo-target="playground-slider" data-demo-attr="slides">
+            data-demo-target="playground-slider" data-demo-attr="layout">
         <option class="coral-text-base" value="1.5">1.5</option>
         <option class="coral-text-base" value="1">1</option>
         <option class="coral-text-base" value="2">2</option>
@@ -650,7 +644,7 @@
         <option class="coral-text-base" value="off">Off</option>
     </select></label></div>
 
-    <coral-slider id="playground-slider" slides="1 / 2 / 3 / 4 / 4" align="start" nav="on" pager-scale="discrete"></coral-slider>
+    <coral-slider id="playground-slider" layout="1 / 2 / 3 / 4 / 4" align="start" nav="on" pager-scale="discrete"></coral-slider>
 
     <details class="playground-parts">
         <summary class="coral-text-base">Стилизация вложенных элементов через ::part</summary>
@@ -659,7 +653,7 @@
     </details>
 </section>
 
-<section id="playground-section-pager" class="playground-section coral-section">
+<section id="playground-section-pager" class="playground-section corallium">
     <h2 class="coral-heading-32">Pager</h2>
 
     <coral-pager data-preview-themed data-playground-pager="discrete" scale="discrete" shifters="on"></coral-pager>
@@ -670,7 +664,7 @@
 
 </section>
 
-<section id="playground-section-utilities" class="playground-section coral-section">
+<section id="playground-section-utilities" class="playground-section corallium">
     <h2 class="coral-heading-32">Utilities</h2>
     <div class="playground-utilities">
         <div class="playground-grid two-columns">

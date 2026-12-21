@@ -18,10 +18,6 @@ const appStyles = `
         background: var(--playground-background);
     }
 
-    #${APP_ID}:not(:has(#playground-show-aside:checked)) #playground-aside {
-        display: none;
-    }
-
     #${APP_ID} .playground-section {
         --coral-section-padding-inline: 0px;
         display: grid;
