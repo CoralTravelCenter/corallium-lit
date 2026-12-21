@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r as t,c as o}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const n={id:"coral-contact-list",title:"Контакты/Список контактов",component:"coral-contact-list"},e={name:"Список контактов",...o("coral-contact-list"),render:t},s=["Example"];export{e as Example,s as __namedExportsOrder,n as default};

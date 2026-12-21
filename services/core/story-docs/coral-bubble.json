@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-bubble": {
+      "id": "coral-bubble",
+      "name": "coral-bubble",
+      "path": "./stories/CoralBubble.stories.js",
+      "stories": {
+        "coral-bubble--example": {
+          "id": "coral-bubble--example",
+          "name": "Плавающая кнопка",
+          "warning": "Incomplete snippet: `...controlsFor('coral-bubble')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-bubble')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

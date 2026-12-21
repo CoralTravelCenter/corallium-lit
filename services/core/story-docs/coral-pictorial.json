@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-pictorial": {
+      "id": "coral-pictorial",
+      "name": "coral-pictorial",
+      "path": "./stories/CoralPictorial.stories.js",
+      "stories": {
+        "coral-pictorial--example": {
+          "id": "coral-pictorial--example",
+          "name": "Карточка с изображением",
+          "warning": "Incomplete snippet: `...controlsFor('coral-pictorial')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-pictorial')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

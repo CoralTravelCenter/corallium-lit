@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-tooltip": {
+      "id": "coral-tooltip",
+      "name": "coral-tooltip",
+      "path": "./stories/CoralTooltip.stories.js",
+      "stories": {
+        "coral-tooltip--example": {
+          "id": "coral-tooltip--example",
+          "name": "Подсказка",
+          "warning": "Incomplete snippet: `...controlsFor('coral-tooltip')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-tooltip')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

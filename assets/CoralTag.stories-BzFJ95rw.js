@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r as o,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const n={id:"coral-tag",title:"Иконки и метки/Метка",component:"coral-tag"},m={name:"Метка",...r("coral-tag"),render:o},s=["Example"];export{m as Example,s as __namedExportsOrder,n as default};

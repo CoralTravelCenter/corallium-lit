@@ -1,0 +1,1119 @@
+{
+  "components": {
+    "coral-slider": {
+      "id": "coral-slider",
+      "name": "coral-slider",
+      "path": "./stories/CoralSlider.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "change-event": {
+          "name": "change",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "next-method": {
+          "name": "next",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "methods"
+          }
+        },
+        "prev-method": {
+          "name": "prev",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "methods"
+          }
+        },
+        "select-method": {
+          "name": "select",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "container-part": {
+          "name": "container",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "nav-part": {
+          "name": "nav",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "nav-next-part": {
+          "name": "nav-next",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "nav-prev-part": {
+          "name": "nav-prev",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "pager-part": {
+          "name": "pager",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "slide-part": {
+          "name": "slide",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "track-part": {
+          "name": "track",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "viewport-part": {
+          "name": "viewport",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "nextButton": {
+          "name": "nextButton",
+          "description": "CSS-селектор внешней кнопки перехода вперёд.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "pagerScale": {
+          "name": "pagerScale",
+          "description": "Вид шкалы страниц. Значение off скрывает шкалу.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "discrete",
+              "continuous",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "PagerScale"
+            },
+            "defaultValue": {
+              "summary": "'discrete'"
+            },
+            "category": "properties"
+          }
+        },
+        "prevButton": {
+          "name": "prevButton",
+          "description": "CSS-селектор внешней кнопки перехода назад.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Выравнивание слайда в области просмотра.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'start' | 'center' | 'end'"
+            },
+            "defaultValue": {
+              "summary": "'start'"
+            },
+            "category": "attributes"
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Расстояние между слайдами в единицах CSS.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'24px'"
+            },
+            "category": "attributes"
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Число видимых слайдов для разных размеров контейнера через /.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'1 / 2 / 3 / 4 / 4'"
+            },
+            "category": "attributes"
+          }
+        },
+        "loop": {
+          "name": "loop",
+          "description": "Разрешает переход с последнего слайда на первый и обратно.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "nav": {
+          "name": "nav",
+          "description": "Показывает или скрывает навигационные кнопки.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "on",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'on' | 'off'"
+            },
+            "defaultValue": {
+              "summary": "'on'"
+            },
+            "category": "attributes"
+          }
+        },
+        "next-button": {
+          "name": "next-button",
+          "description": "CSS-селектор внешней кнопки перехода вперёд.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "pager-scale": {
+          "name": "pager-scale",
+          "description": "Вид шкалы страниц. Значение off скрывает шкалу.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "discrete",
+              "continuous",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "PagerScale"
+            },
+            "defaultValue": {
+              "summary": "'discrete'"
+            },
+            "category": "attributes"
+          }
+        },
+        "prev-button": {
+          "name": "prev-button",
+          "description": "CSS-селектор внешней кнопки перехода назад.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "theme": {
+          "name": "theme",
+          "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "inherit",
+              "system",
+              "dark",
+              "light"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "Theme"
+            },
+            "defaultValue": {
+              "summary": "'inherit'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralSliderAttributes = {\n  /** Выравнивание слайда в области просмотра. */\n  align?: 'start' | 'center' | 'end' = 'start';\n  /** Расстояние между слайдами в единицах CSS. */\n  gap?: string = '24px';\n  /** Число видимых слайдов для разных размеров контейнера через /. */\n  layout?: string = '1 / 2 / 3 / 4 / 4';\n  /** Разрешает переход с последнего слайда на первый и обратно. */\n  loop?: boolean = false;\n  /** Показывает или скрывает навигационные кнопки. */\n  nav?: 'on' | 'off' = 'on';\n  /** CSS-селектор внешней кнопки перехода вперёд. */\n  'next-button'?: string | undefined; // property: nextButton\n  /** Вид шкалы страниц. Значение off скрывает шкалу. */\n  'pager-scale'?: 'discrete' | 'continuous' | 'off' = 'discrete'; // property: pagerScale\n  /** CSS-селектор внешней кнопки перехода назад. */\n  'prev-button'?: string | undefined; // property: prevButton\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n}\n```\n\n## Events\n\n```\nexport type CoralSliderEvents = {\n  change: CustomEvent;\n}\n```\n\n## Methods\n\n```\nexport type CoralSliderMethods = {\n  next(): void;\n  prev(): void;\n  select(index: number): void;\n}\n```\n\n## Slots\n\n- default\n\n## CSS Parts\n\n- base\n- container\n- nav\n- nav-next\n- nav-prev\n- pager\n- slide\n- track\n- viewport",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralSlider/CoralSlider.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralSlider",
+          "tagName": "coral-slider",
+          "superclass": {
+            "name": "ResponsiveElement",
+            "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "align",
+              "description": "Выравнивание слайда в области просмотра.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true,
+              "type": {
+                "text": "'start' | 'center' | 'end'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "canNext",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "canPrev",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "childrenUsingTheme",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Set<ThemedElement>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "contentObserver",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dark",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "elements",
+              "privacy": "private",
+              "type": {
+                "text": "Element[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "embla",
+              "privacy": "private",
+              "type": {
+                "text": "EmblaCarouselType"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "external",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof connectButtons>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fraction",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "description": "Расстояние между слайдами в единицах CSS.",
+              "default": "'24px'",
+              "attribute": "gap",
+              "reflects": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "index",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inheritParentTheme",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "initialize",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "columns",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "initializing",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "keyboard",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "description": "Число видимых слайдов для разных размеров контейнера через /.",
+              "default": "'1 / 2 / 3 / 4 / 4'",
+              "attribute": "layout",
+              "reflects": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "layoutIndex",
+              "privacy": "protected",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "description": "Разрешает переход с последнего слайда на первый и обратно.",
+              "default": "false",
+              "attribute": "loop",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "names",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "WeakMap<Element, string>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "nav",
+              "description": "Показывает или скрывает навигационные кнопки.",
+              "default": "'on'",
+              "attribute": "nav",
+              "reflects": true,
+              "type": {
+                "text": "'on' | 'off'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "needsInit",
+              "privacy": "private",
+              "default": "true",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "next",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "nextButton",
+              "description": "CSS-селектор внешней кнопки перехода вперёд.",
+              "attribute": "next-button",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onKey",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPointer",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pager",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "CoralPager | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pagerScale",
+              "description": "Вид шкалы страниц. Значение off скрывает шкалу.",
+              "default": "'discrete'",
+              "attribute": "pager-scale",
+              "reflects": true,
+              "type": {
+                "text": "PagerScale"
+              },
+              "parsedType": {
+                "text": "'discrete' | 'continuous' | 'off'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "parentTheme",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "ThemedElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "prev",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "prevButton",
+              "description": "CSS-селектор внешней кнопки перехода назад.",
+              "attribute": "prev-button",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "previousDark",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "reduced",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "refreshSlider",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resize",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "ResizeObserver"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreSlot",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "Element"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scrollState",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "{ visibleFraction: number; shiftFraction: number; }"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "private",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sequence",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "Map<string, Element[]>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sync",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "syncProgress",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "system",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "default": "'inherit'",
+              "attribute": "theme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "track",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "updateMetrics",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "viewport",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "visualSlot",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "suffix",
+                  "type": {
+                    "text": "string"
+                  },
+                  "default": "''"
+                },
+                {
+                  "name": "allowSmaller",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "default": "false"
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "watchContainer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "align",
+              "description": "Выравнивание слайда в области просмотра.",
+              "type": {
+                "text": "'start' | 'center' | 'end'"
+              },
+              "default": "'start'",
+              "fieldName": "align"
+            },
+            {
+              "name": "gap",
+              "description": "Расстояние между слайдами в единицах CSS.",
+              "type": {
+                "text": "string"
+              },
+              "default": "'24px'",
+              "fieldName": "gap"
+            },
+            {
+              "name": "layout",
+              "description": "Число видимых слайдов для разных размеров контейнера через /.",
+              "type": {
+                "text": "string"
+              },
+              "default": "'1 / 2 / 3 / 4 / 4'",
+              "fieldName": "layout"
+            },
+            {
+              "name": "loop",
+              "description": "Разрешает переход с последнего слайда на первый и обратно.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "loop"
+            },
+            {
+              "name": "nav",
+              "description": "Показывает или скрывает навигационные кнопки.",
+              "type": {
+                "text": "'on' | 'off'"
+              },
+              "default": "'on'",
+              "fieldName": "nav"
+            },
+            {
+              "name": "next-button",
+              "description": "CSS-селектор внешней кнопки перехода вперёд.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "nextButton"
+            },
+            {
+              "name": "pager-scale",
+              "description": "Вид шкалы страниц. Значение off скрывает шкалу.",
+              "type": {
+                "text": "PagerScale"
+              },
+              "parsedType": {
+                "text": "'discrete' | 'continuous' | 'off'"
+              },
+              "default": "'discrete'",
+              "fieldName": "pagerScale"
+            },
+            {
+              "name": "prev-button",
+              "description": "CSS-селектор внешней кнопки перехода назад.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "prevButton"
+            },
+            {
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              },
+              "default": "'inherit'",
+              "fieldName": "theme",
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": {
+                "text": "{ index: number; }[]"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "container"
+            },
+            {
+              "name": "nav"
+            },
+            {
+              "name": "nav-next"
+            },
+            {
+              "name": "nav-prev"
+            },
+            {
+              "name": "pager"
+            },
+            {
+              "name": "slide"
+            },
+            {
+              "name": "track"
+            },
+            {
+              "name": "viewport"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

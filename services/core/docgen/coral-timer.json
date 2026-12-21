@@ -1,0 +1,423 @@
+{
+  "components": {
+    "coral-timer": {
+      "id": "coral-timer",
+      "name": "coral-timer",
+      "path": "./stories/CoralTimer.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "headline-slot": {
+          "name": "headline",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "link-slot": {
+          "name": "link",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "subline-slot": {
+          "name": "subline",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "container-part": {
+          "name": "container",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "content-part": {
+          "name": "content",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "countdown-block-part": {
+          "name": "countdown-block",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "item-part": {
+          "name": "item",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "label-part": {
+          "name": "label",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "link-part": {
+          "name": "link",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "separator-part": {
+          "name": "separator",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "text-block-part": {
+          "name": "text-block",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "value-part": {
+          "name": "value",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "theme": {
+          "name": "theme",
+          "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "inherit",
+              "system",
+              "dark",
+              "light"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "Theme"
+            },
+            "defaultValue": {
+              "summary": "'inherit'"
+            },
+            "category": "attributes"
+          }
+        },
+        "timer": {
+          "name": "timer",
+          "description": "Срок действия предложения. Укажите дату или момент времени с часовым поясом.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralTimerAttributes = {\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n  /** Срок действия предложения. Укажите дату или момент времени с часовым поясом. */\n  timer?: string | undefined;\n}\n```\n\n## Slots\n\n- headline\n- link\n- subline\n\n## CSS Parts\n\n- base\n- container\n- content\n- countdown-block\n- item\n- label\n- link\n- separator\n- text-block\n- value",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralTimer/CoralTimer.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralTimer",
+          "tagName": "coral-timer",
+          "superclass": {
+            "name": "ThemedElement",
+            "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "childrenUsingTheme",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Set<ThemedElement>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dark",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "digits",
+              "privacy": "private",
+              "default": "2",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inheritParentTheme",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "interval",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "links",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "parentTheme",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "ThemedElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "previousDark",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restart",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "seconds",
+              "privacy": "private",
+              "default": "0",
+              "internal": true,
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "system",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "default": "'inherit'",
+              "attribute": "theme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "description": "Срок действия предложения. Укажите дату или момент времени с часовым поясом.",
+              "attribute": "timer",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              },
+              "default": "'inherit'",
+              "fieldName": "theme"
+            },
+            {
+              "name": "timer",
+              "description": "Срок действия предложения. Укажите дату или момент времени с часовым поясом.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "timer"
+            }
+          ],
+          "slots": [
+            {
+              "name": "headline"
+            },
+            {
+              "name": "link"
+            },
+            {
+              "name": "subline"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "container"
+            },
+            {
+              "name": "content"
+            },
+            {
+              "name": "countdown-block"
+            },
+            {
+              "name": "item"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "link"
+            },
+            {
+              "name": "separator"
+            },
+            {
+              "name": "text-block"
+            },
+            {
+              "name": "value"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

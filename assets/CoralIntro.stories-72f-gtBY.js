@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r as o,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const a={id:"coral-intro",title:"Карточки и контент/Вступление",component:"coral-intro"},m={name:"Вступление",...r("coral-intro"),render:o},s=["Example"];export{m as Example,s as __namedExportsOrder,a as default};

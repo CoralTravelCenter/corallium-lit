@@ -1,0 +1,335 @@
+{
+  "components": {
+    "coral-image": {
+      "id": "coral-image",
+      "name": "coral-image",
+      "path": "./stories/CoralImage.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "features-slot": {
+          "name": "features",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "geotag-part": {
+          "name": "geotag",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "geotag-label-part": {
+          "name": "geotag-label",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "image-part": {
+          "name": "image",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "root-part": {
+          "name": "root",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "featuresPlace": {
+          "name": "featuresPlace",
+          "description": "Положение характеристик на изображении.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "geotagPlace": {
+          "name": "geotagPlace",
+          "description": "Положение метки места на изображении.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "alt": {
+          "name": "alt",
+          "description": "Текстовая замена изображения. Для декоративного изображения оставьте пустую строку.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            },
+            "category": "attributes"
+          }
+        },
+        "features-place": {
+          "name": "features-place",
+          "description": "Положение характеристик на изображении.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "geotag": {
+          "name": "geotag",
+          "description": "Текст метки места на изображении.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "geotag-place": {
+          "name": "geotag-place",
+          "description": "Положение метки места на изображении.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "Адрес изображения.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralImageAttributes = {\n  /** Текстовая замена изображения. Для декоративного изображения оставьте пустую строку. */\n  alt?: string = '';\n  /** Положение характеристик на изображении. */\n  'features-place'?: string | undefined; // property: featuresPlace\n  /** Текст метки места на изображении. */\n  geotag?: string | undefined;\n  /** Положение метки места на изображении. */\n  'geotag-place'?: string | undefined; // property: geotagPlace\n  /** Адрес изображения. */\n  src?: string | undefined;\n}\n```\n\n## Slots\n\n- features\n\n## CSS Parts\n\n- base\n- geotag\n- geotag-label\n- image\n- root",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralImage/CoralImage.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralImage",
+          "tagName": "coral-image",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "alt",
+              "description": "Текстовая замена изображения. Для декоративного изображения оставьте пустую строку.",
+              "default": "''",
+              "attribute": "alt",
+              "reflects": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "featuresPlace",
+              "description": "Положение характеристик на изображении.",
+              "attribute": "features-place",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "forwardAttributes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "forwarded",
+              "privacy": "private",
+              "type": {
+                "text": "Set<string>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "geotag",
+              "description": "Текст метки места на изображении.",
+              "attribute": "geotag",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "geotagPlace",
+              "description": "Положение метки места на изображении.",
+              "attribute": "geotag-place",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "image",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "HTMLImageElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "description": "Адрес изображения.",
+              "attribute": "src",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "alt",
+              "description": "Текстовая замена изображения. Для декоративного изображения оставьте пустую строку.",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "alt"
+            },
+            {
+              "name": "features-place",
+              "description": "Положение характеристик на изображении.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "featuresPlace"
+            },
+            {
+              "name": "geotag",
+              "description": "Текст метки места на изображении.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "geotag"
+            },
+            {
+              "name": "geotag-place",
+              "description": "Положение метки места на изображении.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "geotagPlace"
+            },
+            {
+              "name": "src",
+              "description": "Адрес изображения.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "src"
+            }
+          ],
+          "slots": [
+            {
+              "name": "features"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "geotag"
+            },
+            {
+              "name": "geotag-label"
+            },
+            {
+              "name": "image"
+            },
+            {
+              "name": "root"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

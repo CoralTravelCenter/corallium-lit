@@ -1,0 +1,32 @@
+{
+  "components": {
+    "basics": {
+      "id": "basics",
+      "name": "Основы",
+      "path": "./stories/basics.stories.js",
+      "stories": {
+        "basics--colors": {
+          "id": "basics--colors",
+          "name": "Цвета и темы",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "basics--typography": {
+          "id": "basics--typography",
+          "name": "Типографика",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "basics--layout": {
+          "id": "basics--layout",
+          "name": "Сетка и отступы",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "basics--icons": {
+          "id": "basics--icons",
+          "name": "Иконки",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

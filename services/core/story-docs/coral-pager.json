@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-pager": {
+      "id": "coral-pager",
+      "name": "coral-pager",
+      "path": "./stories/CoralPager.stories.js",
+      "stories": {
+        "coral-pager--example": {
+          "id": "coral-pager--example",
+          "name": "Индикатор страниц",
+          "warning": "Incomplete snippet: `...controlsFor('coral-pager')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-pager')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

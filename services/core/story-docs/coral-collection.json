@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-collection": {
+      "id": "coral-collection",
+      "name": "coral-collection",
+      "path": "./stories/CoralCollection.stories.js",
+      "stories": {
+        "coral-collection--example": {
+          "id": "coral-collection--example",
+          "name": "Коллекция карточек",
+          "warning": "Incomplete snippet: `...controlsFor('coral-collection')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-collection')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

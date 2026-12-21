@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r,c as e}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const n={id:"coral-feature",title:"Иконки и метки/Характеристика",component:"coral-feature"},m={name:"Характеристика",...e("coral-feature"),render:r},s=["Example"];export{m as Example,s as __namedExportsOrder,n as default};

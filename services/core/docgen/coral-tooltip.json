@@ -1,0 +1,639 @@
+{
+  "components": {
+    "coral-tooltip": {
+      "id": "coral-tooltip",
+      "name": "coral-tooltip",
+      "path": "./stories/CoralTooltip.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "trigger-slot": {
+          "name": "trigger",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "body-part": {
+          "name": "body",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "content-part": {
+          "name": "content",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "panel-part": {
+          "name": "panel",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "trigger-part": {
+          "name": "trigger",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "copyLabel": {
+          "name": "copyLabel",
+          "description": "Подпись кнопки копирования.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Скопировать'"
+            },
+            "category": "properties"
+          }
+        },
+        "copyValue": {
+          "name": "copyValue",
+          "description": "Текст для буфера обмена. При наличии текста появляется кнопка копирования.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "panelLabel": {
+          "name": "panelLabel",
+          "description": "Доступное название панели подсказки.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "copy-label": {
+          "name": "copy-label",
+          "description": "Подпись кнопки копирования.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Скопировать'"
+            },
+            "category": "attributes"
+          }
+        },
+        "copy-value": {
+          "name": "copy-value",
+          "description": "Текст для буфера обмена. При наличии текста появляется кнопка копирования.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Доступное название для программ чтения с экрана.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "panel-label": {
+          "name": "panel-label",
+          "description": "Доступное название панели подсказки.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Сторона подсказки (top, right, bottom, left) и необязательное выравнивание через дефис (start, end).",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'bottom-end'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralTooltipAttributes = {\n  /** Подпись кнопки копирования. */\n  'copy-label'?: string = 'Скопировать'; // property: copyLabel\n  /** Текст для буфера обмена. При наличии текста появляется кнопка копирования. */\n  'copy-value'?: string | undefined; // property: copyValue\n  /** Доступное название для программ чтения с экрана. */\n  label?: string | undefined;\n  /** Доступное название панели подсказки. */\n  'panel-label'?: string | undefined; // property: panelLabel\n  /** Сторона подсказки (top, right, bottom, left) и необязательное выравнивание через дефис (start, end). */\n  placement?: string = 'bottom-end';\n}\n```\n\n## Slots\n\n- default\n- trigger\n\n## CSS Parts\n\n- body\n- content\n- panel\n- trigger",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralTooltip/CoralTooltip.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralTooltip",
+          "tagName": "coral-tooltip",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "action",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "cancelHoverClose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "copy",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "copying",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "copyLabel",
+              "description": "Подпись кнопки копирования.",
+              "default": "'Скопировать'",
+              "attribute": "copy-label",
+              "reflects": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "copyState",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "'success' | 'error' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "copyStatus",
+              "privacy": "private",
+              "default": "''",
+              "internal": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "copyValue",
+              "description": "Текст для буфера обмена. При наличии текста появляется кнопка копирования.",
+              "attribute": "copy-value",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaults",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "{ sync: (defaults: AttributeDefaults[]) => void; disconnect: () => void; }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hoverCloseTimer",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "isDisabled",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "isOpen",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "description": "Доступное название для программ чтения с экрана.",
+              "attribute": "label",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "listen",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "onEscape",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "onToggle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "onTriggerClick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "onTriggerEnter",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "onTriggerKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "onTriggerPointerDown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "openOnPointerDown",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "HTMLDivElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "panelLabel",
+              "description": "Доступное название панели подсказки.",
+              "attribute": "panel-label",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pinned",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "description": "Сторона подсказки (top, right, bottom, left) и необязательное выравнивание через дефис (start, end).",
+              "default": "'bottom-end'",
+              "attribute": "placement",
+              "reflects": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pointerType",
+              "privacy": "private",
+              "default": "''",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "position",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "reposition",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scheduleHoverClose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "privacy": "private",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "triggerWrapper",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "HTMLSpanElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateAction",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "copy-label",
+              "description": "Подпись кнопки копирования.",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Скопировать'",
+              "fieldName": "copyLabel"
+            },
+            {
+              "name": "copy-value",
+              "description": "Текст для буфера обмена. При наличии текста появляется кнопка копирования.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "copyValue"
+            },
+            {
+              "name": "label",
+              "description": "Доступное название для программ чтения с экрана.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "label"
+            },
+            {
+              "name": "panel-label",
+              "description": "Доступное название панели подсказки.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "panelLabel"
+            },
+            {
+              "name": "placement",
+              "description": "Сторона подсказки (top, right, bottom, left) и необязательное выравнивание через дефис (start, end).",
+              "type": {
+                "text": "string"
+              },
+              "default": "'bottom-end'",
+              "fieldName": "placement"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "trigger"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "body"
+            },
+            {
+              "name": "content"
+            },
+            {
+              "name": "panel"
+            },
+            {
+              "name": "trigger"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

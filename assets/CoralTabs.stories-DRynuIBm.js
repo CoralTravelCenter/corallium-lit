@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r as o,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const s={id:"coral-tabs",title:"Навигация/Вкладки",component:"coral-tabs"},n={name:"Вкладки",...r("coral-tabs"),render:o},m=["Example"];export{n as Example,m as __namedExportsOrder,s as default};

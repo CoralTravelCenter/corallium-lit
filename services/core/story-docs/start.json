@@ -1,0 +1,17 @@
+{
+  "components": {
+    "start": {
+      "id": "start",
+      "name": "Начало работы",
+      "path": "./stories/start.stories.js",
+      "stories": {
+        "start--welcome": {
+          "id": "start--welcome",
+          "name": "Знакомство с библиотекой",
+          "warning": "No static snippet: `meta.component` is not set."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

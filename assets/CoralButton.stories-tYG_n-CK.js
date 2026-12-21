@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r as o,c as t}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const a={id:"coral-button",title:"Кнопки/Кнопка",component:"coral-button"},m={name:"Кнопка",...t("coral-button"),render:o},s=["Example"];export{m as Example,s as __namedExportsOrder,a as default};

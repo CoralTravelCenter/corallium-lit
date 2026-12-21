@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r as e,c as o}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const a={id:"coral-benefit",title:"Иконки и метки/Преимущество",component:"coral-benefit"},i={name:"Преимущество",...o("coral-benefit"),render:e},m=["Example"];export{i as Example,m as __namedExportsOrder,a as default};

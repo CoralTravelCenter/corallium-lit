@@ -1,0 +1,420 @@
+{
+  "components": {
+    "coral-bubble": {
+      "id": "coral-bubble",
+      "name": "coral-bubble",
+      "path": "./stories/CoralBubble.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "icon-slot": {
+          "name": "icon",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "text-slot": {
+          "name": "text",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "icon-part": {
+          "name": "icon",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "text-part": {
+          "name": "text",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "trigger-part": {
+          "name": "trigger",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "redirectTo": {
+          "name": "redirectTo",
+          "description": "Адрес перехода. Без адреса элемент работает как кнопка.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "teleportTo": {
+          "name": "teleportTo",
+          "description": "CSS-селектор контейнера, в который переносится элемент.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Доступное название для программ чтения с экрана.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "redirect-to": {
+          "name": "redirect-to",
+          "description": "Адрес перехода. Без адреса элемент работает как кнопка.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "teleport-to": {
+          "name": "teleport-to",
+          "description": "CSS-селектор контейнера, в который переносится элемент.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "theme": {
+          "name": "theme",
+          "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "inherit",
+              "system",
+              "dark",
+              "light"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "Theme"
+            },
+            "defaultValue": {
+              "summary": "'inherit'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralBubbleAttributes = {\n  /** Доступное название для программ чтения с экрана. */\n  label?: string | undefined;\n  /** Адрес перехода. Без адреса элемент работает как кнопка. */\n  'redirect-to'?: string | undefined; // property: redirectTo\n  /** CSS-селектор контейнера, в который переносится элемент. */\n  'teleport-to'?: string | undefined; // property: teleportTo\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n}\n```\n\n## Slots\n\n- icon\n- text\n\n## CSS Parts\n\n- base\n- icon\n- text\n- trigger",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralBubble/CoralBubble.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralBubble",
+          "tagName": "coral-bubble",
+          "superclass": {
+            "name": "ThemedElement",
+            "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "childrenUsingTheme",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Set<ThemedElement>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dark",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "destination",
+              "privacy": "private",
+              "type": {
+                "text": "Element"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inheritParentTheme",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "description": "Доступное название для программ чтения с экрана.",
+              "attribute": "label",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "moves",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "origin",
+              "privacy": "private",
+              "type": {
+                "text": "Comment"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "parentTheme",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "ThemedElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "place",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "previousDark",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "redirectTo",
+              "description": "Адрес перехода. Без адреса элемент работает как кнопка.",
+              "attribute": "redirect-to",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "system",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "teleportTo",
+              "description": "CSS-селектор контейнера, в который переносится элемент.",
+              "attribute": "teleport-to",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "default": "'inherit'",
+              "attribute": "theme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Доступное название для программ чтения с экрана.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "label"
+            },
+            {
+              "name": "redirect-to",
+              "description": "Адрес перехода. Без адреса элемент работает как кнопка.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "redirectTo"
+            },
+            {
+              "name": "teleport-to",
+              "description": "CSS-селектор контейнера, в который переносится элемент.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "teleportTo"
+            },
+            {
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              },
+              "default": "'inherit'",
+              "fieldName": "theme"
+            }
+          ],
+          "slots": [
+            {
+              "name": "icon"
+            },
+            {
+              "name": "text"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "icon"
+            },
+            {
+              "name": "text"
+            },
+            {
+              "name": "trigger"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

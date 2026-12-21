@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-benefit": {
+      "id": "coral-benefit",
+      "name": "coral-benefit",
+      "path": "./stories/CoralBenefit.stories.js",
+      "stories": {
+        "coral-benefit--example": {
+          "id": "coral-benefit--example",
+          "name": "Преимущество",
+          "warning": "Incomplete snippet: `...controlsFor('coral-benefit')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-benefit')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

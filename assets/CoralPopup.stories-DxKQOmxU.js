@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r as o,c as p}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const a={id:"coral-popup",title:"Всплывающие элементы/Всплывающее окно",component:"coral-popup"},n={name:"Всплывающее окно",...p("coral-popup"),render:o},m=["Example"];export{n as Example,m as __namedExportsOrder,a as default};

@@ -1,0 +1,289 @@
+{
+  "components": {
+    "coral-feature": {
+      "id": "coral-feature",
+      "name": "coral-feature",
+      "path": "./stories/CoralFeature.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "icon-slot": {
+          "name": "icon",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "icon-part": {
+          "name": "icon",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "text-part": {
+          "name": "text",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "theme": {
+          "name": "theme",
+          "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "inherit",
+              "system",
+              "dark",
+              "light"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "Theme"
+            },
+            "defaultValue": {
+              "summary": "'inherit'"
+            },
+            "category": "attributes"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Вариант оформления.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "default",
+              "plain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'default' | 'plain'"
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralFeatureAttributes = {\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n  /** Вариант оформления. */\n  variant?: 'default' | 'plain' = 'default';\n}\n```\n\n## Slots\n\n- default\n- icon\n\n## CSS Parts\n\n- base\n- icon\n- text",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralFeature/CoralFeature.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralFeature",
+          "tagName": "coral-feature",
+          "superclass": {
+            "name": "ThemedElement",
+            "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "childrenUsingTheme",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Set<ThemedElement>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dark",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inheritParentTheme",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "parentTheme",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "ThemedElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "previousDark",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "system",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "default": "'inherit'",
+              "attribute": "theme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "description": "Вариант оформления.",
+              "default": "'default'",
+              "attribute": "variant",
+              "reflects": true,
+              "type": {
+                "text": "'default' | 'plain'"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              },
+              "default": "'inherit'",
+              "fieldName": "theme"
+            },
+            {
+              "name": "variant",
+              "description": "Вариант оформления.",
+              "type": {
+                "text": "'default' | 'plain'"
+              },
+              "default": "'default'",
+              "fieldName": "variant"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "icon"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "icon"
+            },
+            {
+              "name": "text"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

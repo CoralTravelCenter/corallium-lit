@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-aside": {
+      "id": "coral-aside",
+      "name": "coral-aside",
+      "path": "./stories/CoralAside.stories.js",
+      "stories": {
+        "coral-aside--example": {
+          "id": "coral-aside--example",
+          "name": "Боковая панель",
+          "warning": "Incomplete snippet: `...controlsFor('coral-aside')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-aside')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

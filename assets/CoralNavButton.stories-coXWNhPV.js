@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r as o,c as t}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const e={id:"coral-nav-button",title:"Кнопки/Кнопка навигации",component:"coral-nav-button"},m={name:"Кнопка навигации",...t("coral-nav-button"),render:o},s=["Example"];export{m as Example,s as __namedExportsOrder,e as default};

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-tag": {
+      "id": "coral-tag",
+      "name": "coral-tag",
+      "path": "./stories/CoralTag.stories.js",
+      "stories": {
+        "coral-tag--example": {
+          "id": "coral-tag--example",
+          "name": "Метка",
+          "warning": "Incomplete snippet: `...controlsFor('coral-tag')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-tag')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

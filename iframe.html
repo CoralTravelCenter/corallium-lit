@@ -45,7 +45,7 @@
       window.LOGLEVEL = 'info';
       window.FRAMEWORK_OPTIONS = {"builder":{"viteConfigPath":".storybook/vite.config.js"}};
       window.CHANNEL_OPTIONS = {};
-      window.FEATURES = {"actions":true,"babelRemoveBugfixes":false,"backgrounds":true,"componentsManifest":true,"experimentalChunkedPreviewRuntime":false,"experimentalLiveServerSnippets":true,"controls":true,"docgenServer":false,"highlight":true,"interactions":true,"measure":true,"outline":true,"menuOnboardingChecklist":true,"sidebarOnboardingChecklist":true,"viewport":true};
+      window.FEATURES = {"actions":true,"babelRemoveBugfixes":false,"backgrounds":true,"componentsManifest":true,"experimentalChunkedPreviewRuntime":false,"experimentalLiveServerSnippets":true,"controls":true,"docgenServer":true,"highlight":true,"interactions":true,"measure":true,"outline":true,"menuOnboardingChecklist":true,"sidebarOnboardingChecklist":true,"viewport":true};
       window.STORIES = [{"titlePrefix":"","directory":"./stories","files":"*.stories.js","importPathMatcher":"^\\.[\\\\/](?:stories\\/(?!\\.)(?=.)[^/]*?\\.stories\\.js)$"}];
       window.DOCS_OPTIONS = {};
       window.TAGS_OPTIONS = {};
@@ -551,10 +551,21 @@
     console.warn('unable to connect to top frame for connecting dev tools');
   }
 </script>
-
-    <script type="module" crossorigin src="./assets/iframe-CetkZYuy.js"></script>
+<script>
+    {
+        const url = new URL(location.href);
+        const key = url.searchParams.has('path') ? 'path' : 'id';
+        const value = url.searchParams.get(key);
+        const match = value?.match(/^((?:[/]story[/])?)(actions|collections|contacts|content|highlights|navigation|offers)--(coral-[a-z-]+)$/);
+        if (match) {
+            url.searchParams.set(key, match[1] + match[3] + '--example');
+            history.replaceState(history.state, '', url);
+        }
+    }
+</script>
+    <script type="module" crossorigin src="./assets/iframe-CzGDR5N2.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-Dp1pzeXC.js">
-    <link rel="stylesheet" crossorigin href="./assets/iframe-BCtFSGFs.css">
+    <link rel="stylesheet" crossorigin href="./assets/iframe-BHBUM4Mv.css">
   </head>
 
   <body>

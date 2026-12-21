@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-accordion": {
+      "id": "coral-accordion",
+      "name": "coral-accordion",
+      "path": "./stories/CoralAccordion.stories.js",
+      "stories": {
+        "coral-accordion--example": {
+          "id": "coral-accordion--example",
+          "name": "Аккордеон",
+          "warning": "Incomplete snippet: `...controlsFor('coral-accordion')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-accordion')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

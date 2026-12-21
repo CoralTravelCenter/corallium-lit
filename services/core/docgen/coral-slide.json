@@ -1,0 +1,55 @@
+{
+  "components": {
+    "coral-slide": {
+      "id": "coral-slide",
+      "name": "coral-slide",
+      "path": "./stories/CoralSlide.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- default\n\n## CSS Parts\n\n- base",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralSlide/CoralSlide.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralSlide",
+          "tagName": "coral-slide",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

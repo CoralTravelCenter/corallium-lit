@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-popup": {
+      "id": "coral-popup",
+      "name": "coral-popup",
+      "path": "./stories/CoralPopup.stories.js",
+      "stories": {
+        "coral-popup--example": {
+          "id": "coral-popup--example",
+          "name": "Всплывающее окно",
+          "warning": "Incomplete snippet: `...controlsFor('coral-popup')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-popup')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r,c as o}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const n={id:"coral-pager",title:"Слайдер/Индикатор страниц",component:"coral-pager"},p={name:"Индикатор страниц",...o("coral-pager"),render:r},m=["Example"];export{p as Example,m as __namedExportsOrder,n as default};

@@ -1,0 +1,807 @@
+{
+  "components": {
+    "coral-popup": {
+      "id": "coral-popup",
+      "name": "coral-popup",
+      "path": "./stories/CoralPopup.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "close-click-event": {
+          "name": "close-click",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "show-event": {
+          "name": "show",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "hide-method": {
+          "name": "hide",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "methods"
+          }
+        },
+        "show-method": {
+          "name": "show",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "type": {
+              "summary": "() => Promise<void>"
+            },
+            "category": "methods"
+          }
+        },
+        "default-slot": {
+          "name": "default",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "action-slot": {
+          "name": "action",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "attention-slot": {
+          "name": "attention",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "benefit-slot": {
+          "name": "benefit",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "erid-slot": {
+          "name": "erid",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "headline-slot": {
+          "name": "headline",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "subline-slot": {
+          "name": "subline",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "visual-slot": {
+          "name": "visual",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "erid-part": {
+          "name": "erid",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "popup-body-part": {
+          "name": "popup-body",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "popup-close-part": {
+          "name": "popup-close",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "popup-content-part": {
+          "name": "popup-content",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "popup-dialog-part": {
+          "name": "popup-dialog",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "visual-part": {
+          "name": "visual",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "autoShow": {
+          "name": "autoShow",
+          "description": "Задержка автоматического показа в миллисекундах. Для показа нужен уникальный id.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "guardSelectors": {
+          "name": "guardSelectors",
+          "description": "CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "sessionTimeout": {
+          "name": "sessionTimeout",
+          "description": "Время бездействия в миллисекундах, после которого начинается новый сеанс.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'1800000'"
+            },
+            "category": "properties"
+          }
+        },
+        "auto-show": {
+          "name": "auto-show",
+          "description": "Задержка автоматического показа в миллисекундах. Для показа нужен уникальный id.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "guard-selectors": {
+          "name": "guard-selectors",
+          "description": "CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Доступное название для программ чтения с экрана.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "session-timeout": {
+          "name": "session-timeout",
+          "description": "Время бездействия в миллисекундах, после которого начинается новый сеанс.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'1800000'"
+            },
+            "category": "attributes"
+          }
+        },
+        "theme": {
+          "name": "theme",
+          "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "inherit",
+              "system",
+              "dark",
+              "light"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "Theme"
+            },
+            "defaultValue": {
+              "summary": "'inherit'"
+            },
+            "category": "attributes"
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Вариант содержимого окна. Для текстового предложения выберите text.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "default",
+              "text"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'default' | 'text'"
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralPopupAttributes = {\n  /** Задержка автоматического показа в миллисекундах. Для показа нужен уникальный id. */\n  'auto-show'?: string | undefined; // property: autoShow\n  /** CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом. */\n  'guard-selectors'?: string | undefined; // property: guardSelectors\n  /** Доступное название для программ чтения с экрана. */\n  label?: string | undefined;\n  /** Время бездействия в миллисекундах, после которого начинается новый сеанс. */\n  'session-timeout'?: string = '1800000'; // property: sessionTimeout\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n  /** Вариант содержимого окна. Для текстового предложения выберите text. */\n  variant?: 'default' | 'text' = 'default';\n}\n```\n\n## Events\n\n```\nexport type CoralPopupEvents = {\n  'close-click': CustomEvent;\n  show: CustomEvent;\n}\n```\n\n## Methods\n\n```\nexport type CoralPopupMethods = {\n  hide(): void;\n  show(): Promise<void>;\n}\n```\n\n## Slots\n\n- default\n- action\n- attention\n- benefit\n- erid\n- headline\n- subline\n- visual\n\n## CSS Parts\n\n- erid\n- popup-body\n- popup-close\n- popup-content\n- popup-dialog\n- visual",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralPopup/CoralPopup.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralPopup",
+          "tagName": "coral-popup",
+          "superclass": {
+            "name": "ThemedElement",
+            "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "auto",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof connectAutoShow>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "autoShow",
+              "description": "Задержка автоматического показа в миллисекундах. Для показа нужен уникальный id.",
+              "attribute": "auto-show",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "childrenUsingTheme",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Set<ThemedElement>"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "closeClick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dark",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dialog",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "HTMLDialogElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "guardSelectors",
+              "description": "CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом.",
+              "attribute": "guard-selectors",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inheritParentTheme",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "key",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "keyboard",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "description": "Доступное название для программ чтения с экрана.",
+              "attribute": "label",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "mounted",
+              "privacy": "private",
+              "default": "false",
+              "internal": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "openDialog",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "HTMLElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "parentTheme",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "ThemedElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pointer",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "previousDark",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "request",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scrollLock",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "{ disablePageScroll(): void; enablePageScroll(): void; togglePageScroll(): void; }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sessionTimeout",
+              "description": "Время бездействия в миллисекундах, после которого начинается новый сеанс.",
+              "default": "'1800000'",
+              "attribute": "session-timeout",
+              "reflects": true,
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "system",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "default": "'inherit'",
+              "attribute": "theme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "transition",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "enter",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "request",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "unmount",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "description": "Вариант содержимого окна. Для текстового предложения выберите text.",
+              "default": "'default'",
+              "attribute": "variant",
+              "reflects": true,
+              "type": {
+                "text": "'default' | 'text'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "visible",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "auto-show",
+              "description": "Задержка автоматического показа в миллисекундах. Для показа нужен уникальный id.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "autoShow"
+            },
+            {
+              "name": "guard-selectors",
+              "description": "CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "guardSelectors"
+            },
+            {
+              "name": "label",
+              "description": "Доступное название для программ чтения с экрана.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "label"
+            },
+            {
+              "name": "session-timeout",
+              "description": "Время бездействия в миллисекундах, после которого начинается новый сеанс.",
+              "type": {
+                "text": "string"
+              },
+              "default": "'1800000'",
+              "fieldName": "sessionTimeout"
+            },
+            {
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              },
+              "default": "'inherit'",
+              "fieldName": "theme"
+            },
+            {
+              "name": "variant",
+              "description": "Вариант содержимого окна. Для текстового предложения выберите text.",
+              "type": {
+                "text": "'default' | 'text'"
+              },
+              "default": "'default'",
+              "fieldName": "variant"
+            }
+          ],
+          "events": [
+            {
+              "name": "close-click",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": {
+                "text": "{ id: string; reason: string; }[]"
+              }
+            },
+            {
+              "name": "show",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": {
+                "text": "{ id: string; }[]"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "action"
+            },
+            {
+              "name": "attention"
+            },
+            {
+              "name": "benefit"
+            },
+            {
+              "name": "erid"
+            },
+            {
+              "name": "headline"
+            },
+            {
+              "name": "subline"
+            },
+            {
+              "name": "visual"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "erid"
+            },
+            {
+              "name": "popup-body"
+            },
+            {
+              "name": "popup-close"
+            },
+            {
+              "name": "popup-content"
+            },
+            {
+              "name": "popup-dialog"
+            },
+            {
+              "name": "visual"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

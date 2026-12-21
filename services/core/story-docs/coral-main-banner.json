@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-main-banner": {
+      "id": "coral-main-banner",
+      "name": "coral-main-banner",
+      "path": "./stories/CoralMainBanner.stories.js",
+      "stories": {
+        "coral-main-banner--example": {
+          "id": "coral-main-banner--example",
+          "name": "Главный баннер",
+          "warning": "Incomplete snippet: `...controlsFor('coral-main-banner')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-main-banner')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

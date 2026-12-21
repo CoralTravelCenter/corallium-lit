@@ -1,0 +1,293 @@
+{
+  "v": 1,
+  "components": {
+    "start": {
+      "id": "start",
+      "name": "start",
+      "stories": {
+        "$ref": "../services/core/story-docs/start.json#/components/start"
+      }
+    },
+    "basics": {
+      "id": "basics",
+      "name": "basics",
+      "stories": {
+        "$ref": "../services/core/story-docs/basics.json#/components/basics"
+      }
+    },
+    "coral-button": {
+      "id": "coral-button",
+      "name": "coral-button",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-button.json#/components/coral-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-button.json#/components/coral-button"
+      }
+    },
+    "coral-button-group": {
+      "id": "coral-button-group",
+      "name": "coral-button-group",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-button-group.json#/components/coral-button-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-button-group.json#/components/coral-button-group"
+      }
+    },
+    "coral-nav-button": {
+      "id": "coral-nav-button",
+      "name": "coral-nav-button",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-nav-button.json#/components/coral-nav-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-nav-button.json#/components/coral-nav-button"
+      }
+    },
+    "coral-tabs": {
+      "id": "coral-tabs",
+      "name": "coral-tabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-tabs.json#/components/coral-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-tabs.json#/components/coral-tabs"
+      }
+    },
+    "coral-tab": {
+      "id": "coral-tab",
+      "name": "coral-tab",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-tab.json#/components/coral-tab"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-tab.json#/components/coral-tab"
+      }
+    },
+    "coral-page-nav": {
+      "id": "coral-page-nav",
+      "name": "coral-page-nav",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-page-nav.json#/components/coral-page-nav"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-page-nav.json#/components/coral-page-nav"
+      }
+    },
+    "coral-accordion": {
+      "id": "coral-accordion",
+      "name": "coral-accordion",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-accordion.json#/components/coral-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-accordion.json#/components/coral-accordion"
+      }
+    },
+    "coral-tooltip": {
+      "id": "coral-tooltip",
+      "name": "coral-tooltip",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-tooltip.json#/components/coral-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-tooltip.json#/components/coral-tooltip"
+      }
+    },
+    "coral-image": {
+      "id": "coral-image",
+      "name": "coral-image",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-image.json#/components/coral-image"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-image.json#/components/coral-image"
+      }
+    },
+    "coral-main-banner": {
+      "id": "coral-main-banner",
+      "name": "coral-main-banner",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-main-banner.json#/components/coral-main-banner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-main-banner.json#/components/coral-main-banner"
+      }
+    },
+    "coral-pictorial": {
+      "id": "coral-pictorial",
+      "name": "coral-pictorial",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-pictorial.json#/components/coral-pictorial"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-pictorial.json#/components/coral-pictorial"
+      }
+    },
+    "coral-intro": {
+      "id": "coral-intro",
+      "name": "coral-intro",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-intro.json#/components/coral-intro"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-intro.json#/components/coral-intro"
+      }
+    },
+    "coral-collection": {
+      "id": "coral-collection",
+      "name": "coral-collection",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-collection.json#/components/coral-collection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-collection.json#/components/coral-collection"
+      }
+    },
+    "coral-icon": {
+      "id": "coral-icon",
+      "name": "coral-icon",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-icon.json#/components/coral-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-icon.json#/components/coral-icon"
+      }
+    },
+    "coral-tag": {
+      "id": "coral-tag",
+      "name": "coral-tag",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-tag.json#/components/coral-tag"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-tag.json#/components/coral-tag"
+      }
+    },
+    "coral-feature": {
+      "id": "coral-feature",
+      "name": "coral-feature",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-feature.json#/components/coral-feature"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-feature.json#/components/coral-feature"
+      }
+    },
+    "coral-benefit": {
+      "id": "coral-benefit",
+      "name": "coral-benefit",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-benefit.json#/components/coral-benefit"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-benefit.json#/components/coral-benefit"
+      }
+    },
+    "coral-slider": {
+      "id": "coral-slider",
+      "name": "coral-slider",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-slider.json#/components/coral-slider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-slider.json#/components/coral-slider"
+      }
+    },
+    "coral-slide": {
+      "id": "coral-slide",
+      "name": "coral-slide",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-slide.json#/components/coral-slide"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-slide.json#/components/coral-slide"
+      }
+    },
+    "coral-pager": {
+      "id": "coral-pager",
+      "name": "coral-pager",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-pager.json#/components/coral-pager"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-pager.json#/components/coral-pager"
+      }
+    },
+    "coral-contact": {
+      "id": "coral-contact",
+      "name": "coral-contact",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-contact.json#/components/coral-contact"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-contact.json#/components/coral-contact"
+      }
+    },
+    "coral-contact-list": {
+      "id": "coral-contact-list",
+      "name": "coral-contact-list",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-contact-list.json#/components/coral-contact-list"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-contact-list.json#/components/coral-contact-list"
+      }
+    },
+    "coral-contact-generic": {
+      "id": "coral-contact-generic",
+      "name": "coral-contact-generic",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-contact-generic.json#/components/coral-contact-generic"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-contact-generic.json#/components/coral-contact-generic"
+      }
+    },
+    "coral-popup": {
+      "id": "coral-popup",
+      "name": "coral-popup",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-popup.json#/components/coral-popup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-popup.json#/components/coral-popup"
+      }
+    },
+    "coral-aside": {
+      "id": "coral-aside",
+      "name": "coral-aside",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-aside.json#/components/coral-aside"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-aside.json#/components/coral-aside"
+      }
+    },
+    "coral-bubble": {
+      "id": "coral-bubble",
+      "name": "coral-bubble",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-bubble.json#/components/coral-bubble"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-bubble.json#/components/coral-bubble"
+      }
+    },
+    "coral-timer": {
+      "id": "coral-timer",
+      "name": "coral-timer",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-timer.json#/components/coral-timer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-timer.json#/components/coral-timer"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "custom-elements-manifest",
+    "durationMs": 0
+  }
+}

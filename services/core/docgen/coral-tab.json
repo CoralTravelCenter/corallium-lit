@@ -1,0 +1,41 @@
+{
+  "components": {
+    "coral-tab": {
+      "id": "coral-tab",
+      "name": "coral-tab",
+      "path": "./stories/CoralTab.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        }
+      },
+      "apiDescription": "## Slots\n\n- default",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralTabs/CoralTab.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralTab",
+          "tagName": "coral-tab",
+          "superclass": {
+            "name": "LitElement",
+            "module": "lit"
+          },
+          "slots": [
+            {
+              "name": ""
+            }
+          ]
+        }
+      }
+    }
+  }
+}

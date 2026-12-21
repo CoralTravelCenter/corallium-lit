@@ -1,0 +1,623 @@
+{
+  "components": {
+    "coral-pictorial": {
+      "id": "coral-pictorial",
+      "name": "coral-pictorial",
+      "path": "./stories/CoralPictorial.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "actions-slot": {
+          "name": "actions",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "body-slot": {
+          "name": "body",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "cta-slot": {
+          "name": "cta",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "heading-slot": {
+          "name": "heading",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "actions-part": {
+          "name": "actions",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "card-part": {
+          "name": "card",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "container-part": {
+          "name": "container",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "info-part": {
+          "name": "info",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "textual-part": {
+          "name": "textual",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "visual-part": {
+          "name": "visual",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "autoHeight": {
+          "name": "autoHeight",
+          "description": "Определяет высоту карточки по содержимому в широком контейнере.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "infoFraction": {
+          "name": "infoFraction",
+          "description": "Доля ширины карточки под текст в виде числа или дроби.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "auto-height": {
+          "name": "auto-height",
+          "description": "Определяет высоту карточки по содержимому в широком контейнере.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "attributes"
+          }
+        },
+        "info-fraction": {
+          "name": "info-fraction",
+          "description": "Доля ширины карточки под текст в виде числа или дроби.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Вариант alt меняет местами изображение и текст.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "normal",
+              "alt"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "PictorialLayout | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "theme": {
+          "name": "theme",
+          "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "inherit",
+              "system",
+              "dark",
+              "light"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "Theme"
+            },
+            "defaultValue": {
+              "summary": "'inherit'"
+            },
+            "category": "attributes"
+          }
+        },
+        "trait": {
+          "name": "trait",
+          "description": "Вариант оформления карточки.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "plain",
+              "vivid"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "PictorialTrait | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralPictorialAttributes = {\n  /** Определяет высоту карточки по содержимому в широком контейнере. */\n  'auto-height'?: boolean = false; // property: autoHeight\n  /** Доля ширины карточки под текст в виде числа или дроби. */\n  'info-fraction'?: string | undefined; // property: infoFraction\n  /** Вариант alt меняет местами изображение и текст. */\n  layout?: 'normal' | 'alt' | undefined;\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n  /** Вариант оформления карточки. */\n  trait?: 'plain' | 'vivid' | undefined;\n}\n```\n\n## Slots\n\n- default\n- actions\n- body\n- cta\n- heading\n\n## CSS Parts\n\n- actions\n- base\n- card\n- container\n- info\n- textual\n- visual",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralPictorial/CoralPictorial.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralPictorial",
+          "tagName": "coral-pictorial",
+          "superclass": {
+            "name": "ResponsiveElement",
+            "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "autoHeight",
+              "description": "Определяет высоту карточки по содержимому в широком контейнере.",
+              "default": "false",
+              "attribute": "auto-height",
+              "reflects": true,
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "childrenUsingTheme",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Set<ThemedElement>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "contentObserver",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dark",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaults",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "{ sync: (defaults: AttributeDefaults[]) => void; disconnect: () => void; }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "infoFraction",
+              "description": "Доля ширины карточки под текст в виде числа или дроби.",
+              "attribute": "info-fraction",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inheritParentTheme",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "description": "Вариант alt меняет местами изображение и текст.",
+              "attribute": "layout",
+              "reflects": true,
+              "type": {
+                "text": "PictorialLayout | undefined"
+              },
+              "parsedType": {
+                "text": "'normal' | 'alt' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "layoutIndex",
+              "privacy": "protected",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "parentTheme",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "ThemedElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "previousDark",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resize",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "ResizeObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "Map<string, Element[]>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "system",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "default": "'inherit'",
+              "attribute": "theme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "trait",
+              "description": "Вариант оформления карточки.",
+              "attribute": "trait",
+              "reflects": true,
+              "type": {
+                "text": "PictorialTrait | undefined"
+              },
+              "parsedType": {
+                "text": "'plain' | 'vivid' | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "visualSlot",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "suffix",
+                  "type": {
+                    "text": "string"
+                  },
+                  "default": "''"
+                },
+                {
+                  "name": "allowSmaller",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "default": "false"
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "watchContainer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "auto-height",
+              "description": "Определяет высоту карточки по содержимому в широком контейнере.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "autoHeight"
+            },
+            {
+              "name": "info-fraction",
+              "description": "Доля ширины карточки под текст в виде числа или дроби.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "infoFraction"
+            },
+            {
+              "name": "layout",
+              "description": "Вариант alt меняет местами изображение и текст.",
+              "type": {
+                "text": "PictorialLayout | undefined"
+              },
+              "parsedType": {
+                "text": "'normal' | 'alt' | undefined"
+              },
+              "fieldName": "layout"
+            },
+            {
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              },
+              "default": "'inherit'",
+              "fieldName": "theme",
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              }
+            },
+            {
+              "name": "trait",
+              "description": "Вариант оформления карточки.",
+              "type": {
+                "text": "PictorialTrait | undefined"
+              },
+              "parsedType": {
+                "text": "'plain' | 'vivid' | undefined"
+              },
+              "fieldName": "trait"
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "actions"
+            },
+            {
+              "name": "body"
+            },
+            {
+              "name": "cta"
+            },
+            {
+              "name": "heading"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "actions"
+            },
+            {
+              "name": "base"
+            },
+            {
+              "name": "card"
+            },
+            {
+              "name": "container"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "textual"
+            },
+            {
+              "name": "visual"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

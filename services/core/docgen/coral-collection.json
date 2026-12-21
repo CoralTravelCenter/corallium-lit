@@ -1,0 +1,830 @@
+{
+  "components": {
+    "coral-collection": {
+      "id": "coral-collection",
+      "name": "coral-collection",
+      "path": "./stories/CoralCollection.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "default-slot": {
+          "name": "default",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "heading-slot": {
+          "name": "heading",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "container-part": {
+          "name": "container",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "heading-part": {
+          "name": "heading",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "items-part": {
+          "name": "items",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "pager-part": {
+          "name": "pager",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "root-part": {
+          "name": "root",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "itemsLayout": {
+          "name": "itemsLayout",
+          "description": "Расположение изображения и текста. Значение alternate чередует стороны.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "normal",
+              "alt",
+              "alternate"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "CollectionItemsLayout | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "itemsTrait": {
+          "name": "itemsTrait",
+          "description": "Оформление карточек коллекции.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "pagerScale": {
+          "name": "pagerScale",
+          "description": "Вид шкалы страниц. Значение off скрывает шкалу.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "discrete",
+              "continuous",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "PagerScale"
+            },
+            "defaultValue": {
+              "summary": "'discrete'"
+            },
+            "category": "properties"
+          }
+        },
+        "items-layout": {
+          "name": "items-layout",
+          "description": "Расположение изображения и текста. Значение alternate чередует стороны.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "normal",
+              "alt",
+              "alternate"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "CollectionItemsLayout | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "items-trait": {
+          "name": "items-trait",
+          "description": "Оформление карточек коллекции.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Число колонок и режим ширины на каждом пороге, например 1 strict / 2 auto.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | undefined"
+            },
+            "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "overflow": {
+          "name": "overflow",
+          "description": "Перенос карточек на новую строку или горизонтальная прокрутка.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "wrap",
+              "scroll"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "CollectionOverflow"
+            },
+            "defaultValue": {
+              "summary": "'wrap'"
+            },
+            "category": "attributes"
+          }
+        },
+        "pager-scale": {
+          "name": "pager-scale",
+          "description": "Вид шкалы страниц. Значение off скрывает шкалу.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "discrete",
+              "continuous",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "PagerScale"
+            },
+            "defaultValue": {
+              "summary": "'discrete'"
+            },
+            "category": "attributes"
+          }
+        },
+        "theme": {
+          "name": "theme",
+          "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "inherit",
+              "system",
+              "dark",
+              "light"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "Theme"
+            },
+            "defaultValue": {
+              "summary": "'inherit'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralCollectionAttributes = {\n  /** Расположение изображения и текста. Значение alternate чередует стороны. */\n  'items-layout'?: 'normal' | 'alt' | 'alternate' | undefined; // property: itemsLayout\n  /** Оформление карточек коллекции. */\n  'items-trait'?: string | undefined; // property: itemsTrait\n  /** Число колонок и режим ширины на каждом пороге, например 1 strict / 2 auto. */\n  layout?: string | undefined;\n  /** Перенос карточек на новую строку или горизонтальная прокрутка. */\n  overflow?: 'wrap' | 'scroll' = 'wrap';\n  /** Вид шкалы страниц. Значение off скрывает шкалу. */\n  'pager-scale'?: 'discrete' | 'continuous' | 'off' = 'discrete'; // property: pagerScale\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n}\n```\n\n## Slots\n\n- default\n- heading\n\n## CSS Parts\n\n- base\n- container\n- heading\n- items\n- pager\n- root",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralCollection/CoralCollection.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralCollection",
+          "tagName": "coral-collection",
+          "superclass": {
+            "name": "ResponsiveElement",
+            "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "appliedGrid",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "childrenUsingTheme",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Set<ThemedElement>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "contentChanges",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "contentObserver",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dark",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaults",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "{ sync: (defaults: AttributeDefaults[]) => void; disconnect: () => void; }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "frame",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gridStyle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inheritParentTheme",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "itemResize",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "ResizeObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "Element[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "itemsLayout",
+              "description": "Расположение изображения и текста. Значение alternate чередует стороны.",
+              "attribute": "items-layout",
+              "reflects": true,
+              "type": {
+                "text": "CollectionItemsLayout | undefined"
+              },
+              "parsedType": {
+                "text": "'normal' | 'alt' | 'alternate' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "itemsTrait",
+              "description": "Оформление карточек коллекции.",
+              "attribute": "items-trait",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "keyboard",
+              "privacy": "private",
+              "default": "false",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "description": "Число колонок и режим ширины на каждом пороге, например 1 strict / 2 auto.",
+              "attribute": "layout",
+              "reflects": true,
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "layoutIndex",
+              "privacy": "protected",
+              "default": "0",
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "list",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "measure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "navigate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "CustomEvent"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onKey",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onPointer",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "overflow",
+              "description": "Перенос карточек на новую строку или горизонтальная прокрутка.",
+              "default": "'wrap'",
+              "attribute": "overflow",
+              "reflects": true,
+              "type": {
+                "text": "CollectionOverflow"
+              },
+              "parsedType": {
+                "text": "'wrap' | 'scroll'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pagerScale",
+              "description": "Вид шкалы страниц. Значение off скрывает шкалу.",
+              "default": "'discrete'",
+              "attribute": "pager-scale",
+              "reflects": true,
+              "type": {
+                "text": "PagerScale"
+              },
+              "parsedType": {
+                "text": "'discrete' | 'continuous' | 'off'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "parentTheme",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "ThemedElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "previousDark",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "reducedMotion",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderPager",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unique symbol | TemplateResult<1>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resize",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "ResizeObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scheduleMeasure",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              },
+              "type": {
+                "text": "Map<string, Element[]>"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "stopMeasuring",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "system",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "default": "'inherit'",
+              "attribute": "theme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "visualSlot",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "suffix",
+                  "type": {
+                    "text": "string"
+                  },
+                  "default": "''"
+                },
+                {
+                  "name": "allowSmaller",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "default": "false"
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "watchContainer",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "watchItems",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "items-layout",
+              "description": "Расположение изображения и текста. Значение alternate чередует стороны.",
+              "type": {
+                "text": "CollectionItemsLayout | undefined"
+              },
+              "parsedType": {
+                "text": "'normal' | 'alt' | 'alternate' | undefined"
+              },
+              "fieldName": "itemsLayout"
+            },
+            {
+              "name": "items-trait",
+              "description": "Оформление карточек коллекции.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "itemsTrait"
+            },
+            {
+              "name": "layout",
+              "description": "Число колонок и режим ширины на каждом пороге, например 1 strict / 2 auto.",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "layout"
+            },
+            {
+              "name": "overflow",
+              "description": "Перенос карточек на новую строку или горизонтальная прокрутка.",
+              "type": {
+                "text": "CollectionOverflow"
+              },
+              "parsedType": {
+                "text": "'wrap' | 'scroll'"
+              },
+              "default": "'wrap'",
+              "fieldName": "overflow"
+            },
+            {
+              "name": "pager-scale",
+              "description": "Вид шкалы страниц. Значение off скрывает шкалу.",
+              "type": {
+                "text": "PagerScale"
+              },
+              "parsedType": {
+                "text": "'discrete' | 'continuous' | 'off'"
+              },
+              "default": "'discrete'",
+              "fieldName": "pagerScale"
+            },
+            {
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              },
+              "default": "'inherit'",
+              "fieldName": "theme",
+              "inheritedFrom": {
+                "name": "ResponsiveElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": ""
+            },
+            {
+              "name": "heading"
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "container"
+            },
+            {
+              "name": "heading"
+            },
+            {
+              "name": "items"
+            },
+            {
+              "name": "pager"
+            },
+            {
+              "name": "root"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

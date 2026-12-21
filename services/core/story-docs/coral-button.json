@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-button": {
+      "id": "coral-button",
+      "name": "coral-button",
+      "path": "./stories/CoralButton.stories.js",
+      "stories": {
+        "coral-button--example": {
+          "id": "coral-button--example",
+          "name": "Кнопка",
+          "warning": "Incomplete snippet: `...controlsFor('coral-button')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-button')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

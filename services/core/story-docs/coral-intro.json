@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-intro": {
+      "id": "coral-intro",
+      "name": "coral-intro",
+      "path": "./stories/CoralIntro.stories.js",
+      "stories": {
+        "coral-intro--example": {
+          "id": "coral-intro--example",
+          "name": "Вступление",
+          "warning": "Incomplete snippet: `...controlsFor('coral-intro')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-intro')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

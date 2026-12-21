@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-button-group": {
+      "id": "coral-button-group",
+      "name": "coral-button-group",
+      "path": "./stories/CoralButtonGroup.stories.js",
+      "stories": {
+        "coral-button-group--example": {
+          "id": "coral-button-group--example",
+          "name": "Группа кнопок",
+          "warning": "Incomplete snippet: `...controlsFor('coral-button-group')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-button-group')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-contact-list": {
+      "id": "coral-contact-list",
+      "name": "coral-contact-list",
+      "path": "./stories/CoralContactList.stories.js",
+      "stories": {
+        "coral-contact-list--example": {
+          "id": "coral-contact-list--example",
+          "name": "Список контактов",
+          "warning": "Incomplete snippet: `...controlsFor('coral-contact-list')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-contact-list')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-timer": {
+      "id": "coral-timer",
+      "name": "coral-timer",
+      "path": "./stories/CoralTimer.stories.js",
+      "stories": {
+        "coral-timer--example": {
+          "id": "coral-timer--example",
+          "name": "Обратный отсчёт",
+          "warning": "Incomplete snippet: `...controlsFor('coral-timer')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-timer')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-tabs": {
+      "id": "coral-tabs",
+      "name": "coral-tabs",
+      "path": "./stories/CoralTabs.stories.js",
+      "stories": {
+        "coral-tabs--example": {
+          "id": "coral-tabs--example",
+          "name": "Вкладки",
+          "warning": "Incomplete snippet: `...controlsFor('coral-tabs')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-tabs')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

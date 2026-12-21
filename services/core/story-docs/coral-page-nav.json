@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-page-nav": {
+      "id": "coral-page-nav",
+      "name": "coral-page-nav",
+      "path": "./stories/CoralPageNav.stories.js",
+      "stories": {
+        "coral-page-nav--example": {
+          "id": "coral-page-nav--example",
+          "name": "Навигация по странице",
+          "warning": "Incomplete snippet: `...controlsFor('coral-page-nav')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-page-nav')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-feature": {
+      "id": "coral-feature",
+      "name": "coral-feature",
+      "path": "./stories/CoralFeature.stories.js",
+      "stories": {
+        "coral-feature--example": {
+          "id": "coral-feature--example",
+          "name": "Характеристика",
+          "warning": "Incomplete snippet: `...controlsFor('coral-feature')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-feature')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

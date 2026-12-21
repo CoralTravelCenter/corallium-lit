@@ -1,0 +1,547 @@
+{
+  "components": {
+    "coral-pager": {
+      "id": "coral-pager",
+      "name": "coral-pager",
+      "path": "./stories/CoralPager.stories.js",
+      "jsDocTags": {},
+      "argTypes": {
+        "select-event": {
+          "name": "select",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "step-event": {
+          "name": "step",
+          "type": {
+            "name": "other",
+            "value": "CustomEvent"
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "CustomEvent"
+            },
+            "category": "events"
+          }
+        },
+        "base-part": {
+          "name": "base",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "container-part": {
+          "name": "container",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "continuous-scale-part": {
+          "name": "continuous-scale",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "discrete-scale-part": {
+          "name": "discrete-scale",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "pager-part": {
+          "name": "pager",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "scale-part": {
+          "name": "scale",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "thumb-part": {
+          "name": "thumb",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "track-part": {
+          "name": "track",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "css shadow parts"
+          }
+        },
+        "itemsState": {
+          "name": "itemsState",
+          "description": "Доля видимой части каждого элемента от 0 до 1.",
+          "type": {
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "number[]"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "scrollState": {
+          "name": "scrollState",
+          "description": "Доли видимой области и смещения для непрерывной шкалы.",
+          "type": {
+            "name": "object",
+            "value": {}
+          },
+          "table": {
+            "type": {
+              "summary": "ContinuousPagerState"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "shiftDisabled": {
+          "name": "shiftDisabled",
+          "description": "Запрещает движение по указанным направлениям prev и next.",
+          "type": {
+            "name": "object",
+            "value": {}
+          },
+          "table": {
+            "type": {
+              "summary": "Record<Direction, boolean> | undefined"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "scale": {
+          "name": "scale",
+          "description": "Вид шкалы индикатора страниц.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "discrete",
+              "continuous",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "PagerScale"
+            },
+            "defaultValue": {
+              "summary": "'discrete'"
+            },
+            "category": "attributes"
+          }
+        },
+        "shifters": {
+          "name": "shifters",
+          "description": "Показывает или скрывает кнопки перемещения.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "on",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'on' | 'off'"
+            },
+            "defaultValue": {
+              "summary": "'on'"
+            },
+            "category": "attributes"
+          }
+        },
+        "theme": {
+          "name": "theme",
+          "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "inherit",
+              "system",
+              "dark",
+              "light"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "Theme"
+            },
+            "defaultValue": {
+              "summary": "'inherit'"
+            },
+            "category": "attributes"
+          }
+        }
+      },
+      "apiDescription": "## Attributes\n\n```\nexport type CoralPagerAttributes = {\n  /** Вид шкалы индикатора страниц. */\n  scale?: 'discrete' | 'continuous' | 'off' = 'discrete';\n  /** Показывает или скрывает кнопки перемещения. */\n  shifters?: 'on' | 'off' = 'on';\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n}\n```\n\n## Properties\n\n```\nexport type CoralPagerProperties = {\n  /** Доля видимой части каждого элемента от 0 до 1. */\n  itemsState?: number[];\n  /** Доли видимой области и смещения для непрерывной шкалы. */\n  scrollState?: { visibleFraction: number; shiftFraction: number };\n  /** Запрещает движение по указанным направлениям prev и next. */\n  shiftDisabled?: Record<Direction, boolean> | undefined;\n}\n```\n\n## Events\n\n```\nexport type CoralPagerEvents = {\n  select: CustomEvent;\n  step: CustomEvent;\n}\n```\n\n## CSS Parts\n\n- base\n- container\n- continuous-scale\n- discrete-scale\n- pager\n- scale\n- thumb\n- track",
+      "renderer": "web-components",
+      "customElementsManifest": {
+        "manifestPath": "src/coral/lib/components/CoralPager/CoralPager.ts",
+        "declaration": {
+          "kind": "class",
+          "customElement": true,
+          "name": "CoralPager",
+          "tagName": "coral-pager",
+          "superclass": {
+            "name": "ThemedElement",
+            "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "childrenUsingTheme",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Set<ThemedElement>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dark",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "discrete",
+              "privacy": "private",
+              "internal": true,
+              "type": {
+                "text": "HTMLElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "inheritParentTheme",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "isDisabled",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "Direction"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "itemsState",
+              "description": "Доля видимой части каждого элемента от 0 до 1.",
+              "type": {
+                "text": "number[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "observer",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "parentTheme",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "ThemedElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "previousDark",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "refresh",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderScale",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unique symbol | TemplateResult<1>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scale",
+              "description": "Вид шкалы индикатора страниц.",
+              "default": "'discrete'",
+              "attribute": "scale",
+              "reflects": true,
+              "type": {
+                "text": "PagerScale"
+              },
+              "parsedType": {
+                "text": "'discrete' | 'continuous' | 'off'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "scrollState",
+              "description": "Доли видимой области и смещения для непрерывной шкалы.",
+              "type": {
+                "text": "ContinuousPagerState"
+              },
+              "parsedType": {
+                "text": "{ visibleFraction: number; shiftFraction: number }"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "shift",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "Direction"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "unique symbol | TemplateResult<1>"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shiftDisabled",
+              "description": "Запрещает движение по указанным направлениям prev и next.",
+              "type": {
+                "text": "Record<Direction, boolean> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shifters",
+              "description": "Показывает или скрывает кнопки перемещения.",
+              "default": "'on'",
+              "attribute": "shifters",
+              "reflects": true,
+              "type": {
+                "text": "'on' | 'off'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "system",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "MediaQueryList"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "default": "'inherit'",
+              "attribute": "theme",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ThemedElement",
+                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
+              },
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "scale",
+              "description": "Вид шкалы индикатора страниц.",
+              "type": {
+                "text": "PagerScale"
+              },
+              "parsedType": {
+                "text": "'discrete' | 'continuous' | 'off'"
+              },
+              "default": "'discrete'",
+              "fieldName": "scale"
+            },
+            {
+              "name": "shifters",
+              "description": "Показывает или скрывает кнопки перемещения.",
+              "type": {
+                "text": "'on' | 'off'"
+              },
+              "default": "'on'",
+              "fieldName": "shifters"
+            },
+            {
+              "name": "theme",
+              "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
+              "type": {
+                "text": "Theme"
+              },
+              "parsedType": {
+                "text": "'inherit' | 'system' | 'dark' | 'light'"
+              },
+              "default": "'inherit'",
+              "fieldName": "theme"
+            }
+          ],
+          "events": [
+            {
+              "name": "select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": {
+                "text": "number[]"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "detail": {
+                "text": "Direction[]"
+              }
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "base"
+            },
+            {
+              "name": "container"
+            },
+            {
+              "name": "continuous-scale"
+            },
+            {
+              "name": "discrete-scale"
+            },
+            {
+              "name": "pager"
+            },
+            {
+              "name": "scale"
+            },
+            {
+              "name": "thumb"
+            },
+            {
+              "name": "track"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

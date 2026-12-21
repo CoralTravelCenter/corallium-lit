@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-icon": {
+      "id": "coral-icon",
+      "name": "coral-icon",
+      "path": "./stories/CoralIcon.stories.js",
+      "stories": {
+        "coral-icon--example": {
+          "id": "coral-icon--example",
+          "name": "Иконка",
+          "warning": "Incomplete snippet: `...controlsFor('coral-icon')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-icon')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

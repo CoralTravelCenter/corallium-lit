@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-contact-generic": {
+      "id": "coral-contact-generic",
+      "name": "coral-contact-generic",
+      "path": "./stories/CoralContactGeneric.stories.js",
+      "stories": {
+        "coral-contact-generic--example": {
+          "id": "coral-contact-generic--example",
+          "name": "Контакты Coral",
+          "warning": "Incomplete snippet: `...controlsFor('coral-contact-generic')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-contact-generic')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

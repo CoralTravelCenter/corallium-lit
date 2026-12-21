@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-slide": {
+      "id": "coral-slide",
+      "name": "coral-slide",
+      "path": "./stories/CoralSlide.stories.js",
+      "stories": {
+        "coral-slide--example": {
+          "id": "coral-slide--example",
+          "name": "Слайд",
+          "warning": "Incomplete snippet: `...controlsFor('coral-slide')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-slide')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coral-nav-button": {
+      "id": "coral-nav-button",
+      "name": "coral-nav-button",
+      "path": "./stories/CoralNavButton.stories.js",
+      "stories": {
+        "coral-nav-button--example": {
+          "id": "coral-nav-button--example",
+          "name": "Кнопка навигации",
+          "warning": "Incomplete snippet: `...controlsFor('coral-nav-button')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-nav-button')` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

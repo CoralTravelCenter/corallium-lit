@@ -1,0 +1,1 @@
+import"./iframe-CzGDR5N2.js";import{r,c as o}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const a={id:"coral-timer",title:"Таймер/Обратный отсчёт",component:"coral-timer"},n={name:"Обратный отсчёт",...o("coral-timer"),render:r},i=["Example"];export{n as Example,i as __namedExportsOrder,a as default};
