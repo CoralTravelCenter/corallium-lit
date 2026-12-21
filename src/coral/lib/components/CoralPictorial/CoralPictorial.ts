@@ -12,6 +12,7 @@ export class CoralPictorial extends ResponsiveElement {
     @property({ reflect: true }) accessor trait: PictorialTrait | undefined;
     @property({ reflect: true }) accessor layout: PictorialLayout | undefined;
     @property({ attribute: 'info-fraction', reflect: true }) accessor infoFraction: string | undefined;
+    @property({ attribute: 'auto-height', type: Boolean, reflect: true, useDefault: true }) accessor autoHeight = false;
     private readonly defaults = createDefaults();
 
     protected updated() {

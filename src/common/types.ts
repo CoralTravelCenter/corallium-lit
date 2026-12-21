@@ -52,6 +52,7 @@ export type CollectionItemsLayout = typeof validCollectionItemsLayouts[number];
 export * from './icons.ts';
 
 export const layoutBreakpoints: Record<LayoutKey, number> = breakpoints.layoutBreakpoints;
+export const containerBreakpoints: Record<LayoutKey, number> = breakpoints.containerBreakpoints;
 
 type ComponentsMeta = {
     CoralMainBanner: {

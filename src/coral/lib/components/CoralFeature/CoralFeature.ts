@@ -1,5 +1,5 @@
 import { html, unsafeCSS } from 'lit';
-import { customElement } from 'lit/decorators.js';
+import { customElement, property } from 'lit/decorators.js';
 import styles from './CoralFeature.less?inline';
 import { ThemedElement } from '@lib/theme';
 import { classMap } from 'lit/directives/class-map.js';
@@ -7,6 +7,7 @@ import { classMap } from 'lit/directives/class-map.js';
 @customElement('coral-feature')
 export class CoralFeature extends ThemedElement {
     static styles = unsafeCSS(styles);
+    @property({ reflect: true, useDefault: true }) accessor variant: 'default' | 'plain' = 'default';
 
     protected render() {
         const slots = new Set(Array.from(this.children, child => child.slot));

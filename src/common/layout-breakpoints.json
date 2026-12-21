@@ -6,5 +6,12 @@
         "desktop": 1280,
         "wide": 1370
     },
+    "containerBreakpoints": {
+        "phone": 0,
+        "tablet": 608,
+        "note": 864,
+        "desktop": 1104,
+        "wide": 1368
+    },
     "compact": 396
 }

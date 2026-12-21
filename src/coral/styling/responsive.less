@@ -1,10 +1,11 @@
 @plugin "../../common/mixins.js";
 
-@content-breakpoints: content-breakpoints();
-@m-wide: container-breakpoint(tablet);
-@l-wide: container-breakpoint(note);
-@xl-wide: container-breakpoint(desktop);
-@xxl-wide: container-breakpoint(wide);
+@viewport-breakpoints: viewport-breakpoints();
+@container-breakpoints: container-breakpoints();
+@m-wide: extract(@viewport-breakpoints, 2);
+@l-wide: extract(@viewport-breakpoints, 3);
+@xl-wide: extract(@viewport-breakpoints, 4);
+@xxl-wide: extract(@viewport-breakpoints, 5);
 
 .container-from(@breakpoint; @rules; @name: ~"") {
     @width: container-breakpoint(@breakpoint);
@@ -22,7 +23,7 @@
 
 .responsive-container-prop(@prop, @vars...) {
     @{prop}: extract(@vars, 1);
-    each(@content-breakpoints, {
+    each(@container-breakpoints, {
         @container (min-width: @value) {
             @{prop}: extract(@vars, @index);
         }
@@ -32,7 +33,7 @@
 .responsive-container-mixin(@mixins...) {
     @first: extract(@mixins, 1);
     @first();
-    each(@content-breakpoints, {
+    each(@container-breakpoints, {
         @container (min-width: @value) {
             @m: extract(@mixins, @index);
             @m();

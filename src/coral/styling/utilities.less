@@ -1,9 +1,13 @@
 @import (reference) "typography.less";
 @import (reference) "responsive.less";
 
-.coral-section {
+.corallium {
     padding-inline: var(--coral-section-padding-inline, @padding-base);
     padding-block: calc(var(--coral-section-spacing, @padding-x-x-x-x-l) / 2);
+
+    @media (min-width: 993px) {
+        padding-inline: 0;
+    }
 }
 
 .coral-body-medium { .text-style-body-medium(); }
@@ -72,6 +76,10 @@
 };
 
 .utilities(@prefix: ~"") {
+    .@{prefix}coral-flex { display: flex; flex-direction: row; }
+    .@{prefix}coral-flex-col { display: flex; flex-direction: column; }
+    .@{prefix}coral-flex-center { display: flex; align-items: center; justify-content: center; }
+
     // A responsive style must not reset margins set at a smaller width.
     .type(@name, @style) {
         .@{prefix}coral-@{name} {

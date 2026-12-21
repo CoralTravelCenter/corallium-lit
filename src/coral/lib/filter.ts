@@ -37,7 +37,7 @@ export class IconFilter {
         for (const container of this.containers) render(filter, container);
     }
 
-    sync(target: HTMLElement | undefined, icons: Record<string, string | undefined>) {
+    sync(target: HTMLElement | undefined, icons: Record<string, string | { src: string } | undefined>) {
         if (this.target !== target) this.clear();
         if (!target?.isConnected) return 'none';
         if (!this.target) {
@@ -55,10 +55,11 @@ export class IconFilter {
             }
             this.visibility.observe(target);
         }
-        for (const [key, name] of Object.entries(icons)) {
-            const url = name ? `url(https://b2ccdn.coral.ru/content/lib/corallium/icons/${name}.svg)` : 'none';
+        for (const [key, icon] of Object.entries(icons)) {
+            const src = typeof icon === 'string' ? `https://b2ccdn.coral.ru/content/lib/corallium/icons/${icon}.svg` : icon?.src;
+            const url = icon ? `url(${JSON.stringify(src)})` : 'none';
             target.style.setProperty(`--${key}-url`, url);
-            target.style.setProperty(`--${key}-content`, name ? "''" : 'none');
+            target.style.setProperty(`--${key}-content`, icon ? "''" : 'none');
         }
         this.tint();
         return `url(#${this.id})`;

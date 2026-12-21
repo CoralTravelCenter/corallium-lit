@@ -1,4 +1,4 @@
-import { layoutBreakpoints, validLayoutKeys } from '../../common/types';
+import { containerBreakpoints, validLayoutKeys } from '../../common/types';
 import { ThemedElement } from './theme';
 
 export abstract class ResponsiveElement extends ThemedElement {
@@ -12,7 +12,7 @@ export abstract class ResponsiveElement extends ThemedElement {
     private readonly resize = new ResizeObserver(entries => {
         const width = entries[0]?.contentRect.width;
         if (width === undefined || !this.isConnected) return;
-        const index = validLayoutKeys.filter(key => width >= layoutBreakpoints[key]).length - 1;
+        const index = validLayoutKeys.filter(key => width >= containerBreakpoints[key]).length - 1;
         if (index !== this.layoutIndex) {
             this.layoutIndex = index;
             this.requestUpdate();

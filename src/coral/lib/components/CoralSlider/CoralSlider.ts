@@ -13,7 +13,7 @@ const slideSlots = new WeakMap<Element, { owner: CoralSlider; original: string |
 @customElement('coral-slider')
 export class CoralSlider extends ResponsiveElement {
     static styles = unsafeCSS(styles);
-    @property({ reflect: true, useDefault: true }) accessor slides = '1 / 2 / 3 / 4 / 4';
+    @property({ reflect: true, useDefault: true }) accessor layout = '1 / 2 / 3 / 4 / 4';
     @property({ reflect: true, useDefault: true }) accessor gap = '24px';
     @property({ type: Boolean, reflect: true, useDefault: true }) accessor loop = false;
     @property({ reflect: true, useDefault: true }) accessor align: 'start' | 'center' | 'end' = 'start';
@@ -102,7 +102,7 @@ export class CoralSlider extends ResponsiveElement {
             this.external?.disconnect();
             this.external = connectButtons(this, direction => direction === 'prev' ? this.canPrev : this.canNext);
         }
-        const specs = (this.slides || '1').split(/[/,]/);
+        const specs = (this.layout || '1').split(/[/,]/);
         const value = Number(specs[this.layoutIndex] ?? specs.at(-1));
         const columns = Number.isFinite(value) ? Math.max(1, value) : 1;
         if (this.needsInit || this.columns !== columns ||

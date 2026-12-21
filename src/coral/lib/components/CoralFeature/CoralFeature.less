@@ -14,6 +14,15 @@
     font-weight: @font-weight-regular;
     &.dark { background: @footer-color-header-bg-accent-alt--dark; color: @color-tabs-text-dark--dark; }
 }
+:host([variant='plain']) {
+    display: block;
+    .feature {
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        color: inherit;
+    }
+}
 .text { min-width: 0; overflow-wrap: anywhere; }
 .icon {
     display: flex;

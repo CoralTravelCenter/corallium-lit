@@ -10,7 +10,8 @@
                     "name": "coral-feature",
                     "description": "Individual compact feature. Optional decorative icon and default text; text wraps. Parts: base, icon, text.",
                     "attributes": [
-                        { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } }
+                        { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } },
+                        { "name": "variant", "description": "default | plain. Plain displays a row without background or padding.", "value": { "type": "string", "default": "default" } }
                     ],
                     "slots": [
                         { "name": "icon", "description": "Optional decorative icon; hidden from assistive technology" },
@@ -22,7 +23,8 @@
                     "description": "Individual benefit card with container-responsive spacing. Arrange cards with your own layout. Parts: base, content, headline, text, icon.",
                     "attributes": [
                         { "name": "theme", "description": "inherit | system | light | dark; default inherit", "value": { "type": "string" } },
-                        { "name": "variant", "description": "light | accent; default light", "value": { "type": "string" } }
+                        { "name": "variant", "description": "light | accent | white; default light", "value": { "type": "string" } },
+                        { "name": "layout", "description": "default places the optional icon on the right, header places it before the heading above the body", "value": { "type": "string" } }
                     ],
                     "slots": [
                         { "name": "icon", "description": "Optional decorative icon; hidden from assistive technology" },
@@ -367,8 +369,14 @@
                             }
                         },
                         {
+                            "name": "src",
+                            "description": "SVG path or URL. A non-empty src overrides icon.",
+                            "value": {
+                                "type": "string"
+                            }
+                        },
+                        {
                             "name": "icon",
-                            "required": true,
                             "description": "icon ID (see [reference](https://corallium.netlify.app/?path=/story/coral-icons--reference&globals=viewport:responsive))",
                             "value": {
                                 "type": "string"
@@ -677,6 +685,14 @@
                             }
                         },
                         {
+                            "name": "auto-height",
+                            "description": "From the note container breakpoint up, let content determine the height of plain and vivid cards by removing the minimum height. Smaller containers are unaffected.",
+                            "value": {
+                                "kind": "no-value",
+                                "type": "boolean"
+                            }
+                        },
+                        {
                             "name": "info-fraction",
                             "description": "Fraction of component width occupied by the info block. Accepts a decimal or a fraction strictly between 0 and 1. Missing or invalid values use the variant default.",
                             "value": {
@@ -709,7 +725,7 @@
                 },
                 {
                     "name": "coral-slider",
-                    "description": "Responsive carousel component built on top of Embla Carousel\n\n#### JavaScript API\n`next()`, `prev()`, `select(index)` (zero-based Embla snap index). Invalid indices are ignored. Without loop, navigation stops at boundaries. `change` fires only when the selected snap changes; `event.detail` is `[{ index }]`. No initial change event. Each direct coral-slide accepts arbitrary content.\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-slide>` elements\n\n```html\n<coral-slider slides=\"1 / 2 / 3 / 4 / 4\" gap=\"24px\" nav=\"on\" pager-scale=\"discrete\" loop>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n</coral-slider>\n```\n\n#### Responsive attributes\nThe `slides` attribute follows the breakpoint order:\n- `phone`\n- `tablet`\n- `note`\n- `desktop`\n- `wide`\n\nExample: `slides=\"1 / 2 / 3 / 4 / 4\"`\n\n#### Exposed parts\n- `container`\n- `base`\n- `nav`\n- `nav-prev`\n- `viewport`\n- `track`\n- `slide`\n- `nav-next`\n- `pager`\n- `nav-button`\n- `nav-prev-button`\n- `nav-next-button`\n- `pager-base`\n- `pager-scale`\n- `pager-discrete-scale`\n- `pager-continuous-scale`\n- `pager-track`\n- `pager-dot`\n- `pager-active-dot`\n- `pager-thumb`\n\nRefresh, responsive layout and option changes retain the selected slide when possible. If removed, the previous snap index is clamped to the new range. A change event fires only if the final snap index changes. External navigation is released when selectors change or the slider disconnects; consumer-owned disabled attributes are preserved.",
+                    "description": "Responsive carousel component built on top of Embla Carousel\n\n#### JavaScript API\n`next()`, `prev()`, `select(index)` (zero-based Embla snap index). Invalid indices are ignored. Without loop, navigation stops at boundaries. `change` fires only when the selected snap changes; `event.detail` is `[{ index }]`. No initial change event. Each direct coral-slide accepts arbitrary content.\n\n---\n\n#### Content slots\n> default &mdash; one or more `<coral-slide>` elements\n\n```html\n<coral-slider layout=\"1 / 2 / 3 / 4 / 4\" gap=\"24px\" nav=\"on\" pager-scale=\"discrete\" loop>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n    <coral-slide>\n        <coral-pictorial>...</coral-pictorial>\n    </coral-slide>\n</coral-slider>\n```\n\n#### Responsive attributes\nThe `layout` attribute follows the breakpoint order:\n- `phone`\n- `tablet`\n- `note`\n- `desktop`\n- `wide`\n\nExample: `layout=\"1 / 2 / 3 / 4 / 4\"`\n\n#### Exposed parts\n- `container`\n- `base`\n- `nav`\n- `nav-prev`\n- `viewport`\n- `track`\n- `slide`\n- `nav-next`\n- `pager`\n- `nav-button`\n- `nav-prev-button`\n- `nav-next-button`\n- `pager-base`\n- `pager-scale`\n- `pager-discrete-scale`\n- `pager-continuous-scale`\n- `pager-track`\n- `pager-dot`\n- `pager-active-dot`\n- `pager-thumb`\n\nRefresh, responsive layout and option changes retain the selected slide when possible. If removed, the previous snap index is clamped to the new range. A change event fires only if the final snap index changes. External navigation is released when selectors change or the slider disconnects; consumer-owned disabled attributes are preserved.",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-slider--docs",
                     "attributes": [
                         {
@@ -724,7 +740,7 @@
                             }
                         },
                         {
-                            "name": "slides",
+                            "name": "layout",
                             "description": "Slides per view for `phone / tablet / note / desktop / wide` breakpoints",
                             "value": {
                                 "type": "string",
