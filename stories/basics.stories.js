@@ -39,8 +39,8 @@ export const Typography = {
 };
 
 export const Layout = {
-    name: 'Отступы и адаптивная вёрстка',
-    render: () => html`<main class="guide"><small>Основы</small><h1>Отступы и адаптивная вёрстка</h1>
+    name: 'Сетка и отступы',
+    render: () => html`<main class="guide"><small>Основы</small><h1>Сетка и отступы</h1>
         <p>Числа от 0 до 64 с шагом 4 задают пиксели. Для внешних отступов используйте m, для внутренних — p, для интервалов между элементами — gap. Добавьте x или y для оси, t, b, l или r для стороны.</p>
         <section class="demo coral-flex-col md:coral-flex coral-gap-16">
             <coral-tag>Завтраки</coral-tag><coral-tag>Пляж рядом</coral-tag><coral-tag>Для детей</coral-tag>
@@ -61,7 +61,7 @@ export const Layout = {
 };
 
 export const Icons = {
-    name: 'Поиск иконок',
+    name: 'Иконки',
     render: () => {
         const name = document.createElement('input');
         name.type = 'search';
@@ -75,7 +75,7 @@ export const Icons = {
             result.textContent = `Найдено: ${matches.length}. Показано: ${Math.min(matches.length, 16)}.`;
             list.replaceChildren(...matches.slice(0, 16).map(id => {
                 const link = document.createElement('a');
-                link.href = './?path=/story/highlights--coral-icon&args=icon:' + id;
+                link.href = './?path=/story/coral-icon--example&args=icon:' + id;
                 link.target = '_top';
                 const icon = document.createElement('coral-icon');
                 icon.icon = id;
@@ -85,7 +85,7 @@ export const Icons = {
         }
         name.oninput = find;
         find();
-        return html`<main class="guide"><small>Основы</small><h1>Поиск иконок</h1>
+        return html`<main class="guide"><small>Основы</small><h1>Иконки</h1>
             <p>Введите часть имени. Выберите иконку, чтобы настроить размер и скопировать разметку. Изображения загружаются с CDN.</p>
             <div class="fields"><label>Имя иконки ${name}</label></div>${result}${list}</main>`;
     },

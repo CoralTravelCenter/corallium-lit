@@ -8,6 +8,7 @@ import { scrollToItem } from '@lib/scroll';
 @customElement('coral-page-nav')
 export class CoralPageNav extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Доступное название для программ чтения с экрана. */
     @property({ reflect: true, useDefault: true }) accessor label = 'Разделы страницы';
     @query('nav') private accessor panel!: HTMLElement;
     private cleanup?: () => void;

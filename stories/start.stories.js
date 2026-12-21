@@ -5,11 +5,18 @@ import { source } from './component.js';
 
 export default { id: 'start', title: 'Начало работы' };
 
-const sections = {
-    actions: 'coral-button', highlights: 'coral-icon', content: 'coral-main-banner',
-    navigation: 'coral-tabs', collections: 'coral-slider', contacts: 'coral-contact',
-    offers: 'coral-popup',
-};
+const sections = [
+    'coral-button',
+    'coral-tabs',
+    'coral-accordion',
+    'coral-image',
+    'coral-pictorial',
+    'coral-icon',
+    'coral-slider',
+    'coral-contact',
+    'coral-popup',
+    'coral-timer',
+];
 
 export const Welcome = {
     name: 'Знакомство с библиотекой',
@@ -19,7 +26,7 @@ export const Welcome = {
         <p>Соберите страницу из готовых компонентов. В каждом примере можно посмотреть результат, изменить параметры и скопировать разметку для сайта.</p>
         <nav class="directory" aria-label="Разделы документации">
             <a target="_top" href="./?path=/story/basics--colors"><small>Дизайн-система</small><strong>Основы</strong></a>
-            ${Object.entries(sections).map(([id, tag]) => html`<a target="_top" href=${`./?path=/story/${id}--${tag}`}>
+            ${sections.map(tag => html`<a target="_top" href=${`./?path=/story/${tag}--example`}>
                 <small>${examples[tag].title}</small><strong>${examples[tag].group}</strong>
             </a>`)}
         </nav>
@@ -29,8 +36,8 @@ export const Welcome = {
 <coral-button trait="vivid"><button type="button">Выбрать тур</button></coral-button>`)}
         <p>Для служебных классов подключите стили из сборки corallium.css и шрифт Manrope. В проекте с пакетным менеджером путь к стилям — <code>@coraltravelcenter/corallium/coral/utilities.css</code>.</p>
         <h2>Как читать примеры</h2>
-        <p>Выберите тему и размер окна на верхней панели. Введите значение поля и подтвердите клавишей Enter или переведите фокус. Изменения появятся в примере и в его коде.</p>
-        <p>Атрибуты записываются через дефис. В JavaScript соответствующее свойство указывают после стрелки, например <code>icon-size → iconSize</code>. Чтобы выключить логический параметр, удалите атрибут целиком.</p>
+        <p>Выберите тему на верхней панели. Меняйте параметры под примером или в панели Controls. Предпросмотр и HTML обновляются вместе. Чтобы вернуться к исходному варианту, нажмите «Сбросить».</p>
+        <p>Атрибуты записываются через дефис. В таблице рядом с атрибутом указано свойство JavaScript, например <code>icon-size</code> и <code>iconSize</code>. Чтобы выключить логический параметр, удалите атрибут целиком.</p>
         <p>Вложенный элемент с атрибутом <code>slot</code> попадает в указанное место шаблона. Для оформления открытых частей компонента используйте <code>coral-slider::part(nav-prev-button)</code>.</p>
         <h2>Переход со старой версии</h2>
         <p>Замените <code>slides</code> у слайдера на <code>layout</code>. Проверьте ширину контейнера и задайте изображения для обеих тем. Загружайте только одну реализацию каждого тега.</p>

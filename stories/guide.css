@@ -38,15 +38,15 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
 .fields, .source header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .fields { margin: 18px 0; font-size: 14px; }
 .fields label { display: flex; align-items: center; gap: 8px; max-width: 100%; }
-.fields :is(select,input), .guide .copy {
+.fields :is(select,input), .guide :is(.copy, .reset) {
     color: var(--ink); background: var(--paper); font: inherit; padding: 8px 12px;
     min-width: 0; border-radius: 9px; border: 1px solid var(--line); accent-color: var(--accent);
 }
 .fields input[type=checkbox] { width: 18px; height: 18px; }
 .source { margin: 20px 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .source header { padding: 12px 16px; justify-content: space-between; font-size: 14px; font-weight: 700; }
-.guide .copy { cursor: pointer; color: var(--accent); background: var(--surface); }
-.guide .copy:hover { background: var(--soft); }
+.guide :is(.copy, .reset) { cursor: pointer; color: var(--accent); background: var(--surface); }
+.guide :is(.copy, .reset):hover { background: var(--soft); }
 .source pre { margin: 0; padding: 18px; overflow: auto; color: #e2f5ff; background: #10263a; white-space: pre-wrap; }
 .guide dl { margin: 0; }
 .guide dl > div { display: grid; grid-template-columns: minmax(140px, 24%) 1fr; gap: 12px; border-top: 1px solid var(--line); padding: 14px 0; }
@@ -60,4 +60,21 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
 .directory small { display: block; color: var(--accent); }
 @media (max-width: 580px) {
     .guide dl > div { grid-template-columns: 1fr; gap: 4px; }
+}
+.properties { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
+.properties :is(th, td) { text-align: left; vertical-align: top; padding: 14px 10px; border-bottom: 1px solid var(--line); }
+.properties thead { background: var(--surface); }
+.properties th:last-child { width: 30%; }
+.properties tbody th code { font-weight: 700; color: var(--accent); }
+.values { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.values code { padding: 1px 6px; background: var(--surface); border-radius: 5px; }
+@media (max-width: 900px) {
+    .properties, .properties tbody { display: block; }
+    .properties thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .properties tr { display: grid; gap: 6px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .properties :is(th, td) { padding: 0; border: 0; min-width: 0; }
+    .properties tbody th code { font-size: 17px; }
+    .properties td[data-label] { display: grid; grid-template-columns: 38% 1fr; gap: 8px; }
+    .properties td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 14px; }
+    .properties td:last-child { margin-top: 4px; }
 }

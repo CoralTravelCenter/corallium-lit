@@ -5,10 +5,15 @@ import styles from './CoralImage.less?inline';
 @customElement('coral-image')
 export class CoralImage extends LitElement {
     static styles = unsafeCSS(styles);
+    /** Адрес изображения. */
     @property({ reflect: true }) accessor src: string | undefined;
+    /** Текстовая замена изображения. Для декоративного изображения оставьте пустую строку. */
     @property({ reflect: true, useDefault: true }) accessor alt = '';
+    /** Текст метки места на изображении. */
     @property({ reflect: true }) accessor geotag: string | undefined;
+    /** Положение метки места на изображении. */
     @property({ attribute: 'geotag-place', reflect: true }) accessor geotagPlace: string | undefined;
+    /** Положение характеристик на изображении. */
     @property({ attribute: 'features-place', reflect: true }) accessor featuresPlace: string | undefined;
     @query('img') private accessor image!: HTMLImageElement;
     private readonly observer = new MutationObserver(() => this.forwardAttributes());

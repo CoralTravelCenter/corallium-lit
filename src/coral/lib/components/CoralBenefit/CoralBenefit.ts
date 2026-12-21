@@ -7,7 +7,9 @@ import { classMap } from 'lit/directives/class-map.js';
 @customElement('coral-benefit')
 export class CoralBenefit extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Вариант оформления. */
     @property({ reflect: true, useDefault: true }) accessor variant: 'light' | 'accent' | 'white' = 'light';
+    /** Вариант header располагает иконку рядом с заголовком. */
     @property({ reflect: true, useDefault: true }) accessor layout: 'default' | 'header' = 'default';
 
     protected render() {

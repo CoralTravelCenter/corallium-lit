@@ -6,6 +6,7 @@ import { ThemedElement } from '@lib/theme';
 @customElement('coral-tag')
 export class CoralTag extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Имя иконки из каталога. */
     @property({ reflect: true }) accessor icon: string | undefined;
 
     protected render() {

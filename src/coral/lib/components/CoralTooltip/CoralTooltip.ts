@@ -15,10 +15,15 @@ function clamp(value: number, min: number, max: number) {
 @customElement('coral-tooltip')
 export class CoralTooltip extends LitElement {
     static styles = [unsafeCSS(copyStyles), unsafeCSS(styles)];
+    /** Доступное название для программ чтения с экрана. */
     @property({ reflect: true }) accessor label: string | undefined;
+    /** Сторона подсказки (top, right, bottom, left) и необязательное выравнивание через дефис (start, end). */
     @property({ reflect: true, useDefault: true }) accessor placement = 'bottom-end';
+    /** Доступное название панели подсказки. */
     @property({ attribute: 'panel-label', reflect: true }) accessor panelLabel: string | undefined;
+    /** Текст для буфера обмена. При наличии текста появляется кнопка копирования. */
     @property({ attribute: 'copy-value', reflect: true }) accessor copyValue: string | undefined;
+    /** Подпись кнопки копирования. */
     @property({ attribute: 'copy-label', reflect: true, useDefault: true }) accessor copyLabel = 'Скопировать';
     @query('.trigger') private accessor triggerWrapper!: HTMLSpanElement;
     @query('.panel') private accessor panel!: HTMLDivElement;

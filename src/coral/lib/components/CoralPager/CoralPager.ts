@@ -11,10 +11,15 @@ const active = (fraction?: number) => Number(fraction) >= 0.5;
 @customElement('coral-pager')
 export class CoralPager extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Вид шкалы индикатора страниц. */
     @property({ reflect: true, useDefault: true }) accessor scale: PagerScale = 'discrete';
+    /** Показывает или скрывает кнопки перемещения. */
     @property({ reflect: true, useDefault: true }) accessor shifters: 'on' | 'off' = 'on';
+    /** Запрещает движение по указанным направлениям prev и next. */
     @property({ attribute: false }) accessor shiftDisabled: Record<Direction, boolean> | undefined;
+    /** Доля видимой части каждого элемента от 0 до 1. */
     @property({ attribute: false }) accessor itemsState: number[] = [];
+    /** Доли видимой области и смещения для непрерывной шкалы. */
     @property({ attribute: false }) accessor scrollState: ContinuousPagerState = { visibleFraction: 0, shiftFraction: 0 };
     @query('.discrete') private accessor discrete!: HTMLElement | null;
 

@@ -3,6 +3,7 @@ import { property } from 'lit/decorators.js';
 import type { Theme } from '../../common/types';
 
 export abstract class ThemedElement extends LitElement {
+    /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */
     @property({ reflect: true, useDefault: true }) accessor theme: Theme = 'inherit';
 
     private parentTheme?: ThemedElement;

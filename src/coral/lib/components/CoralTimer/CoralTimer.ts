@@ -23,6 +23,7 @@ function plural(value: number, forms: [string, string, string]) {
 @customElement('coral-timer')
 export class CoralTimer extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Срок действия предложения. Укажите дату или момент времени с часовым поясом. */
     @property({ reflect: true }) accessor timer: string | undefined;
     @state() private accessor seconds = 0;
     private interval?: number;
