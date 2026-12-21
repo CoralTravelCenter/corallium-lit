@@ -10,6 +10,7 @@ import { IconFilter } from '@lib/filter';
 export class CoralIcon extends ThemedElement {
     static styles = unsafeCSS(styles);
     @property({ reflect: true }) accessor icon = '';
+    @property({ reflect: true, useDefault: true }) accessor src = '';
     @property({ reflect: true, useDefault: true }) accessor shape: ButtonShape = 'pill';
     @property({ attribute: 'icon-size', reflect: true }) accessor iconSize: string | undefined;
     @property({ attribute: 'symbol-size', reflect: true }) accessor symbolSize: string | undefined;
@@ -35,7 +36,9 @@ export class CoralIcon extends ThemedElement {
         this.style.setProperty('--fore-default-color', this.dark ? tokens.color_text_highlight__dark : tokens.color_text_highlight__light);
         this.style.setProperty('--back-default-color', this.dark ? tokens.footer_color_header_bg_accent_alt__dark : tokens.footer_color_header_bg_accent_alt__light);
         this.style.setProperty('--coral-icon-back-border-radius', this.shape === 'rounded' ? tokens.border_radius_s_m : '50%');
-        this.style.setProperty('--coral-icon-icon-filter-unique-url', this.filter.sync(this.icon ? this : undefined, { icon: this.icon }));
+        const src = this.src?.trim();
+        const icon = src ? { src } : this.icon;
+        this.style.setProperty('--coral-icon-icon-filter-unique-url', this.filter.sync(icon ? this : undefined, { icon }));
     }
 
     disconnectedCallback() {

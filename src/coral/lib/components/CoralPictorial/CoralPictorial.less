@@ -26,6 +26,15 @@
             aspect-ratio: 16 / 9;
             flex: 1;
             .responsive-container-prop(max-width, 100%, 100%, unset, unset, unset);
+            .container-from(note; {
+                aspect-ratio: auto;
+                // Reserve height from the column width without making taller text widen the image.
+                :host(:not([auto-height])) &::before {
+                    content: "";
+                    display: block;
+                    aspect-ratio: 16 / 9;
+                }
+            });
         }
         .textual {
             .grid-stack();
@@ -44,7 +53,11 @@
     &.vivid {
         .grid-stack();
         position: relative;
-        .responsive-container-prop(min-height, unset, unset, var(--coral-pictorial-pictorial-min-height), var(--coral-pictorial-pictorial-min-height), var(--coral-pictorial-pictorial-min-height));
+        .container-from(note; {
+            :host(:not([auto-height])) & {
+                min-height: var(--coral-pictorial-pictorial-min-height);
+            }
+        });
         &.normal {
             .textual {
                 justify-content: flex-end;

@@ -21,7 +21,7 @@
     --roundness: @border-radius-s-m;
 }
 
-each(@content-breakpoints, {
+each(@viewport-breakpoints, {
     @media (min-width: @value) {
         :host([data-coral-sizes~="@{index}-large"]) {
             .large-button-size();
