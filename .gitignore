@@ -37,3 +37,6 @@ GRAPHIFY_CONTEXT.md
 !/.github/workflows/
 /.github/workflows/*
 !/.github/workflows/release.yml
+!/.github/workflows/storybook.yml
+!/.storybook/
+storybook-static/

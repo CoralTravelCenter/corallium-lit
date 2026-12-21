@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import { coralPreview } from './tools/dev/shell'
 
-const resolve = {
+export const resolve = {
     alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
         '@lib': fileURLToPath(new URL('./src/coral/lib', import.meta.url)),

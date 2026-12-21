@@ -16,16 +16,21 @@
         "tools:import-icons": "node tools/import-from-figma.js",
         "dev": "vite",
         "build": "tsc -b && npm run build-lib-coral",
-        "preview": "vite build --outDir dist/playground && vite preview --outDir dist/playground"
+        "preview": "vite build --outDir dist/playground && vite preview --outDir dist/playground",
+        "storybook": "storybook dev -p 6006 --disable-telemetry",
+        "build-storybook": "storybook build --disable-telemetry && node tools/check-storybook.js"
     },
     "devDependencies": {
+        "@fontsource-variable/manrope": "5.3.2",
         "@iconify/tools": "^4.1.1",
+        "@storybook/web-components-vite": "11.0.7",
         "@types/node": "^22.13.10",
         "dotenv": "^16.4.7",
         "htmlparser2": "^9.1.0",
         "less": "^4.2.2",
         "lit": "^3.3.3",
-        "typescript": "~5.7.2",
+        "storybook": "11.0.7",
+        "typescript": "7.1.2",
         "vite": "^6.2.0"
     },
     "exports": {
