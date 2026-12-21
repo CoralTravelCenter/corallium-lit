@@ -150,7 +150,9 @@ function connectTabs(host: HTMLElement, list: HTMLElement) {
     function select(index: number) {
         if (disposed || !Number.isInteger(index)) return;
         readTabs();
-        applySelection(tabs[index]);
+        const tab = tabs[index];
+        applySelection(tab);
+        if (tab && isEnabled(tab)) scrollToItem(list, tab.button, { onlyIfHidden: true });
     }
 
     function onClick(event: MouseEvent) {
