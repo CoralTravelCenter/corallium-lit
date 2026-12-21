@@ -1,9 +1,14 @@
-import { exportToDirectory, importFromFigma, runSVGO } from "@iconify/tools";
+import { readFile } from 'node:fs/promises';
+import { cleanupSVG, exportToDirectory, importFromFigma, runSVGO, SVG } from "@iconify/tools";
 
 import { validIconIds } from '../src/common/icons.ts';
 import dotenv from 'dotenv';
 dotenv.config({ path: ['.env.local', '.env'] });
 
+const localIcons = new Map([
+    ['ui--sunlight--regular', 'public/landing/weather0.svg'],
+    ['ui--seawaves--regular', 'public/landing/weather1.svg'],
+]);
 const expected = new Set(validIconIds);
 const sources = new Map();
 
@@ -20,7 +25,7 @@ const { iconSet } = await importFromFigma({
 
         const style = node.parents[0].name.trim().split(/\s+/)[0].toLowerCase();
         const id = `ui--${normalize(name)}--${style}`;
-        if (!expected.has(id)) return null;
+        if (!expected.has(id) || localIcons.has(id)) return null;
         if (sources.has(id)) {
             throw new Error(`Duplicate icon ${id}: Figma nodes ${sources.get(id)} and ${node.id}`);
         }
@@ -28,6 +33,12 @@ const { iconSet } = await importFromFigma({
         return id;
     },
 });
+
+for (const [id, path] of localIcons) {
+    const svg = new SVG(await readFile(path, 'utf8'));
+    cleanupSVG(svg);
+    if (!iconSet.fromSVG(id, svg)) throw new Error(`Cannot import local icon: ${id}`);
+}
 
 // Validate the complete public set before writing any files.
 const missing = validIconIds.filter(id => !iconSet.exists(id));
