@@ -89,6 +89,21 @@ const appStyles = `
         text-align: center;
     }
 
+    #${APP_ID} .playground-flex-demo {
+        min-height: 168px;
+        padding: 12px;
+        box-sizing: border-box;
+        background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+    #${APP_ID} .playground-flex-demo span {
+        width: 36px;
+        line-height: 36px;
+        height: 36px;
+        text-align: center;
+        border-radius: 8px;
+        background: var(--playground-surface);
+    }
+
     #${APP_ID} .playground-sample-image {
         position: relative;
         isolation: isolate;
