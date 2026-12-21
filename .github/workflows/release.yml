@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release-scope:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a release branch
+        run: |
+          case "$GITHUB_HEAD_REF" in
+            release/*) ;;
+            *) echo "Use a release/* branch based on main"; exit 1 ;;
+          esac
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Keep the demo landing page out of main
+        run: |
+          if [ -e src/coral/landing.html ] || [ -e public/landing ]; then
+            echo "Landing HTML and assets belong in dev"
+            exit 1
+          fi
+          status=0
+          git grep -nE 'landing[.]html|/landing/|landingMarkup|view=landing' -- src tools public || status=$?
+          test "$status" -eq 1

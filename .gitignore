@@ -30,3 +30,10 @@ import-cache
 # Graphify
 graphify-out/
 GRAPHIFY_CONTEXT.md
+
+# Release workflow
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/release.yml

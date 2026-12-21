@@ -6,8 +6,8 @@ import dotenv from 'dotenv';
 dotenv.config({ path: ['.env.local', '.env'] });
 
 const localIcons = new Map([
-    ['ui--sunlight--regular', 'public/landing/weather0.svg'],
-    ['ui--seawaves--regular', 'public/landing/weather1.svg'],
+    ['ui--sunlight--regular', 'public/icons/sunlight.svg'],
+    ['ui--seawaves--regular', 'public/icons/seawaves.svg'],
 ]);
 const expected = new Set(validIconIds);
 const sources = new Map();
