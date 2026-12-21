@@ -1,4 +1,5 @@
 import { preservePlayground } from '../../tools/dev/preserve-dom.ts';
+import landingMarkup from './landing.html?raw';
 import playgroundMarkup from './playground.html?raw';
 
 type PlaygroundWindow = typeof globalThis & {
@@ -217,6 +218,18 @@ void import('./lib/index.ts').then(() => {
 });
 
 function mount(host: HTMLElement) {
+    if (new URLSearchParams(location.search).get('view') === 'landing') {
+        const template = document.createElement('template');
+        template.innerHTML = landingMarkup;
+        const sections = Array.from(template.content.querySelectorAll('section'));
+        host.replaceChildren(...sections);
+        (globalThis as PlaygroundWindow).__coralliumPlaygroundCleanup__ = () => {
+            stopPreview?.();
+            sections.forEach(section => section.remove());
+        };
+        return sections;
+    }
+
     ensureStyleTag(APP_STYLE_ID, appStyles);
     ensureStyleTag(PAGE_STYLE_ID, pageStyles);
     document.documentElement.classList.add(`${APP_ID}-active`);
@@ -253,7 +266,7 @@ function mount(host: HTMLElement) {
         document.documentElement.classList.remove(`${APP_ID}-active`);
         document.body.classList.remove(`${APP_ID}-active`);
     };
-    return app;
+    return [app];
 }
 
 function placeHeaderBubble(bubble: HTMLElement | null) {
