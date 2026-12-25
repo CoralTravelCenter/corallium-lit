@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">49 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">49/49 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">54 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">54/54 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -2055,7 +2055,7 @@ No static snippet: `...controlsFor(&#39;coral-feature&#39;)` could not be resolv
       <div class="badges">
         <label for="c-12-coral-icon-props" class="badge ok as-toggle">API description</label>
         <label for="c-12-coral-icon-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-12-coral-icon-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-12-coral-icon-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
         
         
       </div>
@@ -2147,6 +2147,51 @@ No static snippet: `...controlsFor(&#39;coral-icon&#39;)` could not be resolved 
               
               
               <pre><code>html`&lt;coral-icon icon=&quot;users-male1_user-solid&quot; symbol-size=&quot;32px&quot;&gt;&lt;/coral-icon&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Скруглённая подложка</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-icon
+  icon=&quot;ui--map--solid&quot;
+  shape=&quot;rounded&quot;
+  icon-size=&quot;72px&quot;
+  symbol-size=&quot;36px&quot;
+&gt;&lt;/coral-icon&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Цвета подложки и символа</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-icon
+  icon=&quot;ui--seawaves--regular&quot;
+  back-color=&quot;#D7F5F2&quot;
+  fore-color=&quot;#006660&quot;
+&gt;&lt;/coral-icon&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Свой SVG по адресу</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-icon
+  icon=&quot;&quot;
+  src=&quot;https://b2ccdn.coral.ru/content/lib/corallium/icons/ui--calendar--regular.svg&quot;
+&gt;&lt;/coral-icon&gt;`</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
 Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
             </div>
@@ -3588,7 +3633,7 @@ No static snippet: `...controlsFor(&#39;coral-tabs&#39;)` could not be resolved 
       <div class="badges">
         <label for="c-25-coral-tag-props" class="badge ok as-toggle">API description</label>
         <label for="c-25-coral-tag-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-25-coral-tag-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-25-coral-tag-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
@@ -3664,10 +3709,10 @@ export type CoralTagAttributes = {
               </div>
               
               
-              
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-tag&#39;)` could not be resolved statically.
+              <pre><code>html`&lt;coral-tag .text=${&#39;Первая береговая линия&#39;}&gt;&lt;/coral-tag&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.
 Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-tag&#39;)` could not be resolved statically.</div>
+Incomplete snippet: `...args` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -3676,9 +3721,34 @@ No static snippet: `...controlsFor(&#39;coral-tag&#39;)` could not be resolved s
               </div>
               
               
-              <pre><code>html`&lt;coral-tag icon=&quot;&quot;&gt;&lt;/coral-tag&gt;`</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
-Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+              <pre><code>html`&lt;coral-tag icon=&quot;&quot; .text=${&#39;Всё включено&#39;}&gt;&lt;/coral-tag&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.
+Incomplete snippet: `renderComponent` could not be resolved statically.
+Incomplete snippet: `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Пляж отеля</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-tag icon=&quot;ui--seawaves--regular&quot; .text=${&#39;Собственный пляж&#39;}&gt;&lt;/coral-tag&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.
+Incomplete snippet: `renderComponent` could not be resolved statically.
+Incomplete snippet: `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Условия бронирования</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-tag icon=&quot;ui--calendar--regular&quot; .text=${&#39;Раннее бронирование&#39;}&gt;&lt;/coral-tag&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.
+Incomplete snippet: `renderComponent` could not be resolved statically.
+Incomplete snippet: `...Example.args` could not be resolved statically.</div>
             </div>
         </div>
     

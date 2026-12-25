@@ -8,13 +8,68 @@
         "coral-tag--example": {
           "id": "coral-tag--example",
           "name": "Метка",
-          "warning": "Incomplete snippet: `...controlsFor('coral-tag')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-tag')` could not be resolved statically."
+          "snippet": "html`<coral-tag .text=${'Первая береговая линия'}></coral-tag>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "text",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-tag",
+            {
+              "kind": "prop",
+              "arg": "text",
+              "text": " .text=${'Первая береговая линия'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-tag>`"
+          ],
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `...args` could not be resolved statically."
         },
         "coral-tag--without-icon": {
           "id": "coral-tag--without-icon",
           "name": "Без иконки",
-          "snippet": "html`<coral-tag icon=\"\"></coral-tag>`",
+          "snippet": "html`<coral-tag icon=\"\" .text=${'Всё включено'}></coral-tag>`",
           "template": [
+            {
+              "kind": "guard",
+              "arg": "text",
+              "text": ""
+            },
             "html`",
             {
               "kind": "style",
@@ -37,6 +92,12 @@
               "space": " "
             },
             {
+              "kind": "prop",
+              "arg": "text",
+              "text": " .text=${'Всё включено'}",
+              "space": " "
+            },
+            {
               "kind": "attr",
               "arg": "theme",
               "mode": "field",
@@ -52,7 +113,117 @@
             },
             "</coral-tag>`"
           ],
-          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `...Example.args` could not be resolved statically."
+        },
+        "coral-tag--beach": {
+          "id": "coral-tag--beach",
+          "name": "Пляж отеля",
+          "snippet": "html`<coral-tag icon=\"ui--seawaves--regular\" .text=${'Собственный пляж'}></coral-tag>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "text",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-tag",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": " icon=\"ui--seawaves--regular\"",
+              "space": " "
+            },
+            {
+              "kind": "prop",
+              "arg": "text",
+              "text": " .text=${'Собственный пляж'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-tag>`"
+          ],
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `...Example.args` could not be resolved statically."
+        },
+        "coral-tag--early-booking": {
+          "id": "coral-tag--early-booking",
+          "name": "Условия бронирования",
+          "snippet": "html`<coral-tag icon=\"ui--calendar--regular\" .text=${'Раннее бронирование'}></coral-tag>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "text",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-tag",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": " icon=\"ui--calendar--regular\"",
+              "space": " "
+            },
+            {
+              "kind": "prop",
+              "arg": "text",
+              "text": " .text=${'Раннее бронирование'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-tag>`"
+          ],
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `...Example.args` could not be resolved statically."
         }
       }
     }

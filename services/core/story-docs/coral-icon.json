@@ -78,6 +78,212 @@
             "></coral-icon>`"
           ],
           "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-icon--rounded": {
+          "id": "coral-icon--rounded",
+          "name": "Скруглённая подложка",
+          "snippet": "html`<coral-icon\n  icon=\"ui--map--solid\"\n  shape=\"rounded\"\n  icon-size=\"72px\"\n  symbol-size=\"36px\"\n></coral-icon>`",
+          "template": [
+            "html`<coral-icon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "\n  icon=\"ui--map--solid\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "\n  shape=\"rounded\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon-size",
+              "mode": "render",
+              "text": "\n  icon-size=\"72px\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "symbol-size",
+              "mode": "render",
+              "text": "\n  symbol-size=\"36px\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backColor",
+              "name": "back-color",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "foreColor",
+              "name": "fore-color",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n></coral-icon>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-icon--custom-colors": {
+          "id": "coral-icon--custom-colors",
+          "name": "Цвета подложки и символа",
+          "snippet": "html`<coral-icon\n  icon=\"ui--seawaves--regular\"\n  back-color=\"#D7F5F2\"\n  fore-color=\"#006660\"\n></coral-icon>`",
+          "template": [
+            "html`<coral-icon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "\n  icon=\"ui--seawaves--regular\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "back-color",
+              "mode": "render",
+              "text": "\n  back-color=\"#D7F5F2\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "fore-color",
+              "mode": "render",
+              "text": "\n  fore-color=\"#006660\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconSize",
+              "name": "icon-size",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "symbolSize",
+              "name": "symbol-size",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n></coral-icon>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-icon--custom-svg": {
+          "id": "coral-icon--custom-svg",
+          "name": "Свой SVG по адресу",
+          "snippet": "html`<coral-icon\n  icon=\"\"\n  src=\"https://b2ccdn.coral.ru/content/lib/corallium/icons/ui--calendar--regular.svg\"\n></coral-icon>`",
+          "template": [
+            "html`<coral-icon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "\n  icon=\"\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "mode": "field",
+              "text": "\n  src=\"https://b2ccdn.coral.ru/content/lib/corallium/icons/ui--calendar--regular.svg\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backColor",
+              "name": "back-color",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "foreColor",
+              "name": "fore-color",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconSize",
+              "name": "icon-size",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "symbolSize",
+              "name": "symbol-size",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n></coral-icon>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
         }
       }
     }
