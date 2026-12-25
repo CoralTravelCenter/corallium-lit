@@ -8,7 +8,22 @@
         "coral-contact--example": {
           "id": "coral-contact--example",
           "name": "Контакт",
-          "warning": "Incomplete snippet: `...controlsFor('coral-contact')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-contact')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...contactStory(phoneContact)` could not be resolved statically.\nNo static snippet: `...contactStory(phoneContact)` could not be resolved statically."
+        },
+        "coral-contact--email": {
+          "id": "coral-contact--email",
+          "name": "Электронная почта",
+          "warning": "Incomplete snippet: `...contactStory(emailContact)` could not be resolved statically.\nNo static snippet: `...contactStory(emailContact)` could not be resolved statically."
+        },
+        "coral-contact--without-icon": {
+          "id": "coral-contact--without-icon",
+          "name": "Без иконки",
+          "warning": "Incomplete snippet: `...contactStory({ ...phoneContact, icon: '' })` could not be resolved statically.\nNo static snippet: `...contactStory({ ...phoneContact, icon: '' })` could not be resolved statically."
+        },
+        "coral-contact--without-button": {
+          "id": "coral-contact--without-button",
+          "name": "Без кнопки",
+          "warning": "Incomplete snippet: `...contactStory({ ...phoneContact, actionLabel: '' })` could not be resolved statically.\nNo static snippet: `...contactStory({ ...phoneContact, actionLabel: '' })` could not be resolved statically."
         }
       }
     }

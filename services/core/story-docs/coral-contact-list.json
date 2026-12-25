@@ -8,7 +8,73 @@
         "coral-contact-list--example": {
           "id": "coral-contact-list--example",
           "name": "Список контактов",
-          "warning": "Incomplete snippet: `...controlsFor('coral-contact-list')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-contact-list')` could not be resolved statically."
+          "snippet": "renderComponent({  }, context, prepareList)",
+          "warning": "Incomplete snippet: `...controlsFor('coral-contact-list', fields)` could not be resolved statically."
+        },
+        "coral-contact-list--four-services": {
+          "id": "coral-contact-list--four-services",
+          "name": "Четыре службы",
+          "warning": "Incomplete snippet: `...four.parameters` could not be resolved statically.\nNo static snippet: `...Example`, `...four` could not be resolved statically."
+        },
+        "coral-contact-list--without-heading": {
+          "id": "coral-contact-list--without-heading",
+          "name": "Без заголовка",
+          "snippet": "html`<coral-contact-list .heading=${''}></coral-contact-list>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-contact-list::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-contact-list::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-contact-list::part(list)",
+              "arg": "list-part",
+              "text": ""
+            },
+            "<coral-contact-list",
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": " .heading=${''}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-contact-list>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
         }
       }
     }

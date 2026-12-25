@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">92 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">92/92 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">97 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">97/97 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -1781,7 +1781,7 @@ Incomplete snippet: `...Example`, `...Scroll.args` could not be resolved statica
       <div class="badges">
         <label for="c-8-coral-contact-props" class="badge ok as-toggle">API description</label>
         <label for="c-8-coral-contact-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-8-coral-contact-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-8-coral-contact-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
@@ -1861,9 +1861,41 @@ export type CoralContactAttributes = {
               
               
               
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-contact&#39;)` could not be resolved statically.
-Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-contact&#39;)` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...contactStory(phoneContact)` could not be resolved statically.
+No static snippet: `...contactStory(phoneContact)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Электронная почта</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...contactStory(emailContact)` could not be resolved statically.
+No static snippet: `...contactStory(emailContact)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Без иконки</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...contactStory({ ...phoneContact, icon: &#39;&#39; })` could not be resolved statically.
+No static snippet: `...contactStory({ ...phoneContact, icon: &#39;&#39; })` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Без кнопки</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...contactStory({ ...phoneContact, actionLabel: &#39;&#39; })` could not be resolved statically.
+No static snippet: `...contactStory({ ...phoneContact, actionLabel: &#39;&#39; })` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -1979,7 +2011,7 @@ No static snippet: `...controlsFor(&#39;coral-contact-generic&#39;)` could not b
       <div class="badges">
         <label for="c-10-coral-contact-list-props" class="badge ok as-toggle">API description</label>
         <label for="c-10-coral-contact-list-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-10-coral-contact-list-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-10-coral-contact-list-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
         
         
       </div>
@@ -2055,10 +2087,30 @@ export type CoralContactListAttributes = {
               </div>
               
               
+              <pre><code>renderComponent({  }, context, prepareList)</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-contact-list&#39;, fields)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Четыре службы</span>
+                <span class="badge info">incomplete example</span>
+              </div>
               
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-contact-list&#39;)` could not be resolved statically.
-Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-contact-list&#39;)` could not be resolved statically.</div>
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...four.parameters` could not be resolved statically.
+No static snippet: `...Example`, `...four` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Без заголовка</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-contact-list .heading=${&#39;&#39;}&gt;&lt;/coral-contact-list&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
             </div>
         </div>
     
