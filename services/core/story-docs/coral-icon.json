@@ -9,6 +9,75 @@
           "id": "coral-icon--example",
           "name": "Иконка",
           "warning": "Incomplete snippet: `...controlsFor('coral-icon')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-icon')` could not be resolved statically."
+        },
+        "coral-icon--portrait": {
+          "id": "coral-icon--portrait",
+          "name": "Вертикальный символ",
+          "snippet": "html`<coral-icon icon=\"users-male1_user-solid\" symbol-size=\"32px\"></coral-icon>`",
+          "template": [
+            "html`<coral-icon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": " icon=\"users-male1_user-solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "symbol-size",
+              "mode": "render",
+              "text": " symbol-size=\"32px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "backColor",
+              "name": "back-color",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "foreColor",
+              "name": "fore-color",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconSize",
+              "name": "icon-size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></coral-icon>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
         }
       }
     }

@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r as o,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const e={id:"coral-accordion",title:"Аккордеон и подсказки/Аккордеон",component:"coral-accordion"},t={name:"Аккордеон",...r("coral-accordion"),render:o},d=["Example"];export{t as Example,d as __namedExportsOrder,e as default};

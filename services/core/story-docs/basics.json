@@ -24,6 +24,11 @@
           "id": "basics--icons",
           "name": "Иконки",
           "warning": "No static snippet: `meta.component` is not set."
+        },
+        "basics--icon-filters": {
+          "id": "basics--icon-filters",
+          "name": "Проверка фильтров иконок",
+          "warning": "No static snippet: `meta.component` is not set."
         }
       }
     }

@@ -55,16 +55,6 @@
         "$ref": "../services/core/story-docs/coral-tabs.json#/components/coral-tabs"
       }
     },
-    "coral-tab": {
-      "id": "coral-tab",
-      "name": "coral-tab",
-      "docgen": {
-        "$ref": "../services/core/docgen/coral-tab.json#/components/coral-tab"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/coral-tab.json#/components/coral-tab"
-      }
-    },
     "coral-page-nav": {
       "id": "coral-page-nav",
       "name": "coral-page-nav",
@@ -73,6 +63,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/coral-page-nav.json#/components/coral-page-nav"
+      }
+    },
+    "coral-tab": {
+      "id": "coral-tab",
+      "name": "coral-tab",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-tab.json#/components/coral-tab"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-tab.json#/components/coral-tab"
       }
     },
     "coral-accordion": {

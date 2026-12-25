@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r as o,c as t}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const p={id:"coral-tooltip",title:"Аккордеон и подсказки/Подсказка",component:"coral-tooltip"},a={name:"Подсказка",...t("coral-tooltip"),render:o},n=["Example"];export{a as Example,n as __namedExportsOrder,p as default};

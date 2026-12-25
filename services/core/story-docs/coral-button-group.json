@@ -9,6 +9,15 @@
           "id": "coral-button-group--example",
           "name": "Группа кнопок",
           "warning": "Incomplete snippet: `...controlsFor('coral-button-group')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-button-group')` could not be resolved statically."
+        },
+        "coral-button-group--trait-priority": {
+          "id": "coral-button-group--trait-priority",
+          "name": "Приоритет оформления группы",
+          "snippet": "html`\n    <main class=\"guide component-guide component-example\">\n        <section class=\"demo\" data-component=\"coral-button-group\">\n            <coral-button-group trait=\"ghost\">\n                <coral-button primary trait=\"inline\"><button type=\"button\">Забронировать</button></coral-button>\n                <coral-button trait=\"pale\"><button type=\"button\">Изменить даты</button></coral-button>\n            </coral-button-group>\n        </section>\n    </main>\n`",
+          "template": [
+            "html`\n    <main class=\"guide component-guide component-example\">\n        <section class=\"demo\" data-component=\"coral-button-group\">\n            <coral-button-group trait=\"ghost\">\n                <coral-button primary trait=\"inline\"><button type=\"button\">Забронировать</button></coral-button>\n                <coral-button trait=\"pale\"><button type=\"button\">Изменить даты</button></coral-button>\n            </coral-button-group>\n        </section>\n    </main>\n`"
+          ],
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically."
         }
       }
     }

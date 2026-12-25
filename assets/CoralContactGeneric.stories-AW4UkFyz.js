@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r as o,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const n={id:"coral-contact-generic",title:"Контакты/Контакты Coral",component:"coral-contact-generic"},a={name:"Контакты Coral",...r("coral-contact-generic"),render:o},l=["Example"];export{a as Example,l as __namedExportsOrder,n as default};

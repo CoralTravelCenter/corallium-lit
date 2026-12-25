@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r as o,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const c={id:"coral-collection",title:"Карточки и контент/Коллекция карточек",component:"coral-collection"},n={name:"Коллекция карточек",...r("coral-collection"),render:o},a=["Example"];export{n as Example,a as __namedExportsOrder,c as default};

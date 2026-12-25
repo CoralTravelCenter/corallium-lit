@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r as o,c as a}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const t={id:"coral-page-nav",title:"Навигация/Навигация по странице",component:"coral-page-nav"},p={name:"Навигация по странице",...a("coral-page-nav"),render:o},m=["Example"];export{p as Example,m as __namedExportsOrder,t as default};

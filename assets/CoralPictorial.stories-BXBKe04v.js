@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r as o,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const i={id:"coral-pictorial",title:"Карточки и контент/Карточка с изображением",component:"coral-pictorial"},c={name:"Карточка с изображением",...r("coral-pictorial"),render:o},l=["Example"];export{c as Example,l as __namedExportsOrder,i as default};

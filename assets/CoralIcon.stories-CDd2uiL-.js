@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r as o,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const c={id:"coral-icon",title:"Иконки и метки/Иконка",component:"coral-icon"},a={name:"Иконка",...r("coral-icon"),render:o},m=["Example"];export{a as Example,m as __namedExportsOrder,c as default};

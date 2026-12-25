@@ -8,7 +8,170 @@
         "coral-button--example": {
           "id": "coral-button--example",
           "name": "Кнопка",
-          "warning": "Incomplete snippet: `...controlsFor('coral-button')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-button')` could not be resolved statically."
+          "snippet": "html`<coral-button\n  .trait=${defaults.trait}\n  .shape=${defaults.shape}\n  .size=${defaults.size}\n  .action=${'button'}\n></coral-button>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "action",
+              "text": ""
+            },
+            "html`<coral-button",
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "\n  .trait=${defaults.trait}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "\n  .shape=${defaults.shape}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "\n  .size=${defaults.size}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "action",
+              "text": "\n  .action=${'button'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon-prefix",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon-suffix",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "primary",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-button>`"
+          ],
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `defaults` could not be resolved statically."
+        },
+        "coral-button--with-icons": {
+          "id": "coral-button--with-icons",
+          "name": "Иконки по обе стороны текста",
+          "snippet": "html`<coral-button\n  .trait=${defaults.trait}\n  .shape=${defaults.shape}\n  .size=${defaults.size}\n  icon-prefix=\"transportation-plane-regular\"\n  icon-suffix=\"ui--rightarrow--regular\"\n  .action=${'button'}\n></coral-button>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "action",
+              "text": ""
+            },
+            "html`<coral-button",
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "\n  .trait=${defaults.trait}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "\n  .shape=${defaults.shape}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "\n  .size=${defaults.size}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon-prefix",
+              "mode": "render",
+              "text": "\n  icon-prefix=\"transportation-plane-regular\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon-suffix",
+              "mode": "render",
+              "text": "\n  icon-suffix=\"ui--rightarrow--regular\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "action",
+              "text": "\n  .action=${'button'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "primary",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-button>`"
+          ],
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `defaults` could not be resolved statically."
         }
       }
     }

@@ -50,15 +50,24 @@
     
     <link href="./sb-addons/storybook-web-components-docs-1/register-print-hole-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/storybook-2/manager-bundle.js" rel="modulepreload" />
-      <script>
+    <link href="./sb-addons/docs-2/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/storybook-3/manager-bundle.js" rel="modulepreload" />
+      <style>
+    .docblock-argstable > .docblock-argstable-body > tr > td {
+        vertical-align: middle;
+    }
+</style>
+<script>
     {
         const url = new URL(location.href);
         const key = url.searchParams.has('path') ? 'path' : 'id';
         const value = url.searchParams.get(key);
         const match = value?.match(/^((?:[/]story[/])?)(actions|collections|contacts|content|highlights|navigation|offers)--(coral-[a-z-]+)$/);
-        if (match) {
-            url.searchParams.set(key, match[1] + match[3] + '--example');
+        const path = match ? match[1] + match[3] + '--example' : value;
+        const target = path?.replace(/(^|[/])coral-tab--/, '$1coral-tabs--');
+        if (target && target !== value) {
+            url.searchParams.set(key, target);
             history.replaceState(history.state, '', url);
         }
     }
@@ -70,6 +79,8 @@
       }
     </style>
 
+    
+    <link href="./sb-addons/storybook-3/manager-bundle.css" rel="stylesheet" />
     
   </head>
   <body>
@@ -93,7 +104,7 @@
   "measure": true,
   "outline": true,
   "menuOnboardingChecklist": true,
-  "sidebarOnboardingChecklist": true,
+  "sidebarOnboardingChecklist": false,
   "viewport": true
 };
         
@@ -107,7 +118,9 @@
         
       
         
-          window['DOCS_OPTIONS'] = {};
+          window['DOCS_OPTIONS'] = {
+  "defaultName": "Документация"
+};
         
       
         
@@ -149,7 +162,9 @@
       
         import './sb-addons/storybook-web-components-docs-1/register-print-hole-bundle.js';
       
-        import './sb-addons/storybook-2/manager-bundle.js';
+        import './sb-addons/docs-2/manager-bundle.js';
+      
+        import './sb-addons/storybook-3/manager-bundle.js';
       
 
       import './sb-manager/runtime.js';

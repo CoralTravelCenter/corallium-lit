@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r as o,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const a={id:"coral-bubble",title:"Всплывающие элементы/Плавающая кнопка",component:"coral-bubble"},n={name:"Плавающая кнопка",...r("coral-bubble"),render:o},b=["Example"];export{n as Example,b as __namedExportsOrder,a as default};

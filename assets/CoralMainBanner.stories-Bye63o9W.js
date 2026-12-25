@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r as n,c as r}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const t={id:"coral-main-banner",title:"Изображения и баннеры/Главный баннер",component:"coral-main-banner"},m={name:"Главный баннер",...r("coral-main-banner"),render:n},i=["Example"];export{m as Example,i as __namedExportsOrder,t as default};

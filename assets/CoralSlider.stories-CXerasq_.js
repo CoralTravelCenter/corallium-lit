@@ -1,1 +1,0 @@
-import"./iframe-CzGDR5N2.js";import{r,c as o}from"./component-Cm5Txivs.js";import"./preload-helper-Dp1pzeXC.js";const s={id:"coral-slider",title:"Слайдер/Слайдер",component:"coral-slider"},a={name:"Слайдер",...o("coral-slider"),render:r},n=["Example"];export{a as Example,n as __namedExportsOrder,s as default};

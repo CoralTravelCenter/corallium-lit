@@ -8,7 +8,18 @@
         "coral-tab--example": {
           "id": "coral-tab--example",
           "name": "Панель вкладки",
-          "warning": "Incomplete snippet: `...controlsFor('coral-tab')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-tab')` could not be resolved statically."
+          "snippet": "html`<coral-tab></coral-tab>`",
+          "template": [
+            "html`<coral-tab>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-tab>`"
+          ],
+          "warning": "Incomplete snippet: `renderComponent` could not be resolved statically."
         }
       }
     }
