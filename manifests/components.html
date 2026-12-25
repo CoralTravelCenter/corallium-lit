@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">84 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">84/84 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">92 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">92/92 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -3101,7 +3101,7 @@ No static snippet: `...controlsFor(&#39;coral-page-nav&#39;)` could not be resol
       <div class="badges">
         <label for="c-18-coral-pager-props" class="badge ok as-toggle">API description</label>
         <label for="c-18-coral-pager-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-18-coral-pager-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-18-coral-pager-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
         
         
       </div>
@@ -3204,9 +3204,31 @@ export type CoralPagerEvents = {
               
               
               
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-pager&#39;)` could not be resolved statically.
+              <div class="snippet-warning">Incomplete snippet: `...controls` could not be resolved statically.
 Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-pager&#39;)` could not be resolved statically.</div>
+No static snippet: `...controls` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Непрерывная шкала</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-pager scale=&quot;continuous&quot;&gt;&lt;/coral-pager&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Только стрелки</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-pager scale=&quot;off&quot;&gt;&lt;/coral-pager&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -3655,7 +3677,7 @@ No static snippet: `...controlsFor(&#39;coral-popup&#39;)` could not be resolved
       <div class="badges">
         <label for="c-22-coral-slider-props" class="badge ok as-toggle">API description</label>
         <label for="c-22-coral-slider-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-22-coral-slider-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-22-coral-slider-stories" class="badge ok as-toggle">7 stories · 7 incomplete</label>
         
         
       </div>
@@ -3771,9 +3793,76 @@ export type CoralSliderMethods = {
               
               
               
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-slider&#39;)` could not be resolved statically.
+              <div class="snippet-warning">Incomplete snippet: `...controls` could not be resolved statically.
 Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-slider&#39;)` could not be resolved statically.</div>
+No static snippet: `...controls` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Один слайд</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-slider layout=&quot;1&quot;&gt;&lt;/coral-slider&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...controls.parameters` could not be resolved statically.
+Incomplete snippet: `renderComponent` could not be resolved statically.
+Incomplete snippet: `...controls`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Бесконечная прокрутка</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-slider layout=&quot;1&quot; loop&gt;&lt;/coral-slider&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Навигация с точками</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-slider layout=&quot;1&quot;&gt;&lt;/coral-slider&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Навигация со шкалой</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-slider pager-scale=&quot;continuous&quot;&gt;&lt;/coral-slider&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Только стрелки</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-slider pager-scale=&quot;off&quot;&gt;&lt;/coral-slider&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Без стрелок</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-slider nav=&quot;off&quot;&gt;&lt;/coral-slider&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
             </div>
         </div>
     

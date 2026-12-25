@@ -8,7 +8,833 @@
         "coral-slider--example": {
           "id": "coral-slider--example",
           "name": "Слайдер",
-          "warning": "Incomplete snippet: `...controlsFor('coral-slider')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-slider')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...controls` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controls` could not be resolved statically."
+        },
+        "coral-slider--single": {
+          "id": "coral-slider--single",
+          "name": "Один слайд",
+          "snippet": "html`<coral-slider layout=\"1\"></coral-slider>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav)",
+              "arg": "nav-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-next)",
+              "arg": "nav-next-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-prev)",
+              "arg": "nav-prev-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(slide)",
+              "arg": "slide-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(track)",
+              "arg": "track-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(viewport)",
+              "arg": "viewport-part",
+              "text": ""
+            },
+            "<coral-slider",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": " layout=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextButton",
+              "name": "next-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagerScale",
+              "name": "pager-scale",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "prevButton",
+              "name": "prev-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nav",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-slider>`"
+          ],
+          "warning": "Incomplete snippet: `...controls.parameters` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `...controls`, `...Example.args` could not be resolved statically."
+        },
+        "coral-slider--loop": {
+          "id": "coral-slider--loop",
+          "name": "Бесконечная прокрутка",
+          "snippet": "html`<coral-slider layout=\"1\" loop></coral-slider>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav)",
+              "arg": "nav-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-next)",
+              "arg": "nav-next-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-prev)",
+              "arg": "nav-prev-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(slide)",
+              "arg": "slide-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(track)",
+              "arg": "track-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(viewport)",
+              "arg": "viewport-part",
+              "text": ""
+            },
+            "<coral-slider",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": " layout=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "mode": "field",
+              "text": " loop",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextButton",
+              "name": "next-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagerScale",
+              "name": "pager-scale",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "prevButton",
+              "name": "prev-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nav",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-slider>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-slider--dots": {
+          "id": "coral-slider--dots",
+          "name": "Навигация с точками",
+          "snippet": "html`<coral-slider layout=\"1\"></coral-slider>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav)",
+              "arg": "nav-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-next)",
+              "arg": "nav-next-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-prev)",
+              "arg": "nav-prev-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(slide)",
+              "arg": "slide-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(track)",
+              "arg": "track-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(viewport)",
+              "arg": "viewport-part",
+              "text": ""
+            },
+            "<coral-slider",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": " layout=\"1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextButton",
+              "name": "next-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagerScale",
+              "name": "pager-scale",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "prevButton",
+              "name": "prev-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nav",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-slider>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-slider--continuous": {
+          "id": "coral-slider--continuous",
+          "name": "Навигация со шкалой",
+          "snippet": "html`<coral-slider pager-scale=\"continuous\"></coral-slider>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav)",
+              "arg": "nav-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-next)",
+              "arg": "nav-next-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-prev)",
+              "arg": "nav-prev-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(slide)",
+              "arg": "slide-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(track)",
+              "arg": "track-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(viewport)",
+              "arg": "viewport-part",
+              "text": ""
+            },
+            "<coral-slider",
+            {
+              "kind": "attr",
+              "arg": "pager-scale",
+              "mode": "render",
+              "text": " pager-scale=\"continuous\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextButton",
+              "name": "next-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "prevButton",
+              "name": "prev-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nav",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-slider>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-slider--arrows": {
+          "id": "coral-slider--arrows",
+          "name": "Только стрелки",
+          "snippet": "html`<coral-slider pager-scale=\"off\"></coral-slider>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav)",
+              "arg": "nav-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-next)",
+              "arg": "nav-next-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-prev)",
+              "arg": "nav-prev-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(slide)",
+              "arg": "slide-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(track)",
+              "arg": "track-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(viewport)",
+              "arg": "viewport-part",
+              "text": ""
+            },
+            "<coral-slider",
+            {
+              "kind": "attr",
+              "arg": "pager-scale",
+              "mode": "render",
+              "text": " pager-scale=\"off\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextButton",
+              "name": "next-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "prevButton",
+              "name": "prev-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nav",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-slider>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-slider--without-arrows": {
+          "id": "coral-slider--without-arrows",
+          "name": "Без стрелок",
+          "snippet": "html`<coral-slider nav=\"off\"></coral-slider>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav)",
+              "arg": "nav-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-next)",
+              "arg": "nav-next-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(nav-prev)",
+              "arg": "nav-prev-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(slide)",
+              "arg": "slide-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(track)",
+              "arg": "track-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-slider::part(viewport)",
+              "arg": "viewport-part",
+              "text": ""
+            },
+            "<coral-slider",
+            {
+              "kind": "attr",
+              "arg": "nav",
+              "mode": "field",
+              "text": " nav=\"off\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextButton",
+              "name": "next-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagerScale",
+              "name": "pager-scale",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "prevButton",
+              "name": "prev-button",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-slider>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
         }
       }
     }

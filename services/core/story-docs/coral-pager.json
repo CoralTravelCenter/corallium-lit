@@ -8,7 +8,197 @@
         "coral-pager--example": {
           "id": "coral-pager--example",
           "name": "Индикатор страниц",
-          "warning": "Incomplete snippet: `...controlsFor('coral-pager')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-pager')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...controls` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controls` could not be resolved statically."
+        },
+        "coral-pager--continuous": {
+          "id": "coral-pager--continuous",
+          "name": "Непрерывная шкала",
+          "snippet": "html`<coral-pager scale=\"continuous\"></coral-pager>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "itemsState",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "scrollState",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "shiftDisabled",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(continuous-scale)",
+              "arg": "continuous-scale-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(discrete-scale)",
+              "arg": "discrete-scale-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(scale)",
+              "arg": "scale-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(thumb)",
+              "arg": "thumb-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(track)",
+              "arg": "track-part",
+              "text": ""
+            },
+            "<coral-pager",
+            {
+              "kind": "attr",
+              "arg": "scale",
+              "mode": "field",
+              "text": " scale=\"continuous\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shifters",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></coral-pager>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-pager--arrows": {
+          "id": "coral-pager--arrows",
+          "name": "Только стрелки",
+          "snippet": "html`<coral-pager scale=\"off\"></coral-pager>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "itemsState",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "scrollState",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "shiftDisabled",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(continuous-scale)",
+              "arg": "continuous-scale-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(discrete-scale)",
+              "arg": "discrete-scale-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(scale)",
+              "arg": "scale-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(thumb)",
+              "arg": "thumb-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pager::part(track)",
+              "arg": "track-part",
+              "text": ""
+            },
+            "<coral-pager",
+            {
+              "kind": "attr",
+              "arg": "scale",
+              "mode": "field",
+              "text": " scale=\"off\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shifters",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></coral-pager>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
         }
       }
     }
