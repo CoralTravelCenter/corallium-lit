@@ -1,10 +1,12 @@
 import '../src/coral/lib/components/CoralContactList/CoralContactList.ts';
-import { controlsFor, renderComponent } from './component.js';
+import { componentDocs, controlsFor, renderComponent } from './component.js';
 
 export default {
     id: 'coral-contact-list',
     title: 'Контакты/Список контактов',
     component: 'coral-contact-list',
+    tags: ['autodocs'],
+    parameters: { docs: componentDocs },
 };
 
 export const Example = {

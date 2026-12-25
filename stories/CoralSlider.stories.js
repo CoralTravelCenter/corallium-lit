@@ -1,10 +1,12 @@
 import '../src/coral/lib/components/CoralSlider/CoralSlider.ts';
-import { controlsFor, renderComponent } from './component.js';
+import { componentDocs, controlsFor, renderComponent } from './component.js';
 
 export default {
     id: 'coral-slider',
     title: 'Слайдер/Слайдер',
     component: 'coral-slider',
+    tags: ['autodocs'],
+    parameters: { docs: componentDocs },
 };
 
 export const Example = {

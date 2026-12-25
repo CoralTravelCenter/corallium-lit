@@ -6,10 +6,14 @@ document.documentElement.lang = 'ru';
 
 export default {
     // В Storybook 11 серверные argTypes отсутствуют в контексте render.
-    loaders: [async ({ component }) => {
+    loaders: [async ({ component, viewMode }) => {
         if (!component) return {};
         const service = getService('core/docgen', { internal: true });
         const docs = await service.queries.docgen.loaded({ id: component });
+        if (component === 'coral-tabs' && viewMode === 'docs') {
+            const panel = await service.queries.docgen.loaded({ id: 'coral-tab' });
+            return { docs, panel };
+        }
         return { docs };
     }],
     globalTypes: {
@@ -21,15 +25,20 @@ export default {
             },
         },
     },
-    initialGlobals: { theme: 'dark' },
+    initialGlobals: { theme: 'light' },
     decorators: [(story, context) => {
         document.documentElement.dataset.pageTheme = context.globals.theme;
         return story();
     }],
     parameters: {
+        actions: { disable: true },
+        interactions: { disable: true },
         controls: { disableSaveFromUI: true },
+        docs: { codePanel: false },
         layout: 'fullscreen',
         backgrounds: { disable: true },
+        measure: { disable: true },
+        outline: { disable: true },
         viewport: { options: {
             phone: { name: 'Телефон', styles: { width: '390px', height: '844px' } },
             desktop: { name: 'Компьютер', styles: { width: '1440px', height: '900px' } },

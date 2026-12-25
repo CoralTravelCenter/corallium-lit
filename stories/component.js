@@ -1,9 +1,12 @@
-import { html, render } from 'lit';
-import { useArgs } from 'storybook/preview-api';
+import { html, nothing } from 'lit';
+import { createElement } from 'react';
+import { Story } from '@storybook/addon-docs/blocks';
 import { examples } from './examples.js';
 import { contracts } from './contracts.js';
 
-export function source(text) {
+export const componentDocs = { page: () => createElement(Story) };
+
+export function source(text, content = text) {
     async function copy(event) {
         const button = event.currentTarget;
         try {
@@ -20,7 +23,7 @@ export function source(text) {
     }
     return html`<section class="source"><header>HTML
         <button class="copy" aria-live="polite" @click=${copy}>Скопировать</button>
-    </header><pre><code>${text}</code></pre></section>`;
+    </header><pre><code>${content}</code></pre></section>`;
 }
 
 function setupPager(pager) {
@@ -39,37 +42,52 @@ function setupPopup(popup) {
     popup.parentElement.querySelector('[data-open-popup="story-travel-popup"]').onclick = () => popup.show();
 }
 
-function propertyTable(tag, argTypes) {
-    // Значения до подключения к DOM не зависят от настроек примера и родителя.
-    const defaults = document.createElement(tag);
-    const rows = [];
+// Размечаем имена тегов без вставки HTML из описаний.
+function inlineCode(text) {
+    return text.split(/(<[a-z][a-z-]*>|\bcoral-[a-z-]+\b|part="action")/g).map((part, i) => {
+        if (i % 2 === 0) return part;
+        return html`<code>${part.startsWith('coral-') ? '<' + part + '>' : part}</code>`;
+    });
+}
+
+// Значения Lit до подключения к DOM дополняем визуальными значениями из CSS.
+function properties(tag) {
+    const instance = document.createElement(tag);
+    const fields = [];
     for (const [name, options] of customElements.get(tag).elementProperties) {
         if (options.state || typeof name !== 'string') continue;
         const attribute = options.attribute === false ? null
             : typeof options.attribute === 'string' ? options.attribute : name.toLowerCase();
-        const info = argTypes[name] ?? argTypes[attribute];
-        const type = info?.table.type?.summary ?? info?.type?.name;
-        // Адаптивный размер разворачивается в тысячи комбинаций.
-        const values = info?.type?.name === 'enum' && info.type.value.length <= 12
-            ? info.type.value : [];
-        rows.push(html`<tr>
-            <th scope="row"><code>${name}</code></th>
-            <td data-label="Атрибут"><code>${attribute ?? '—'}</code></td>
-            <td data-label="Тип"><code>${type ?? '—'}</code></td>
-            <td data-label="По умолчанию"><code>${JSON.stringify(defaults[name]) ?? '—'}</code></td>
-            <td>${info?.description}
-                ${values.length ? html`<div class="values">${values.map(value => html`<code>${value}</code>`)}</div>` : ''}
-            </td>
-        </tr>`);
+        const value = instance[name] ?? examples[tag].defaults?.[attribute];
+        fields.push({ name, attribute, value });
     }
+    return fields;
+}
+
+function propertyTable(tag, argTypes) {
+    const rows = properties(tag).map(({ name, attribute, value }) => {
+        const info = argTypes[attribute] ?? argTypes[name];
+        const type = info?.table?.type?.summary ?? info?.type?.name ?? '—';
+        const values = info?.type?.name === 'enum' && info.type.value.length <= 12 ? info.type.value : [];
+        const display = typeof value === 'string' && value ? value : JSON.stringify(value) ?? '—';
+        return html`<tr>
+            <th scope="row"><code>${attribute ?? name}</code>
+                ${attribute !== name ? html`<small>JS: ${name}</small>` : nothing}</th>
+            <td data-label="Тип"><code>${type.replace(' | undefined', '')}</code></td>
+            <td data-label="По умолчанию"><code>${display}</code></td>
+            <td>${inlineCode(screenReaderLabels[attribute] ? screenReaderLabels[attribute] + '.' : info?.description ?? '')}
+                ${values.length ? html`<div class="values">${values.map(option => html`<code>${option}</code>`)}</div>` : nothing}
+            </td>
+        </tr>`;
+    });
     return rows.length ? html`<h2>Свойства и атрибуты</h2>
         <table class="properties" aria-label="Свойства и атрибуты">
-            <thead><tr><th>Свойство</th><th>Атрибут</th><th>Тип</th><th>По умолчанию</th><th>Описание</th></tr></thead>
+            <thead><tr><th>Атрибут или свойство</th><th>Тип</th><th>По умолчанию</th><th>Описание</th></tr></thead>
             <tbody>${rows}</tbody>
         </table>` : html`<p>У компонента нет настраиваемых свойств Lit.</p>`;
 }
 
-function reference(tag, argTypes) {
+function reference(tag, argTypes, heading = 'Контракт компонента') {
     const [slots, parts, behavior] = contracts[tag];
     const members = category => Object.values(argTypes)
         .filter(info => info.table?.category === category);
@@ -90,13 +108,48 @@ function reference(tag, argTypes) {
         ['Поведение', behavior],
     ];
     return html`${propertyTable(tag, argTypes)}
-        <h2>Как использовать</h2>
+        ${heading ? html`<h2>${heading}</h2>` : nothing}
         <dl>${rows.filter(([, value]) => value).map(([label, value]) => html`
-            <div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>`;
+            <div><dt>${label}</dt><dd>${inlineCode(value)}</dd></div>`)}</dl>`;
 }
 
-// Показываем только параметры, которыми управляет конкретный пример.
-// Имена полей совпадают с HTML-атрибутами, без дублей в camelCase.
+const screenReaderLabels = {
+    label: 'Название для скринридера',
+    'panel-label': 'Название панели для скринридера',
+    'copy-label': 'Название кнопки копирования для скринридера',
+};
+
+const commonLabels = {
+    ...screenReaderLabels,
+    theme: 'Тема', trait: 'Оформление', shape: 'Форма',
+    'primary-trait': 'Оформление основной кнопки', size: 'Размер', preset: 'Направление', disabled: 'Отключена',
+    icon: 'Иконка', src: 'Адрес изображения', 'icon-size': 'Размер подложки',
+    'symbol-size': 'Размер символа', 'back-color': 'Цвет подложки', 'fore-color': 'Цвет символа',
+    variant: 'Вариант', layout: 'Компоновка', alt: 'Альтернативный текст', geotag: 'Геометка',
+    'geotag-place': 'Положение геометки', 'features-place': 'Положение характеристик',
+    'info-fraction': 'Ширина текстового блока', 'auto-height': 'Высота по содержимому', open: 'Первый пункт открыт',
+    faq: 'Микроразметка FAQ', mode: 'Режим раскрытия', name: 'Имя группы', placement: 'Положение подсказки',
+    'copy-value': 'Текст для копирования',
+    gap: 'Расстояние между слайдами', loop: 'Бесконечная прокрутка', align: 'Выравнивание',
+    nav: 'Стрелки навигации', 'pager-scale': 'Индикатор',
+    scale: 'Вид индикатора', shifters: 'Стрелки', overflow: 'Перенос или прокрутка', 'items-trait': 'Оформление карточек',
+    'items-layout': 'Компоновка карточек', 'redirect-to': 'Адрес ссылки', timer: 'Дата и время окончания',
+};
+
+const componentLabels = {
+    'coral-icon': { src: 'Адрес SVG-файла', shape: 'Форма подложки' },
+    'coral-benefit': { variant: 'Оформление', layout: 'Расположение иконки' },
+    'coral-slider': { layout: 'Количество видимых слайдов', 'pager-scale': 'Индикатор страниц' },
+    'coral-collection': { layout: 'Колонки и ширина карточек' },
+    'coral-popup': { variant: 'Тип содержимого' },
+};
+
+function templateFor(tag) {
+    const template = document.createElement('template');
+    template.innerHTML = examples[tag].html;
+    return template;
+}
+
 function fieldsFor(tag) {
     const { controls } = examples[tag];
     if (!customElements.get(tag).elementProperties.has('theme')) return controls;
@@ -104,6 +157,7 @@ function fieldsFor(tag) {
 }
 
 export function controlsFor(tag) {
+    const labels = { ...commonLabels, ...componentLabels[tag] };
     const args = {};
     const argTypes = {};
     for (const [key, spec] of Object.entries(fieldsFor(tag))) {
@@ -111,58 +165,89 @@ export function controlsFor(tag) {
         args[key] = select ? spec[0] : spec;
         // Controls фильтрует строки по имени. Например, у слайдера и атрибут, и CSS Part называются nav.
         argTypes[key + '-part'] = { table: { disable: true } };
-        argTypes[key] = select
+        const control = select
             ? { control: 'select', options: spec }
             : { control: typeof spec === 'boolean' ? 'boolean' : 'text' };
+        argTypes[key] = { name: labels[key], ...control };
     }
-    const include = Object.keys(args);
+    // Менеджер отбирает Controls по ключам, таблица — по отображаемым именам.
+    const include = Object.keys(args).flatMap(key => [key, labels[key]]);
     const controls = include.length ? { include } : { disable: true };
     return { args, argTypes, parameters: { controls } };
 }
 
-export function renderComponent(args, { component: tag, loaded }) {
-    const [, updateArgs, resetArgs] = useArgs();
-    const example = examples[tag];
-    const page = document.createElement('main');
-    page.className = 'guide';
-    const template = document.createElement('template');
-    template.innerHTML = example.html;
-    const elements = template.content.querySelectorAll(tag);
-    const demo = document.createElement('section');
-    demo.className = 'demo';
-    const fields = Object.entries(fieldsFor(tag)).map(([key, spec]) => {
-        const select = Array.isArray(spec);
-        const checkbox = typeof spec === 'boolean';
-        const value = select && !spec.includes(args[key]) ? spec[0] : args[key] ?? spec;
+// Подсветка не меняет копируемую строку. В том числе сохраняем текст скрипта и экранирование.
+function highlight(code) {
+    const parts = [];
+    let offset = 0;
+    for (const match of code.matchAll(/(<\/?)([\w-]+)((?: [\w-]+="[^"]*")*)>/g)) {
+        const [token, start, tag, attributes] = match;
+        parts.push(code.slice(offset, match.index), start, html`<span class="tag">${tag}</span>`);
+        for (const [, name, value] of attributes.matchAll(/ ([\w-]+)="([^"]*)"/g)) {
+            parts.push(html` <span class="attr">${name}</span>="<span class="value">${value}</span>"`);
+        }
+        parts.push('>');
+        offset = match.index + token.length;
+    }
+    return [...parts, code.slice(offset)];
+}
+
+function applyControls(tag, fragment, args) {
+    const elements = fragment.querySelectorAll(tag);
+    const defaults = new Map(properties(tag).map(field => [field.attribute, field.value]));
+    for (const [key, spec] of Object.entries(fieldsFor(tag))) {
+        const value = args[key] ?? (Array.isArray(spec) ? spec[0] : spec);
         // Общие настройки аккордеона относятся ко всей группе. Открываем только первый пункт.
         const targets = tag === 'coral-accordion' && key !== 'open' ? elements : [elements[0]];
         for (const element of targets) {
-            if (checkbox) element.toggleAttribute(key, value === true);
-            else if ((value === '' && key !== 'alt') || (key === 'theme' && value === 'inherit')) element.removeAttribute(key);
+            if (typeof spec === 'boolean') element.toggleAttribute(key, value === true);
+            else if (key !== 'alt' && (value === '' || value === defaults.get(key))) element.removeAttribute(key);
             else element.setAttribute(key, value);
         }
-        function change({ target }) {
-            updateArgs({ [key]: checkbox ? target.checked : target.value });
-        }
-        return html`<label><code>${key}</code>${select
-            ? html`<select @change=${change}>${spec.map(option => html`<option value=${option}
-                ?selected=${value === option}>${option || 'Без значения'}</option>`)}</select>`
-            : html`<input type=${checkbox ? 'checkbox' : 'text'} .checked=${value === true} .value=${String(value)} @change=${change}>`}
-        </label>`;
-    });
+    }
+    if (tag === 'coral-button' && args.action === 'a') {
+        const button = elements[0].querySelector('button');
+        const link = document.createElement('a');
+        link.href = 'https://www.coral.ru/';
+        link.append(...button.childNodes);
+        button.replaceWith(link);
+    }
+}
+
+export function renderComponent(args, { component: tag, loaded, viewMode }) {
+    const example = examples[tag];
+    if (viewMode === 'docs') {
+        return html`<main class="guide component-guide">
+            <small>${example.group} / ${tag}</small>
+            <h1>${example.title}</h1>
+            <p>${inlineCode(example.description)}</p>
+            ${tag === 'coral-tabs' ? html`
+                ${reference(tag, loaded.docs.argTypes, 'Контракт coral-tabs')}
+                <h2>Панель вкладки · coral-tab</h2>
+                <p>${inlineCode(examples['coral-tab'].description)}</p>
+                ${reference('coral-tab', loaded.panel.argTypes, null)}
+                <h2>Пример</h2>
+                <div class="component-example">${renderExample(tag, args)}</div>
+            ` : reference(tag, loaded.docs.argTypes)}
+        </main>`;
+    }
+
+    return html`<main class="guide component-guide component-example">${renderExample(tag, args)}</main>`;
+}
+
+function renderExample(tag, args) {
+    const template = templateFor(tag);
+    applyControls(tag, template.content, args);
+    // Сохраняем разметку до подключения к DOM и отражения свойств Lit.
     let code = template.innerHTML;
+    const demo = document.createElement('section');
+    demo.className = 'demo';
+    demo.dataset.component = tag;
     demo.append(template.content);
     const setup = { 'coral-pager': setupPager, 'coral-popup': setupPopup }[tag];
     if (setup) {
         code += `\n<script type="module">\n    await customElements.whenDefined('${tag}');\n    (${setup})(document.querySelector('${tag}'));\n</script>`;
         setup(demo.querySelector(tag));
     }
-    render(html`<small>${example.group} / ${tag}</small>
-        <h1>${example.title}</h1><p>${example.description}</p>
-        ${demo}
-        ${fields.length ? html`<div class="fields">${fields}
-            <button type="button" class="reset" @click=${() => resetArgs()}>Сбросить</button>
-        </div>` : ''}
-        ${source(code)}${reference(tag, loaded.docs.argTypes)}`, page);
-    return page;
+    return html`${demo}${source(code, highlight(code))}`;
 }

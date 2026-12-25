@@ -16,6 +16,9 @@ for (const file of readdirSync(root, { recursive: true }).filter(file => file.en
 const names = [...sources.keys()].sort();
 const out = 'storybook-static/';
 const { entries } = JSON.parse(readFileSync(out + 'index.json', 'utf8'));
+assert.ok(!entries['coral-tab--example'].tags.includes('dev'));
+assert.ok(!entries['coral-tab--документация']);
+assert.ok(entries['coral-tabs--документация']);
 assert.deepEqual(Object.keys(examples).sort(), names);
 assert.deepEqual(Object.keys(contracts).sort(), names);
 for (const name of names) {

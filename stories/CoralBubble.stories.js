@@ -1,10 +1,12 @@
 import '../src/coral/lib/components/CoralBubble/CoralBubble.ts';
-import { controlsFor, renderComponent } from './component.js';
+import { componentDocs, controlsFor, renderComponent } from './component.js';
 
 export default {
     id: 'coral-bubble',
     title: 'Всплывающие элементы/Плавающая кнопка',
     component: 'coral-bubble',
+    tags: ['autodocs'],
+    parameters: { docs: componentDocs },
 };
 
 export const Example = {

@@ -3,6 +3,7 @@ const traits = ['vivid', 'pale', 'ghost', 'inline'];
 const sizes = ['large', 'medium', 'small', 'small / medium / large'];
 const shapes = ['pill', 'rounded'];
 
+const indent = markup => markup.replace(/^/gm, '    ');
 const image = (slot) => `<coral-image slot="${slot}"${slot === 'visual-wide' ? '' : ' tone="dark" style="filter:brightness(.46)"'} src="${photo}" alt="Курорт Mantera на берегу моря"></coral-image>`;
 const card = (heading) => `<coral-pictorial>
     ${image('visual-wide')}
@@ -10,6 +11,9 @@ const card = (heading) => `<coral-pictorial>
     <p slot="body">Отдых у моря, прогулки по набережной и завтрак с видом на горы.</p>
     <coral-button slot="actions"><button type="button">Выбрать отель</button></coral-button>
 </coral-pictorial>`;
+const slide = heading => `<coral-slide>
+${indent(card(heading))}
+</coral-slide>`;
 const contact = `<coral-contact>
     <coral-icon slot="icon" icon="ui--headphone--solid"></coral-icon>
     <a slot="action-link" href="tel:+74955021206">+7 (495) 502-12-06</a>
@@ -27,14 +31,18 @@ export const examples = {
     'coral-button': {
         group: 'Кнопки',
         title: 'Кнопка',
-        description: 'Выделяйте основное действие вариантом vivid. Вложите button для действия или a для перехода по ссылке.',
-        html: '<coral-button><button type="button">Выбрать путешествие</button></coral-button>',
+        description: '<coral-button> задаёт оформление кнопки или ссылки. Вложите <button> для действия или <a> для перехода по ссылке.',
+        defaults: { trait: 'vivid', shape: 'pill', size: 'large' },
+        html: `<coral-button>
+    <button type="button">Забронировать</button>
+</coral-button>`,
         controls: { trait: traits, size: sizes, shape: shapes, disabled: false, 'icon-prefix': '', 'icon-suffix': '' },
     },
     'coral-button-group': {
         group: 'Кнопки',
         title: 'Группа кнопок',
-        description: 'Объединяйте связанные действия. Атрибут primary выделяет основную кнопку стилем primary-trait.',
+        description: 'Задайте группе trait для обычных кнопок и primary-trait для кнопок с primary. Группа заменит собственный trait каждой кнопки.',
+        defaults: { size: 'large' },
         html: `<coral-button-group trait="ghost" primary-trait="vivid">
     <coral-button primary><button type="button">Выбрать тур</button></coral-button>
     <coral-button><button type="button">Сравнить варианты</button></coral-button>
@@ -44,14 +52,14 @@ export const examples = {
     'coral-nav-button': {
         group: 'Кнопки',
         title: 'Кнопка навигации',
-        description: 'Используйте для перехода между слайдами. Атрибут preset задаёт направление и доступную подпись. Атрибут label позволяет уточнить действие.',
+        description: 'Используйте для перехода между слайдами. Атрибут preset задаёт направление и название кнопки для скринридера. Чтобы уточнить действие, укажите label.',
         html: '<coral-nav-button preset="right"></coral-nav-button>',
         controls: { preset: ['right', 'left', 'up', 'down'], disabled: false, shape: shapes, label: '', icon: '' },
     },
     'coral-icon': {
         group: 'Иконки и метки',
         title: 'Иконка',
-        description: 'Подбирайте символ по смыслу. Размер подложки задаёт icon-size, размер символа — symbol-size. Укажите единицы CSS, например 56px и 1.5rem. Именные иконки загружаются с CDN.',
+        description: 'В разделе «Основы → Иконки» найдите рисунок по смыслу и выберите начертание. Для новых иконок используйте имена с одинарными дефисами, например transportation-plane-regular. Прежние имена UI с двойными дефисами продолжают работать. Размер подложки задаёт icon-size, размер символа — symbol-size. Укажите единицы CSS, например 56px и 1.5rem. Иконки загружаются с CDN.',
         html: '<coral-icon icon="ui--sunlight--regular"></coral-icon>',
         controls: { src: '', icon: 'ui--sunlight--regular', 'icon-size': '56px', 'symbol-size': '24px', shape: shapes, 'back-color': '', 'fore-color': '' },
     },
@@ -84,10 +92,11 @@ export const examples = {
         group: 'Изображения и баннеры',
         title: 'Изображение',
         description: 'Поместите изображение в контейнер с заданными размерами и position: relative. Укажите содержательный alt. Геометку и характеристики располагайте в разных углах изображения.',
+        defaults: { 'features-place': 'start start' },
         html: `<div style="position:relative;isolation:isolate;aspect-ratio:16/9">
-<coral-image src="${photo}" alt="Курорт Mantera на берегу моря" geotag="Сочи" geotag-place="end start" features-place="start start">
-    <coral-feature slot="features">Первая береговая линия</coral-feature>
-</coral-image>
+    <coral-image src="${photo}" alt="Курорт Mantera на берегу моря" geotag="Сочи" geotag-place="end start" features-place="start start">
+        <coral-feature slot="features">Первая береговая линия</coral-feature>
+    </coral-image>
 </div>`,
         controls: { src: photo, alt: 'Курорт Mantera на берегу моря', geotag: 'Сочи', 'geotag-place': ['end start', 'end end', 'start end', 'start start'], 'features-place': ['start start', 'start end', 'end end', 'end start'] },
     },
@@ -121,6 +130,7 @@ export const examples = {
         group: 'Карточки и контент',
         title: 'Карточка с изображением',
         description: 'Объединяйте фотографию, описание и действие. Значение layout="alt" меняет порядок блоков. Атрибут auto-height позволяет содержимому определять высоту в широком контейнере.',
+        defaults: { trait: 'plain', layout: 'normal' },
         html: card('Mantera Resort & Congress'),
         controls: { trait: ['plain', 'vivid'], layout: ['normal', 'alt'], 'info-fraction': '1/2', 'auto-height': false },
     },
@@ -134,7 +144,7 @@ export const examples = {
     'coral-tab': {
         group: 'Навигация',
         title: 'Панель вкладки',
-        description: 'Размещайте панель прямым потомком coral-tabs. Родитель управляет её видимостью и связью с кнопкой вкладки.',
+        description: 'Размещайте панель прямым потомком <coral-tabs>. Родитель управляет её видимостью и связью с кнопкой вкладки.',
         html: tabs,
         controls: {},
     },
@@ -168,31 +178,33 @@ export const examples = {
         group: 'Аккордеон и подсказки',
         title: 'Подсказка',
         description: 'Размещайте в подсказке короткое пояснение. Открывайте её кнопкой, доступной с клавиатуры. Клавиша Escape закрывает панель.',
-        html: `<div style="padding:48px 16px 140px"><coral-tooltip panel-label="Условия предложения" placement="bottom-end">
-    <coral-button slot="trigger" trait="pale" size="small"><button type="button">Условия предложения</button></coral-button>
-    <p class="coral-text-base">Стоимость зависит от даты вылета, категории номера и выбранного питания.</p>
-</coral-tooltip></div>`,
+        html: `<div style="padding:48px 16px 140px">
+    <coral-tooltip panel-label="Условия предложения" placement="bottom-end">
+        <coral-button slot="trigger" trait="pale" size="small"><button type="button">Условия предложения</button></coral-button>
+        <p class="coral-text-base">Стоимость зависит от даты вылета, категории номера и выбранного питания.</p>
+    </coral-tooltip>
+</div>`,
         controls: { label: '', placement: ['bottom-end', 'bottom-start', 'bottom', 'top', 'top-start', 'top-end', 'right', 'right-start', 'right-end', 'left', 'left-start', 'left-end'], 'panel-label': 'Условия предложения', 'copy-value': '', 'copy-label': 'Скопировать' },
     },
     'coral-slider': {
         group: 'Слайдер',
         title: 'Слайдер',
-        description: 'Передавайте карточки внутри прямых coral-slide. Меняйте ширину предпросмотра, чтобы проверить число видимых слайдов. Навигация и свайп работают внутри компонента.',
+        description: 'Передавайте карточки в прямых дочерних элементах <coral-slide>. Меняйте ширину предпросмотра, чтобы проверить число видимых слайдов. Навигация и свайп работают внутри компонента.',
         html: `<coral-slider layout="1 / 2 / 3" gap="24px">
-    <coral-slide>${card('Выходные у моря')}</coral-slide>
-    <coral-slide>${card('Отдых с детьми')}</coral-slide>
-    <coral-slide>${card('Путешествие вдвоём')}</coral-slide>
-    <coral-slide>${card('Каникулы в Сочи')}</coral-slide>
+${indent(slide('Выходные у моря'))}
+${indent(slide('Отдых с детьми'))}
+${indent(slide('Путешествие вдвоём'))}
+${indent(slide('Каникулы в Сочи'))}
 </coral-slider>`,
         controls: { layout: ['1 / 2 / 3', '1', '1 / 2'], gap: '24px', loop: false, align: ['start', 'center', 'end'], nav: ['on', 'off'], 'pager-scale': ['discrete', 'continuous', 'off'] },
     },
     'coral-slide': {
         group: 'Слайдер',
         title: 'Слайд',
-        description: 'Используйте как прямого ребёнка coral-slider. Содержимое слайда может быть карточкой или произвольным блоком.',
-        html: `<coral-slider layout="1 / 2" gap="24px">
-    <coral-slide>${card('Отдых на побережье')}</coral-slide>
-    <coral-slide>${card('Открывайте новые места')}</coral-slide>
+        description: 'Размещайте слайд непосредственно внутри <coral-slider>. Содержимое слайда может быть карточкой или произвольным блоком.',
+        html: `<coral-slider layout="1 / 2">
+${indent(slide('Отдых на побережье'))}
+${indent(slide('Открывайте новые места'))}
 </coral-slider>`,
         controls: {},
     },
@@ -209,10 +221,10 @@ export const examples = {
         description: 'Выбирайте wrap для переноса карточек или scroll для горизонтальной прокрутки. В layout разделите настройки ширины знаком /. Параметр strict задаёт равные доли, auto учитывает ширину содержимого.',
         html: `<coral-collection layout="1 strict / 2 strict / 3 strict" overflow="wrap">
     <h2 slot="heading">Выберите свой отдых</h2>
-    ${card('Семейные каникулы')}
-    ${card('Романтическое путешествие')}
-    ${card('Активные выходные')}
-    ${card('Отдых без спешки')}
+${indent(card('Семейные каникулы'))}
+${indent(card('Романтическое путешествие'))}
+${indent(card('Активные выходные'))}
+${indent(card('Отдых без спешки'))}
 </coral-collection>`,
         controls: { overflow: ['wrap', 'scroll'], layout: ['1 strict / 2 strict / 3 strict', '1 strict / 2 strict', '1 strict', '1 strict / 2 auto / 3 auto'], 'items-trait': ['plain', 'vivid'], 'items-layout': ['normal', 'alt', 'alternate'], 'pager-scale': ['discrete', 'continuous', 'off'] },
     },
@@ -226,9 +238,10 @@ export const examples = {
     'coral-contact-list': {
         group: 'Контакты',
         title: 'Список контактов',
-        description: 'Собирайте контакты служб под общим заголовком. Каждую службу оформляйте отдельным coral-contact.',
-        html: `<coral-contact-list><h2 slot="heading">Мы на связи</h2>
-    ${contact}
+        description: 'Собирайте контакты служб под общим заголовком. Каждую службу оформляйте отдельным <coral-contact>.',
+        html: `<coral-contact-list>
+    <h2 slot="heading">Мы на связи</h2>
+${indent(contact)}
     <coral-contact>
         <coral-icon slot="icon" icon="ui--info--solid"></coral-icon>
         <a slot="action-link" href="mailto:support@coral.ru">support@coral.ru</a>
@@ -264,14 +277,16 @@ export const examples = {
         group: 'Всплывающие элементы',
         title: 'Боковая панель',
         description: 'Предлагайте дополнительную возможность через боковую кнопку. На узком экране открывается модальный диалог, от 1024 px — боковая панель.',
-        html: `<div style="min-height:240px"><p class="coral-text-base">Нажмите боковую кнопку «Предложение», чтобы открыть панель.</p>
-<coral-aside id="story-travel-aside" label="Предложение для вашего отдыха">
-    <span slot="trigger">Предложение</span>
-    <img slot="visual" src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="Иллюстрация предложения об отдыхе">
-    <h3 slot="headline">Время планировать отдых</h3>
-    <p slot="subline">Откройте подборку отелей для следующего путешествия.</p>
-    <coral-button slot="action" size="small"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Посмотреть отели</a></coral-button>
-</coral-aside></div>`,
+        html: `<div style="min-height:240px">
+    <p class="coral-text-base">Нажмите боковую кнопку «Предложение», чтобы открыть панель.</p>
+    <coral-aside id="story-travel-aside" label="Предложение для вашего отдыха">
+        <span slot="trigger">Предложение</span>
+        <img slot="visual" src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="Иллюстрация предложения об отдыхе">
+        <h3 slot="headline">Время планировать отдых</h3>
+        <p slot="subline">Откройте подборку отелей для следующего путешествия.</p>
+        <coral-button slot="action" size="small"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Посмотреть отели</a></coral-button>
+    </coral-aside>
+</div>`,
         controls: { label: 'Предложение для вашего отдыха' },
     },
     'coral-bubble': {
