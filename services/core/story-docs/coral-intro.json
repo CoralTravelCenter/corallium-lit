@@ -8,7 +8,164 @@
         "coral-intro--example": {
           "id": "coral-intro--example",
           "name": "Вступление",
-          "warning": "Incomplete snippet: `...controlsFor('coral-intro')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-intro')` could not be resolved statically."
+          "snippet": "renderComponent({  }, context, prepareIntro)",
+          "warning": "Incomplete snippet: `...controlsFor('coral-intro', { titleText: 'Отели на любой вкус', description: '', actionLabel: '', actionUrl: '', })` could not be resolved statically."
+        },
+        "coral-intro--description": {
+          "id": "coral-intro--description",
+          "name": "Заголовок и описание",
+          "snippet": "html`<coral-intro .description=${'Сравните семейные отели у моря и небольшие гостиницы в горах.'}></coral-intro>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(body)",
+              "arg": "body-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-intro",
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": " .description=${'Сравните семейные отели у моря и небольшие гостиницы в горах.'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-intro>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-intro--with-action": {
+          "id": "coral-intro--with-action",
+          "name": "Вступление с кнопкой",
+          "snippet": "html`<coral-intro .actionLabel=${'Посмотреть отели'}></coral-intro>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "actionLabel",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(body)",
+              "arg": "body-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-intro",
+            {
+              "kind": "prop",
+              "arg": "actionLabel",
+              "text": " .actionLabel=${'Посмотреть отели'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-intro>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Description.args` could not be resolved statically."
         }
       }
     }

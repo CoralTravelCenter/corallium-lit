@@ -8,7 +8,726 @@
         "coral-pictorial--example": {
           "id": "coral-pictorial--example",
           "name": "Карточка с изображением",
-          "warning": "Incomplete snippet: `...controlsFor('coral-pictorial')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-pictorial')` could not be resolved statically."
+          "snippet": "renderComponent({  }, context, prepareCard)",
+          "warning": "Incomplete snippet: `...controlsFor('coral-pictorial', { titleText: 'Mantera Resort & Congress', description: 'Отдых у моря, прогулки по набережной и завтрак с видом на горы.', actionLabel: 'Выбрать отель', src: examples['coral-image'].controls.src, alt: 'Курорт Mantera на берегу моря', narrowSrc: '', })` could not be resolved statically."
+        },
+        "coral-pictorial--with-tags": {
+          "id": "coral-pictorial--with-tags",
+          "name": "Карточка с тегами на фото",
+          "snippet": "renderComponent({ firstTag: 'Первая береговая линия', secondTag: 'Открытый бассейн', firstTagIcon: 'ui--seawaves--regular', secondTagIcon: 'ui--sunlight--regular', tagsPlace: 'start start', geotag: 'Сочи', geotagPlace: 'end start' }, context, prepareTaggedCard)",
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically."
+        },
+        "coral-pictorial--vivid": {
+          "id": "coral-pictorial--vivid",
+          "name": "Текст поверх фотографии",
+          "snippet": "html`<coral-pictorial trait=\"vivid\" info-fraction=\"2/5\"></coral-pictorial>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(card)",
+              "arg": "card-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(textual)",
+              "arg": "textual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-pictorial",
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": " trait=\"vivid\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "info-fraction",
+              "mode": "render",
+              "text": " info-fraction=\"2/5\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoHeight",
+              "name": "auto-height",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "cta-slot",
+              "name": "cta",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-pictorial>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-pictorial--reversed": {
+          "id": "coral-pictorial--reversed",
+          "name": "Текст слева, фото справа",
+          "snippet": "html`<coral-pictorial\n  layout=\"alt\"\n  info-fraction=\"1/3\"\n  .titleText=${'Каникулы в Сочи'}\n></coral-pictorial>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "titleText",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(card)",
+              "arg": "card-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(textual)",
+              "arg": "textual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-pictorial",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "\n  layout=\"alt\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "info-fraction",
+              "mode": "render",
+              "text": "\n  info-fraction=\"1/3\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "titleText",
+              "text": "\n  .titleText=${'Каникулы в Сочи'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoHeight",
+              "name": "auto-height",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "cta-slot",
+              "name": "cta",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-pictorial>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-pictorial--auto-height": {
+          "id": "coral-pictorial--auto-height",
+          "name": "Высота по содержимому",
+          "snippet": "html`<coral-pictorial\n  auto-height\n  .titleText=${'Выходные у моря'}\n  .description=${'Две ночи с завтраком.'}\n></coral-pictorial>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "titleText",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(card)",
+              "arg": "card-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(textual)",
+              "arg": "textual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-pictorial",
+            {
+              "kind": "attr",
+              "arg": "auto-height",
+              "mode": "render",
+              "text": "\n  auto-height",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "titleText",
+              "text": "\n  .titleText=${'Выходные у моря'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": "\n  .description=${'Две ночи с завтраком.'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "infoFraction",
+              "name": "info-fraction",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "cta-slot",
+              "name": "cta",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-pictorial>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-pictorial--without-action": {
+          "id": "coral-pictorial--without-action",
+          "name": "Без кнопки",
+          "snippet": "html`<coral-pictorial .actionLabel=${''}></coral-pictorial>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "actionLabel",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(card)",
+              "arg": "card-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(textual)",
+              "arg": "textual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-pictorial",
+            {
+              "kind": "prop",
+              "arg": "actionLabel",
+              "text": " .actionLabel=${''}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoHeight",
+              "name": "auto-height",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "infoFraction",
+              "name": "info-fraction",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "cta-slot",
+              "name": "cta",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-pictorial>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-pictorial--responsive": {
+          "id": "coral-pictorial--responsive",
+          "name": "Фото для узкой карточки",
+          "snippet": "html`<coral-pictorial\n  .titleText=${'Зимняя Турция'}\n  .description=${'Выберите курорт для первых спусков или катания на сложных трассах.'}\n  .src=${'https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_6.webp'}\n  .narrowSrc=${'https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_5.webp'}\n  .alt=${'Заснеженные склоны в Турции'}\n  .actionLabel=${'Выбрать курорт'}\n></coral-pictorial>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "titleText",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "src",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "narrowSrc",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "alt",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "actionLabel",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(card)",
+              "arg": "card-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(textual)",
+              "arg": "textual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-pictorial",
+            {
+              "kind": "prop",
+              "arg": "titleText",
+              "text": "\n  .titleText=${'Зимняя Турция'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": "\n  .description=${'Выберите курорт для первых спусков или катания на сложных трассах.'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "src",
+              "text": "\n  .src=${'https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_6.webp'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "narrowSrc",
+              "text": "\n  .narrowSrc=${'https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_5.webp'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "alt",
+              "text": "\n  .alt=${'Заснеженные склоны в Турции'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "actionLabel",
+              "text": "\n  .actionLabel=${'Выбрать курорт'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoHeight",
+              "name": "auto-height",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "infoFraction",
+              "name": "info-fraction",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "cta-slot",
+              "name": "cta",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-pictorial>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
         }
       }
     }

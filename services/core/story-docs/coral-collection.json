@@ -8,7 +8,739 @@
         "coral-collection--example": {
           "id": "coral-collection--example",
           "name": "Коллекция карточек",
-          "warning": "Incomplete snippet: `...controlsFor('coral-collection')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-collection')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...controls` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controls` could not be resolved statically."
+        },
+        "coral-collection--two-columns": {
+          "id": "coral-collection--two-columns",
+          "name": "Две колонки",
+          "snippet": "html`<coral-collection layout=\"1 strict / 2 strict\"></coral-collection>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(items)",
+              "arg": "items-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-collection",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": " layout=\"1 strict / 2 strict\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsLayout",
+              "name": "items-layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsTrait",
+              "name": "items-trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagerScale",
+              "name": "pager-scale",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-collection>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-collection--four-columns": {
+          "id": "coral-collection--four-columns",
+          "name": "Четыре колонки",
+          "snippet": "html`<coral-collection layout=\"1 strict / 2 strict / 4 strict\"></coral-collection>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(items)",
+              "arg": "items-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-collection",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": " layout=\"1 strict / 2 strict / 4 strict\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsLayout",
+              "name": "items-layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsTrait",
+              "name": "items-trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagerScale",
+              "name": "pager-scale",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-collection>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-collection--auto-columns": {
+          "id": "coral-collection--auto-columns",
+          "name": "Ширина по содержимому",
+          "snippet": "html`<coral-collection layout=\"1 strict / 2 auto / 3 auto\"></coral-collection>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(items)",
+              "arg": "items-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-collection",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": " layout=\"1 strict / 2 auto / 3 auto\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsLayout",
+              "name": "items-layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsTrait",
+              "name": "items-trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagerScale",
+              "name": "pager-scale",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-collection>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-collection--alternate": {
+          "id": "coral-collection--alternate",
+          "name": "Чередование сторон",
+          "snippet": "html`<coral-collection layout=\"1 strict\" items-layout=\"alternate\"></coral-collection>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(items)",
+              "arg": "items-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-collection",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": " layout=\"1 strict\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "items-layout",
+              "mode": "render",
+              "text": " items-layout=\"alternate\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsTrait",
+              "name": "items-trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagerScale",
+              "name": "pager-scale",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-collection>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-collection--scroll": {
+          "id": "coral-collection--scroll",
+          "name": "Прокрутка с точками",
+          "snippet": "html`<coral-collection overflow=\"scroll\"></coral-collection>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(items)",
+              "arg": "items-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-collection",
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "mode": "field",
+              "text": " overflow=\"scroll\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsLayout",
+              "name": "items-layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsTrait",
+              "name": "items-trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagerScale",
+              "name": "pager-scale",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-collection>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-collection--continuous": {
+          "id": "coral-collection--continuous",
+          "name": "Прокрутка со шкалой",
+          "snippet": "html`<coral-collection pager-scale=\"continuous\"></coral-collection>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(items)",
+              "arg": "items-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-collection",
+            {
+              "kind": "attr",
+              "arg": "pager-scale",
+              "mode": "render",
+              "text": " pager-scale=\"continuous\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsLayout",
+              "name": "items-layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsTrait",
+              "name": "items-trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-collection>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Scroll.args` could not be resolved statically."
+        },
+        "coral-collection--arrows": {
+          "id": "coral-collection--arrows",
+          "name": "Только стрелки",
+          "snippet": "html`<coral-collection pager-scale=\"off\"></coral-collection>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(items)",
+              "arg": "items-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(pager)",
+              "arg": "pager-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-collection::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-collection",
+            {
+              "kind": "attr",
+              "arg": "pager-scale",
+              "mode": "render",
+              "text": " pager-scale=\"off\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsLayout",
+              "name": "items-layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemsTrait",
+              "name": "items-trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "overflow",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-collection>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Scroll.args` could not be resolved statically."
         }
       }
     }
