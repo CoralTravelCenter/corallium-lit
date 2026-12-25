@@ -8,7 +8,90 @@
         "coral-feature--example": {
           "id": "coral-feature--example",
           "name": "Характеристика",
-          "warning": "Incomplete snippet: `...controlsFor('coral-feature')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-feature')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...controlsFor('coral-feature', { description: 'До моря пять минут пешком', symbol: ['ui--seawaves--regular', 'ui--map--solid', 'ui--check--regular', 'ui--sunlight--regular'], })` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-feature', { description: 'До моря пять минут пешком', symbol: ['ui--seawaves--regular', 'ui--map--solid', 'ui--check--regular', 'ui--sunlight--regular'], })` could not be resolved statically."
+        },
+        "coral-feature--plain": {
+          "id": "coral-feature--plain",
+          "name": "Без подложки",
+          "snippet": "html`<coral-feature\n  variant=\"plain\"\n  .symbol=${'ui--map--solid'}\n  .description=${'До центра Сочи 2 км'}\n></coral-feature>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "symbol",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-feature::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-feature::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-feature::part(text)",
+              "arg": "text-part",
+              "text": ""
+            },
+            "<coral-feature",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "\n  variant=\"plain\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "symbol",
+              "text": "\n  .symbol=${'ui--map--solid'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": "\n  .description=${'До центра Сочи 2 км'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            "</coral-feature>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-feature--hotel": {
+          "id": "coral-feature--hotel",
+          "name": "Характеристики отеля",
+          "warning": "Incomplete snippet: `...groupControls.parameters` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...groupControls` could not be resolved statically."
         }
       }
     }

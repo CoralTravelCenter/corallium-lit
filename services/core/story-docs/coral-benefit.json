@@ -8,7 +8,321 @@
         "coral-benefit--example": {
           "id": "coral-benefit--example",
           "name": "Преимущество",
-          "warning": "Incomplete snippet: `...controlsFor('coral-benefit')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-benefit')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...controlsFor('coral-benefit', { heading: 'Всё для семейного отдыха', description: 'Детский клуб, бассейн и удобный выход на пляж.', symbol: ['ui--check--regular', 'ui--seawaves--regular', 'ui--calendar--regular', 'ui--map--solid'], })` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-benefit', { heading: 'Всё для семейного отдыха', description: 'Детский клуб, бассейн и удобный выход на пляж.', symbol: ['ui--check--regular', 'ui--seawaves--regular', 'ui--calendar--regular', 'ui--map--solid'], })` could not be resolved statically."
+        },
+        "coral-benefit--accent": {
+          "id": "coral-benefit--accent",
+          "name": "Акцентная подложка",
+          "snippet": "html`<coral-benefit\n  variant=\"accent\"\n  .symbol=${'ui--calendar--regular'}\n  .heading=${'Поздний выезд'}\n  .description=${'В день отъезда номер остаётся за вами до 18:00.'}\n></coral-benefit>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "symbol",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(headline)",
+              "arg": "headline-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(text)",
+              "arg": "text-part",
+              "text": ""
+            },
+            "<coral-benefit",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "\n  variant=\"accent\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "symbol",
+              "text": "\n  .symbol=${'ui--calendar--regular'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${'Поздний выезд'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": "\n  .description=${'В день отъезда номер остаётся за вами до 18:00.'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            "</coral-benefit>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-benefit--white": {
+          "id": "coral-benefit--white",
+          "name": "Нейтральная подложка",
+          "snippet": "html`<coral-benefit\n  variant=\"white\"\n  .symbol=${'ui--seawaves--regular'}\n  .heading=${'Собственный пляж'}\n  .description=${'Шезлонги, зонтики и полотенца для гостей отеля бесплатны.'}\n></coral-benefit>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "symbol",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(headline)",
+              "arg": "headline-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(text)",
+              "arg": "text-part",
+              "text": ""
+            },
+            "<coral-benefit",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "\n  variant=\"white\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "symbol",
+              "text": "\n  .symbol=${'ui--seawaves--regular'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${'Собственный пляж'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": "\n  .description=${'Шезлонги, зонтики и полотенца для гостей отеля бесплатны.'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            "</coral-benefit>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-benefit--header": {
+          "id": "coral-benefit--header",
+          "name": "Иконка рядом с заголовком",
+          "snippet": "html`<coral-benefit layout=\"header\"></coral-benefit>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(headline)",
+              "arg": "headline-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(text)",
+              "arg": "text-part",
+              "text": ""
+            },
+            "<coral-benefit",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": " layout=\"header\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            "</coral-benefit>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-benefit--package": {
+          "id": "coral-benefit--package",
+          "name": "Преимущества тура",
+          "warning": "Incomplete snippet: `...groupControls.parameters` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...groupControls` could not be resolved statically."
         }
       }
     }

@@ -8,7 +8,25 @@
         "coral-slide--example": {
           "id": "coral-slide--example",
           "name": "Слайд",
-          "warning": "Incomplete snippet: `...controlsFor('coral-slide')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-slide')` could not be resolved statically."
+          "snippet": "html`<coral-slide></coral-slide>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-slide::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            "<coral-slide>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-slide>`"
+          ],
+          "warning": "Incomplete snippet: `renderComponent` could not be resolved statically."
         }
       }
     }

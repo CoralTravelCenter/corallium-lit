@@ -65,7 +65,9 @@
         const value = url.searchParams.get(key);
         const match = value?.match(/^((?:[/]story[/])?)(actions|collections|contacts|content|highlights|navigation|offers)--(coral-[a-z-]+)$/);
         const path = match ? match[1] + match[3] + '--example' : value;
-        const target = path?.replace(/(^|[/])coral-tab--/, '$1coral-tabs--');
+        const target = path
+            ?.replace(/(^|[/])coral-tab--/, '$1coral-tabs--')
+            .replace(/(^|[/])coral-slide--/, '$1coral-slider--');
         if (target && target !== value) {
             url.searchParams.set(key, target);
             history.replaceState(history.state, '', url);
