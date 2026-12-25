@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import * as tokens from '../src/coral/styling/figma-vars.js';
+import { examples } from './examples.js';
 import { ref } from 'lit/directives/ref.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { useEffect, useRef, useState } from 'storybook/preview-api';
@@ -10,25 +10,87 @@ import { source } from './component.js';
 
 export default { id: 'basics', title: 'Основы' };
 
+const themeOptions = {
+    inherit: 'Как у родителя',
+    light: 'Светлая',
+    dark: 'Тёмная',
+    system: 'Как на устройстве',
+};
+
+function themeCard(theme) {
+    return html`<section>
+        <h3>${themeOptions[theme]} тема <code>theme="${theme}"</code></h3>
+        <coral-pictorial theme=${theme}>
+            <coral-image slot="visual-wide" src=${examples['coral-image'].controls.src}
+                alt="Курорт Mantera на берегу моря"></coral-image>
+            <h4 slot="heading">Mantera Resort & Congress</h4>
+            <div slot="body">
+                <p class="coral-m-0 coral-mb-12">Отель у моря с видом на горы.</p>
+                <div class="coral-flex coral-gap-8">
+                    <coral-tag>Завтраки</coral-tag><coral-tag>Пляж рядом</coral-tag>
+                </div>
+            </div>
+            <coral-button slot="actions"><button type="button">Выбрать отель</button></coral-button>
+        </coral-pictorial>
+    </section>`;
+}
+
 export const Colors = {
     name: 'Цвета и темы',
-    render: (_, { globals }) => html`<main class="guide"><small>Основы</small>
-        <h1>Цвета и темы</h1>
-        <p>Переключите тему на верхней панели. Цвета берутся из тех же переменных, что и компоненты.</p>
-        <div class="swatches">${Object.entries({
-            color_text_dark: 'Основной текст', color_text_highlight: 'Акцент',
-            color_base_item_bg_1: 'Подложка карточки', color_base_item_bg_2: 'Тёплая подложка',
-            color_brand_pacific_blue: 'Фирменный синий', color_brand_logo_mark_1: 'Оранжевый',
-        }).map(([key, title]) => {
-            const token = key + '__' + globals.theme;
-            const value = tokens[token];
-            return html`<article><i style=${'background:' + value}></i><strong>${title}</strong>
-                <br><code>${value}<br>${token}</code></article>`;
-        })}</div>
-        <h2>Наследование</h2>
-        <p>Для всей страницы задайте data-page-theme на html. Компоненты с theme="inherit" наследуют тему родителя. Значения light и dark фиксируют тему, system следует настройке устройства.</p>
-        ${source('<coral-button theme="dark"><button type="button">Подробнее</button></coral-button>')}
-    </main>`,
+    render: () => {
+        const [theme, setTheme] = useState('inherit');
+        return html`<main class="guide theme-guide">
+            <small>Основы</small>
+            <h1>Цвета и темы</h1>
+            <p>Обычно атрибут <code>theme</code> можно пропустить. Компонент подстроится под тему ближайшего родительского компонента или страницы.</p>
+            <div class="theme-comparison">
+                ${themeCard('light')}
+                ${themeCard('dark')}
+            </div>
+            <h2>Как передаётся тема</h2>
+            <p>В примерах выше <code>theme</code> задан только у карточки <code>coral-pictorial</code>. Метки и кнопка внутри неё автоматически получают ту же тему. Если задать кнопке свою тему, она изменится независимо от карточки.</p>
+            <h2>Выберите тему кнопки</h2>
+            <p>Переключите тему страницы на верхней панели Storybook. При <code>inherit</code> кнопка ниже изменится вместе со страницей, а обе карточки сохранят свои цвета.</p>
+            <div class="type-tools">
+                <fieldset>
+                    <legend>Атрибут theme</legend>
+                    ${Object.entries(themeOptions).map(([value, label]) => html`<label>
+                        <input type="radio" name="theme-value" .checked=${value === theme}
+                            @change=${() => setTheme(value)}>
+                        <span>${label} · ${value}</span>
+                    </label>`)}
+                </fieldset>
+            </div>
+            <div class="demo">
+                <coral-button theme=${theme}><button type="button">Забронировать</button></coral-button>
+            </div>
+            ${source(`<coral-button theme="${theme}">
+    <button type="button">Забронировать</button>
+</coral-button>`)}
+            <h2>Справочник атрибутов</h2>
+            <dl>
+                <div><dt><code>theme="inherit"</code></dt><dd>Значение по умолчанию. Оставьте его для обычных блоков лендинга.</dd></div>
+                <div><dt><code>theme="light"</code></dt><dd>Фиксирует светлую тему. Используйте на постоянно светлом фоне.</dd></div>
+                <div><dt><code>theme="dark"</code></dt><dd>Фиксирует тёмную тему. Используйте на постоянно тёмном фоне.</dd></div>
+                <div><dt><code>theme="system"</code></dt><dd>Следует настройкам устройства, даже если на сайте выбрана другая тема.</dd></div>
+                <div><dt><code>data-page-theme</code></dt><dd>Задаёт тему всей страницы на элементе <code>&lt;html&gt;</code>. Сайт обычно устанавливает <code>light</code> или <code>dark</code> сам. В разметку блока этот атрибут добавлять не нужно.</dd></div>
+            </dl>
+        </main>`;
+    },
+};
+
+export const ThemeCheck = {
+    name: 'Проверка тем',
+    tags: ['!dev'],
+    render: Colors.render,
+    play: async ({ canvas, userEvent }) => {
+        for (const theme of ['dark', 'light', 'system', 'inherit']) {
+            const option = canvas.getByRole('radio', { name: new RegExp(theme + '$') });
+            await userEvent.click(option);
+            await expect(option).toBeChecked();
+            await expect(canvas.getByText(`<coral-button theme="${theme}">`, { exact: false })).toBeVisible();
+        }
+    },
 };
 
 const typeClasses = {

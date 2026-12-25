@@ -198,9 +198,15 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
     .layout-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .layout-previews { grid-template-columns: 1fr; }
 }
-.swatches, .directory { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 16px; }
-.swatches article, .directory a { border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-.swatches i { display: block; height: 64px; border-radius: 8px; margin-bottom: 12px; }
+.theme-guide > p { max-width: none; }
+.theme-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.theme-comparison h3 { display: flex; align-items: center; justify-content: space-between; font-size: 17px; margin: 0 0 12px; }
+.theme-comparison h3 code { color: var(--muted); }
+.theme-guide .type-tools fieldset { flex-wrap: wrap; gap: 8px; }
+.theme-guide .type-tools span { width: auto; padding: 0 14px; }
+.theme-guide .demo { display: grid; place-items: center; margin-top: 16px; }
+.directory { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 16px; }
+.directory a { border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
 .directory a { text-decoration: none; color: var(--ink); background: var(--surface); }
 .directory a:hover { background: var(--soft); }
 .directory small { display: block; color: var(--accent); }
