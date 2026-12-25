@@ -1,5 +1,4 @@
 import '../src/coral/lib/components/CoralButtonGroup/CoralButtonGroup.ts';
-import { html } from 'lit';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
 
@@ -15,28 +14,81 @@ export const Example = {
     name: 'Группа кнопок',
     ...controlsFor('coral-button-group'),
     render: renderComponent,
+    play: async ({ canvas, args }) => {
+        const action = canvas.getByRole('button', { name: 'Выбрать тур' });
+        const group = action.closest('coral-button-group');
+        const buttons = group.querySelectorAll('coral-button');
+        await group.updateComplete;
+        for (const button of buttons) {
+            await button.updateComplete;
+            await expect(button.querySelector('button')).toBeVisible();
+            await expect(button.trait || 'vivid').toBe(button.primary ? args['primary-trait'] : args.trait);
+        }
+        await expect(canvas.getByText('Скопировать')).toBeVisible();
+    },
+};
+
+export const EqualActions = {
+    ...Example,
+    name: 'Равнозначные действия',
+    parameters: {
+        controls: { ...Example.parameters.controls, exclude: ['primary-trait', 'Оформление основной кнопки'] },
+        exampleHtml: `<coral-button-group>
+    <coral-button><button type="button">Выбрать тур</button></coral-button>
+    <coral-button><button type="button">Выбрать отель</button></coral-button>
+</coral-button-group>`,
+    },
+};
+
+export const WithIcons = {
+    ...Example,
+    name: 'Кнопки с иконками',
+    parameters: {
+        exampleHtml: `<coral-button-group>
+    <coral-button primary icon-suffix="ui--rightarrow--regular"><button type="button">Выбрать тур</button></coral-button>
+    <coral-button icon-prefix="ui--map--solid"><button type="button">На карте</button></coral-button>
+</coral-button-group>`,
+    },
+};
+
+export const ResponsiveSize = {
+    ...Example,
+    name: 'Адаптивный размер',
+    args: { ...Example.args, size: 'small / medium / large' },
 };
 
 export const TraitPriority = {
+    ...Example,
     name: 'Приоритет оформления группы',
-    render: () => html`
-        <main class="guide component-guide component-example">
-            <section class="demo" data-component="coral-button-group">
-                <coral-button-group trait="ghost">
-                    <coral-button primary trait="inline"><button type="button">Забронировать</button></coral-button>
-                    <coral-button trait="pale"><button type="button">Изменить даты</button></coral-button>
-                </coral-button-group>
-            </section>
-        </main>
-    `,
-    play: async ({ canvas }) => {
+    args: { ...Example.args, 'primary-trait': '' },
+    argTypes: {
+        ...Example.argTypes,
+        'primary-trait': {
+            ...Example.argTypes['primary-trait'],
+            options: ['', ...Example.argTypes['primary-trait'].options],
+            control: { type: 'select', labels: { '': 'Без атрибута (vivid)' } },
+        },
+    },
+    parameters: {
+        ...Example.parameters,
+        exampleHtml: `<coral-button-group>
+    <coral-button primary trait="inline"><button type="button">Забронировать</button></coral-button>
+    <coral-button trait="pale"><button type="button">Изменить даты</button></coral-button>
+</coral-button-group>`,
+    },
+    play: async ({ canvas, args }) => {
         const action = canvas.getByRole('button', { name: 'Забронировать' });
         const button = action.closest('coral-button');
         const group = button.closest('coral-button-group');
         const other = canvas.getByRole('button', { name: 'Изменить даты' }).closest('coral-button');
         await Promise.all([button.updateComplete, other.updateComplete]);
         await expect(action).toBeVisible();
-        await expect(other).toHaveAttribute('trait', 'ghost');
+        await expect(canvas.getByText('Скопировать')).toBeVisible();
+        await expect(other).toHaveAttribute('trait', args.trait);
+        if (args['primary-trait']) {
+            await expect(button).toHaveAttribute('trait', args['primary-trait']);
+            return;
+        }
         await expect(button).not.toHaveAttribute('trait');
 
         group.setAttribute('primary-trait', 'pale');
@@ -45,7 +97,7 @@ export const TraitPriority = {
         await expect(button).toHaveAttribute('trait', 'pale');
         button.primary = false;
         await button.updateComplete;
-        await expect(button).toHaveAttribute('trait', 'ghost');
+        await expect(button).toHaveAttribute('trait', args.trait);
 
         button.primary = true;
         group.removeAttribute('primary-trait');

@@ -137,6 +137,7 @@ const commonLabels = {
 };
 
 const componentLabels = {
+    'coral-button-group': { trait: 'Оформление обычных кнопок' },
     'coral-icon': { src: 'Адрес SVG-файла', shape: 'Форма подложки' },
     'coral-benefit': { variant: 'Оформление', layout: 'Расположение иконки' },
     'coral-slider': { layout: 'Количество видимых слайдов', 'pager-scale': 'Индикатор страниц' },
@@ -144,9 +145,9 @@ const componentLabels = {
     'coral-popup': { variant: 'Тип содержимого' },
 };
 
-function templateFor(tag) {
+function templateFor(tag, markup = examples[tag].html) {
     const template = document.createElement('template');
-    template.innerHTML = examples[tag].html;
+    template.innerHTML = markup;
     return template;
 }
 
@@ -194,11 +195,13 @@ function highlight(code) {
 
 function applyControls(tag, fragment, args) {
     const elements = fragment.querySelectorAll(tag);
+    const pair = tag === 'coral-nav-button' && elements.length === 2;
     const defaults = new Map(properties(tag).map(field => [field.attribute, field.value]));
     for (const [key, spec] of Object.entries(fieldsFor(tag))) {
         const value = args[key] ?? (Array.isArray(spec) ? spec[0] : spec);
-        // Общие настройки аккордеона относятся ко всей группе. Открываем только первый пункт.
-        const targets = tag === 'coral-accordion' && key !== 'open' ? elements : [elements[0]];
+        if (key === 'primary-trait' && !fragment.querySelector('coral-button[primary]')) continue;
+        if (pair && ['preset', 'label', 'icon'].includes(key)) continue;
+        const targets = pair || (tag === 'coral-accordion' && key !== 'open') ? elements : [elements[0]];
         for (const element of targets) {
             if (typeof spec === 'boolean') element.toggleAttribute(key, value === true);
             else if (key !== 'alt' && (value === '' || value === defaults.get(key))) element.removeAttribute(key);
@@ -214,7 +217,7 @@ function applyControls(tag, fragment, args) {
     }
 }
 
-export function renderComponent(args, { component: tag, loaded, viewMode }) {
+export function renderComponent(args, { component: tag, loaded, viewMode, parameters }) {
     const example = examples[tag];
     if (viewMode === 'docs') {
         return html`<main class="guide component-guide">
@@ -232,11 +235,11 @@ export function renderComponent(args, { component: tag, loaded, viewMode }) {
         </main>`;
     }
 
-    return html`<main class="guide component-guide component-example">${renderExample(tag, args)}</main>`;
+    return html`<main class="guide component-guide component-example">${renderExample(tag, args, parameters.exampleHtml)}</main>`;
 }
 
-function renderExample(tag, args) {
-    const template = templateFor(tag);
+function renderExample(tag, args, markup) {
+    const template = templateFor(tag, markup);
     applyControls(tag, template.content, args);
     // Сохраняем разметку до подключения к DOM и отражения свойств Lit.
     let code = template.innerHTML;

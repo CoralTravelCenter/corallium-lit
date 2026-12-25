@@ -41,7 +41,7 @@ export const examples = {
     'coral-button-group': {
         group: 'Кнопки',
         title: 'Группа кнопок',
-        description: 'Задайте группе trait для обычных кнопок и primary-trait для кнопок с primary. Группа заменит собственный trait каждой кнопки.',
+        description: 'Объедините связанные действия в <coral-button-group>. Добавьте primary к той <coral-button>, которую хотите выделить. Для равнозначных действий оставьте все кнопки без primary.',
         defaults: { size: 'large' },
         html: `<coral-button-group trait="ghost" primary-trait="vivid">
     <coral-button primary><button type="button">Выбрать тур</button></coral-button>
@@ -52,7 +52,7 @@ export const examples = {
     'coral-nav-button': {
         group: 'Кнопки',
         title: 'Кнопка навигации',
-        description: 'Используйте для перехода между слайдами. Атрибут preset задаёт направление и название кнопки для скринридера. Чтобы уточнить действие, укажите label.',
+        description: 'Используйте <coral-nav-button> для перехода к соседнему элементу. В <coral-slider> стрелки создаются автоматически. Отдельная кнопка сама не переключает слайды — для этого нужен обработчик нажатия.',
         html: '<coral-nav-button preset="right"></coral-nav-button>',
         controls: { preset: ['right', 'left', 'up', 'down'], disabled: false, shape: shapes, label: '', icon: '' },
     },
