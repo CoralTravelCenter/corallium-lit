@@ -8,7 +8,675 @@
         "coral-main-banner--example": {
           "id": "coral-main-banner--example",
           "name": "Главный баннер",
-          "warning": "Incomplete snippet: `...controlsFor('coral-main-banner')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-main-banner')` could not be resolved statically."
+          "snippet": "renderComponent({  }, context, prepareBanner)",
+          "warning": "Incomplete snippet: `...bannerControls()` could not be resolved statically."
+        },
+        "coral-main-banner--wording": {
+          "id": "coral-main-banner--wording",
+          "name": "Надзаголовок и пояснение",
+          "snippet": "html`<coral-main-banner\n  .eyebrow=${'Отдых в России'}\n  .caption=${'Выберите отель на побережье Сочи'}\n></coral-main-banner>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "eyebrow",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "caption",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(landmark)",
+              "arg": "landmark-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(stack)",
+              "arg": "stack-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(wording)",
+              "arg": "wording-part",
+              "text": ""
+            },
+            "<coral-main-banner",
+            {
+              "kind": "prop",
+              "arg": "eyebrow",
+              "text": "\n  .eyebrow=${'Отдых в России'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "caption",
+              "text": "\n  .caption=${'Выберите отель на побережье Сочи'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "geotag-slot",
+              "name": "geotag",
+              "text": ""
+            },
+            "</coral-main-banner>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-main-banner--geotag": {
+          "id": "coral-main-banner--geotag",
+          "name": "Геометка на баннере",
+          "snippet": "html`<coral-main-banner .location=${'Сочи'}></coral-main-banner>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "location",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(landmark)",
+              "arg": "landmark-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(stack)",
+              "arg": "stack-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(wording)",
+              "arg": "wording-part",
+              "text": ""
+            },
+            "<coral-main-banner",
+            {
+              "kind": "prop",
+              "arg": "location",
+              "text": " .location=${'Сочи'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "geotag-slot",
+              "name": "geotag",
+              "text": ""
+            },
+            "</coral-main-banner>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Wording.args` could not be resolved statically."
+        },
+        "coral-main-banner--one-action": {
+          "id": "coral-main-banner--one-action",
+          "name": "Одна кнопка",
+          "snippet": "html`<coral-main-banner .actionLabel=${'Найти тур'}></coral-main-banner>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "actionLabel",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(landmark)",
+              "arg": "landmark-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(stack)",
+              "arg": "stack-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(wording)",
+              "arg": "wording-part",
+              "text": ""
+            },
+            "<coral-main-banner",
+            {
+              "kind": "prop",
+              "arg": "actionLabel",
+              "text": " .actionLabel=${'Найти тур'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "geotag-slot",
+              "name": "geotag",
+              "text": ""
+            },
+            "</coral-main-banner>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Geotag.args` could not be resolved statically."
+        },
+        "coral-main-banner--two-actions": {
+          "id": "coral-main-banner--two-actions",
+          "name": "Две кнопки",
+          "snippet": "html`<coral-main-banner .secondLabel=${'Выбрать отель'}></coral-main-banner>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "secondLabel",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(landmark)",
+              "arg": "landmark-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(stack)",
+              "arg": "stack-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(wording)",
+              "arg": "wording-part",
+              "text": ""
+            },
+            "<coral-main-banner",
+            {
+              "kind": "prop",
+              "arg": "secondLabel",
+              "text": " .secondLabel=${'Выбрать отель'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "geotag-slot",
+              "name": "geotag",
+              "text": ""
+            },
+            "</coral-main-banner>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...OneAction.args` could not be resolved statically."
+        },
+        "coral-main-banner--themes": {
+          "id": "coral-main-banner--themes",
+          "name": "Разные фото для каждой темы",
+          "snippet": "html`<coral-main-banner\n  .eyebrow=${'Турция'}\n  .heading=${'На лыжах в горы'}\n  .tone=${'light'}\n  .lightSrc=${mountains + '6.webp'}\n  .darkSrc=${mountains + '7.webp'}\n></coral-main-banner>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "eyebrow",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "tone",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "lightSrc",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "darkSrc",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(landmark)",
+              "arg": "landmark-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(stack)",
+              "arg": "stack-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(wording)",
+              "arg": "wording-part",
+              "text": ""
+            },
+            "<coral-main-banner",
+            {
+              "kind": "prop",
+              "arg": "eyebrow",
+              "text": "\n  .eyebrow=${'Турция'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${'На лыжах в горы'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "tone",
+              "text": "\n  .tone=${'light'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "lightSrc",
+              "text": "\n  .lightSrc=${mountains + '6.webp'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "darkSrc",
+              "text": "\n  .darkSrc=${mountains + '7.webp'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "geotag-slot",
+              "name": "geotag",
+              "text": ""
+            },
+            "</coral-main-banner>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args`, `mountains` could not be resolved statically."
+        },
+        "coral-main-banner--responsive": {
+          "id": "coral-main-banner--responsive",
+          "name": "Фото для узкого контейнера",
+          "snippet": "html`<coral-main-banner .tone=${'dark'}></coral-main-banner>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "tone",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(landmark)",
+              "arg": "landmark-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(stack)",
+              "arg": "stack-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(wording)",
+              "arg": "wording-part",
+              "text": ""
+            },
+            "<coral-main-banner",
+            {
+              "kind": "prop",
+              "arg": "tone",
+              "text": " .tone=${'dark'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "geotag-slot",
+              "name": "geotag",
+              "text": ""
+            },
+            "</coral-main-banner>`"
+          ],
+          "warning": "Incomplete snippet: `...responsive` could not be resolved statically.\nIncomplete snippet: `...Example`, `...responsive`, `...responsive.args`, `...Themes.args` could not be resolved statically."
         }
       }
     }

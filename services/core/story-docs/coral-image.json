@@ -8,7 +8,283 @@
         "coral-image--example": {
           "id": "coral-image--example",
           "name": "Изображение",
-          "warning": "Incomplete snippet: `...controlsFor('coral-image')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-image')` could not be resolved statically."
+          "snippet": "renderComponent({  }, context, prepareImage)",
+          "warning": "Incomplete snippet: `...controls` could not be resolved statically."
+        },
+        "coral-image--geotag": {
+          "id": "coral-image--geotag",
+          "name": "Геометка",
+          "snippet": "html`<coral-image geotag=\"Сочи\" geotag-place=\"end end\"></coral-image>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-image::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(geotag-label)",
+              "arg": "geotag-label-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(image)",
+              "arg": "image-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-image",
+            {
+              "kind": "attr",
+              "arg": "geotag",
+              "mode": "field",
+              "text": " geotag=\"Сочи\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "geotag-place",
+              "mode": "render",
+              "text": " geotag-place=\"end end\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "featuresPlace",
+              "name": "features-place",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "features-slot",
+              "name": "features",
+              "text": ""
+            },
+            "</coral-image>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-image--features": {
+          "id": "coral-image--features",
+          "name": "Характеристики отеля",
+          "snippet": "html`<coral-image\n  .feature=${'Первая береговая линия'}\n  .extraFeature=${'Открытый бассейн'}\n></coral-image>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "feature",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "extraFeature",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-image::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(geotag-label)",
+              "arg": "geotag-label-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(image)",
+              "arg": "image-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-image",
+            {
+              "kind": "prop",
+              "arg": "feature",
+              "text": "\n  .feature=${'Первая береговая линия'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "extraFeature",
+              "text": "\n  .extraFeature=${'Открытый бассейн'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "featuresPlace",
+              "name": "features-place",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "geotagPlace",
+              "name": "geotag-place",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "geotag",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "features-slot",
+              "name": "features",
+              "text": ""
+            },
+            "</coral-image>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-image--resort": {
+          "id": "coral-image--resort",
+          "name": "Геометка и характеристики",
+          "snippet": "html`<coral-image geotag=\"Сочи\" features-place=\"start end\"></coral-image>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-image::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(geotag-label)",
+              "arg": "geotag-label-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(image)",
+              "arg": "image-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-image",
+            {
+              "kind": "attr",
+              "arg": "geotag",
+              "mode": "field",
+              "text": " geotag=\"Сочи\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "features-place",
+              "mode": "render",
+              "text": " features-place=\"start end\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "geotagPlace",
+              "name": "geotag-place",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "features-slot",
+              "name": "features",
+              "text": ""
+            },
+            "</coral-image>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Features.args` could not be resolved statically."
         }
       }
     }

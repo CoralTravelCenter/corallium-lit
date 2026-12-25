@@ -195,16 +195,6 @@
         "$ref": "../services/core/story-docs/coral-slider.json#/components/coral-slider"
       }
     },
-    "coral-slide": {
-      "id": "coral-slide",
-      "name": "coral-slide",
-      "docgen": {
-        "$ref": "../services/core/docgen/coral-slide.json#/components/coral-slide"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/coral-slide.json#/components/coral-slide"
-      }
-    },
     "coral-pager": {
       "id": "coral-pager",
       "name": "coral-pager",
@@ -213,6 +203,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/coral-pager.json#/components/coral-pager"
+      }
+    },
+    "coral-slide": {
+      "id": "coral-slide",
+      "name": "coral-slide",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-slide.json#/components/coral-slide"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-slide.json#/components/coral-slide"
       }
     },
     "coral-contact": {
