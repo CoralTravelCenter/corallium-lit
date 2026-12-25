@@ -4,9 +4,9 @@ const sizes = ['large', 'medium', 'small', 'small / medium / large'];
 const shapes = ['pill', 'rounded'];
 
 const indent = markup => markup.replace(/^/gm, '    ');
-const image = (slot) => `<coral-image slot="${slot}"${slot === 'visual-wide' ? '' : ' tone="dark" style="filter:brightness(.46)"'} src="${photo}" alt="Курорт Mantera на берегу моря"></coral-image>`;
+const bannerImage = slot => `<coral-image slot="${slot}" tone="dark" style="filter:brightness(.68)" src="${photo}" alt=""></coral-image>`;
 const card = (heading) => `<coral-pictorial>
-    ${image('visual-wide')}
+    <coral-image slot="visual-wide" src="${photo}" alt="Курорт Mantera на берегу моря"></coral-image>
     <h3 slot="heading">${heading}</h3>
     <p slot="body">Отдых у моря, прогулки по набережной и завтрак с видом на горы.</p>
     <coral-button slot="actions"><button type="button">Выбрать отель</button></coral-button>
@@ -95,27 +95,21 @@ export const examples = {
     'coral-image': {
         group: 'Изображения и баннеры',
         title: 'Изображение',
-        description: 'Поместите изображение в контейнер с заданными размерами и position: relative. Укажите содержательный alt. Геометку и характеристики располагайте в разных углах изображения.',
+        description: 'Используйте <coral-image> для фотографии отеля или направления. Компонент заполняет контейнер и обрезает края снимка без искажений. Задайте контейнеру position: relative, isolation: isolate и высоту или пропорции, например aspect-ratio: 16/9.',
         defaults: { 'features-place': 'start start' },
         html: `<div style="position:relative;isolation:isolate;aspect-ratio:16/9">
-    <coral-image src="${photo}" alt="Курорт Mantera на берегу моря" geotag="Сочи" geotag-place="end start" features-place="start start">
-        <coral-feature slot="features">Первая береговая линия</coral-feature>
-    </coral-image>
+    <coral-image src="${photo}" alt="Курорт Mantera на берегу моря"></coral-image>
 </div>`,
-        controls: { src: photo, alt: 'Курорт Mantera на берегу моря', geotag: 'Сочи', 'geotag-place': ['end start', 'end end', 'start end', 'start start'], 'features-place': ['start start', 'start end', 'end end', 'end start'] },
+        controls: { src: photo, alt: 'Курорт Mantera на берегу моря', geotag: '', 'geotag-place': ['end start', 'end end', 'start end', 'start start'], 'features-place': ['start start', 'start end', 'end end', 'end start'] },
     },
     'coral-main-banner': {
         group: 'Изображения и баннеры',
         title: 'Главный баннер',
-        description: 'На тёмном фото задайте tone="dark" для светлого текста. Для каждой темы передавайте подходящее изображение. Значение wide служит запасным для более узких контейнеров. В preface передайте надзаголовок, в line — заголовок, в subline — пояснение.',
+        description: 'Используйте <coral-main-banner> для главного предложения страницы. Начните с фотографии и заголовка. Добавьте пояснение, место и кнопки по необходимости. Подготовьте изображения для обеих тем, даже если используете один снимок.',
         html: `<coral-main-banner>
-    ${image('visual-wide-light')}
-    ${image('visual-wide-dark')}
-    <span slot="preface">Отдых в России</span>
+    ${bannerImage('visual-wide-light')}
+    ${bannerImage('visual-wide-dark')}
     <h2 slot="line">Море ближе, чем кажется</h2>
-    <p slot="subline">Выберите отель на побережье Сочи</p>
-    <span slot="geotag">Сочи</span>
-    <coral-button-group slot="actions"><coral-button><button type="button">Найти тур</button></coral-button></coral-button-group>
 </coral-main-banner>`,
         controls: {},
     },

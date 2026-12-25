@@ -139,6 +139,13 @@ const commonLabels = {
 const componentLabels = {
     'coral-button-group': { trait: 'Оформление обычных кнопок' },
     'coral-icon': { src: 'Адрес SVG-файла', icon: 'Имя из каталога', shape: 'Форма подложки' },
+    'coral-image': { feature: 'Характеристика', extraFeature: 'Вторая характеристика' },
+    'coral-main-banner': {
+        lightSrc: 'Фото для светлой темы', darkSrc: 'Фото для тёмной темы', narrowSrc: 'Фото до 608 px',
+        previewWidth: 'Ширина предпросмотра', tone: 'Тон фотографии', eyebrow: 'Надзаголовок',
+        heading: 'Заголовок', caption: 'Пояснение', location: 'Геометка',
+        actionLabel: 'Основная кнопка', secondLabel: 'Вторая кнопка',
+    },
     'coral-feature': { variant: 'Оформление', symbol: 'Иконка', description: 'Текст характеристики' },
     'coral-benefit': { variant: 'Оформление', layout: 'Расположение иконки', symbol: 'Иконка', heading: 'Заголовок', description: 'Описание' },
     'coral-slider': { layout: 'Количество видимых слайдов', 'pager-scale': 'Индикатор страниц' },
@@ -226,7 +233,7 @@ function applyControls(tag, fragment, args) {
     }
 }
 
-export function renderComponent(args, { component: tag, loaded, viewMode, parameters }) {
+export function renderComponent(args, { component: tag, loaded, viewMode, parameters }, prepare) {
     const example = examples[tag];
     if (viewMode === 'docs') {
         return html`<main class="guide component-guide">
@@ -234,6 +241,15 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
             <h1>${example.title}</h1>
             <p>${inlineCode(example.description)}</p>
             ${tag === 'coral-icon' ? html`<p><a href="./?path=/story/basics--icons" target="_top">Открыть каталог иконок</a></p>` : nothing}
+            ${tag === 'coral-main-banner' ? html`
+                <h2>Как баннер выбирает фотографию</h2>
+                <p>Для всех размеров достаточно <code>visual-wide-light</code> и <code>visual-wide-dark</code>.
+                    Для узких контейнеров добавьте <code>visual-phone-light</code> и <code>visual-phone-dark</code>.</p>
+                <p>Порог зависит от ширины контейнера в пикселях. Если точного совпадения нет,
+                    баннер ищет следующий более широкий вариант той же темы.</p>
+                <p><code>phone</code> от 0 · <code>tablet</code> от 608 · <code>note</code> от 864 ·
+                    <code>desktop</code> от 1104 · <code>wide</code> от 1368</p>
+            ` : nothing}
             ${tag === 'coral-tabs' ? html`
                 ${reference(tag, loaded.docs.argTypes, 'Контракт coral-tabs')}
                 <h2>Панель вкладки · coral-tab</h2>
@@ -245,18 +261,23 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
         </main>`;
     }
 
-    return html`<main class="guide component-guide component-example">${renderExample(tag, args, parameters.exampleHtml)}</main>`;
+    return html`<main class="guide component-guide component-example">${renderExample(tag, args, parameters.exampleHtml, prepare)}</main>`;
 }
 
-function renderExample(tag, args, markup) {
+function renderExample(tag, args, markup, prepare) {
     const template = templateFor(tag, markup);
     applyControls(tag, template.content, args);
+    prepare?.(template.content.querySelector(tag), args);
     // Сохраняем разметку до подключения к DOM и отражения свойств Lit.
     let code = template.innerHTML;
     const demo = document.createElement('section');
     demo.className = 'demo';
     demo.dataset.component = tag;
     demo.append(template.content);
+    if (tag === 'coral-main-banner' && args.previewWidth) {
+        demo.style.maxWidth = args.previewWidth;
+        demo.style.marginInline = 'auto';
+    }
     const setup = { 'coral-pager': setupPager, 'coral-popup': setupPopup }[tag];
     if (setup) {
         code += `\n<script type="module">\n    await customElements.whenDefined('${tag}');\n    (${setup})(document.querySelector('${tag}'));\n</script>`;
