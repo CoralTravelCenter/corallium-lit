@@ -10,14 +10,146 @@
           "name": "Группа кнопок",
           "warning": "Incomplete snippet: `...controlsFor('coral-button-group')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-button-group')` could not be resolved statically."
         },
+        "coral-button-group--equal-actions": {
+          "id": "coral-button-group--equal-actions",
+          "name": "Равнозначные действия",
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nNo static snippet: `...Example` could not be resolved statically."
+        },
+        "coral-button-group--with-icons": {
+          "id": "coral-button-group--with-icons",
+          "name": "Кнопки с иконками",
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nNo static snippet: `...Example` could not be resolved statically."
+        },
+        "coral-button-group--responsive-size": {
+          "id": "coral-button-group--responsive-size",
+          "name": "Адаптивный размер",
+          "snippet": "html`<coral-button-group size=\"small / medium / large\"></coral-button-group>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-button-group::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-button-group::part(group)",
+              "arg": "group-part",
+              "text": ""
+            },
+            "<coral-button-group",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": " size=\"small / medium / large\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "primaryTrait",
+              "name": "primary-trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-button-group>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
         "coral-button-group--trait-priority": {
           "id": "coral-button-group--trait-priority",
           "name": "Приоритет оформления группы",
-          "snippet": "html`\n    <main class=\"guide component-guide component-example\">\n        <section class=\"demo\" data-component=\"coral-button-group\">\n            <coral-button-group trait=\"ghost\">\n                <coral-button primary trait=\"inline\"><button type=\"button\">Забронировать</button></coral-button>\n                <coral-button trait=\"pale\"><button type=\"button\">Изменить даты</button></coral-button>\n            </coral-button-group>\n        </section>\n    </main>\n`",
+          "snippet": "html`<coral-button-group></coral-button-group>`",
           "template": [
-            "html`\n    <main class=\"guide component-guide component-example\">\n        <section class=\"demo\" data-component=\"coral-button-group\">\n            <coral-button-group trait=\"ghost\">\n                <coral-button primary trait=\"inline\"><button type=\"button\">Забронировать</button></coral-button>\n                <coral-button trait=\"pale\"><button type=\"button\">Изменить даты</button></coral-button>\n            </coral-button-group>\n        </section>\n    </main>\n`"
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-button-group::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-button-group::part(group)",
+              "arg": "group-part",
+              "text": ""
+            },
+            "<coral-button-group",
+            {
+              "kind": "attr",
+              "arg": "primary-trait",
+              "mode": "render",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-button-group>`"
           ],
-          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically."
+          "warning": "Incomplete snippet: `...Example.parameters` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
         }
       }
     }

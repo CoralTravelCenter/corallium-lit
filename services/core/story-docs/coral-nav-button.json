@@ -9,6 +9,306 @@
           "id": "coral-nav-button--example",
           "name": "Кнопка навигации",
           "warning": "Incomplete snippet: `...controlsFor('coral-nav-button')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-nav-button')` could not be resolved statically."
+        },
+        "coral-nav-button--left": {
+          "id": "coral-nav-button--left",
+          "name": "Влево",
+          "snippet": "html`<coral-nav-button preset=\"left\"></coral-nav-button>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-nav-button::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-nav-button",
+            {
+              "kind": "attr",
+              "arg": "preset",
+              "mode": "field",
+              "text": " preset=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></coral-nav-button>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-nav-button--up": {
+          "id": "coral-nav-button--up",
+          "name": "Вверх",
+          "snippet": "html`<coral-nav-button preset=\"up\"></coral-nav-button>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-nav-button::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-nav-button",
+            {
+              "kind": "attr",
+              "arg": "preset",
+              "mode": "field",
+              "text": " preset=\"up\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></coral-nav-button>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-nav-button--down": {
+          "id": "coral-nav-button--down",
+          "name": "Вниз",
+          "snippet": "html`<coral-nav-button preset=\"down\"></coral-nav-button>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-nav-button::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-nav-button",
+            {
+              "kind": "attr",
+              "arg": "preset",
+              "mode": "field",
+              "text": " preset=\"down\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></coral-nav-button>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-nav-button--disabled": {
+          "id": "coral-nav-button--disabled",
+          "name": "Отключённая кнопка",
+          "snippet": "html`<coral-nav-button disabled></coral-nav-button>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-nav-button::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-nav-button",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "preset",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></coral-nav-button>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-nav-button--custom-icon": {
+          "id": "coral-nav-button--custom-icon",
+          "name": "Своя иконка и подпись",
+          "snippet": "html`<coral-nav-button icon=\"ui--rightarrow--regular\" label=\"Следующий отель\"></coral-nav-button>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-nav-button::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-nav-button",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": " icon=\"ui--rightarrow--regular\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": " label=\"Следующий отель\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "preset",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></coral-nav-button>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-nav-button--pair": {
+          "id": "coral-nav-button--pair",
+          "name": "Предыдущий и следующий отель",
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nNo static snippet: `...Example` could not be resolved statically."
         }
       }
     }
