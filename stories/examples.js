@@ -59,16 +59,17 @@ export const examples = {
     'coral-icon': {
         group: 'Иконки и метки',
         title: 'Иконка',
-        description: 'В разделе «Основы → Иконки» найдите рисунок по смыслу и выберите начертание. Для новых иконок используйте имена с одинарными дефисами, например transportation-plane-regular. Прежние имена UI с двойными дефисами продолжают работать. Размер подложки задаёт icon-size, размер символа — symbol-size. Укажите единицы CSS, например 56px и 1.5rem. Иконки загружаются с CDN.',
+        description: 'В разделе «Основы → Иконки» найдите рисунок и нажмите на нужное начертание. Откроется <coral-icon> с выбранным именем. Настройте подложку и символ, затем скопируйте HTML. Для своего SVG укажите адрес файла в src.',
+        defaults: { 'icon-size': '56px', 'symbol-size': '24px' },
         html: '<coral-icon icon="ui--sunlight--regular"></coral-icon>',
         controls: { src: '', icon: 'ui--sunlight--regular', 'icon-size': '56px', 'symbol-size': '24px', shape: shapes, 'back-color': '', 'fore-color': '' },
     },
     'coral-tag': {
         group: 'Иконки и метки',
         title: 'Метка',
-        description: 'Добавляйте короткую характеристику предложения. Иконка помогает быстрее распознать смысл метки.',
+        description: 'Используйте <coral-tag> для короткой характеристики тура или отеля. Напишите текст между тегами. Если смысл понятен без рисунка, выберите «Без иконки».',
         html: '<coral-tag icon="ui--map--solid">Первая береговая линия</coral-tag>',
-        controls: { icon: ['ui--map--solid', 'ui--sunlight--regular', ''] },
+        controls: { icon: ['ui--map--solid', 'ui--sunlight--regular', 'ui--seawaves--regular', 'ui--calendar--regular', ''] },
     },
     'coral-feature': {
         group: 'Иконки и метки',

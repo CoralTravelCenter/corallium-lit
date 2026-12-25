@@ -138,7 +138,7 @@ const commonLabels = {
 
 const componentLabels = {
     'coral-button-group': { trait: 'Оформление обычных кнопок' },
-    'coral-icon': { src: 'Адрес SVG-файла', shape: 'Форма подложки' },
+    'coral-icon': { src: 'Адрес SVG-файла', icon: 'Имя из каталога', shape: 'Форма подложки' },
     'coral-benefit': { variant: 'Оформление', layout: 'Расположение иконки' },
     'coral-slider': { layout: 'Количество видимых слайдов', 'pager-scale': 'Индикатор страниц' },
     'coral-collection': { layout: 'Колонки и ширина карточек' },
@@ -208,6 +208,7 @@ function applyControls(tag, fragment, args) {
             else element.setAttribute(key, value);
         }
     }
+    if (tag === 'coral-tag' && args.text !== undefined) elements[0].textContent = args.text;
     if (tag === 'coral-button' && args.action === 'a') {
         const button = elements[0].querySelector('button');
         const link = document.createElement('a');
@@ -224,6 +225,7 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
             <small>${example.group} / ${tag}</small>
             <h1>${example.title}</h1>
             <p>${inlineCode(example.description)}</p>
+            ${tag === 'coral-icon' ? html`<p><a href="./?path=/story/basics--icons" target="_top">Открыть каталог иконок</a></p>` : nothing}
             ${tag === 'coral-tabs' ? html`
                 ${reference(tag, loaded.docs.argTypes, 'Контракт coral-tabs')}
                 <h2>Панель вкладки · coral-tab</h2>
