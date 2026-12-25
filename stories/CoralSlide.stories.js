@@ -1,16 +1,15 @@
 import '../src/coral/lib/components/CoralSlide/CoralSlide.ts';
-import { componentDocs, controlsFor, renderComponent } from './component.js';
+import { renderComponent } from './component.js';
 
 export default {
     id: 'coral-slide',
     title: 'Слайдер/Слайд',
     component: 'coral-slide',
-    tags: ['autodocs'],
-    parameters: { docs: componentDocs },
+    // Сохраняем манифест слайда. Пример находится у coral-slider.
+    tags: ['!dev', '!test'],
 };
 
 export const Example = {
     name: 'Слайд',
-    ...controlsFor('coral-slide'),
     render: renderComponent,
 };

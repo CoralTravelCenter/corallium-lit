@@ -15,7 +15,9 @@ export const Example = {
     ...controlsFor('coral-accordion'),
     render: renderComponent,
     play: async ({ canvasElement, userEvent }) => {
-        const accordion = canvasElement.querySelector('coral-accordion');
+        const items = canvasElement.querySelectorAll('coral-accordion');
+        await expect(items).toHaveLength(1);
+        const accordion = items[0];
         await accordion.updateComplete;
         const summary = accordion.shadowRoot.querySelector('summary');
         const details = summary.parentElement;

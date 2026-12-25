@@ -74,16 +74,19 @@ export const examples = {
     'coral-feature': {
         group: 'Иконки и метки',
         title: 'Характеристика',
-        description: 'Показывайте отдельное свойство отеля или направления. Вариант plain подходит для списка без подложек.',
-        html: `<coral-feature><coral-icon slot="icon" icon="ui--seawaves--regular" back-color="transparent" fore-color="currentColor" aria-hidden="true"></coral-icon>Море в пяти минутах от отеля</coral-feature>`,
+        description: 'Для короткой метки вроде «Первая линия» используйте <coral-tag>. Если нужно уточнить расстояние или условия, выберите <coral-feature> и напишите конкретный факт об отеле.',
+        html: `<coral-feature>
+    <coral-icon slot="icon" icon="ui--seawaves--regular" back-color="transparent" fore-color="currentColor" aria-hidden="true"></coral-icon>
+    <p>До моря пять минут пешком</p>
+</coral-feature>`,
         controls: { variant: ['default', 'plain'] },
     },
     'coral-benefit': {
         group: 'Иконки и метки',
         title: 'Преимущество',
-        description: 'Объясняйте выгоду через короткий заголовок и конкретную деталь. Значение layout="header" располагает иконку рядом с заголовком.',
+        description: 'Используйте <coral-benefit>, чтобы объяснить выгоду для туриста. В заголовке назовите преимущество, а в описании уточните, что входит в предложение.',
         html: `<coral-benefit>
-    <coral-icon slot="icon" icon="ui--check--regular"></coral-icon>
+    <coral-icon slot="icon" icon="ui--check--regular" aria-hidden="true"></coral-icon>
     <h3 slot="headline">Всё для семейного отдыха</h3>
     <p>Детский клуб, бассейн и удобный выход на пляж.</p>
 </coral-benefit>`,
@@ -164,16 +167,12 @@ export const examples = {
     'coral-accordion': {
         group: 'Аккордеон и подсказки',
         title: 'Аккордеон',
-        description: 'Скрывайте второстепенные подробности за понятным вопросом. Одинаковое name и mode single позволяют оставлять открытым один пункт.',
-        html: `<coral-accordion name="story-travel-faq" mode="single">
+        description: 'Поместите вопрос в slot="summary", а ответ — внутрь <coral-accordion> без имени слота. Нажмите на вопрос, чтобы показать или скрыть ответ.',
+        html: `<coral-accordion>
     <span slot="summary">Когда лучше бронировать отдых?</span>
     <p class="coral-text-base">Бронируйте заранее, чтобы выбрать подходящий отель и удобные даты вылета.</p>
-</coral-accordion>
-<coral-accordion name="story-travel-faq" mode="single">
-    <span slot="summary">Что взять в поездку?</span>
-    <p class="coral-text-base">Проверьте документы, страховку и условия въезда перед путешествием.</p>
 </coral-accordion>`,
-        controls: { open: false, faq: false, mode: ['single', 'multi'], name: 'story-travel-faq' },
+        controls: { open: false, faq: false, mode: ['multi', 'single'], name: '' },
     },
     'coral-tooltip': {
         group: 'Аккордеон и подсказки',

@@ -127,7 +127,7 @@ const commonLabels = {
     'symbol-size': 'Размер символа', 'back-color': 'Цвет подложки', 'fore-color': 'Цвет символа',
     variant: 'Вариант', layout: 'Компоновка', alt: 'Альтернативный текст', geotag: 'Геометка',
     'geotag-place': 'Положение геометки', 'features-place': 'Положение характеристик',
-    'info-fraction': 'Ширина текстового блока', 'auto-height': 'Высота по содержимому', open: 'Первый пункт открыт',
+    'info-fraction': 'Ширина текстового блока', 'auto-height': 'Высота по содержимому', open: 'Ответ открыт',
     faq: 'Микроразметка FAQ', mode: 'Режим раскрытия', name: 'Имя группы', placement: 'Положение подсказки',
     'copy-value': 'Текст для копирования',
     gap: 'Расстояние между слайдами', loop: 'Бесконечная прокрутка', align: 'Выравнивание',
@@ -139,7 +139,8 @@ const commonLabels = {
 const componentLabels = {
     'coral-button-group': { trait: 'Оформление обычных кнопок' },
     'coral-icon': { src: 'Адрес SVG-файла', icon: 'Имя из каталога', shape: 'Форма подложки' },
-    'coral-benefit': { variant: 'Оформление', layout: 'Расположение иконки' },
+    'coral-feature': { variant: 'Оформление', symbol: 'Иконка', description: 'Текст характеристики' },
+    'coral-benefit': { variant: 'Оформление', layout: 'Расположение иконки', symbol: 'Иконка', heading: 'Заголовок', description: 'Описание' },
     'coral-slider': { layout: 'Количество видимых слайдов', 'pager-scale': 'Индикатор страниц' },
     'coral-collection': { layout: 'Колонки и ширина карточек' },
     'coral-popup': { variant: 'Тип содержимого' },
@@ -157,11 +158,11 @@ function fieldsFor(tag) {
     return { ...controls, theme: ['inherit', 'dark', 'light', 'system'] };
 }
 
-export function controlsFor(tag) {
+export function controlsFor(tag, content = {}) {
     const labels = { ...commonLabels, ...componentLabels[tag] };
     const args = {};
     const argTypes = {};
-    for (const [key, spec] of Object.entries(fieldsFor(tag))) {
+    for (const [key, spec] of Object.entries({ ...fieldsFor(tag), ...content })) {
         const select = Array.isArray(spec);
         args[key] = select ? spec[0] : spec;
         // Controls фильтрует строки по имени. Например, у слайдера и атрибут, и CSS Part называются nav.
@@ -196,17 +197,24 @@ function highlight(code) {
 function applyControls(tag, fragment, args) {
     const elements = fragment.querySelectorAll(tag);
     const pair = tag === 'coral-nav-button' && elements.length === 2;
+    const cards = tag === 'coral-feature' || tag === 'coral-benefit';
     const defaults = new Map(properties(tag).map(field => [field.attribute, field.value]));
     for (const [key, spec] of Object.entries(fieldsFor(tag))) {
         const value = args[key] ?? (Array.isArray(spec) ? spec[0] : spec);
         if (key === 'primary-trait' && !fragment.querySelector('coral-button[primary]')) continue;
         if (pair && ['preset', 'label', 'icon'].includes(key)) continue;
-        const targets = pair || (tag === 'coral-accordion' && key !== 'open') ? elements : [elements[0]];
+        const targets = cards || pair ? elements : [elements[0]];
         for (const element of targets) {
             if (typeof spec === 'boolean') element.toggleAttribute(key, value === true);
             else if (key !== 'alt' && (value === '' || value === defaults.get(key))) element.removeAttribute(key);
             else element.setAttribute(key, value);
         }
+    }
+    if (cards && elements.length === 1) {
+        const card = elements[0];
+        if (args.symbol !== undefined) card.querySelector('[slot="icon"]').setAttribute('icon', args.symbol);
+        if (args.heading !== undefined) card.querySelector('[slot="headline"]').textContent = args.heading;
+        if (args.description !== undefined) card.querySelector('p').textContent = args.description;
     }
     if (tag === 'coral-tag' && args.text !== undefined) elements[0].textContent = args.text;
     if (tag === 'coral-button' && args.action === 'a') {

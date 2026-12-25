@@ -6,7 +6,9 @@ const legacyLinks = head => head + `<script>
         const value = url.searchParams.get(key);
         const match = value?.match(/^((?:[/]story[/])?)(actions|collections|contacts|content|highlights|navigation|offers)--(coral-[a-z-]+)$/);
         const path = match ? match[1] + match[3] + '--example' : value;
-        const target = path?.replace(/(^|[/])coral-tab--/, '$1coral-tabs--');
+        const target = path
+            ?.replace(/(^|[/])coral-tab--/, '$1coral-tabs--')
+            .replace(/(^|[/])coral-slide--/, '$1coral-slider--');
         if (target && target !== value) {
             url.searchParams.set(key, target);
             history.replaceState(history.state, '', url);
@@ -33,7 +35,7 @@ export default {
         'Изображения и баннеры', ['Изображение', 'Главный баннер'],
         'Карточки и контент', ['Карточка с изображением', 'Вступление', 'Коллекция карточек'],
         'Иконки и метки', ['Иконка', 'Метка', 'Характеристика', 'Преимущество'],
-        'Слайдер', ['Слайдер', 'Слайд', 'Индикатор страниц'],
+        'Слайдер', ['Слайдер', 'Индикатор страниц'],
         'Контакты', ['Контакт', 'Список контактов', 'Контакты Coral'],
         'Всплывающие элементы', ['Всплывающее окно', 'Боковая панель', 'Плавающая кнопка'],
         'Таймер', ['Обратный отсчёт'],
