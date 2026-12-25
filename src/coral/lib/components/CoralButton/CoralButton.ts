@@ -48,14 +48,19 @@ export class CoralButton extends ThemedElement {
         super.attributeChangedCallback(name, previous, value);
     }
 
-    // Only the nearest group supplies defaults. A consumer write takes ownership.
+    // The nearest group owns trait. Shape and size remain overridable defaults.
     private syncGroup(group: CoralButtonGroup | null) {
+        if (group) {
+            this.trait = (this.primary ? group.primaryTrait : group.trait) || undefined;
+            this.inherited.add('trait');
+        } else if (this.inherited.delete('trait')) {
+            this.removeAttribute('trait');
+        }
         const defaults = {
-            trait: this.primary ? group?.primaryTrait ?? group?.trait : group?.trait,
             shape: group?.shape,
             size: group?.size
         };
-        for (const name of ['trait', 'shape', 'size'] as const) {
+        for (const name of ['shape', 'size'] as const) {
             // A JS override can precede Lit's reflection to the host attribute.
             const current = this[name];
             if (current != null && (!this.inherited.has(name) || current !== this.getAttribute(name))) {
