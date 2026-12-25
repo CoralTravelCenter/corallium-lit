@@ -14,3 +14,9 @@ export const Example = {
     ...controlsFor('coral-tag'),
     render: renderComponent,
 };
+
+export const WithoutIcon = {
+    ...Example,
+    name: 'Без иконки',
+    args: { ...Example.args, icon: '' },
+};

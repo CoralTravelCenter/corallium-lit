@@ -1,5 +1,6 @@
 import '@fontsource-variable/manrope/wght.css';
 import { addons } from 'storybook/manager-api';
+import { STORY_PREPARED } from 'storybook/internal/core-events';
 import { create } from 'storybook/theming';
 
 const ink = '#24262B';
@@ -7,6 +8,8 @@ const muted = '#626773';
 const accent = '#006A9B';
 const line = '#E5E7EB';
 const paper = '#FFFFFF';
+const panelWidth = 360;
+const isComponent = id => id?.startsWith('coral-');
 
 addons.setConfig({
     theme: create({
@@ -33,7 +36,14 @@ addons.setConfig({
         inputTextColor: ink,
         inputBorderRadius: 6,
     }),
-    layout: { showPanel: false },
+    layout: {
+        panelPosition: 'right',
+        rightPanelWidth: panelWidth,
+        recentVisibleSizes: { rightPanelWidth: panelWidth },
+    },
+    layoutCustomisations: {
+        showPanel: ({ viewMode, storyId }) => viewMode === 'story' && isComponent(storyId),
+    },
     toolbar: {
         isolationMode: { hidden: true },
         zoom: { hidden: true },
@@ -41,4 +51,12 @@ addons.setConfig({
         'open-in-editor': { hidden: true },
     },
     sidebar: { showRoots: true },
+});
+
+addons.register('coral/controls', api => {
+    api.on(STORY_PREPARED, ({ id }) => {
+        if (!isComponent(id)) return;
+        api.togglePanelPosition('right');
+        api.setSelectedPanel('addon-controls');
+    });
 });
