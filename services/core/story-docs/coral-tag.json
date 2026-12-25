@@ -9,6 +9,50 @@
           "id": "coral-tag--example",
           "name": "Метка",
           "warning": "Incomplete snippet: `...controlsFor('coral-tag')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-tag')` could not be resolved statically."
+        },
+        "coral-tag--without-icon": {
+          "id": "coral-tag--without-icon",
+          "name": "Без иконки",
+          "snippet": "html`<coral-tag icon=\"\"></coral-tag>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-tag",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": " icon=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-tag>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
         }
       }
     }

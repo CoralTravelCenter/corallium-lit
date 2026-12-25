@@ -1,5 +1,0 @@
-import"./iframe-Ddn1Dtm2.js";import{c as n,r as a,a as s}from"./component-BG0NeuQn.js";import"./preload-helper-Dp1pzeXC.js";import"./blocks-CrdODrRP.js";const d={id:"coral-benefit",title:"Иконки и метки/Преимущество",component:"coral-benefit",tags:["autodocs"],parameters:{docs:n}},e={name:"Преимущество",...s("coral-benefit"),render:a},l=["Example"];var r,o,t;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
-    name: 'Преимущество',
-    ...controlsFor('coral-benefit'),
-    render: renderComponent,
-}`,...(t=(o=e.parameters)==null?void 0:o.docs)==null?void 0:t.source}}};export{e as Example,l as __namedExportsOrder,d as default};

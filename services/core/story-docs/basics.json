@@ -15,9 +15,19 @@
           "name": "Типографика",
           "warning": "No static snippet: `meta.component` is not set."
         },
+        "basics--typography-check": {
+          "id": "basics--typography-check",
+          "name": "Проверка типографики",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
         "basics--layout": {
           "id": "basics--layout",
           "name": "Сетка и отступы",
+          "warning": "No static snippet: `meta.component` is not set."
+        },
+        "basics--layout-check": {
+          "id": "basics--layout-check",
+          "name": "Проверка сетки и отступов",
           "warning": "No static snippet: `meta.component` is not set."
         },
         "basics--icons": {

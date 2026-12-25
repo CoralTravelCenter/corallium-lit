@@ -1,5 +1,0 @@
-import"./iframe-Ddn1Dtm2.js";import{c as a,r as s,a as c}from"./component-BG0NeuQn.js";import"./preload-helper-Dp1pzeXC.js";import"./blocks-CrdODrRP.js";const i={id:"coral-contact-list",title:"Контакты/Список контактов",component:"coral-contact-list",tags:["autodocs"],parameters:{docs:a}},o={name:"Список контактов",...c("coral-contact-list"),render:s},d=["Example"];var r,t,e;o.parameters={...o.parameters,docs:{...(r=o.parameters)==null?void 0:r.docs,source:{originalSource:`{
-    name: 'Список контактов',
-    ...controlsFor('coral-contact-list'),
-    render: renderComponent,
-}`,...(e=(t=o.parameters)==null?void 0:t.docs)==null?void 0:e.source}}};export{o as Example,d as __namedExportsOrder,i as default};
