@@ -141,7 +141,7 @@ export const Themes = {
     },
 };
 
-const responsive = bannerControls({ narrowSrc: mountains + '5.webp', previewWidth: ['396px', '100%'] });
+const responsive = bannerControls({ narrowSrc: mountains + '5.webp' });
 
 export const Responsive = {
     ...Example,

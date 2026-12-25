@@ -142,14 +142,19 @@ const componentLabels = {
     'coral-image': { feature: 'Характеристика', extraFeature: 'Вторая характеристика' },
     'coral-main-banner': {
         lightSrc: 'Фото для светлой темы', darkSrc: 'Фото для тёмной темы', narrowSrc: 'Фото до 608 px',
-        previewWidth: 'Ширина предпросмотра', tone: 'Тон фотографии', eyebrow: 'Надзаголовок',
+        tone: 'Тон фотографии', eyebrow: 'Надзаголовок',
         heading: 'Заголовок', caption: 'Пояснение', location: 'Геометка',
         actionLabel: 'Основная кнопка', secondLabel: 'Вторая кнопка',
     },
     'coral-feature': { variant: 'Оформление', symbol: 'Иконка', description: 'Текст характеристики' },
     'coral-benefit': { variant: 'Оформление', layout: 'Расположение иконки', symbol: 'Иконка', heading: 'Заголовок', description: 'Описание' },
     'coral-slider': { layout: 'Количество видимых слайдов', 'pager-scale': 'Индикатор страниц' },
-    'coral-collection': { layout: 'Колонки и ширина карточек' },
+    'coral-intro': { titleText: 'Заголовок', description: 'Описание', actionLabel: 'Текст кнопки', actionUrl: 'Адрес ссылки (https://)' },
+    'coral-pictorial': {
+        titleText: 'Заголовок', description: 'Описание', actionLabel: 'Текст кнопки',
+        narrowSrc: 'Фото до 608 px', layout: 'Расположение текста',
+    },
+    'coral-collection': { titleText: 'Заголовок', layout: 'Колонки и ширина карточек' },
     'coral-popup': { variant: 'Тип содержимого' },
 };
 
@@ -223,6 +228,21 @@ function applyControls(tag, fragment, args) {
         if (args.heading !== undefined) card.querySelector('[slot="headline"]').textContent = args.heading;
         if (args.description !== undefined) card.querySelector('p').textContent = args.description;
     }
+    if (['coral-intro', 'coral-pictorial', 'coral-collection'].includes(tag)) {
+        const root = elements[0];
+        for (const [slot, value] of [['heading', args.titleText], ['body', args.description]]) {
+            const node = root.querySelector(`:scope > [slot="${slot}"]`);
+            if (node && value !== undefined) {
+                if (value) node.textContent = value;
+                else node.remove();
+            }
+        }
+        const actions = root.querySelector(':scope > [slot="actions"]');
+        if (actions && args.actionLabel !== undefined) {
+            if (args.actionLabel) actions.querySelector('button').textContent = args.actionLabel;
+            else actions.remove();
+        }
+    }
     if (tag === 'coral-tag' && args.text !== undefined) elements[0].textContent = args.text;
     if (tag === 'coral-button' && args.action === 'a') {
         const button = elements[0].querySelector('button');
@@ -274,10 +294,6 @@ function renderExample(tag, args, markup, prepare) {
     demo.className = 'demo';
     demo.dataset.component = tag;
     demo.append(template.content);
-    if (tag === 'coral-main-banner' && args.previewWidth) {
-        demo.style.maxWidth = args.previewWidth;
-        demo.style.marginInline = 'auto';
-    }
     const setup = { 'coral-pager': setupPager, 'coral-popup': setupPopup }[tag];
     if (setup) {
         code += `\n<script type="module">\n    await customElements.whenDefined('${tag}');\n    (${setup})(document.querySelector('${tag}'));\n</script>`;

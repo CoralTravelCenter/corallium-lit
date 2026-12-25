@@ -5,12 +5,22 @@ const shapes = ['pill', 'rounded'];
 
 const indent = markup => markup.replace(/^/gm, '    ');
 const bannerImage = slot => `<coral-image slot="${slot}" tone="dark" style="filter:brightness(.68)" src="${photo}" alt=""></coral-image>`;
-const card = (heading) => `<coral-pictorial>
-    <coral-image slot="visual-wide" src="${photo}" alt="Курорт Mantera на берегу моря"></coral-image>
+const card = (heading, src = photo, alt = 'Курорт Mantera на берегу моря',
+    body = 'Отдых у моря, прогулки по набережной и завтрак с видом на горы.', action = 'Выбрать отель') => `<coral-pictorial>
+    <coral-image slot="visual-wide" src="${src}" alt="${alt}"></coral-image>
     <h3 slot="heading">${heading}</h3>
-    <p slot="body">Отдых у моря, прогулки по набережной и завтрак с видом на горы.</p>
-    <coral-button slot="actions"><button type="button">Выбрать отель</button></coral-button>
+    <p slot="body">${body}</p>
+    <coral-button slot="actions"><button type="button">${action}</button></coral-button>
 </coral-pictorial>`;
+const skiResorts = [
+    ['Паландокен', 6, 'Трассы для опытных лыжников и широкие склоны для первых спусков.'],
+    ['Эрджиес', 7, 'Катание на склонах вулкана.'],
+    ['Улудаг', 5, 'Семейные отели в сосновом лесу. После катания можно отправиться на прогулку по национальному парку.'],
+    ['Карталкая', 1, 'Зимние выходные в горах Кёроглу.'],
+];
+const resortCards = skiResorts.map(([name, id, body]) => indent(card(name,
+    `https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_${id}.webp`,
+    `Горнолыжный курорт ${name}`, body, 'Подробнее'))).join('\n');
 const slide = heading => `<coral-slide>
 ${indent(card(heading))}
 </coral-slide>`;
@@ -116,7 +126,7 @@ export const examples = {
     'coral-intro': {
         group: 'Карточки и контент',
         title: 'Вступление',
-        description: 'Объясните содержание раздела перед карточками. Передавайте заголовок, описание и действие в отдельные слоты.',
+        description: 'Используйте <coral-intro> перед подборкой. Назовите раздел в заголовке, поясните, что объединяет предложения, и при необходимости добавьте кнопку.',
         html: `<coral-intro>
     <h2 slot="heading">Отели на любой вкус</h2>
     <p slot="body">Семейный отдых, активные выходные или спокойное путешествие вдвоём — найдите свой вариант.</p>
@@ -127,7 +137,7 @@ export const examples = {
     'coral-pictorial': {
         group: 'Карточки и контент',
         title: 'Карточка с изображением',
-        description: 'Объединяйте фотографию, описание и действие. Значение layout="alt" меняет порядок блоков. Атрибут auto-height позволяет содержимому определять высоту в широком контейнере.',
+        description: 'Покажите один отель или направление. В варианте plain текст расположен рядом с фотографией или под ней, в vivid — поверх снимка. Чтобы сравнить normal и alt, выберите «Компьютер» в меню Viewport на верхней панели Storybook.',
         defaults: { trait: 'plain', layout: 'normal' },
         html: card('Mantera Resort & Congress'),
         controls: { trait: ['plain', 'vivid'], layout: ['normal', 'alt'], 'info-fraction': '1/2', 'auto-height': false },
@@ -212,15 +222,12 @@ ${indent(slide('Открывайте новые места'))}
     'coral-collection': {
         group: 'Карточки и контент',
         title: 'Коллекция карточек',
-        description: 'Выбирайте wrap для переноса карточек или scroll для горизонтальной прокрутки. В layout разделите настройки ширины знаком /. Параметр strict задаёт равные доли, auto учитывает ширину содержимого.',
+        description: 'Соберите несколько <coral-pictorial> в <coral-collection>. В режиме wrap карточки переносятся на следующую строку. В режиме scroll они идут в один ряд, который можно прокручивать.',
         html: `<coral-collection layout="1 strict / 2 strict / 3 strict" overflow="wrap">
-    <h2 slot="heading">Выберите свой отдых</h2>
-${indent(card('Семейные каникулы'))}
-${indent(card('Романтическое путешествие'))}
-${indent(card('Активные выходные'))}
-${indent(card('Отдых без спешки'))}
+    <h2 slot="heading">Горнолыжные курорты Турции</h2>
+${resortCards}
 </coral-collection>`,
-        controls: { overflow: ['wrap', 'scroll'], layout: ['1 strict / 2 strict / 3 strict', '1 strict / 2 strict', '1 strict', '1 strict / 2 auto / 3 auto'], 'items-trait': ['plain', 'vivid'], 'items-layout': ['normal', 'alt', 'alternate'], 'pager-scale': ['discrete', 'continuous', 'off'] },
+        controls: { overflow: ['wrap', 'scroll'], layout: ['1 strict / 2 strict / 3 strict', '1 strict / 2 strict', '1 strict / 2 strict / 4 strict', '1 strict', '1 strict / 2 auto / 3 auto'], 'items-trait': ['plain', 'vivid'], 'items-layout': ['normal', 'alt', 'alternate'], 'pager-scale': ['discrete', 'continuous', 'off'] },
     },
     'coral-contact': {
         group: 'Контакты',

@@ -41,6 +41,7 @@ export default {
         outline: { disable: true },
         viewport: { options: {
             phone: { name: 'Телефон', styles: { width: '390px', height: '844px' } },
+            tablet: { name: 'Планшет', styles: { width: '768px', height: '1024px' } },
             desktop: { name: 'Компьютер', styles: { width: '1440px', height: '900px' } },
         } },
     },
