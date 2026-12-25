@@ -10,18 +10,53 @@ export default {
     parameters: { docs: componentDocs },
 };
 
+const controls = controlsFor('coral-pager');
+controls.argTypes.scale.control = { type: 'select', labels: {
+    discrete: 'Точки', continuous: 'Непрерывная шкала', off: 'Без шкалы',
+} };
+controls.argTypes.shifters.control = { type: 'select', labels: { on: 'Показать', off: 'Скрыть' } };
+
 export const Example = {
     name: 'Индикатор страниц',
-    ...controlsFor('coral-pager'),
+    ...controls,
     render: renderComponent,
-    play: async ({ canvasElement, userEvent, args }) => {
-        if (args.scale !== 'discrete') return;
+    play: async ({ canvasElement, canvas, userEvent, args }) => {
         const pager = canvasElement.querySelector('coral-pager');
         await pager.updateComplete;
-        const [first, second] = pager.shadowRoot.querySelectorAll('[part~="dot"]');
-        await userEvent.click(second);
-        await expect(second).toHaveAttribute('aria-current', 'true');
-        await userEvent.click(first);
-        await expect(first).toHaveAttribute('aria-current', 'true');
+        await expect(canvas.getByText('Скопировать')).toBeVisible();
+        const root = pager.shadowRoot;
+        if (args.scale === 'discrete') {
+            const [first, second] = root.querySelectorAll('[part~="dot"]');
+            await userEvent.click(second);
+            await expect(second).toHaveAttribute('aria-current', 'true');
+            await userEvent.click(first);
+            await expect(first).toHaveAttribute('aria-current', 'true');
+        }
+        if (args.scale === 'off') await expect(root.querySelector('[part~="scale"]')).toBeNull();
+        const arrows = root.querySelectorAll('coral-nav-button');
+        await expect(arrows).toHaveLength(args.shifters === 'on' ? 2 : 0);
+        if (!arrows.length) return;
+        const [prev, next] = [...arrows].map(arrow => arrow.shadowRoot.querySelector('button'));
+        await expect(prev).toBeDisabled();
+        const thumb = root.querySelector('[part="thumb"]');
+        const start = thumb?.getBoundingClientRect().left;
+        await userEvent.click(next);
+        await expect(prev).toBeEnabled();
+        if (args.scale === 'continuous') await expect(thumb.getBoundingClientRect().left).toBeGreaterThan(start);
+        await userEvent.click(prev);
+        await expect(prev).toBeDisabled();
+        if (args.scale === 'continuous') await expect(thumb.getBoundingClientRect().left).toBe(start);
     },
+};
+
+export const Continuous = {
+    ...Example,
+    name: 'Непрерывная шкала',
+    args: { ...Example.args, scale: 'continuous' },
+};
+
+export const Arrows = {
+    ...Example,
+    name: 'Только стрелки',
+    args: { ...Example.args, scale: 'off' },
 };

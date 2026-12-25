@@ -18,12 +18,15 @@ const skiResorts = [
     ['Улудаг', 5, 'Семейные отели в сосновом лесу. После катания можно отправиться на прогулку по национальному парку.'],
     ['Карталкая', 1, 'Зимние выходные в горах Кёроглу.'],
 ];
-const resortCards = skiResorts.map(([name, id, body]) => indent(card(name,
+const resortCards = skiResorts.map(([name, id, body]) => card(name,
     `https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_${id}.webp`,
-    `Горнолыжный курорт ${name}`, body, 'Подробнее'))).join('\n');
-const slide = heading => `<coral-slide>
-${indent(card(heading))}
+    `Горнолыжный курорт ${name}`, body, 'Подробнее'));
+const slide = content => `<coral-slide>
+${indent(content)}
 </coral-slide>`;
+export const singleSlide = `<coral-slider>
+${indent(slide(resortCards[0]))}
+</coral-slider>`;
 const contact = `<coral-contact>
     <coral-icon slot="icon" icon="ui--headphone--solid"></coral-icon>
     <a slot="action-link" href="tel:+74955021206">+7 (495) 502-12-06</a>
@@ -193,12 +196,9 @@ export const examples = {
     'coral-slider': {
         group: 'Слайдер',
         title: 'Слайдер',
-        description: 'Передавайте карточки в прямых дочерних элементах <coral-slide>. Меняйте ширину предпросмотра, чтобы проверить число видимых слайдов. Навигация и свайп работают внутри компонента.',
-        html: `<coral-slider layout="1 / 2 / 3" gap="24px">
-${indent(slide('Выходные у моря'))}
-${indent(slide('Отдых с детьми'))}
-${indent(slide('Путешествие вдвоём'))}
-${indent(slide('Каникулы в Сочи'))}
+        description: 'Поместите каждую карточку в отдельный <coral-slide> прямо внутри <coral-slider>. В меню Viewport выберите «Телефон», «Планшет» или «Компьютер», чтобы сравнить число видимых карточек. Боковые стрелки видны при ширине окна от 1201 px. На узком экране листайте карточки жестом или нажимайте точки.',
+        html: `<coral-slider>
+${resortCards.map(content => indent(slide(content))).join('\n')}
 </coral-slider>`,
         controls: { layout: ['1 / 2 / 3', '1', '1 / 2'], gap: '24px', loop: false, align: ['start', 'center', 'end'], nav: ['on', 'off'], 'pager-scale': ['discrete', 'continuous', 'off'] },
     },
@@ -207,15 +207,15 @@ ${indent(slide('Каникулы в Сочи'))}
         title: 'Слайд',
         description: 'Размещайте слайд непосредственно внутри <coral-slider>. Содержимое слайда может быть карточкой или произвольным блоком.',
         html: `<coral-slider layout="1 / 2">
-${indent(slide('Отдых на побережье'))}
-${indent(slide('Открывайте новые места'))}
+${indent(slide(card('Отдых на побережье')))}
+${indent(slide(card('Открывайте новые места')))}
 </coral-slider>`,
         controls: {},
     },
     'coral-pager': {
         group: 'Слайдер',
         title: 'Индикатор страниц',
-        description: 'Используйте дискретную шкалу для отдельных страниц или непрерывную для прогресса прокрутки. Состояние передаётся JS-свойствами itemsState и scrollState.',
+        description: 'Точки позволяют выбрать страницу, а непрерывная шкала показывает положение в списке. В <coral-slider> индикатор уже встроен. Для отдельного <coral-pager> скопируйте вместе с HTML скрипт из примера. Он переключает пять страниц.',
         html: '<coral-pager scale="discrete" shifters="on"></coral-pager>',
         controls: { scale: ['discrete', 'continuous', 'off'], shifters: ['on', 'off'] },
     },
@@ -225,7 +225,7 @@ ${indent(slide('Открывайте новые места'))}
         description: 'Соберите несколько <coral-pictorial> в <coral-collection>. В режиме wrap карточки переносятся на следующую строку. В режиме scroll они идут в один ряд, который можно прокручивать.',
         html: `<coral-collection layout="1 strict / 2 strict / 3 strict" overflow="wrap">
     <h2 slot="heading">Горнолыжные курорты Турции</h2>
-${resortCards}
+${resortCards.map(indent).join('\n')}
 </coral-collection>`,
         controls: { overflow: ['wrap', 'scroll'], layout: ['1 strict / 2 strict / 3 strict', '1 strict / 2 strict', '1 strict / 2 strict / 4 strict', '1 strict', '1 strict / 2 auto / 3 auto'], 'items-trait': ['plain', 'vivid'], 'items-layout': ['normal', 'alt', 'alternate'], 'pager-scale': ['discrete', 'continuous', 'off'] },
     },
