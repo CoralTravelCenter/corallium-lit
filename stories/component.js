@@ -155,8 +155,39 @@ const componentLabels = {
         narrowSrc: 'Фото до 608 px', layout: 'Расположение текста',
     },
     'coral-collection': { titleText: 'Заголовок', layout: 'Колонки и ширина карточек' },
+    'coral-contact': { phone: 'Телефон', email: 'Электронная почта', details: 'Пояснение', actionLabel: 'Текст кнопки' },
+    'coral-contact-list': {
+        heading: 'Заголовок', phone: 'Телефон', phoneDetails: 'Пояснение к телефону',
+        email: 'Электронная почта', emailDetails: 'Пояснение к почте',
+        secondPhone: 'Второй телефон', secondPhoneDetails: 'Пояснение ко второму телефону',
+        secondEmail: 'Вторая почта', secondEmailDetails: 'Пояснение ко второй почте',
+    },
     'coral-popup': { variant: 'Тип содержимого' },
 };
+
+export function prepareContact(contact, { phone, email, details, icon, actionLabel }) {
+    const value = (phone ?? email).trim();
+    const target = phone !== undefined ? value.replace(/[^+\d]/g, '') : value;
+    const href = phone !== undefined ? 'tel:' + target : 'mailto:' + target;
+    const symbol = contact.querySelector('[slot="icon"]');
+    if (icon) symbol.setAttribute('icon', icon);
+    else symbol.remove();
+    const link = contact.querySelector('[slot="action-link"]');
+    link.textContent = value;
+    if (target) link.setAttribute('href', href);
+    else link.remove();
+    const description = contact.querySelector('[slot="details"]');
+    if (details) description.textContent = details;
+    else description.remove();
+    const button = contact.querySelector('[slot="action-button"]');
+    if (!actionLabel || !target) button.remove();
+    else {
+        const action = button.querySelector('a');
+        action.setAttribute('href', href);
+        action.textContent = actionLabel;
+        action.setAttribute('aria-label', actionLabel + ' ' + value);
+    }
+}
 
 function templateFor(tag, markup = examples[tag].html) {
     const template = document.createElement('template');

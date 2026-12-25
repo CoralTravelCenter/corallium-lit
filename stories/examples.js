@@ -27,12 +27,18 @@ ${indent(content)}
 export const singleSlide = `<coral-slider>
 ${indent(slide(resortCards[0]))}
 </coral-slider>`;
+export const phoneContact = { phone: '+7 (495) 502‑12‑06', icon: 'ui--headphone--solid', details: 'Вопросы по заказу', actionLabel: 'Позвонить' };
+export const emailContact = { email: 'ski@example.org', icon: 'email-envelope-solid', details: 'Подбор горнолыжного тура', actionLabel: 'Написать' };
 const contact = `<coral-contact>
-    <coral-icon slot="icon" icon="ui--headphone--solid"></coral-icon>
-    <a slot="action-link" href="tel:+74955021206">+7 (495) 502-12-06</a>
-    <p slot="details">Поможем подобрать путешествие</p>
-    <coral-button slot="action-button"><a href="tel:+74955021206">Позвонить</a></coral-button>
+    <coral-icon slot="icon"></coral-icon>
+    <a slot="action-link"></a>
+    <p slot="details"></p>
+    <coral-button slot="action-button"><a></a></coral-button>
 </coral-contact>`;
+export const contactList = count => `<coral-contact-list>
+    <h2 slot="heading">Мы на связи</h2>
+${Array(count).fill(indent(contact)).join('\n')}
+</coral-contact-list>`;
 const tabs = `<coral-tabs label="Варианты отдыха">
     <coral-button slot="tabs"><button type="button">На море</button></coral-button>
     <coral-button slot="tabs"><button type="button">В горах</button></coral-button>
@@ -232,30 +238,21 @@ ${resortCards.map(indent).join('\n')}
     'coral-contact': {
         group: 'Контакты',
         title: 'Контакт',
-        description: 'Дайте пользователю понятный способ связи. Используйте tel: или mailto: и коротко поясняйте назначение контакта.',
+        description: 'Выберите пример с телефоном или электронной почтой. Введите номер или адрес без префикса и поясните, с каким вопросом обратиться. Перед публикацией замените адрес из примера на рабочий.',
         html: contact,
         controls: {},
     },
     'coral-contact-list': {
         group: 'Контакты',
         title: 'Список контактов',
-        description: 'Собирайте контакты служб под общим заголовком. Каждую службу оформляйте отдельным <coral-contact>.',
-        html: `<coral-contact-list>
-    <h2 slot="heading">Мы на связи</h2>
-${indent(contact)}
-    <coral-contact>
-        <coral-icon slot="icon" icon="ui--info--solid"></coral-icon>
-        <a slot="action-link" href="mailto:support@coral.ru">support@coral.ru</a>
-        <p slot="details">Вопросы о вашем путешествии</p>
-        <coral-button slot="action-button"><a href="mailto:support@coral.ru">Написать</a></coral-button>
-    </coral-contact>
-</coral-contact-list>`,
+        description: 'Объедините способы связи в одном блоке. Для каждой службы укажите телефон или почту и пояснение. Очистите заголовок, если он уже есть на странице. Перед публикацией замените адреса из домена example.org на рабочие.',
+        html: contactList(2),
         controls: {},
     },
     'coral-contact-generic': {
         group: 'Контакты',
         title: 'Контакты Coral',
-        description: 'Используйте готовый блок стандартных контактов. Его содержимое задано компонентом и не настраивается через слоты.',
+        description: 'Вставьте готовый блок для связи с отделом по работе с частными клиентами и круглосуточной горячей линией для туристов. Оба номера и подписи уже заданы в компоненте.',
         html: '<coral-contact-generic></coral-contact-generic>',
         controls: {},
     },
