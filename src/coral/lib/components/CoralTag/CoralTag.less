@@ -16,7 +16,10 @@
     });
     box-sizing: border-box;
     max-inline-size: 100%;
-    padding-inline: 8px 16px;
+    padding-inline: 16px;
+    &:has(> coral-icon) {
+        padding-inline-start: 8px;
+    }
     min-block-size: 2.5em;
     overflow-wrap: anywhere;
     background: fade(@color-base-light--light, 80%);
