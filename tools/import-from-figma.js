@@ -9,7 +9,8 @@ const localIcons = new Map([
     ['ui--sunlight--regular', 'public/icons/sunlight.svg'],
     ['ui--seawaves--regular', 'public/icons/seawaves.svg'],
 ]);
-const expected = new Set(validIconIds);
+// Этот импорт ограничен страницами User Interface. Остальные группы поставляются отдельно.
+const expected = new Set(validIconIds.filter(id => id.startsWith('ui--')));
 const sources = new Map();
 
 const { iconSet } = await importFromFigma({
@@ -40,11 +41,10 @@ for (const [id, path] of localIcons) {
     if (!iconSet.fromSVG(id, svg)) throw new Error(`Cannot import local icon: ${id}`);
 }
 
-// Validate the complete public set before writing any files.
-const missing = validIconIds.filter(id => !iconSet.exists(id));
+const missing = [...expected].filter(id => !iconSet.exists(id));
 if (missing.length) throw new Error(`Missing icons (${missing.length}): ${missing.join(', ')}`);
 
-for (const id of validIconIds) {
+for (const id of expected) {
     const svg = iconSet.toSVG(id);
     if (!svg) throw new Error(`Invalid SVG: ${id}`);
     const original = svg.toString();
