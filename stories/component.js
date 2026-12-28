@@ -39,7 +39,12 @@ function setupPager(pager) {
 }
 
 function setupPopup(popup) {
-    popup.parentElement.querySelector('[data-open-popup="story-travel-popup"]').onclick = () => popup.show();
+    popup.parentElement.querySelector(`[data-open-popup="${popup.id}"]`).onclick = () => popup.show();
+}
+
+function setupBubble(bubble) {
+    const details = bubble.getRootNode().querySelector('#story-travel-details');
+    bubble.addEventListener('click', () => { details.hidden = !details.hidden; });
 }
 
 // Размечаем имена тегов без вставки HTML из описаний.
@@ -136,6 +141,9 @@ const commonLabels = {
     'items-layout': 'Компоновка карточек', 'redirect-to': 'Адрес ссылки', timer: 'Дата и время окончания',
 };
 
+const offerLabels = {
+    heading: 'Заголовок', description: 'Пояснение', actionLabel: 'Текст кнопки', actionUrl: 'Адрес ссылки (https://)',
+};
 const componentLabels = {
     'coral-button-group': { trait: 'Оформление обычных кнопок' },
     'coral-icon': { src: 'Адрес SVG-файла', icon: 'Имя из каталога', shape: 'Форма подложки' },
@@ -162,8 +170,30 @@ const componentLabels = {
         secondPhone: 'Второй телефон', secondPhoneDetails: 'Пояснение ко второму телефону',
         secondEmail: 'Вторая почта', secondEmailDetails: 'Пояснение ко второй почте',
     },
-    'coral-popup': { variant: 'Тип содержимого' },
+    'coral-popup': {
+        ...offerLabels, variant: 'Тип содержимого', src: 'Адрес изображения', alt: 'Описание изображения',
+        benefits: 'Преимущества (по одному на строку)', attention: 'Примечание', delay: 'Задержка показа',
+    },
+    'coral-aside': { ...offerLabels, triggerText: 'Текст боковой кнопки', triggerImage: 'Картинка на кнопке' },
+    'coral-bubble': { symbol: 'Символ', text: 'Текст кнопки', message: 'Текст после нажатия' },
+    'coral-timer': offerLabels,
 };
+
+export function prepareOffer(element, args) {
+    for (const [slot, text] of [['headline', args.heading], ['subline', args.description]]) {
+        const node = element.querySelector(`[slot="${slot}"]`);
+        if (text) node.textContent = text;
+        else node.remove();
+    }
+    const button = element.querySelector('[slot="action"], [slot="link"]');
+    if (!args.actionLabel || !URL.canParse(args.actionUrl) || new URL(args.actionUrl).protocol !== 'https:') {
+        button.remove();
+        return;
+    }
+    const link = button.querySelector('a');
+    link.textContent = args.actionLabel;
+    link.href = args.actionUrl;
+}
 
 export function prepareContact(contact, { phone, email, details, icon, actionLabel }) {
     const value = (phone ?? email).trim();
@@ -325,10 +355,21 @@ function renderExample(tag, args, markup, prepare) {
     demo.className = 'demo';
     demo.dataset.component = tag;
     demo.append(template.content);
-    const setup = { 'coral-pager': setupPager, 'coral-popup': setupPopup }[tag];
+    const element = demo.querySelector(tag);
+    const setup = {
+        'coral-pager': setupPager, 'coral-popup': setupPopup,
+        'coral-bubble': demo.querySelector('#story-travel-details') && setupBubble,
+    }[tag];
     if (setup) {
-        code += `\n<script type="module">\n    await customElements.whenDefined('${tag}');\n    (${setup})(document.querySelector('${tag}'));\n</script>`;
-        setup(demo.querySelector(tag));
+        const selector = element.id ? '#' + element.id : tag;
+        code += `\n<script type="module">\n    await customElements.whenDefined('${tag}');\n    (${setup})(document.querySelector('${selector}'));\n</script>`;
+        setup(element);
     }
+    // Подсказки относятся только к предпросмотру и не входят в копируемый пример.
+    if (tag === 'coral-timer' && !(Date.parse(args.timer) > Date.now())) {
+        demo.append(args.timer ? 'Срок предложения истёк. Таймер скрыт.' : 'Выберите дату и время окончания.');
+    }
+    if (tag === 'coral-aside') demo.prepend('Нажмите кнопку у левого края окна. При ширине от 1024 px откроется боковая панель, на узком экране — диалог.');
+    if (tag === 'coral-popup' && args.delay) demo.prepend(`Автопоказ через ${Number(args.delay) / 1000} с один раз за сеанс. Повторно откройте окно кнопкой.`);
     return html`${demo}${source(code, highlight(code))}`;
 }

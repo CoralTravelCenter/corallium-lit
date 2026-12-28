@@ -259,7 +259,7 @@ ${resortCards.map(indent).join('\n')}
     'coral-popup': {
         group: 'Всплывающие элементы',
         title: 'Всплывающее окно',
-        description: 'Открывайте предложение по явному действию. Проверьте закрытие крестиком, клавишей Escape и нажатием на фон.',
+        description: 'Для предложения с фотографией выберите обычное окно, для короткого сообщения — текстовое. Скопируйте HTML вместе со скриптом открытия. Закрыть окно можно кнопкой, клавишей Escape или нажатием на фон.',
         html: `<coral-button><button type="button" data-open-popup="story-travel-popup">Посмотреть предложение</button></coral-button>
 <coral-popup id="story-travel-popup" label="Предложение для путешествия">
     <img slot="visual" src="https://b2ccdn.coral.ru/content/only_flight-popup.webp" alt="Путешествие самолётом">
@@ -275,34 +275,33 @@ ${resortCards.map(indent).join('\n')}
         group: 'Всплывающие элементы',
         title: 'Боковая панель',
         description: 'Предлагайте дополнительную возможность через боковую кнопку. На узком экране открывается модальный диалог, от 1024 px — боковая панель.',
-        html: `<div style="min-height:240px">
-    <p class="coral-text-base">Нажмите боковую кнопку «Предложение», чтобы открыть панель.</p>
-    <coral-aside id="story-travel-aside" label="Предложение для вашего отдыха">
-        <span slot="trigger">Предложение</span>
-        <img slot="visual" src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="Иллюстрация предложения об отдыхе">
-        <h3 slot="headline">Время планировать отдых</h3>
-        <p slot="subline">Откройте подборку отелей для следующего путешествия.</p>
-        <coral-button slot="action" size="small"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Посмотреть отели</a></coral-button>
-    </coral-aside>
-</div>`,
+        html: `<coral-aside id="story-travel-aside" label="Предложение для вашего отдыха">
+    <span slot="trigger">Туры</span>
+    <img slot="visual" src="https://b2ccdn.coral.ru/content/onl-widget.webp" alt="Иллюстрация предложения об отдыхе">
+    <h3 slot="headline">Время планировать отдых</h3>
+    <p slot="subline">Откройте подборку отелей для следующего путешествия.</p>
+    <coral-button slot="action" size="small"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Посмотреть отели</a></coral-button>
+</coral-aside>`,
         controls: { label: 'Предложение для вашего отдыха' },
     },
     'coral-bubble': {
         group: 'Всплывающие элементы',
         title: 'Плавающая кнопка',
-        description: 'Используйте компактный акцент для дополнительного действия. Атрибут redirect-to превращает его в ссылку. Без адреса это кнопка.',
-        html: '<coral-bubble label="Выбрать отдых" redirect-to="https://www.coral.ru/"><span slot="icon">☀</span><span slot="text">Пора на море</span></coral-bubble>',
+        description: 'Для перехода на сайт укажите адрес в redirect-to. Без адреса кнопка может раскрыть пояснение на той же странице. В примере с обработчиком скопируйте и HTML, и скрипт.',
+        html: `<div style="container: coral-bubble-header / inline-size">
+    <coral-bubble><span slot="icon"></span><span slot="text"></span></coral-bubble>
+</div>`,
         controls: { label: 'Выбрать отдых', 'redirect-to': 'https://www.coral.ru/' },
     },
     'coral-timer': {
         group: 'Таймер',
         title: 'Обратный отсчёт',
-        description: 'Показывайте срок действия предложения. Передавайте точную дату. По истечении срока или при ошибке даты содержимое скрывается.',
+        description: 'Выберите на календаре дату и время по местному времени компьютера. В HTML сохранится тот же момент в UTC. Когда срок истечёт, блок исчезнет. Пояснение о завершении видно только в Storybook.',
         html: `<coral-timer id="story-travel-timer">
     <h3 slot="headline">До конца раннего бронирования</h3>
     <p slot="subline">Выберите отель и удобные даты для следующего путешествия.</p>
     <coral-button slot="link"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Выбрать тур</a></coral-button>
 </coral-timer>`,
-        controls: { timer: new Date(Date.now() + 90061000).toISOString() },
+        controls: { timer: Math.floor(Date.now() / 60000) * 60000 + 90000000 },
     },
 };
