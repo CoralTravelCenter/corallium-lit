@@ -433,7 +433,7 @@
         "coral-main-banner--themes": {
           "id": "coral-main-banner--themes",
           "name": "Разные фото для каждой темы",
-          "warning": "Incomplete snippet: `...bannerControls({ lightSrc: mountains + '6.webp', lightTone: ['light', 'dark'], darkSrc: mountains + '7.webp', darkTone: ['dark', 'light'], ...details, eyebrow: 'Турция', heading: 'В горы', })` could not be resolved statically.\nNo static snippet: `...Example`, `...bannerControls({ lightSrc: mountains + '6.webp', lightTone: ['light', 'dark'], darkSrc: mountains + '7.webp', darkTone: ['dark', 'light'], ...details, eyebrow: 'Турция', heading: 'В горы', })` could not be resolved statically."
+          "warning": "Incomplete snippet: `...bannerControls({ lightSrc: mountains + '6.webp', lightTone: ['light', 'dark'], darkSrc: mountains + '7.webp', darkTone: ['dark', 'light'], ...details, eyebrow: 'Турция', heading: 'В горы', }, 'inherit')` could not be resolved statically.\nNo static snippet: `...Example`, `...bannerControls({ lightSrc: mountains + '6.webp', lightTone: ['light', 'dark'], darkSrc: mountains + '7.webp', darkTone: ['dark', 'light'], ...details, eyebrow: 'Турция', heading: 'В горы', }, 'inherit')` could not be resolved statically."
         },
         "coral-main-banner--responsive": {
           "id": "coral-main-banner--responsive",
