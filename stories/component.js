@@ -149,7 +149,8 @@ const componentLabels = {
     'coral-icon': { src: 'Адрес SVG-файла', icon: 'Имя из каталога', shape: 'Форма подложки' },
     'coral-image': { feature: 'Характеристика', extraFeature: 'Вторая характеристика' },
     'coral-main-banner': {
-        lightSrc: 'Фото для светлой темы', darkSrc: 'Фото для тёмной темы', narrowSrc: 'Фото до 608 px',
+        lightSrc: 'Фото для светлой темы', darkSrc: 'Фото для тёмной темы',
+        wideSrc: 'Фото от 608 px', narrowSrc: 'Фото до 608 px', narrowTone: 'Тон фото до 608 px',
         tone: 'Тон фотографии', eyebrow: 'Надзаголовок',
         heading: 'Заголовок', caption: 'Пояснение', location: 'Геометка',
         actionLabel: 'Основная кнопка', secondLabel: 'Вторая кнопка',
@@ -328,6 +329,10 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
                     Для узких контейнеров добавьте <code>visual-phone-light</code> и <code>visual-phone-dark</code>.</p>
                 <p>Порог зависит от ширины контейнера в пикселях. Если точного совпадения нет,
                     баннер ищет следующий более широкий вариант той же темы.</p>
+                <p>В <a href="./?path=/story/coral-main-banner--responsive" target="_top">примере «Предновогодние скидки»</a>
+                    переключите «Компьютер» и «Телефон» в меню Viewport. При ширине баннера меньше 608 px
+                    на тёмном фото появится светлый текст. От 608 px на светлом фото текст будет тёмным.
+                    Для каждого фото укажите тон фона в <code>tone</code>. Баннер не определяет его по изображению.</p>
                 <p><code>phone</code> от 0 · <code>tablet</code> от 608 · <code>note</code> от 864 ·
                     <code>desktop</code> от 1104 · <code>wide</code> от 1368</p>
             ` : nothing}

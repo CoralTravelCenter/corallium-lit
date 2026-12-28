@@ -1,5 +1,5 @@
 import '../src/coral/lib/components/CoralMainBanner/CoralMainBanner.ts';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
 import { examples } from './examples.js';
 
@@ -19,33 +19,44 @@ const fields = {
     actionLabel: '', secondLabel: '',
 };
 
-function bannerControls(extra = {}) {
-    const controls = controlsFor('coral-main-banner', { ...fields, ...extra });
-    controls.argTypes.tone.control = {
+function bannerControls(content = fields) {
+    const controls = controlsFor('coral-main-banner', content);
+    const toneControl = {
         type: 'select', labels: { dark: 'Тёмный фон, светлый текст', light: 'Светлый фон, тёмный текст' },
     };
+    controls.argTypes.tone.control = toneControl;
+    if (controls.argTypes.narrowTone) {
+        controls.argTypes.tone.name = 'Тон фото от 608 px';
+        controls.parameters.controls.include.push(controls.argTypes.tone.name);
+        controls.argTypes.narrowTone.control = toneControl;
+    }
     return controls;
 }
 
 function prepareBanner(banner, args) {
     const create = tag => banner.ownerDocument.createElement(tag);
-    const images = banner.querySelectorAll('coral-image');
-    for (const image of images) {
-        image.setAttribute('src', image.slot.endsWith('-dark') ? args.darkSrc : args.lightSrc);
-        if (args.tone === 'light') {
-            image.setAttribute('tone', 'light');
-            image.setAttribute('style', 'filter:contrast(.66) brightness(1.2)');
-        }
+    const responsive = 'wideSrc' in args;
+    for (const image of banner.querySelectorAll('coral-image')) {
+        const themedSrc = image.slot.endsWith('-dark') ? args.darkSrc : args.lightSrc;
+        image.setAttribute('src', args.wideSrc ?? themedSrc);
+        image.setAttribute('tone', args.tone);
+        if (responsive) image.removeAttribute('style');
+        else if (args.tone === 'light') image.setAttribute('style', 'filter:contrast(.66) brightness(1.2)');
         if (args.narrowSrc) {
             const narrow = image.cloneNode();
             narrow.slot = image.slot.replace('wide', 'phone');
             narrow.setAttribute('src', args.narrowSrc);
+            narrow.setAttribute('tone', args.narrowTone);
             image.before(narrow, '\n    ');
         }
     }
 
     const title = banner.querySelector('[slot="line"]');
-    title.textContent = args.heading;
+    title.replaceChildren();
+    for (const [index, line] of args.heading.split('\n').entries()) {
+        if (index) title.append(create('br'));
+        title.append(line);
+    }
     if (args.eyebrow) {
         const preface = create('span');
         preface.slot = 'preface';
@@ -66,12 +77,15 @@ function prepareBanner(banner, args) {
     const labels = [args.actionLabel, args.secondLabel].filter(Boolean);
     if (labels.length) {
         const group = appendSlot('coral-button-group', 'actions', '');
-        if (labels.length > 1) group.setAttribute('trait', 'pale');
+        if (responsive || labels.length > 1) group.setAttribute('trait', 'pale');
         for (const [index, label] of labels.entries()) {
             const button = create('coral-button');
             if (labels.length > 1 && index === 0) button.setAttribute('primary', '');
-            const action = create('button');
-            action.type = 'button';
+            const action = create(responsive ? 'a' : 'button');
+            if (responsive) {
+                button.setAttribute('trait', 'pale');
+                action.setAttribute('href', '#hotels');
+            } else action.type = 'button';
             action.textContent = label;
             button.append(action);
             group.append('\n        ', button);
@@ -92,16 +106,21 @@ export const Example = {
             const element = banner.querySelector(`[slot="${slot}"]`);
             if (text) {
                 await expect(element).toBeVisible();
-                await expect(element.textContent).toBe(text);
+                await expect(element.textContent).toBe(slot === 'line' ? text.replaceAll('\n', '') : text);
             } else await expect(element).toBeNull();
         }
         const wording = banner.shadowRoot.querySelector('[part="wording"]');
-        await expect(wording).toHaveClass(args.tone === 'dark' ? 'light' : 'dark');
-        const image = banner.shadowRoot.querySelector('[part="visual"] slot').assignedElements()[0];
-        await expect(image).toBeDefined();
-        await expect(image.getAttribute('src')).toBe(image.slot.includes('-phone-') ? args.narrowSrc
-            : image.slot.endsWith('-dark') ? args.darkSrc : args.lightSrc);
-        const actions = banner.querySelectorAll('button');
+        const root = banner.shadowRoot.querySelector('[part~="root"]');
+        const phone = Boolean(args.narrowSrc) && root.getBoundingClientRect().width < 608;
+        await waitFor(() => {
+            const image = banner.shadowRoot.querySelector('[part="visual"] slot').assignedElements()[0];
+            const themedSrc = image.slot.endsWith('-dark') ? args.darkSrc : args.lightSrc;
+            const tone = phone ? args.narrowTone : args.tone;
+            expect(image.getAttribute('src')).toBe(phone ? args.narrowSrc : args.wideSrc ?? themedSrc);
+            expect(image.getAttribute('tone')).toBe(tone);
+            expect(wording).toHaveClass(tone === 'dark' ? 'light' : 'dark');
+        });
+        const actions = banner.querySelectorAll('button, a');
         await expect([...actions].map(action => action.textContent)).toEqual([args.actionLabel, args.secondLabel].filter(Boolean));
         for (const action of actions) await expect(action).toBeVisible();
         await expect(canvas.getByText('Скопировать')).toBeVisible();
@@ -141,11 +160,14 @@ export const Themes = {
     },
 };
 
-const responsive = bannerControls({ narrowSrc: mountains + '5.webp' });
-
+const campaign = 'https://b2ccdn.coral.ru/content/doc/action/content_main_banner';
 export const Responsive = {
     ...Example,
-    ...responsive,
-    name: 'Фото для узкого контейнера',
-    args: { ...responsive.args, ...Themes.args, tone: 'dark' },
+    ...bannerControls({
+        wideSrc: campaign + '.webp', tone: ['light', 'dark'],
+        narrowSrc: campaign + '_mo.webp', narrowTone: ['dark', 'light'],
+        heading: 'Предновогодние\nскидки', caption: 'Лучшие предложения на отдых до конца года',
+        actionLabel: 'Выбрать тур',
+    }),
+    name: 'Адаптивное фото и текст',
 };
