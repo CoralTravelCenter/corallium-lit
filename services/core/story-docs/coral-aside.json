@@ -8,7 +8,282 @@
         "coral-aside--example": {
           "id": "coral-aside--example",
           "name": "Боковая панель",
-          "warning": "Incomplete snippet: `...controlsFor('coral-aside')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-aside')` could not be resolved statically."
+          "snippet": "renderComponent({  }, context, prepareAside)",
+          "warning": "Incomplete snippet: `...controls` could not be resolved statically."
+        },
+        "coral-aside--image-trigger": {
+          "id": "coral-aside--image-trigger",
+          "name": "Кнопка с картинкой",
+          "snippet": "html`<coral-aside .triggerImage=${Example.args.src} .triggerText=${'Акция'}></coral-aside>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "triggerImage",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "triggerText",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(action)",
+              "arg": "action-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(erid)",
+              "arg": "erid-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(trigger)",
+              "arg": "trigger-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-aside",
+            {
+              "kind": "prop",
+              "arg": "triggerImage",
+              "text": " .triggerImage=${Example.args.src}",
+              "space": " "
+            },
+            {
+              "kind": "prop",
+              "arg": "triggerText",
+              "text": " .triggerText=${'Акция'}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "action-slot",
+              "name": "action",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "erid-slot",
+              "name": "erid",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "trigger-slot",
+              "name": "trigger",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "trigger-image-slot",
+              "name": "trigger-image",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
+              "text": ""
+            },
+            "</coral-aside>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args`, `Example` could not be resolved statically."
+        },
+        "coral-aside--without-action": {
+          "id": "coral-aside--without-action",
+          "name": "Без кнопки действия",
+          "snippet": "html`<coral-aside\n  label=\"Совет для поездки\"\n  .triggerText=${'Совет'}\n  .heading=${'Перед вылетом'}\n  .description=${'Проверьте время вылета и терминал в маршрутной квитанции.'}\n  .actionLabel=${''}\n></coral-aside>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "triggerText",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "actionLabel",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(action)",
+              "arg": "action-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(erid)",
+              "arg": "erid-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(trigger)",
+              "arg": "trigger-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-aside::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-aside",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "\n  label=\"Совет для поездки\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "triggerText",
+              "text": "\n  .triggerText=${'Совет'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${'Перед вылетом'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": "\n  .description=${'Проверьте время вылета и терминал в маршрутной квитанции.'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "actionLabel",
+              "text": "\n  .actionLabel=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "action-slot",
+              "name": "action",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "erid-slot",
+              "name": "erid",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "trigger-slot",
+              "name": "trigger",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "trigger-image-slot",
+              "name": "trigger-image",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
+              "text": ""
+            },
+            "</coral-aside>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
         }
       }
     }

@@ -8,7 +8,372 @@
         "coral-popup--example": {
           "id": "coral-popup--example",
           "name": "Всплывающее окно",
-          "warning": "Incomplete snippet: `...controlsFor('coral-popup')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-popup')` could not be resolved statically."
+          "snippet": "renderComponent({  }, context, preparePopup)",
+          "warning": "Incomplete snippet: `...popupControls()` could not be resolved statically."
+        },
+        "coral-popup--text": {
+          "id": "coral-popup--text",
+          "name": "Текстовое окно",
+          "snippet": "html`<coral-popup\n  variant=\"text\"\n  label=\"Документы для поездки\"\n  .heading=${'Где найти документы?'}\n  .description=${'Откройте раздел «Мои заказы» в личном кабинете и выберите поездку.'}\n  .actionLabel=${''}\n></coral-popup>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "actionLabel",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(erid)",
+              "arg": "erid-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(popup-body)",
+              "arg": "popup-body-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(popup-close)",
+              "arg": "popup-close-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(popup-content)",
+              "arg": "popup-content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(popup-dialog)",
+              "arg": "popup-dialog-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-popup",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "\n  variant=\"text\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "\n  label=\"Документы для поездки\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${'Где найти документы?'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": "\n  .description=${'Откройте раздел «Мои заказы» в личном кабинете и выберите поездку.'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "actionLabel",
+              "text": "\n  .actionLabel=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoShow",
+              "name": "auto-show",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "guardSelectors",
+              "name": "guard-selectors",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sessionTimeout",
+              "name": "session-timeout",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "action-slot",
+              "name": "action",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "attention-slot",
+              "name": "attention",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "benefit-slot",
+              "name": "benefit",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "erid-slot",
+              "name": "erid",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
+              "text": ""
+            },
+            "</coral-popup>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-popup--benefits": {
+          "id": "coral-popup--benefits",
+          "name": "Преимущества предложения",
+          "snippet": "html`<coral-popup\n  .heading=${'Что входит в тур?'}\n  .description=${'Всё для отдыха у моря в одной поездке.'}\n  .benefits=${'Перелёт туда и обратно\\nТрансфер до отеля\\nПроживание с завтраками'}\n  .attention=${'Проверьте состав услуг при выборе тура.'}\n></coral-popup>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "benefits",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "attention",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(erid)",
+              "arg": "erid-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(popup-body)",
+              "arg": "popup-body-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(popup-close)",
+              "arg": "popup-close-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(popup-content)",
+              "arg": "popup-content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(popup-dialog)",
+              "arg": "popup-dialog-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-popup::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-popup",
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${'Что входит в тур?'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": "\n  .description=${'Всё для отдыха у моря в одной поездке.'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "benefits",
+              "text": "\n  .benefits=${'Перелёт туда и обратно\\nТрансфер до отеля\\nПроживание с завтраками'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "attention",
+              "text": "\n  .attention=${'Проверьте состав услуг при выборе тура.'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoShow",
+              "name": "auto-show",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "guardSelectors",
+              "name": "guard-selectors",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sessionTimeout",
+              "name": "session-timeout",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "action-slot",
+              "name": "action",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "attention-slot",
+              "name": "attention",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "benefit-slot",
+              "name": "benefit",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "erid-slot",
+              "name": "erid",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
+              "text": ""
+            },
+            "</coral-popup>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-popup--auto-show": {
+          "id": "coral-popup--auto-show",
+          "name": "Автопоказ с задержкой",
+          "warning": "Incomplete snippet: `...automatic` could not be resolved statically.\nNo static snippet: `...Example`, `...automatic` could not be resolved statically."
         }
       }
     }

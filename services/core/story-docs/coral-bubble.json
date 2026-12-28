@@ -8,7 +8,90 @@
         "coral-bubble--example": {
           "id": "coral-bubble--example",
           "name": "Плавающая кнопка",
-          "warning": "Incomplete snippet: `...controlsFor('coral-bubble')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-bubble')` could not be resolved statically."
+          "snippet": "renderComponent({  }, context, prepareBubble)",
+          "warning": "Incomplete snippet: `...controls` could not be resolved statically."
+        },
+        "coral-bubble--with-handler": {
+          "id": "coral-bubble--with-handler",
+          "name": "Кнопка с обработчиком",
+          "snippet": "html`<coral-bubble label=\"Что взять с собой?\"></coral-bubble>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-bubble::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-bubble::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-bubble::part(text)",
+              "arg": "text-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-bubble::part(trigger)",
+              "arg": "trigger-part",
+              "text": ""
+            },
+            "<coral-bubble",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": " label=\"Что взять с собой?\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "redirect-to",
+              "mode": "render",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "teleportTo",
+              "name": "teleport-to",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "text-slot",
+              "name": "text",
+              "text": ""
+            },
+            "</coral-bubble>`"
+          ],
+          "warning": "Incomplete snippet: `...action` could not be resolved statically.\nIncomplete snippet: `...Example`, `...action`, `...action.args` could not be resolved statically."
+        },
+        "coral-bubble--teleport": {
+          "id": "coral-bubble--teleport",
+          "name": "Перенос в другой контейнер",
+          "warning": "Incomplete snippet: `...controls.parameters` could not be resolved statically.\nNo static snippet: `...Example` could not be resolved statically."
         }
       }
     }

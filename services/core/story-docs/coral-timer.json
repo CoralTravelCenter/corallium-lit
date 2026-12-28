@@ -8,7 +8,249 @@
         "coral-timer--example": {
           "id": "coral-timer--example",
           "name": "Обратный отсчёт",
-          "warning": "Incomplete snippet: `...controlsFor('coral-timer')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-timer')` could not be resolved statically."
+          "snippet": "const Example = () => {\n    const date = new Date(undefined);\n    const timer = undefined != null && Number.isFinite(date.getTime()) ? date.toISOString() : '';\n    return renderComponent({ ...{  }, timer }, context, prepareOffer);\n};",
+          "warning": "Incomplete snippet: `...controls` could not be resolved statically."
+        },
+        "coral-timer--without-action": {
+          "id": "coral-timer--without-action",
+          "name": "Без кнопки",
+          "snippet": "html`<coral-timer\n  .actionLabel=${''}\n  .heading=${'До старта продаж'}\n  .description=${'Скоро откроем бронирование на лето.'}\n></coral-timer>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "actionLabel",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "description",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(countdown-block)",
+              "arg": "countdown-block-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(item)",
+              "arg": "item-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(label)",
+              "arg": "label-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(link)",
+              "arg": "link-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(separator)",
+              "arg": "separator-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(text-block)",
+              "arg": "text-block-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(value)",
+              "arg": "value-part",
+              "text": ""
+            },
+            "<coral-timer",
+            {
+              "kind": "prop",
+              "arg": "actionLabel",
+              "text": "\n  .actionLabel=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${'До старта продаж'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "description",
+              "text": "\n  .description=${'Скоро откроем бронирование на лето.'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "timer",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "link-slot",
+              "name": "link",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            "</coral-timer>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-timer--expired": {
+          "id": "coral-timer--expired",
+          "name": "Завершённый отсчёт",
+          "snippet": "html`<coral-timer .timer=${Example.args.timer - 48 * 60 * 60 * 1000}></coral-timer>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(countdown-block)",
+              "arg": "countdown-block-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(item)",
+              "arg": "item-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(label)",
+              "arg": "label-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(link)",
+              "arg": "link-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(separator)",
+              "arg": "separator-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(text-block)",
+              "arg": "text-block-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(value)",
+              "arg": "value-part",
+              "text": ""
+            },
+            "<coral-timer",
+            {
+              "kind": "attr",
+              "arg": "timer",
+              "mode": "field",
+              "text": " .timer=${Example.args.timer - 48 * 60 * 60 * 1000}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "link-slot",
+              "name": "link",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            "</coral-timer>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args`, `Example` could not be resolved statically."
         }
       }
     }
