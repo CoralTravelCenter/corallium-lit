@@ -4,7 +4,8 @@ const sizes = ['large', 'medium', 'small', 'small / medium / large'];
 const shapes = ['pill', 'rounded'];
 
 const indent = markup => markup.replace(/^/gm, '    ');
-const bannerImage = slot => `<coral-image slot="${slot}" tone="dark" style="filter:brightness(.68)" src="${photo}" alt=""></coral-image>`;
+export const campaignBanner = 'https://b2ccdn.coral.ru/content/doc/action/content_main_banner';
+const bannerImage = slot => `<coral-image slot="${slot}" tone="light" src="${campaignBanner}.webp" alt=""></coral-image>`;
 const card = (heading, src = photo, alt = 'Курорт Mantera на берегу моря',
     body = 'Отдых у моря, прогулки по набережной и завтрак с видом на горы.', action = 'Выбрать отель') => `<coral-pictorial>
     <coral-image slot="visual-wide" src="${src}" alt="${alt}"></coral-image>
@@ -128,7 +129,7 @@ export const examples = {
         html: `<coral-main-banner>
     ${bannerImage('visual-wide-light')}
     ${bannerImage('visual-wide-dark')}
-    <h2 slot="line">Море ближе, чем кажется</h2>
+    <h2 slot="line">Предновогодние<br>скидки</h2>
 </coral-main-banner>`,
         controls: {},
     },

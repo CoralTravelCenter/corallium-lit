@@ -151,7 +151,8 @@ const componentLabels = {
     'coral-main-banner': {
         lightSrc: 'Фото для светлой темы', darkSrc: 'Фото для тёмной темы',
         wideSrc: 'Фото от 608 px', narrowSrc: 'Фото до 608 px', narrowTone: 'Тон фото до 608 px',
-        tone: 'Тон фотографии', eyebrow: 'Надзаголовок',
+        lightTone: 'Тон фото в светлой теме', darkTone: 'Тон фото в тёмной теме',
+        tone: 'Тон фото от 608 px', eyebrow: 'Надзаголовок',
         heading: 'Заголовок', caption: 'Пояснение', location: 'Геометка',
         actionLabel: 'Основная кнопка', secondLabel: 'Вторая кнопка',
     },
