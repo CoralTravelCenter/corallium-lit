@@ -326,8 +326,12 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
             ${tag === 'coral-icon' ? html`<p><a href="./?path=/story/basics--icons" target="_top">Открыть каталог иконок</a></p>` : nothing}
             ${tag === 'coral-main-banner' ? html`
                 <h2>Как баннер выбирает фотографию</h2>
-                <p>Для всех размеров достаточно <code>visual-wide-light</code> и <code>visual-wide-dark</code>.
-                    Для узких контейнеров добавьте <code>visual-phone-light</code> и <code>visual-phone-dark</code>.</p>
+                <p>По умолчанию в примере указан <code>theme="light"</code> и используются только
+                    <code>visual-phone-light</code> и <code>visual-wide-light</code>. Для тёмной темы
+                    баннер получит <code>theme="dark"</code> и изображения с окончанием <code>-dark</code>.</p>
+                <p>Выберите «Для 2 тем», чтобы скопировать все четыре изображения.
+                    Без атрибута <code>theme</code> баннер наследует тему страницы или родительского компонента.
+                    Проверьте переключение темы на верхней панели Storybook.</p>
                 <p>Порог зависит от ширины контейнера в пикселях. Если точного совпадения нет,
                     баннер ищет следующий более широкий вариант той же темы.</p>
                 <p>В <a href="./?path=/story/coral-main-banner--responsive" target="_top">примере «Предновогодние скидки»</a>

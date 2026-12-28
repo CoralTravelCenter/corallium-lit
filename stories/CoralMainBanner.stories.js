@@ -19,8 +19,12 @@ const campaign = {
 };
 const details = { eyebrow: '', caption: '', location: '', actionLabel: '', secondLabel: '' };
 
-function bannerControls(content) {
-    const controls = controlsFor('coral-main-banner', content);
+function bannerControls(content, theme = 'light') {
+    const controls = controlsFor('coral-main-banner', { theme: ['light', 'dark', 'inherit'], ...content });
+    controls.args.theme = theme;
+    controls.argTypes.theme.control = {
+        type: 'select', labels: { light: 'Светлая', dark: 'Тёмная', inherit: 'Для 2 тем' },
+    };
     const toneControl = {
         type: 'select', labels: { dark: 'Тёмный фон, светлый текст', light: 'Светлый фон, тёмный текст' },
     };
@@ -33,14 +37,21 @@ function bannerControls(content) {
 function prepareBanner(banner, args, linkToHotels = false) {
     const create = tag => banner.ownerDocument.createElement(tag);
     for (const image of banner.querySelectorAll('coral-image')) {
+        if (args.theme !== 'inherit' && !image.slot.endsWith('-' + args.theme)) {
+            if (image.nextSibling?.nodeType === Node.TEXT_NODE) image.nextSibling.remove();
+            image.remove();
+            continue;
+        }
         const dark = image.slot.endsWith('-dark');
         image.setAttribute('src', args.wideSrc ?? (dark ? args.darkSrc : args.lightSrc));
         image.setAttribute('tone', args.tone ?? (dark ? args.darkTone : args.lightTone));
-        if (args.narrowSrc) {
+        if (args.narrowSrc !== '') {
             const narrow = image.cloneNode();
             narrow.slot = image.slot.replace('wide', 'phone');
-            narrow.setAttribute('src', args.narrowSrc);
-            narrow.setAttribute('tone', args.narrowTone);
+            if (args.narrowSrc) {
+                narrow.setAttribute('src', args.narrowSrc);
+                narrow.setAttribute('tone', args.narrowTone);
+            }
             image.before(narrow, '\n    ');
         }
     }
@@ -104,6 +115,11 @@ export const Example = {
             } else await expect(element).toBeNull();
         }
         await expect(banner.querySelector('coral-image[style]')).toBeNull();
+        const themes = args.theme === 'inherit' ? ['light', 'dark'] : [args.theme];
+        const sizes = args.narrowSrc === '' ? ['wide'] : ['phone', 'wide'];
+        await expect(banner.getAttribute('theme')).toBe(args.theme === 'inherit' ? null : args.theme);
+        await expect([...banner.querySelectorAll('coral-image')].map(image => image.slot))
+            .toEqual(themes.flatMap(theme => sizes.map(size => `visual-${size}-${theme}`)));
         const wording = banner.shadowRoot.querySelector('[part="wording"]');
         const root = banner.shadowRoot.querySelector('[part~="root"]');
         const phone = Boolean(args.narrowSrc) && root.getBoundingClientRect().width < 608;
@@ -154,7 +170,7 @@ export const Themes = {
         lightSrc: mountains + '6.webp', lightTone: ['light', 'dark'],
         darkSrc: mountains + '7.webp', darkTone: ['dark', 'light'],
         ...details, eyebrow: 'Турция', heading: 'В горы',
-    }),
+    }, 'inherit'),
 };
 
 export const Responsive = {
