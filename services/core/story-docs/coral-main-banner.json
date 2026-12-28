@@ -9,12 +9,12 @@
           "id": "coral-main-banner--example",
           "name": "Главный баннер",
           "snippet": "renderComponent({  }, context, prepareBanner)",
-          "warning": "Incomplete snippet: `...bannerControls()` could not be resolved statically."
+          "warning": "Incomplete snippet: `...bannerControls({ ...campaign, ...details })` could not be resolved statically."
         },
         "coral-main-banner--wording": {
           "id": "coral-main-banner--wording",
           "name": "Надзаголовок и пояснение",
-          "snippet": "html`<coral-main-banner\n  .eyebrow=${'Отдых в России'}\n  .caption=${'Выберите отель на побережье Сочи'}\n></coral-main-banner>`",
+          "snippet": "html`<coral-main-banner\n  .eyebrow=${'Отдых в России'}\n  .caption=${'Зимние каникулы в горах'}\n></coral-main-banner>`",
           "template": [
             {
               "kind": "guard",
@@ -91,7 +91,7 @@
             {
               "kind": "prop",
               "arg": "caption",
-              "text": "\n  .caption=${'Выберите отель на побережье Сочи'}",
+              "text": "\n  .caption=${'Зимние каникулы в горах'}",
               "space": "\n  "
             },
             {
@@ -127,7 +127,7 @@
         "coral-main-banner--geotag": {
           "id": "coral-main-banner--geotag",
           "name": "Геометка на баннере",
-          "snippet": "html`<coral-main-banner .location=${'Сочи'}></coral-main-banner>`",
+          "snippet": "html`<coral-main-banner .location=${'Красная Поляна'}></coral-main-banner>`",
           "template": [
             {
               "kind": "guard",
@@ -193,7 +193,7 @@
             {
               "kind": "prop",
               "arg": "location",
-              "text": " .location=${'Сочи'}",
+              "text": " .location=${'Красная Поляна'}",
               "space": " "
             },
             {
@@ -433,153 +433,13 @@
         "coral-main-banner--themes": {
           "id": "coral-main-banner--themes",
           "name": "Разные фото для каждой темы",
-          "snippet": "html`<coral-main-banner\n  .eyebrow=${'Турция'}\n  .heading=${'На лыжах в горы'}\n  .tone=${'light'}\n  .lightSrc=${mountains + '6.webp'}\n  .darkSrc=${mountains + '7.webp'}\n></coral-main-banner>`",
-          "template": [
-            {
-              "kind": "guard",
-              "arg": "eyebrow",
-              "text": ""
-            },
-            {
-              "kind": "guard",
-              "arg": "heading",
-              "text": ""
-            },
-            {
-              "kind": "guard",
-              "arg": "tone",
-              "text": ""
-            },
-            {
-              "kind": "guard",
-              "arg": "lightSrc",
-              "text": ""
-            },
-            {
-              "kind": "guard",
-              "arg": "darkSrc",
-              "text": ""
-            },
-            "html`",
-            {
-              "kind": "style",
-              "selector": "coral-main-banner::part(actions)",
-              "arg": "actions-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-main-banner::part(base)",
-              "arg": "base-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-main-banner::part(geotag)",
-              "arg": "geotag-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-main-banner::part(info)",
-              "arg": "info-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-main-banner::part(landmark)",
-              "arg": "landmark-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-main-banner::part(root)",
-              "arg": "root-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-main-banner::part(stack)",
-              "arg": "stack-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-main-banner::part(visual)",
-              "arg": "visual-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-main-banner::part(wording)",
-              "arg": "wording-part",
-              "text": ""
-            },
-            "<coral-main-banner",
-            {
-              "kind": "prop",
-              "arg": "eyebrow",
-              "text": "\n  .eyebrow=${'Турция'}",
-              "space": "\n  "
-            },
-            {
-              "kind": "prop",
-              "arg": "heading",
-              "text": "\n  .heading=${'На лыжах в горы'}",
-              "space": "\n  "
-            },
-            {
-              "kind": "prop",
-              "arg": "tone",
-              "text": "\n  .tone=${'light'}",
-              "space": "\n  "
-            },
-            {
-              "kind": "prop",
-              "arg": "lightSrc",
-              "text": "\n  .lightSrc=${mountains + '6.webp'}",
-              "space": "\n  "
-            },
-            {
-              "kind": "prop",
-              "arg": "darkSrc",
-              "text": "\n  .darkSrc=${mountains + '7.webp'}",
-              "space": "\n  "
-            },
-            {
-              "kind": "attr",
-              "arg": "theme",
-              "mode": "field",
-              "text": "",
-              "space": "\n  "
-            },
-            "\n>",
-            {
-              "kind": "slot",
-              "arg": "default-slot",
-              "name": "default",
-              "text": ""
-            },
-            {
-              "kind": "slot",
-              "arg": "actions-slot",
-              "name": "actions",
-              "text": ""
-            },
-            {
-              "kind": "slot",
-              "arg": "geotag-slot",
-              "name": "geotag",
-              "text": ""
-            },
-            "</coral-main-banner>`"
-          ],
-          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args`, `mountains` could not be resolved statically."
+          "warning": "Incomplete snippet: `...bannerControls({ lightSrc: mountains + '6.webp', lightTone: ['light', 'dark'], darkSrc: mountains + '7.webp', darkTone: ['dark', 'light'], ...details, eyebrow: 'Турция', heading: 'В горы', })` could not be resolved statically.\nNo static snippet: `...Example`, `...bannerControls({ lightSrc: mountains + '6.webp', lightTone: ['light', 'dark'], darkSrc: mountains + '7.webp', darkTone: ['dark', 'light'], ...details, eyebrow: 'Турция', heading: 'В горы', })` could not be resolved statically."
         },
         "coral-main-banner--responsive": {
           "id": "coral-main-banner--responsive",
           "name": "Адаптивное фото и текст",
-          "warning": "Incomplete snippet: `...bannerControls({ wideSrc: campaign + '.webp', tone: ['light', 'dark'], narrowSrc: campaign + '_mo.webp', narrowTone: ['dark', 'light'], heading: 'Предновогодние\\nскидки', caption: 'Лучшие предложения на отдых до конца года', actionLabel: 'Выбрать тур', })` could not be resolved statically.\nNo static snippet: `...Example`, `...bannerControls({ wideSrc: campaign + '.webp', tone: ['light', 'dark'], narrowSrc: campaign + '_mo.webp', narrowTone: ['dark', 'light'], heading: 'Предновогодние\\nскидки', caption: 'Лучшие предложения на отдых до конца года', actionLabel: 'Выбрать тур', })` could not be resolved statically."
+          "snippet": "renderComponent({  }, context, (banner, values) => prepareBanner(banner, values, true))",
+          "warning": "Incomplete snippet: `...bannerControls({ ...campaign, caption: 'Лучшие предложения на отдых до конца года', actionLabel: 'Выбрать тур', })` could not be resolved statically."
         }
       }
     }

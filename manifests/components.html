@@ -2830,7 +2830,7 @@ export type CoralMainBannerAttributes = {
               
               
               <pre><code>renderComponent({  }, context, prepareBanner)</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...bannerControls()` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...bannerControls({ ...campaign, ...details })` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -2841,7 +2841,7 @@ export type CoralMainBannerAttributes = {
               
               <pre><code>html`&lt;coral-main-banner
   .eyebrow=${&#39;Отдых в России&#39;}
-  .caption=${&#39;Выберите отель на побережье Сочи&#39;}
+  .caption=${&#39;Зимние каникулы в горах&#39;}
 &gt;&lt;/coral-main-banner&gt;`</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
 Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
@@ -2853,7 +2853,7 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
               </div>
               
               
-              <pre><code>html`&lt;coral-main-banner .location=${&#39;Сочи&#39;}&gt;&lt;/coral-main-banner&gt;`</code></pre>
+              <pre><code>html`&lt;coral-main-banner .location=${&#39;Красная Поляна&#39;}&gt;&lt;/coral-main-banner&gt;`</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
 Incomplete snippet: `...Example`, `...Wording.args` could not be resolved statically.</div>
             </div>
@@ -2886,15 +2886,9 @@ Incomplete snippet: `...Example`, `...OneAction.args` could not be resolved stat
               </div>
               
               
-              <pre><code>html`&lt;coral-main-banner
-  .eyebrow=${&#39;Турция&#39;}
-  .heading=${&#39;На лыжах в горы&#39;}
-  .tone=${&#39;light&#39;}
-  .lightSrc=${mountains + &#39;6.webp&#39;}
-  .darkSrc=${mountains + &#39;7.webp&#39;}
-&gt;&lt;/coral-main-banner&gt;`</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
-Incomplete snippet: `...Example`, `...Example.args`, `mountains` could not be resolved statically.</div>
+              
+              <div class="snippet-warning">Incomplete snippet: `...bannerControls({ lightSrc: mountains + &#39;6.webp&#39;, lightTone: [&#39;light&#39;, &#39;dark&#39;], darkSrc: mountains + &#39;7.webp&#39;, darkTone: [&#39;dark&#39;, &#39;light&#39;], ...details, eyebrow: &#39;Турция&#39;, heading: &#39;В горы&#39;, })` could not be resolved statically.
+No static snippet: `...Example`, `...bannerControls({ lightSrc: mountains + &#39;6.webp&#39;, lightTone: [&#39;light&#39;, &#39;dark&#39;], darkSrc: mountains + &#39;7.webp&#39;, darkTone: [&#39;dark&#39;, &#39;light&#39;], ...details, eyebrow: &#39;Турция&#39;, heading: &#39;В горы&#39;, })` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -2903,9 +2897,8 @@ Incomplete snippet: `...Example`, `...Example.args`, `mountains` could not be re
               </div>
               
               
-              
-              <div class="snippet-warning">Incomplete snippet: `...bannerControls({ wideSrc: campaign + &#39;.webp&#39;, tone: [&#39;light&#39;, &#39;dark&#39;], narrowSrc: campaign + &#39;_mo.webp&#39;, narrowTone: [&#39;dark&#39;, &#39;light&#39;], heading: &#39;Предновогодние\nскидки&#39;, caption: &#39;Лучшие предложения на отдых до конца года&#39;, actionLabel: &#39;Выбрать тур&#39;, })` could not be resolved statically.
-No static snippet: `...Example`, `...bannerControls({ wideSrc: campaign + &#39;.webp&#39;, tone: [&#39;light&#39;, &#39;dark&#39;], narrowSrc: campaign + &#39;_mo.webp&#39;, narrowTone: [&#39;dark&#39;, &#39;light&#39;], heading: &#39;Предновогодние\nскидки&#39;, caption: &#39;Лучшие предложения на отдых до конца года&#39;, actionLabel: &#39;Выбрать тур&#39;, })` could not be resolved statically.</div>
+              <pre><code>renderComponent({  }, context, (banner, values) =&gt; prepareBanner(banner, values, true))</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...bannerControls({ ...campaign, caption: &#39;Лучшие предложения на отдых до конца года&#39;, actionLabel: &#39;Выбрать тур&#39;, })` could not be resolved statically.</div>
             </div>
         </div>
     
