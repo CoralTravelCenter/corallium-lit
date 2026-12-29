@@ -36,7 +36,7 @@ export function Builder({ active }) {
     const previous = useRef();
     const order = useRef([]);
     const focus = useRef();
-    const { mode, name, icon, theme, faq } = args;
+    const { mode, name, icon, theme } = args;
     const items = normalizeItems(args.items, mode);
     const markup = markupOptions(args);
     function update(changes) {
@@ -69,7 +69,7 @@ export function Builder({ active }) {
                 && ['inherit', 'dark', 'light', 'system'].includes(saved.theme)
                 && typeof saved.name === 'string' && typeof saved.icon === 'string') {
                 update({ ...markupOptions(saved), items: normalizeItems(saved.items, saved.mode), mode: saved.mode,
-                    name: saved.name, icon: saved.icon, theme: saved.theme, faq: !!saved.faq });
+                    name: saved.name, icon: saved.icon, theme: saved.theme });
             }
         } catch {
             warn(true);
@@ -79,7 +79,7 @@ export function Builder({ active }) {
     useEffect(() => {
         if (!draft) return;
         try {
-            localStorage.setItem(storageKey, JSON.stringify({ items, mode, name, icon, theme, faq, ...markup }));
+            localStorage.setItem(storageKey, JSON.stringify({ items, mode, name, icon, theme, ...markup }));
         } catch {
             warn(true);
         }
@@ -225,7 +225,6 @@ export function Builder({ active }) {
                 </button>)}
             </div>
             {mode === 'single' && <Field label="Имя группы" value={name} placeholder="booking" change={name => update({ name })} />}
-            <Toggle label="Разметка FAQ" checked={faq} change={faq => update({ faq })} />
         </section>
         <section>
             <header>Оформление</header>

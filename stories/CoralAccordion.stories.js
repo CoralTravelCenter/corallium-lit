@@ -76,17 +76,6 @@ const original = {
             });
         };
         await check(0, args.open);
-        if (args.faq) {
-            await waitFor(() => {
-                const scripts = canvasElement.ownerDocument.head.querySelectorAll('script[type="application/ld+json"]');
-                const faq = [...scripts].map(script => JSON.parse(script.textContent)).find(data => data['@type'] === 'FAQPage');
-                const expected = items.map(item => [
-                    item.querySelector('[slot="summary"]').textContent, item.querySelector('p').textContent,
-                ].map(text => text.trim().replace(/\s+/g, ' '))).filter(([, answer]) => answer);
-                const entries = faq?.mainEntity ?? [];
-                expect(entries.map(q => [q.name, q.acceptedAnswer.text])).toEqual(expected);
-            });
-        }
         if (args.icon) await expect(items[0].querySelector('[slot="icon"]')).toHaveAttribute('icon', args.icon);
         await userEvent.click(summaries[0]);
         await check(0, !args.open);
@@ -259,14 +248,6 @@ export const Multi = {
     name: 'Несколько ответов',
     ...multiple,
     args: { ...multiple.args, open: true },
-};
-
-export const Faq = {
-    tags: ['!dev'],
-    ...original,
-    name: 'Частые вопросы',
-    ...group,
-    args: { ...group.args, faq: true },
 };
 
 export const CustomIcon = {

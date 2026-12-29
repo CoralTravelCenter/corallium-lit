@@ -203,7 +203,7 @@ export const examples = {
     <span slot="summary">Когда лучше бронировать отдых?</span>
     <p class="coral-text-base">Бронируйте заранее, чтобы выбрать подходящий отель и удобные даты вылета.</p>
 </coral-accordion>`,
-        controls: { open: false, faq: false, mode: ['multi', 'single'], name: '' },
+        controls: { open: false, mode: ['multi', 'single'], name: '' },
     },
     'coral-tooltip': {
         group: 'Аккордеон и подсказки',
