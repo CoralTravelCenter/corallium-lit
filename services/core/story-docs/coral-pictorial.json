@@ -14,7 +14,7 @@
         "coral-pictorial--with-tags": {
           "id": "coral-pictorial--with-tags",
           "name": "Карточка с тегами на фото",
-          "snippet": "renderComponent({ firstTag: 'Первая береговая линия', secondTag: 'Открытый бассейн', firstTagIcon: 'ui--seawaves--regular', secondTagIcon: 'ui--sunlight--regular', tagsPlace: 'start start', geotag: 'Сочи', geotagPlace: 'end start' }, context, prepareTaggedCard)",
+          "snippet": "const WithTags = () => {\n    useFeaturePlacement(Boolean('Первая береговая линия' || 'Открытый бассейн'));\n    return renderComponent({ hasFeatures: true, firstTag: 'Первая береговая линия', secondTag: 'Открытый бассейн', firstTagIcon: 'ui--seawaves--regular', secondTagIcon: 'ui--sunlight--regular', tagsPlace: 'start start', geotag: 'Сочи', geotagPlace: 'end start' }, context, prepareTaggedCard);\n};",
           "warning": "Incomplete snippet: `componentDocs` could not be resolved statically."
         },
         "coral-pictorial--vivid": {

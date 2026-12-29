@@ -146,7 +146,7 @@
             },
             "</coral-slider>`"
           ],
-          "warning": "Incomplete snippet: `...controls.parameters` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `...controls`, `...Example.args` could not be resolved statically."
+          "warning": "Incomplete snippet: `sliderParameters(singleSlide, ['gap', 'align', 'loop', 'nav', 'pager-scale'])` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `...controls`, `...Example.args` could not be resolved statically."
         },
         "coral-slider--loop": {
           "id": "coral-slider--loop",
@@ -838,141 +838,9 @@
         },
         "coral-slider--external": {
           "id": "coral-slider--external",
-          "name": "Внешние кнопки",
-          "snippet": "html`<coral-slider nav=\"off\" layout=\"1 / 2\"></coral-slider>`",
-          "template": [
-            "html`",
-            {
-              "kind": "style",
-              "selector": "coral-slider::part(base)",
-              "arg": "base-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-slider::part(container)",
-              "arg": "container-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-slider::part(nav)",
-              "arg": "nav-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-slider::part(nav-next)",
-              "arg": "nav-next-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-slider::part(nav-prev)",
-              "arg": "nav-prev-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-slider::part(pager)",
-              "arg": "pager-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-slider::part(slide)",
-              "arg": "slide-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-slider::part(track)",
-              "arg": "track-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-slider::part(viewport)",
-              "arg": "viewport-part",
-              "text": ""
-            },
-            "<coral-slider",
-            {
-              "kind": "attr",
-              "arg": "nav",
-              "mode": "field",
-              "text": " nav=\"off\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "layout",
-              "mode": "field",
-              "text": " layout=\"1 / 2\"",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "nextButton",
-              "name": "next-button",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "pagerScale",
-              "name": "pager-scale",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "prevButton",
-              "name": "prev-button",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "align",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "gap",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "loop",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "theme",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            ">",
-            {
-              "kind": "slot",
-              "arg": "default-slot",
-              "name": "default",
-              "text": ""
-            },
-            "</coral-slider>`"
-          ],
-          "warning": "Incomplete snippet: `sliderParameters(`<div role=\"group\" aria-label=\"Листать курорты\"> <coral-nav-button id=\"story-resorts-prev\" preset=\"left\" label=\"Предыдущий курорт\"></coral-nav-button> <coral-nav-button id=\"story-resorts-next\" preset=\"right\" label=\"Следующий курорт\"></coral-nav-button> </div> ${resorts.replace('<coral-slider>', '<coral-slider prev-button=\"#story-resorts-prev\" next-button=\"#story-resorts-next\">')}`, ['nav'])` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+          "name": "Внешняя навигация",
+          "snippet": "renderComponent({ nav: 'off', layout: '1 / 2', arrowShape: 'pill', prevIcon: '', nextIcon: '' }, context, slider => {\n    const arrows = slider.previousElementSibling.querySelectorAll('coral-nav-button');\n    arrows.forEach((arrow, index) => {\n        const icon = index ? '' : '';\n        if (icon) arrow.setAttribute('icon', icon);\n        if ('pill' !== 'pill') arrow.setAttribute('shape', 'pill');\n    });\n})",
+          "warning": "Incomplete snippet: `sliderParameters(`<div role=\"group\" aria-label=\"Листать курорты\"> <coral-nav-button id=\"story-resorts-prev\" preset=\"left\" label=\"Предыдущий курорт\"></coral-nav-button> <coral-nav-button id=\"story-resorts-next\" preset=\"right\" label=\"Следующий курорт\"></coral-nav-button> </div> ${resorts.replace('<coral-slider>', '<coral-slider prev-button=\"#story-resorts-prev\" next-button=\"#story-resorts-next\">')}`, ['nav', 'loop', 'align'], arrowControls)` could not be resolved statically."
         },
         "coral-slider--alignment": {
           "id": "coral-slider--alignment",

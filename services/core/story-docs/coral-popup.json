@@ -111,6 +111,14 @@
             },
             {
               "kind": "attr",
+              "arg": "closeVariant",
+              "name": "close-variant",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
               "arg": "guardSelectors",
               "name": "guard-selectors",
               "mode": "field",
@@ -276,6 +284,14 @@
               "kind": "attr",
               "arg": "autoShow",
               "name": "auto-show",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeVariant",
+              "name": "close-variant",
               "mode": "field",
               "text": "",
               "space": "\n  "

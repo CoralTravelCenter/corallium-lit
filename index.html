@@ -67,6 +67,7 @@
         const path = match ? match[1] + match[3] + '--example' : value;
         const target = path
             ?.replace(/(^|[/])coral-tab--/, '$1coral-tabs--')
+            .replace('coral-nav-button--документация', 'coral-slider--документация')
             .replace(/(^|[/])coral-slide--/, '$1coral-slider--');
         if (target && target !== value) {
             url.searchParams.set(key, target);

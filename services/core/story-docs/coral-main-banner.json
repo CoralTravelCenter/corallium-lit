@@ -96,7 +96,46 @@
             },
             {
               "kind": "attr",
+              "arg": "lineWeight",
+              "name": "line-weight",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWidth",
+              "name": "line-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "prefaceWidth",
+              "name": "preface-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sublineWidth",
+              "name": "subline-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
               "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
               "mode": "field",
               "text": "",
               "space": "\n  "
@@ -118,6 +157,24 @@
               "kind": "slot",
               "arg": "geotag-slot",
               "name": "geotag",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "line-slot",
+              "name": "line",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
               "text": ""
             },
             "</coral-main-banner>`"
@@ -198,7 +255,46 @@
             },
             {
               "kind": "attr",
+              "arg": "lineWeight",
+              "name": "line-weight",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWidth",
+              "name": "line-width",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "prefaceWidth",
+              "name": "preface-width",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sublineWidth",
+              "name": "subline-width",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
               "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
               "mode": "field",
               "text": "",
               "space": " "
@@ -220,6 +316,24 @@
               "kind": "slot",
               "arg": "geotag-slot",
               "name": "geotag",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "line-slot",
+              "name": "line",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
               "text": ""
             },
             "</coral-main-banner>`"
@@ -300,7 +414,46 @@
             },
             {
               "kind": "attr",
+              "arg": "lineWeight",
+              "name": "line-weight",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWidth",
+              "name": "line-width",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "prefaceWidth",
+              "name": "preface-width",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sublineWidth",
+              "name": "subline-width",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
               "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
               "mode": "field",
               "text": "",
               "space": " "
@@ -322,6 +475,24 @@
               "kind": "slot",
               "arg": "geotag-slot",
               "name": "geotag",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "line-slot",
+              "name": "line",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
               "text": ""
             },
             "</coral-main-banner>`"
@@ -402,7 +573,46 @@
             },
             {
               "kind": "attr",
+              "arg": "lineWeight",
+              "name": "line-weight",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWidth",
+              "name": "line-width",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "prefaceWidth",
+              "name": "preface-width",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sublineWidth",
+              "name": "subline-width",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
               "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
               "mode": "field",
               "text": "",
               "space": " "
@@ -426,6 +636,24 @@
               "name": "geotag",
               "text": ""
             },
+            {
+              "kind": "slot",
+              "arg": "line-slot",
+              "name": "line",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
+              "text": ""
+            },
             "</coral-main-banner>`"
           ],
           "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...OneAction.args` could not be resolved statically."
@@ -439,7 +667,408 @@
           "id": "coral-main-banner--responsive",
           "name": "Адаптивное фото и текст",
           "snippet": "renderComponent({  }, context, (banner, values) => prepareBanner(banner, values, true))",
-          "warning": "Incomplete snippet: `...bannerControls({ ...campaign, caption: 'Лучшие предложения на отдых до конца года', actionLabel: 'Выбрать тур', })` could not be resolved statically."
+          "warning": "Incomplete snippet: `...bannerControls({ ...campaign, 'line-width': '0 / 18 / 24', caption: 'Лучшие предложения на отдых до конца года', actionLabel: 'Выбрать тур', })` could not be resolved statically."
+        },
+        "coral-main-banner--nlp": {
+          "id": "coral-main-banner--nlp",
+          "name": "NLP — одна фотография",
+          "snippet": "renderComponent({  }, context, banner => {\n    const image = banner.querySelector('coral-image');\n    image.setAttribute('src', undefined);\n    image.setAttribute('alt', undefined);\n    banner.querySelector('[slot=\"line\"]').textContent = undefined;\n    const caption = banner.querySelector('[slot=\"subline\"]');\n    if (undefined) caption.textContent = undefined;\n    else caption.remove();\n    const action = banner.querySelector('[slot=\"actions\"]');\n    if (undefined) action.querySelector('button').textContent = undefined;\n    else action.remove();\n})",
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically."
+        },
+        "coral-main-banner--fit-check": {
+          "id": "coral-main-banner--fit-check",
+          "name": "Проверка подбора заголовка",
+          "snippet": "html`<coral-main-banner\n  .eyebrow=${''}\n  .caption=${''}\n  .location=${''}\n  .actionLabel=${''}\n  .secondLabel=${''}\n  .heading=${'Путешествие на подводной лодке в Хургаде: полный гид, история и советы для путешественников'}\n></coral-main-banner>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "eyebrow",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "caption",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "location",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "actionLabel",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "secondLabel",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(landmark)",
+              "arg": "landmark-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(stack)",
+              "arg": "stack-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(wording)",
+              "arg": "wording-part",
+              "text": ""
+            },
+            "<coral-main-banner",
+            {
+              "kind": "prop",
+              "arg": "eyebrow",
+              "text": "\n  .eyebrow=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "caption",
+              "text": "\n  .caption=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "location",
+              "text": "\n  .location=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "actionLabel",
+              "text": "\n  .actionLabel=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "secondLabel",
+              "text": "\n  .secondLabel=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${'Путешествие на подводной лодке в Хургаде: полный гид, история и советы для путешественников'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWeight",
+              "name": "line-weight",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWidth",
+              "name": "line-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "prefaceWidth",
+              "name": "preface-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sublineWidth",
+              "name": "subline-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "geotag-slot",
+              "name": "geotag",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "line-slot",
+              "name": "line",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
+              "text": ""
+            },
+            "</coral-main-banner>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-main-banner--nlp-fit-check": {
+          "id": "coral-main-banner--nlp-fit-check",
+          "name": "Проверка подбора заголовка NLP",
+          "snippet": "html`<coral-main-banner\n  .heading=${'Путешествие на подводной лодке в Хургаде: полный гид, история и советы для путешественников'}\n  .caption=${''}\n  .actionLabel=${''}\n></coral-main-banner>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "caption",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "actionLabel",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(landmark)",
+              "arg": "landmark-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(stack)",
+              "arg": "stack-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(wording)",
+              "arg": "wording-part",
+              "text": ""
+            },
+            "<coral-main-banner",
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${'Путешествие на подводной лодке в Хургаде: полный гид, история и советы для путешественников'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "caption",
+              "text": "\n  .caption=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "actionLabel",
+              "text": "\n  .actionLabel=${''}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWeight",
+              "name": "line-weight",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWidth",
+              "name": "line-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "prefaceWidth",
+              "name": "preface-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sublineWidth",
+              "name": "subline-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "geotag-slot",
+              "name": "geotag",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "line-slot",
+              "name": "line",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
+              "text": ""
+            },
+            "</coral-main-banner>`"
+          ],
+          "warning": "Incomplete snippet: `...Nlp` could not be resolved statically.\nIncomplete snippet: `...Nlp`, `...Nlp.args` could not be resolved statically."
         }
       }
     }

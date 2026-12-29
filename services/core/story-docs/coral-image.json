@@ -8,7 +8,7 @@
         "coral-image--example": {
           "id": "coral-image--example",
           "name": "Изображение",
-          "snippet": "renderComponent({  }, context, prepareImage)",
+          "snippet": "const Example = () => {\n    useFeaturePlacement(Boolean(undefined || undefined));\n    return renderComponent({  }, context, prepareImage);\n};",
           "warning": "Incomplete snippet: `...controls` could not be resolved statically."
         },
         "coral-image--geotag": {
@@ -98,8 +98,13 @@
         "coral-image--features": {
           "id": "coral-image--features",
           "name": "Характеристики отеля",
-          "snippet": "html`<coral-image\n  .feature=${'Первая береговая линия'}\n  .extraFeature=${'Открытый бассейн'}\n></coral-image>`",
+          "snippet": "html`<coral-image\n  .hasFeatures=${true}\n  .feature=${'Первая береговая линия'}\n  .extraFeature=${'Открытый бассейн'}\n></coral-image>`",
           "template": [
+            {
+              "kind": "guard",
+              "arg": "hasFeatures",
+              "text": ""
+            },
             {
               "kind": "guard",
               "arg": "feature",
@@ -142,6 +147,12 @@
               "text": ""
             },
             "<coral-image",
+            {
+              "kind": "prop",
+              "arg": "hasFeatures",
+              "text": "\n  .hasFeatures=${true}",
+              "space": "\n  "
+            },
             {
               "kind": "prop",
               "arg": "feature",

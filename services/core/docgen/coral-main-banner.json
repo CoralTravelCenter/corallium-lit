@@ -33,6 +33,33 @@
             "category": "slots"
           }
         },
+        "line-slot": {
+          "name": "line",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "subline-slot": {
+          "name": "subline",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
+        "visual-slot": {
+          "name": "visual",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "category": "slots"
+          }
+        },
         "actions-part": {
           "name": "actions",
           "type": {
@@ -114,6 +141,134 @@
             "category": "css shadow parts"
           }
         },
+        "lineWeight": {
+          "name": "lineWeight",
+          "description": "Насыщенность H1 для всех ширин. Допустимы 300, 400, 500, 600, 700 и 800. По умолчанию 600.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "600"
+            },
+            "category": "properties"
+          }
+        },
+        "lineWidth": {
+          "name": "lineWidth",
+          "description": "Максимальная ширина заголовка в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "number | string"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "properties"
+          }
+        },
+        "prefaceWidth": {
+          "name": "prefaceWidth",
+          "description": "Максимальная ширина надзаголовка стандартного баннера в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "number | string"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "properties"
+          }
+        },
+        "sublineWidth": {
+          "name": "sublineWidth",
+          "description": "Максимальная ширина пояснения в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "number | string"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "properties"
+          }
+        },
+        "line-weight": {
+          "name": "line-weight",
+          "description": "Насыщенность H1 для всех ширин. Допустимы 300, 400, 500, 600, 700 и 800. По умолчанию 600.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "600"
+            },
+            "category": "attributes"
+          }
+        },
+        "line-width": {
+          "name": "line-width",
+          "description": "Максимальная ширина заголовка в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "number | string"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "preface-width": {
+          "name": "preface-width",
+          "description": "Максимальная ширина надзаголовка стандартного баннера в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "number | string"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
+        "subline-width": {
+          "name": "subline-width",
+          "description": "Максимальная ширина пояснения в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+          "type": {
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "number | string"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "attributes"
+          }
+        },
         "theme": {
           "name": "theme",
           "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
@@ -135,9 +290,29 @@
             },
             "category": "attributes"
           }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Вариант nlp показывает одно фото рядом с текстом или под ним на узком экране.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "default",
+              "nlp"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'default' | 'nlp'"
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            },
+            "category": "attributes"
+          }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type CoralMainBannerAttributes = {\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n}\n```\n\n## Slots\n\n- default\n- actions\n- geotag\n\n## CSS Parts\n\n- actions\n- base\n- geotag\n- info\n- landmark\n- root\n- stack\n- visual\n- wording",
+      "apiDescription": "## Attributes\n\n```\nexport type CoralMainBannerAttributes = {\n  /** Насыщенность H1 для всех ширин. Допустимы 300, 400, 500, 600, 700 и 800. По умолчанию 600. */\n  'line-weight'?: number = 600; // property: lineWeight\n  /** Максимальная ширина заголовка в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение. */\n  'line-width'?: number | string = 0; // property: lineWidth\n  /** Максимальная ширина надзаголовка стандартного баннера в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение. */\n  'preface-width'?: number | string = 0; // property: prefaceWidth\n  /** Максимальная ширина пояснения в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение. */\n  'subline-width'?: number | string = 0; // property: sublineWidth\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n  /** Вариант nlp показывает одно фото рядом с текстом или под ним на узком экране. */\n  variant?: 'default' | 'nlp' = 'default';\n}\n```\n\n## Slots\n\n- default\n- actions\n- geotag\n- line\n- subline\n- visual\n\n## CSS Parts\n\n- actions\n- base\n- geotag\n- info\n- landmark\n- root\n- stack\n- visual\n- wording",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "src/coral/lib/components/CoralMainBanner/CoralMainBanner.ts",
@@ -182,10 +357,6 @@
               "name": "dark",
               "privacy": "protected",
               "readonly": true,
-              "inheritedFrom": {
-                "name": "ThemedElement",
-                "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/theme.ts"
-              },
               "type": {
                 "text": "boolean"
               }
@@ -197,6 +368,61 @@
               "readonly": true,
               "type": {
                 "text": "IconFilter"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fitContent",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "MutationObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fitFrame",
+              "privacy": "private",
+              "default": "0",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "fitHeading",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fitInfo",
+              "privacy": "private",
+              "default": "null",
+              "type": {
+                "text": "HTMLElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fitResize",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "ResizeObserver"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fitWidth",
+              "privacy": "private",
+              "default": "-1",
+              "type": {
+                "text": "number"
               }
             },
             {
@@ -236,6 +462,28 @@
             },
             {
               "kind": "field",
+              "name": "lineWeight",
+              "description": "Насыщенность H1 для всех ширин. Допустимы 300, 400, 500, 600, 700 и 800. По умолчанию 600.",
+              "default": "600",
+              "attribute": "line-weight",
+              "reflects": true,
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lineWidth",
+              "description": "Максимальная ширина заголовка в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+              "default": "0",
+              "attribute": "line-width",
+              "reflects": true,
+              "type": {
+                "text": "number | string"
+              }
+            },
+            {
+              "kind": "field",
               "name": "observer",
               "privacy": "private",
               "readonly": true,
@@ -257,6 +505,17 @@
               },
               "type": {
                 "text": "ThemedElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "prefaceWidth",
+              "description": "Максимальная ширина надзаголовка стандартного баннера в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+              "default": "0",
+              "attribute": "preface-width",
+              "reflects": true,
+              "type": {
+                "text": "number | string"
               }
             },
             {
@@ -285,6 +544,26 @@
               }
             },
             {
+              "kind": "method",
+              "name": "renderNlp",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult<1>"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderStandard",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult<1>"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "resize",
               "privacy": "private",
@@ -299,6 +578,15 @@
             },
             {
               "kind": "field",
+              "name": "scheduleFit",
+              "privacy": "private",
+              "readonly": true,
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
               "name": "slots",
               "privacy": "protected",
               "inheritedFrom": {
@@ -307,6 +595,17 @@
               },
               "type": {
                 "text": "Map<string, Element[]>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sublineWidth",
+              "description": "Максимальная ширина пояснения в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+              "default": "0",
+              "attribute": "subline-width",
+              "reflects": true,
+              "type": {
+                "text": "number | string"
               }
             },
             {
@@ -338,6 +637,17 @@
               },
               "parsedType": {
                 "text": "'inherit' | 'system' | 'dark' | 'light'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "description": "Вариант nlp показывает одно фото рядом с текстом или под ним на узком экране.",
+              "default": "'default'",
+              "attribute": "variant",
+              "reflects": true,
+              "type": {
+                "text": "'default' | 'nlp'"
               }
             },
             {
@@ -383,9 +693,55 @@
                 "name": "ResponsiveElement",
                 "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
               }
+            },
+            {
+              "kind": "method",
+              "name": "watchFit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             }
           ],
           "attributes": [
+            {
+              "name": "line-weight",
+              "description": "Насыщенность H1 для всех ширин. Допустимы 300, 400, 500, 600, 700 и 800. По умолчанию 600.",
+              "type": {
+                "text": "number"
+              },
+              "default": "600",
+              "fieldName": "lineWeight"
+            },
+            {
+              "name": "line-width",
+              "description": "Максимальная ширина заголовка в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+              "type": {
+                "text": "number | string"
+              },
+              "default": "0",
+              "fieldName": "lineWidth"
+            },
+            {
+              "name": "preface-width",
+              "description": "Максимальная ширина надзаголовка стандартного баннера в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+              "type": {
+                "text": "number | string"
+              },
+              "default": "0",
+              "fieldName": "prefaceWidth"
+            },
+            {
+              "name": "subline-width",
+              "description": "Максимальная ширина пояснения в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение.",
+              "type": {
+                "text": "number | string"
+              },
+              "default": "0",
+              "fieldName": "sublineWidth"
+            },
             {
               "name": "theme",
               "description": "Цветовая тема. Значение inherit берёт тему у родителя или страницы.",
@@ -401,6 +757,15 @@
                 "name": "ResponsiveElement",
                 "module": "/home/runner/work/corallium-lit/corallium-lit/src/coral/lib/responsive.ts"
               }
+            },
+            {
+              "name": "variant",
+              "description": "Вариант nlp показывает одно фото рядом с текстом или под ним на узком экране.",
+              "type": {
+                "text": "'default' | 'nlp'"
+              },
+              "default": "'default'",
+              "fieldName": "variant"
             }
           ],
           "slots": [
@@ -412,6 +777,15 @@
             },
             {
               "name": "geotag"
+            },
+            {
+              "name": "line"
+            },
+            {
+              "name": "subline"
+            },
+            {
+              "name": "visual"
             }
           ],
           "cssParts": [

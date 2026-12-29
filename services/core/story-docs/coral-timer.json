@@ -250,7 +250,7 @@
             },
             "</coral-timer>`"
           ],
-          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args`, `Example` could not be resolved statically."
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args`, `Example` could not be resolved statically."
         }
       }
     }

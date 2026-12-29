@@ -18,7 +18,7 @@
         "coral-button-group--with-icons": {
           "id": "coral-button-group--with-icons",
           "name": "Кнопки с иконками",
-          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nNo static snippet: `...Example` could not be resolved statically."
+          "warning": "Incomplete snippet: `...Example.parameters` could not be resolved statically.\nNo static snippet: `...Example` could not be resolved statically."
         },
         "coral-button-group--responsive-size": {
           "id": "coral-button-group--responsive-size",

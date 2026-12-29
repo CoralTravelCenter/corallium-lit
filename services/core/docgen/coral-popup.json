@@ -198,6 +198,27 @@
             "category": "properties"
           }
         },
+        "closeVariant": {
+          "name": "closeVariant",
+          "description": "Кнопка закрытия. В режиме auto у текстового окна появляется надпись «Закрыть», у обычного — крестик.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "auto",
+              "icon",
+              "text"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'auto' | 'icon' | 'text'"
+            },
+            "defaultValue": {
+              "summary": "'auto'"
+            },
+            "category": "properties"
+          }
+        },
         "guardSelectors": {
           "name": "guardSelectors",
           "description": "CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом.",
@@ -239,6 +260,27 @@
               "summary": "string | undefined"
             },
             "defaultValue": {},
+            "category": "attributes"
+          }
+        },
+        "close-variant": {
+          "name": "close-variant",
+          "description": "Кнопка закрытия. В режиме auto у текстового окна появляется надпись «Закрыть», у обычного — крестик.",
+          "type": {
+            "name": "enum",
+            "value": [
+              "auto",
+              "icon",
+              "text"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "'auto' | 'icon' | 'text'"
+            },
+            "defaultValue": {
+              "summary": "'auto'"
+            },
             "category": "attributes"
           }
         },
@@ -329,7 +371,7 @@
           }
         }
       },
-      "apiDescription": "## Attributes\n\n```\nexport type CoralPopupAttributes = {\n  /** Задержка автоматического показа в миллисекундах. Для показа нужен уникальный id. */\n  'auto-show'?: string | undefined; // property: autoShow\n  /** CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом. */\n  'guard-selectors'?: string | undefined; // property: guardSelectors\n  /** Доступное название для программ чтения с экрана. */\n  label?: string | undefined;\n  /** Время бездействия в миллисекундах, после которого начинается новый сеанс. */\n  'session-timeout'?: string = '1800000'; // property: sessionTimeout\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n  /** Вариант содержимого окна. Для текстового предложения выберите text. */\n  variant?: 'default' | 'text' = 'default';\n}\n```\n\n## Events\n\n```\nexport type CoralPopupEvents = {\n  'close-click': CustomEvent;\n  show: CustomEvent;\n}\n```\n\n## Methods\n\n```\nexport type CoralPopupMethods = {\n  hide(): void;\n  show(): Promise<void>;\n}\n```\n\n## Slots\n\n- default\n- action\n- attention\n- benefit\n- erid\n- headline\n- subline\n- visual\n\n## CSS Parts\n\n- erid\n- popup-body\n- popup-close\n- popup-content\n- popup-dialog\n- visual",
+      "apiDescription": "## Attributes\n\n```\nexport type CoralPopupAttributes = {\n  /** Задержка автоматического показа в миллисекундах. Для показа нужен уникальный id. */\n  'auto-show'?: string | undefined; // property: autoShow\n  /** Кнопка закрытия. В режиме auto у текстового окна появляется надпись «Закрыть», у обычного — крестик. */\n  'close-variant'?: 'auto' | 'icon' | 'text' = 'auto'; // property: closeVariant\n  /** CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом. */\n  'guard-selectors'?: string | undefined; // property: guardSelectors\n  /** Доступное название для программ чтения с экрана. */\n  label?: string | undefined;\n  /** Время бездействия в миллисекундах, после которого начинается новый сеанс. */\n  'session-timeout'?: string = '1800000'; // property: sessionTimeout\n  /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */\n  theme?: 'inherit' | 'system' | 'dark' | 'light' = 'inherit';\n  /** Вариант содержимого окна. Для текстового предложения выберите text. */\n  variant?: 'default' | 'text' = 'default';\n}\n```\n\n## Events\n\n```\nexport type CoralPopupEvents = {\n  'close-click': CustomEvent;\n  show: CustomEvent;\n}\n```\n\n## Methods\n\n```\nexport type CoralPopupMethods = {\n  hide(): void;\n  show(): Promise<void>;\n}\n```\n\n## Slots\n\n- default\n- action\n- attention\n- benefit\n- erid\n- headline\n- subline\n- visual\n\n## CSS Parts\n\n- erid\n- popup-body\n- popup-close\n- popup-content\n- popup-dialog\n- visual",
       "renderer": "web-components",
       "customElementsManifest": {
         "manifestPath": "src/coral/lib/components/CoralPopup/CoralPopup.ts",
@@ -382,6 +424,17 @@
                 "type": {
                   "text": "void"
                 }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "closeVariant",
+              "description": "Кнопка закрытия. В режиме auto у текстового окна появляется надпись «Закрыть», у обычного — крестик.",
+              "default": "'auto'",
+              "attribute": "close-variant",
+              "reflects": true,
+              "type": {
+                "text": "'auto' | 'icon' | 'text'"
               }
             },
             {
@@ -686,6 +739,15 @@
                 "text": "string | undefined"
               },
               "fieldName": "autoShow"
+            },
+            {
+              "name": "close-variant",
+              "description": "Кнопка закрытия. В режиме auto у текстового окна появляется надпись «Закрыть», у обычного — крестик.",
+              "type": {
+                "text": "'auto' | 'icon' | 'text'"
+              },
+              "default": "'auto'",
+              "fieldName": "closeVariant"
             },
             {
               "name": "guard-selectors",

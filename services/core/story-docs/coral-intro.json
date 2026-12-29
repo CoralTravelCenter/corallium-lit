@@ -7,9 +7,9 @@
       "stories": {
         "coral-intro--example": {
           "id": "coral-intro--example",
-          "name": "Вступление",
+          "name": "Текст и заголовок",
           "snippet": "renderComponent({  }, context, prepareIntro)",
-          "warning": "Incomplete snippet: `...controlsFor('coral-intro', { titleText: 'Отели на любой вкус', description: '', actionLabel: '', actionUrl: '', })` could not be resolved statically."
+          "warning": "Incomplete snippet: `...controlsFor('coral-intro', { titleText: 'Отели на любой вкус', description: 'Семейный отдых, активные выходные или спокойное путешествие вдвоём — найдите свой вариант.', actionLabel: '', actionUrl: '', })` could not be resolved statically."
         },
         "coral-intro--description": {
           "id": "coral-intro--description",
@@ -91,7 +91,7 @@
         },
         "coral-intro--with-action": {
           "id": "coral-intro--with-action",
-          "name": "Вступление с кнопкой",
+          "name": "Текст и заголовок с кнопкой",
           "snippet": "html`<coral-intro .actionLabel=${'Посмотреть отели'}></coral-intro>`",
           "template": [
             {

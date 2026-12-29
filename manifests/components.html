@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">125 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">125/125 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">129 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">129/129 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -648,7 +648,7 @@
       <div class="badges">
         <span class="badge">no API description</span>
         <label for="c-0-basics-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-0-basics-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
+        <label for="c-0-basics-stories" class="badge ok as-toggle">9 stories · 9 incomplete</label>
         
         
       </div>
@@ -763,6 +763,16 @@
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Проверка фильтров иконок</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">No static snippet: `meta.component` is not set.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Проверка русской типографики</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
@@ -1641,7 +1651,7 @@ No static snippet: `...Example` could not be resolved statically.</div>
               
               
               
-              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.
+              <div class="snippet-warning">Incomplete snippet: `...Example.parameters` could not be resolved statically.
 No static snippet: `...Example` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -2445,10 +2455,8 @@ export type CoralIconAttributes = {
               </div>
               
               
-              
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-icon&#39;)` could not be resolved statically.
-Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-icon&#39;)` could not be resolved statically.</div>
+              <pre><code>renderComponent({ ...{  }, icon: undefined ? &#39;&#39; : undefined }, context)</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...controls` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -2613,7 +2621,10 @@ export type CoralImageAttributes = {
               </div>
               
               
-              <pre><code>renderComponent({  }, context, prepareImage)</code></pre>
+              <pre><code>const Example = () =&gt; {
+    useFeaturePlacement(Boolean(undefined || undefined));
+    return renderComponent({  }, context, prepareImage);
+};</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...controls` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -2635,6 +2646,7 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
               
               
               <pre><code>html`&lt;coral-image
+  .hasFeatures=${true}
   .feature=${&#39;Первая береговая линия&#39;}
   .extraFeature=${&#39;Открытый бассейн&#39;}
 &gt;&lt;/coral-image&gt;`</code></pre>
@@ -2748,13 +2760,13 @@ export type CoralIntroAttributes = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Вступление</span>
+                <span class="ex-name">Текст и заголовок</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
               
               <pre><code>renderComponent({  }, context, prepareIntro)</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-intro&#39;, { titleText: &#39;Отели на любой вкус&#39;, description: &#39;&#39;, actionLabel: &#39;&#39;, actionUrl: &#39;&#39;, })` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-intro&#39;, { titleText: &#39;Отели на любой вкус&#39;, description: &#39;Семейный отдых, активные выходные или спокойное путешествие вдвоём — найдите свой вариант.&#39;, actionLabel: &#39;&#39;, actionUrl: &#39;&#39;, })` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -2769,7 +2781,7 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Вступление с кнопкой</span>
+                <span class="ex-name">Текст и заголовок с кнопкой</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
@@ -2800,7 +2812,7 @@ Incomplete snippet: `...Example`, `...Description.args` could not be resolved st
       <div class="badges">
         <label for="c-15-coral-main-banner-props" class="badge ok as-toggle">API description</label>
         <label for="c-15-coral-main-banner-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-15-coral-main-banner-stories" class="badge ok as-toggle">7 stories · 7 incomplete</label>
+        <label for="c-15-coral-main-banner-stories" class="badge ok as-toggle">10 stories · 10 incomplete</label>
         
         
       </div>
@@ -2844,8 +2856,18 @@ Incomplete snippet: `...Example`, `...Description.args` could not be resolved st
 
 ```
 export type CoralMainBannerAttributes = {
+  /** Насыщенность H1 для всех ширин. Допустимы 300, 400, 500, 600, 700 и 800. По умолчанию 600. */
+  &#39;line-weight&#39;?: number = 600; // property: lineWeight
+  /** Максимальная ширина заголовка в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение. */
+  &#39;line-width&#39;?: number | string = 0; // property: lineWidth
+  /** Максимальная ширина надзаголовка стандартного баннера в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение. */
+  &#39;preface-width&#39;?: number | string = 0; // property: prefaceWidth
+  /** Максимальная ширина пояснения в ch. Одно число или ряд через «/» от phone до wide. Ноль снимает ограничение. */
+  &#39;subline-width&#39;?: number | string = 0; // property: sublineWidth
   /** Цветовая тема. Значение inherit берёт тему у родителя или страницы. */
   theme?: &#39;inherit&#39; | &#39;system&#39; | &#39;dark&#39; | &#39;light&#39; = &#39;inherit&#39;;
+  /** Вариант nlp показывает одно фото рядом с текстом или под ним на узком экране. */
+  variant?: &#39;default&#39; | &#39;nlp&#39; = &#39;default&#39;;
 }
 ```
 
@@ -2854,6 +2876,9 @@ export type CoralMainBannerAttributes = {
 - default
 - actions
 - geotag
+- line
+- subline
+- visual
 
 ## CSS Parts
 
@@ -2952,7 +2977,61 @@ No static snippet: `...Example`, `...bannerControls({ lightSrc: mountains + &#39
               
               
               <pre><code>renderComponent({  }, context, (banner, values) =&gt; prepareBanner(banner, values, true))</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...bannerControls({ ...campaign, caption: &#39;Лучшие предложения на отдых до конца года&#39;, actionLabel: &#39;Выбрать тур&#39;, })` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...bannerControls({ ...campaign, &#39;line-width&#39;: &#39;0 / 18 / 24&#39;, caption: &#39;Лучшие предложения на отдых до конца года&#39;, actionLabel: &#39;Выбрать тур&#39;, })` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">NLP — одна фотография</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>renderComponent({  }, context, banner =&gt; {
+    const image = banner.querySelector(&#39;coral-image&#39;);
+    image.setAttribute(&#39;src&#39;, undefined);
+    image.setAttribute(&#39;alt&#39;, undefined);
+    banner.querySelector(&#39;[slot=&quot;line&quot;]&#39;).textContent = undefined;
+    const caption = banner.querySelector(&#39;[slot=&quot;subline&quot;]&#39;);
+    if (undefined) caption.textContent = undefined;
+    else caption.remove();
+    const action = banner.querySelector(&#39;[slot=&quot;actions&quot;]&#39;);
+    if (undefined) action.querySelector(&#39;button&#39;).textContent = undefined;
+    else action.remove();
+})</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Проверка подбора заголовка</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-main-banner
+  .eyebrow=${&#39;&#39;}
+  .caption=${&#39;&#39;}
+  .location=${&#39;&#39;}
+  .actionLabel=${&#39;&#39;}
+  .secondLabel=${&#39;&#39;}
+  .heading=${&#39;Путешествие на подводной лодке в Хургаде: полный гид, история и советы для путешественников&#39;}
+&gt;&lt;/coral-main-banner&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Проверка подбора заголовка NLP</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-main-banner
+  .heading=${&#39;Путешествие на подводной лодке в Хургаде: полный гид, история и советы для путешественников&#39;}
+  .caption=${&#39;&#39;}
+  .actionLabel=${&#39;&#39;}
+&gt;&lt;/coral-main-banner&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Nlp` could not be resolved statically.
+Incomplete snippet: `...Nlp`, `...Nlp.args` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -3519,7 +3598,10 @@ export type CoralPictorialAttributes = {
               </div>
               
               
-              <pre><code>renderComponent({ firstTag: &#39;Первая береговая линия&#39;, secondTag: &#39;Открытый бассейн&#39;, firstTagIcon: &#39;ui--seawaves--regular&#39;, secondTagIcon: &#39;ui--sunlight--regular&#39;, tagsPlace: &#39;start start&#39;, geotag: &#39;Сочи&#39;, geotagPlace: &#39;end start&#39; }, context, prepareTaggedCard)</code></pre>
+              <pre><code>const WithTags = () =&gt; {
+    useFeaturePlacement(Boolean(&#39;Первая береговая линия&#39; || &#39;Открытый бассейн&#39;));
+    return renderComponent({ hasFeatures: true, firstTag: &#39;Первая береговая линия&#39;, secondTag: &#39;Открытый бассейн&#39;, firstTagIcon: &#39;ui--seawaves--regular&#39;, secondTagIcon: &#39;ui--sunlight--regular&#39;, tagsPlace: &#39;start start&#39;, geotag: &#39;Сочи&#39;, geotagPlace: &#39;end start&#39; }, context, prepareTaggedCard);
+};</code></pre>
               <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -3660,6 +3742,8 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
 export type CoralPopupAttributes = {
   /** Задержка автоматического показа в миллисекундах. Для показа нужен уникальный id. */
   &#39;auto-show&#39;?: string | undefined; // property: autoShow
+  /** Кнопка закрытия. В режиме auto у текстового окна появляется надпись «Закрыть», у обычного — крестик. */
+  &#39;close-variant&#39;?: &#39;auto&#39; | &#39;icon&#39; | &#39;text&#39; = &#39;auto&#39;; // property: closeVariant
   /** CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом. */
   &#39;guard-selectors&#39;?: string | undefined; // property: guardSelectors
   /** Доступное название для программ чтения с экрана. */
@@ -4035,7 +4119,7 @@ No static snippet: `...controls` could not be resolved statically.</div>
               
               
               <pre><code>html`&lt;coral-slider layout=&quot;1&quot;&gt;&lt;/coral-slider&gt;`</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...controls.parameters` could not be resolved statically.
+              <div class="snippet-warning">Incomplete snippet: `sliderParameters(singleSlide, [&#39;gap&#39;, &#39;align&#39;, &#39;loop&#39;, &#39;nav&#39;, &#39;pager-scale&#39;])` could not be resolved statically.
 Incomplete snippet: `renderComponent` could not be resolved statically.
 Incomplete snippet: `...controls`, `...Example.args` could not be resolved statically.</div>
             </div>
@@ -4096,14 +4180,20 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Внешние кнопки</span>
+                <span class="ex-name">Внешняя навигация</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
               
-              <pre><code>html`&lt;coral-slider nav=&quot;off&quot; layout=&quot;1 / 2&quot;&gt;&lt;/coral-slider&gt;`</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `sliderParameters(`&lt;div role=&quot;group&quot; aria-label=&quot;Листать курорты&quot;&gt; &lt;coral-nav-button id=&quot;story-resorts-prev&quot; preset=&quot;left&quot; label=&quot;Предыдущий курорт&quot;&gt;&lt;/coral-nav-button&gt; &lt;coral-nav-button id=&quot;story-resorts-next&quot; preset=&quot;right&quot; label=&quot;Следующий курорт&quot;&gt;&lt;/coral-nav-button&gt; &lt;/div&gt; ${resorts.replace(&#39;&lt;coral-slider&gt;&#39;, &#39;&lt;coral-slider prev-button=&quot;#story-resorts-prev&quot; next-button=&quot;#story-resorts-next&quot;&gt;&#39;)}`, [&#39;nav&#39;])` could not be resolved statically.
-Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+              <pre><code>renderComponent({ nav: &#39;off&#39;, layout: &#39;1 / 2&#39;, arrowShape: &#39;pill&#39;, prevIcon: &#39;&#39;, nextIcon: &#39;&#39; }, context, slider =&gt; {
+    const arrows = slider.previousElementSibling.querySelectorAll(&#39;coral-nav-button&#39;);
+    arrows.forEach((arrow, index) =&gt; {
+        const icon = index ? &#39;&#39; : &#39;&#39;;
+        if (icon) arrow.setAttribute(&#39;icon&#39;, icon);
+        if (&#39;pill&#39; !== &#39;pill&#39;) arrow.setAttribute(&#39;shape&#39;, &#39;pill&#39;);
+    });
+})</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `sliderParameters(`&lt;div role=&quot;group&quot; aria-label=&quot;Листать курорты&quot;&gt; &lt;coral-nav-button id=&quot;story-resorts-prev&quot; preset=&quot;left&quot; label=&quot;Предыдущий курорт&quot;&gt;&lt;/coral-nav-button&gt; &lt;coral-nav-button id=&quot;story-resorts-next&quot; preset=&quot;right&quot; label=&quot;Следующий курорт&quot;&gt;&lt;/coral-nav-button&gt; &lt;/div&gt; ${resorts.replace(&#39;&lt;coral-slider&gt;&#39;, &#39;&lt;coral-slider prev-button=&quot;#story-resorts-prev&quot; next-button=&quot;#story-resorts-next&quot;&gt;&#39;)}`, [&#39;nav&#39;, &#39;loop&#39;, &#39;align&#39;], arrowControls)` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -4645,7 +4735,7 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
               
               
               <pre><code>html`&lt;coral-timer .timer=${Example.args.timer - 48 * 60 * 60 * 1000}&gt;&lt;/coral-timer&gt;`</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.
 Incomplete snippet: `...Example`, `...Example.args`, `Example` could not be resolved statically.</div>
             </div>
         </div>

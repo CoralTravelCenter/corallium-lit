@@ -35,16 +35,6 @@
         "$ref": "../services/core/story-docs/coral-button-group.json#/components/coral-button-group"
       }
     },
-    "coral-nav-button": {
-      "id": "coral-nav-button",
-      "name": "coral-nav-button",
-      "docgen": {
-        "$ref": "../services/core/docgen/coral-nav-button.json#/components/coral-nav-button"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/coral-nav-button.json#/components/coral-nav-button"
-      }
-    },
     "coral-tabs": {
       "id": "coral-tabs",
       "name": "coral-tabs",
@@ -195,6 +185,16 @@
         "$ref": "../services/core/story-docs/coral-slider.json#/components/coral-slider"
       }
     },
+    "coral-nav-button": {
+      "id": "coral-nav-button",
+      "name": "coral-nav-button",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-nav-button.json#/components/coral-nav-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-nav-button.json#/components/coral-nav-button"
+      }
+    },
     "coral-pager": {
       "id": "coral-pager",
       "name": "coral-pager",
@@ -215,6 +215,16 @@
         "$ref": "../services/core/story-docs/coral-slide.json#/components/coral-slide"
       }
     },
+    "coral-contact-generic": {
+      "id": "coral-contact-generic",
+      "name": "coral-contact-generic",
+      "docgen": {
+        "$ref": "../services/core/docgen/coral-contact-generic.json#/components/coral-contact-generic"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coral-contact-generic.json#/components/coral-contact-generic"
+      }
+    },
     "coral-contact": {
       "id": "coral-contact",
       "name": "coral-contact",
@@ -233,16 +243,6 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/coral-contact-list.json#/components/coral-contact-list"
-      }
-    },
-    "coral-contact-generic": {
-      "id": "coral-contact-generic",
-      "name": "coral-contact-generic",
-      "docgen": {
-        "$ref": "../services/core/docgen/coral-contact-generic.json#/components/coral-contact-generic"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/coral-contact-generic.json#/components/coral-contact-generic"
       }
     },
     "coral-popup": {
