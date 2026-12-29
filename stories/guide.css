@@ -240,7 +240,7 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
 .component-example .demo { min-height: 120px; }
 .component-example .demo:is([data-component="coral-button"], [data-component="coral-button-group"],
     [data-component="coral-icon"], [data-component="coral-nav-button"], [data-component="coral-tag"],
-    [data-component="coral-feature"], [data-component="coral-popup"], [data-component="coral-tooltip"]) {
+    [data-component="coral-feature"], [data-component="coral-popup"]) {
     display: grid; place-items: center;
 }
 .component-example .source { position: relative; border: 0; border-radius: 6px; background: #28292b; }
@@ -420,3 +420,20 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
 .demo[data-component="coral-page-nav"] > section + section { border-top: 1px solid var(--line); }
 .demo[data-component="coral-page-nav"] > section > h2 { margin: 0 0 12px; }
 .demo[data-component="coral-page-nav"] > section > p { margin: 0; max-width: 64ch; }
+
+.demo[data-component="coral-accordion"] > coral-accordion + coral-accordion { margin-top: 12px; }
+.component-example .demo[data-component="coral-tooltip"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    min-height: 260px;
+}
+.demo[data-component="coral-tooltip"] { position: relative; }
+.demo[data-component="coral-tooltip"] > span {
+    position: absolute;
+    inset-block-end: 14px;
+    color: var(--ink);
+    font-weight: 700;
+}

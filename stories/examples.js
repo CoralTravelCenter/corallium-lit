@@ -207,12 +207,10 @@ export const examples = {
         group: 'Аккордеон и подсказки',
         title: 'Подсказка',
         description: 'Размещайте в подсказке короткое пояснение. Открывайте её кнопкой, доступной с клавиатуры. Клавиша Escape закрывает панель.',
-        html: `<div style="padding:48px 16px 140px">
-    <coral-tooltip panel-label="Условия предложения" placement="bottom-end">
-        <coral-button slot="trigger" trait="pale" size="small"><button type="button">Условия предложения</button></coral-button>
-        <p class="coral-text-base">Стоимость зависит от даты вылета, категории номера и выбранного питания.</p>
-    </coral-tooltip>
-</div>`,
+        html: `<coral-tooltip panel-label="Условия предложения" placement="bottom-end">
+    <coral-button slot="trigger" trait="pale" size="small"><button type="button">Условия предложения</button></coral-button>
+    <p class="coral-text-base">Стоимость зависит от даты вылета, категории номера и выбранного питания.</p>
+</coral-tooltip>`,
         controls: { label: '', placement: ['bottom-end', 'bottom-start', 'bottom', 'top', 'top-start', 'top-end', 'right', 'right-start', 'right-end', 'left', 'left-start', 'left-end'], 'panel-label': 'Условия предложения', 'copy-value': '', 'copy-label': 'Скопировать' },
     },
     'coral-slider': {

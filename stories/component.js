@@ -407,6 +407,21 @@ function renderExample(tag, args, markup, prepare) {
         setup(element);
     }
     // Подсказки относятся только к предпросмотру и не входят в копируемый пример.
+    if (tag === 'coral-tooltip' && args['copy-value']) {
+        customElements.upgrade(demo);
+        const feedback = document.createElement('span');
+        feedback.setAttribute('aria-hidden', 'true');
+        demo.append(feedback);
+        // В библиотеке статус копирования доступен только скринридеру.
+        for (const tooltip of demo.querySelectorAll('coral-tooltip')) {
+            tooltip.updateComplete.then(() => {
+                const status = tooltip.shadowRoot.querySelector('[role="status"]');
+                if (!status) return;
+                new MutationObserver(() => { feedback.textContent = status.textContent; })
+                    .observe(status, { subtree: true, childList: true, characterData: true });
+            });
+        }
+    }
     if (tag === 'coral-timer' && !(Date.parse(args.timer) > Date.now())) {
         demo.append(args.timer ? 'Срок предложения истёк. Таймер скрыт.' : 'Выберите дату и время окончания.');
     }
