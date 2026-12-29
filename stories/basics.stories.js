@@ -582,6 +582,7 @@ export const TextFormattingCheck = {
         template.innerHTML = `<p>Отдых в <strong>Сочи</strong><br>у моря</p>
 <coral-button><button type="button"></button></coral-button>
 <a href="https://example.org/a--b?q=5-10" aria-label="Отдых в Сочи">https://example.org/a--b?q=5-10</a>
+<a href="tel:4951234567">495-1234567</a>
 <address>улица Мира - 1</address>`;
         template.content.querySelector('button').textContent = args.text;
         applyTypography(template.content, globals.typography !== false);
@@ -600,6 +601,7 @@ export const TextFormattingCheck = {
         await expect(demo.querySelector('a')).toHaveAttribute('aria-label', 'Отдых в Сочи');
         await expect(demo.querySelector('a').textContent).toBe('https://example.org/a--b?q=5-10');
         await expect(demo.querySelector('address').textContent).toBe('улица Мира - 1');
+        await expect(demo.querySelector('a[href^="tel:"]').textContent).toBe('495-1234567');
         for (const [input, output] of typographyCases) await expect(typographyText(input)).toBe(output);
     },
 };

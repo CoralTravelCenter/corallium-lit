@@ -29,6 +29,7 @@ export function typographyText(text, enabled = true) {
         const trailing = line.match(/[ \t\r]+$/)?.[0] ?? '';
         let content = line.slice(leading.length, line.length - trailing.length || undefined)
             .replace(protectedText, match => {
+                if (/^\d{3}-\d{4}$/.test(match)) return protect(match);
                 // Группы разрядов цены не являются телефонными номерами.
                 if (!/[a-zа-яё@]/i.test(match) && !match.startsWith('+') &&
                     (match.replace(/\D/g, '').length < 7 || /^[\d ]+$/.test(match) || /^\d+\s*-\s*\d+$/.test(match))) return match;
@@ -56,6 +57,7 @@ export function applyTypography(fragment, enabled = true) {
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         // Разметку кода и машинные значения копирования не редактируем.
         if (node.parentElement?.closest('script, style, pre, code, textarea, svg, address, [data-typography="off"]')) continue;
+        if (node.parentElement?.closest('a[href^="tel:" i]') && /^[+\d\s().-]+$/.test(node.textContent)) continue;
         if (node.parentElement?.closest('coral-tooltip strong') &&
             node.parentElement.closest('coral-tooltip').getAttribute('copy-value') === node.textContent) continue;
         node.textContent = typographyText(node.textContent);
@@ -78,6 +80,7 @@ export const typographyCases = [
     ['Отдых  у моря\n\nв Сочи', 'Отдых у\u00a0моря\n\nв\u00a0Сочи'],
     ['2025-2026, 1000-1500 ₽, 7 - 10 ночей', '2025–2026, 1000–1500\u00a0₽, 7–10\u00a0ночей'],
     ['8-800-555-35-35', '8-800-555-35-35'],
+    ['123-4567', '123-4567'],
     ['Позвонить в офис', 'Позвонить в\u00a0офис'],
     ['+7 (495) 123-45-67', '+7 (495) 123-45-67'],
     ['info@example.org', 'info@example.org'],

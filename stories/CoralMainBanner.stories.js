@@ -336,7 +336,14 @@ async function checkFit({ canvasElement }) {
                 }
             });
         }
+        heading.textContent = 'для\u00a0путешественников';
+        banner.lineWidth = 8;
+        await waitFor(() => expect(banner.shadowRoot.querySelector('.line-copy')).toBeVisible());
+        heading.remove();
+        await waitFor(() => expect(banner.shadowRoot.querySelector('.line-copy')).toBeNull());
+        banner.lineWidth = 0;
         heading.textContent = 'Море';
+        banner.append(heading);
         demo.style.width = '1370px';
         await waitFor(() => {
             expect(getComputedStyle(heading).fontSize).toBe('56px');
@@ -350,6 +357,8 @@ async function checkFit({ canvasElement }) {
         await banner.updateComplete;
         await waitFor(() => expect(wholeWordsFit(visible())).toBe(true));
     } finally {
+        banner.lineWidth = 0;
+        if (!heading.parentNode) banner.append(heading);
         heading.innerHTML = original;
         demo.style.removeProperty('width');
         demo.style.removeProperty('max-width');
