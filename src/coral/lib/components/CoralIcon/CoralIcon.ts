@@ -44,6 +44,7 @@ export class CoralIcon extends ThemedElement {
         this.style.setProperty('--back-default-color', this.dark ? tokens.footer_color_header_bg_accent_alt__dark : tokens.footer_color_header_bg_accent_alt__light);
         this.style.setProperty('--coral-icon-back-border-radius', this.shape === 'rounded' ? tokens.border_radius_s_m : '50%');
         const src = this.src?.trim();
+        this.style.setProperty('--coral-icon-fit', src ? 'cover' : 'contain');
         const icon = src ? { src } : this.icon;
         this.style.setProperty('--coral-icon-icon-filter-unique-url', this.filter.sync(icon ? this : undefined, { icon }));
     }
