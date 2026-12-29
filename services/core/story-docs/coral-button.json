@@ -172,6 +172,12 @@
             "</coral-button>`"
           ],
           "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `defaults` could not be resolved statically."
+        },
+        "coral-button--builder": {
+          "id": "coral-button--builder",
+          "name": "Конструктор",
+          "snippet": "renderComponent({ ...{ trait: defaults.trait, shape: defaults.shape, size: defaults.size, disabled: false, 'icon-prefix': '', 'icon-suffix': '', action: 'button', actionLabel: 'Забронировать', wrapSection: true }, action: 'button' }, context, element => {\n    const button = element.querySelector('button');\n    button.textContent = ('Забронировать').trim() || 'Забронировать';\n    if (true) {\n        const section = element.ownerDocument.createElement('section');\n        section.className = 'corallium coral-text-base';\n        element.replaceChildren('\\n        ', button, '\\n    ');\n        element.replaceWith(section);\n        section.append('\\n    ', element, '\\n');\n    }\n})",
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically."
         }
       }
     }

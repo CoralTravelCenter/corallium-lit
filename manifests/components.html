@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">131 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">131/131 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">132 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">132/132 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -1487,7 +1487,7 @@ No static snippet: `...Example` could not be resolved statically.</div>
       <div class="badges">
         <label for="c-5-coral-button-props" class="badge ok as-toggle">API description</label>
         <label for="c-5-coral-button-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-5-coral-button-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-5-coral-button-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
         
         
       </div>
@@ -1598,6 +1598,26 @@ Incomplete snippet: `defaults` could not be resolved statically.</div>
               <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.
 Incomplete snippet: `renderComponent` could not be resolved statically.
 Incomplete snippet: `defaults` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Конструктор</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>renderComponent({ ...{ trait: defaults.trait, shape: defaults.shape, size: defaults.size, disabled: false, &#39;icon-prefix&#39;: &#39;&#39;, &#39;icon-suffix&#39;: &#39;&#39;, action: &#39;button&#39;, actionLabel: &#39;Забронировать&#39;, wrapSection: true }, action: &#39;button&#39; }, context, element =&gt; {
+    const button = element.querySelector(&#39;button&#39;);
+    button.textContent = (&#39;Забронировать&#39;).trim() || &#39;Забронировать&#39;;
+    if (true) {
+        const section = element.ownerDocument.createElement(&#39;section&#39;);
+        section.className = &#39;corallium coral-text-base&#39;;
+        element.replaceChildren(&#39;\n        &#39;, button, &#39;\n    &#39;);
+        element.replaceWith(section);
+        section.append(&#39;\n    &#39;, element, &#39;\n&#39;);
+    }
+})</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.</div>
             </div>
         </div>
     
