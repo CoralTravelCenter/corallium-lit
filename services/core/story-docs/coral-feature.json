@@ -192,6 +192,106 @@
           "id": "coral-feature--hotel",
           "name": "Характеристики отеля",
           "warning": "Incomplete snippet: `...groupControls.parameters` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...groupControls` could not be resolved statically."
+        },
+        "coral-feature--included-list": {
+          "id": "coral-feature--included-list",
+          "name": "Список включённых услуг",
+          "snippet": "html`<coral-feature\n  .variant=${Example.args.variant}\n  .body=${{ answer: 'Завтрак\\nТрансфер', lists: ['ul', 'ul'] }}\n  .showIcon=${true}\n  .wrapSection=${true}\n  .graphic=${{\n      icon: Example.args.symbol, source: 'catalog', shape: 'pill', 'back-color': 'transparent', 'fore-color': 'currentColor',\n  }}\n></coral-feature>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "body",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "showIcon",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "wrapSection",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "graphic",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-feature::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-feature::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-feature::part(text)",
+              "arg": "text-part",
+              "text": ""
+            },
+            "<coral-feature",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "\n  .variant=${Example.args.variant}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "body",
+              "text": "\n  .body=${{ answer: 'Завтрак\\nТрансфер', lists: ['ul', 'ul'] }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "showIcon",
+              "text": "\n  .showIcon=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "wrapSection",
+              "text": "\n  .wrapSection=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "graphic",
+              "text": "\n  .graphic=${{\n      icon: Example.args.symbol, source: 'catalog', shape: 'pill', 'back-color': 'transparent', 'fore-color': 'currentColor',\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            "</coral-feature>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderCard` could not be resolved statically.\nIncomplete snippet: `Example` could not be resolved statically."
         }
       }
     }

@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">137 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">137/137 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">140 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">140/140 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -802,7 +802,7 @@
       <div class="badges">
         <label for="c-1-coral-accordion-props" class="badge ok as-toggle">API description</label>
         <label for="c-1-coral-accordion-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-1-coral-accordion-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
+        <label for="c-1-coral-accordion-stories" class="badge ok as-toggle">9 stories · 9 incomplete</label>
         
         
       </div>
@@ -939,7 +939,7 @@ No static snippet: `...accordion(1)` could not be resolved statically.</div>
         summary.slot = &#39;summary&#39;;
         summary.className = &#39;coral-heading-20&#39;;
         summary.textContent = question;
-        const answer = doc.createElement(answerTag);
+        const answer = doc.createElement(row.lists ? &#39;div&#39; : answerTag);
         answer.className = &#39;coral-text-base&#39;;
         renderAnswer(answer, row);
         const icon = item.querySelector(&#39;[slot=&quot;icon&quot;]&#39;);
@@ -1030,6 +1030,29 @@ Incomplete snippet: `...original`, `...multiple`, `...multiple.args` could not b
               
               <div class="snippet-warning">Incomplete snippet: `...accordion(1, { icon: &#39;ui--downarrow--regular&#39; })` could not be resolved statically.
 No static snippet: `...original`, `...accordion(1, { icon: &#39;ui--downarrow--regular&#39; })` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Документы и порядок оформления</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-accordion
+  .items=${[{
+      question: &#39;Как оформить тур?&#39;, open: true,
+      answer: documents,
+      lists: [&#39;&#39;, &#39;ul&#39;, &#39;ul&#39;, &#39;&#39;, &#39;ol&#39;, &#39;ol&#39;, &#39;plain&#39;, &#39;plain&#39;],
+      bold: [{ start: 10, end: 17 }],
+      links: [
+          documentLink(&#39;Паспорт&#39;, &#39;/passport/&#39;),
+          documentLink(&#39;Правила&#39;, &#39;/rules/&#39;),
+          documentLink(&#39;Контакты&#39;, &#39;/contacts/&#39;),
+      ],
+  }]}
+&gt;&lt;/coral-accordion&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...LinkedAnswer` could not be resolved statically.
+Incomplete snippet: `...LinkedAnswer`, `...Builder.args`, `documents`, `documentLink` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -1192,7 +1215,7 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
       <div class="badges">
         <label for="c-3-coral-benefit-props" class="badge ok as-toggle">API description</label>
         <label for="c-3-coral-benefit-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-3-coral-benefit-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
+        <label for="c-3-coral-benefit-stories" class="badge ok as-toggle">7 stories · 7 incomplete</label>
         
         
       </div>
@@ -1356,6 +1379,28 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
               <div class="snippet-warning">Incomplete snippet: `...groupControls.parameters` could not be resolved statically.
 Incomplete snippet: `renderComponent` could not be resolved statically.
 No static snippet: `...groupControls` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Список включённых услуг</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-benefit
+  .variant=${Example.args.variant}
+  .layout=${Example.args.layout}
+  .heading=${Example.args.heading}
+  .body=${{ answer: &#39;Завтрак\nТрансфер&#39;, lists: [&#39;ul&#39;, &#39;ul&#39;] }}
+  .showIcon=${true}
+  .wrapSection=${true}
+  .graphic=${{
+      icon: Example.args.symbol, source: &#39;catalog&#39;, shape: &#39;pill&#39;,
+  }}
+&gt;&lt;/coral-benefit&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `builderParameters` could not be resolved statically.
+Incomplete snippet: `renderCard` could not be resolved statically.
+Incomplete snippet: `Example` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -2386,7 +2431,7 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
       <div class="badges">
         <label for="c-11-coral-feature-props" class="badge ok as-toggle">API description</label>
         <label for="c-11-coral-feature-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-11-coral-feature-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        <label for="c-11-coral-feature-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
         
         
       </div>
@@ -2515,6 +2560,26 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
               <div class="snippet-warning">Incomplete snippet: `...groupControls.parameters` could not be resolved statically.
 Incomplete snippet: `renderComponent` could not be resolved statically.
 No static snippet: `...groupControls` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Список включённых услуг</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-feature
+  .variant=${Example.args.variant}
+  .body=${{ answer: &#39;Завтрак\nТрансфер&#39;, lists: [&#39;ul&#39;, &#39;ul&#39;] }}
+  .showIcon=${true}
+  .wrapSection=${true}
+  .graphic=${{
+      icon: Example.args.symbol, source: &#39;catalog&#39;, shape: &#39;pill&#39;, &#39;back-color&#39;: &#39;transparent&#39;, &#39;fore-color&#39;: &#39;currentColor&#39;,
+  }}
+&gt;&lt;/coral-feature&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `builderParameters` could not be resolved statically.
+Incomplete snippet: `renderCard` could not be resolved statically.
+Incomplete snippet: `Example` could not be resolved statically.</div>
             </div>
         </div>
     

@@ -13,7 +13,7 @@
         "coral-accordion--builder": {
           "id": "coral-accordion--builder",
           "name": "Конструктор",
-          "snippet": "renderComponent({ name: 'booking', items: questions.map(([question, answer]) => ({ question, answer, open: false })) }, context, first => {\n    const parent = first.parentNode;\n    first.remove();\n    first.setAttribute('mode', undefined);\n    if (undefined === 'single') first.setAttribute('name', ('booking')?.trim() || 'booking');\n    else first.removeAttribute('name');\n    if (undefined) {\n        const icon = first.ownerDocument.createElement('coral-icon');\n        icon.slot = 'icon';\n        icon.setAttribute('icon', undefined);\n        icon.setAttribute('icon-size', '24px');\n        icon.setAttribute('symbol-size', '16px');\n        first.append('    ', icon, '\\n');\n    }\n    const { questionTag, answerTag, wrapSection, gap } = markupOptions({ name: 'booking', items: questions.map(([question, answer]) => ({ question, answer, open: false })) });\n    const doc = first.ownerDocument;\n    const group = doc.createElement('div');\n    group.className = 'coral-flex-col coral-gap-' + gap;\n    if (wrapSection) {\n        const section = doc.createElement('section');\n        section.className = 'corallium coral-text-base';\n        section.append('\\n    ', group, '\\n');\n        parent.append(section);\n    } else parent.append(group);\n\n    const indent = wrapSection ? '    ' : '';\n    const pad = '\\n' + indent + '    ';\n    normalizeItems(questions.map(([question, answer]) => ({ question, answer, open: false })), undefined).forEach(row => {\n        const { question, open } = row;\n        const item = first.cloneNode(true);\n        const summary = doc.createElement(questionTag);\n        summary.slot = 'summary';\n        summary.className = 'coral-heading-20';\n        summary.textContent = question;\n        const answer = doc.createElement(answerTag);\n        answer.className = 'coral-text-base';\n        renderAnswer(answer, row);\n        const icon = item.querySelector('[slot=\"icon\"]');\n        item.replaceChildren(pad + '    ', summary, pad + '    ', answer);\n        if (icon) item.append(pad + '    ', icon);\n        item.append(pad);\n        item.toggleAttribute('open', open);\n        group.append(pad, item);\n    });\n    group.append('\\n' + indent);\n})",
+          "snippet": "renderComponent({ name: 'booking', items: questions.map(([question, answer]) => ({ question, answer, open: false })) }, context, first => {\n    const parent = first.parentNode;\n    first.remove();\n    first.setAttribute('mode', undefined);\n    if (undefined === 'single') first.setAttribute('name', ('booking')?.trim() || 'booking');\n    else first.removeAttribute('name');\n    if (undefined) {\n        const icon = first.ownerDocument.createElement('coral-icon');\n        icon.slot = 'icon';\n        icon.setAttribute('icon', undefined);\n        icon.setAttribute('icon-size', '24px');\n        icon.setAttribute('symbol-size', '16px');\n        first.append('    ', icon, '\\n');\n    }\n    const { questionTag, answerTag, wrapSection, gap } = markupOptions({ name: 'booking', items: questions.map(([question, answer]) => ({ question, answer, open: false })) });\n    const doc = first.ownerDocument;\n    const group = doc.createElement('div');\n    group.className = 'coral-flex-col coral-gap-' + gap;\n    if (wrapSection) {\n        const section = doc.createElement('section');\n        section.className = 'corallium coral-text-base';\n        section.append('\\n    ', group, '\\n');\n        parent.append(section);\n    } else parent.append(group);\n\n    const indent = wrapSection ? '    ' : '';\n    const pad = '\\n' + indent + '    ';\n    normalizeItems(questions.map(([question, answer]) => ({ question, answer, open: false })), undefined).forEach(row => {\n        const { question, open } = row;\n        const item = first.cloneNode(true);\n        const summary = doc.createElement(questionTag);\n        summary.slot = 'summary';\n        summary.className = 'coral-heading-20';\n        summary.textContent = question;\n        const answer = doc.createElement(row.lists ? 'div' : answerTag);\n        answer.className = 'coral-text-base';\n        renderAnswer(answer, row);\n        const icon = item.querySelector('[slot=\"icon\"]');\n        item.replaceChildren(pad + '    ', summary, pad + '    ', answer);\n        if (icon) item.append(pad + '    ', icon);\n        item.append(pad);\n        item.toggleAttribute('open', open);\n        group.append(pad, item);\n    });\n    group.append('\\n' + indent);\n})",
           "warning": "Incomplete snippet: `componentDocs` could not be resolved statically."
         },
         "coral-accordion--linked-answer": {
@@ -452,6 +452,99 @@
           "id": "coral-accordion--custom-icon",
           "name": "Своя иконка",
           "warning": "Incomplete snippet: `...accordion(1, { icon: 'ui--downarrow--regular' })` could not be resolved statically.\nNo static snippet: `...original`, `...accordion(1, { icon: 'ui--downarrow--regular' })` could not be resolved statically."
+        },
+        "coral-accordion--mixed-lists": {
+          "id": "coral-accordion--mixed-lists",
+          "name": "Документы и порядок оформления",
+          "snippet": "html`<coral-accordion\n  .items=${[{\n      question: 'Как оформить тур?', open: true,\n      answer: documents,\n      lists: ['', 'ul', 'ul', '', 'ol', 'ol', 'plain', 'plain'],\n      bold: [{ start: 10, end: 17 }],\n      links: [\n          documentLink('Паспорт', '/passport/'),\n          documentLink('Правила', '/rules/'),\n          documentLink('Контакты', '/contacts/'),\n      ],\n  }]}\n></coral-accordion>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(summary)",
+              "arg": "summary-part",
+              "text": ""
+            },
+            "<coral-accordion",
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": "\n  .items=${[{\n      question: 'Как оформить тур?', open: true,\n      answer: documents,\n      lists: ['', 'ul', 'ul', '', 'ol', 'ol', 'plain', 'plain'],\n      bold: [{ start: 10, end: 17 }],\n      links: [\n          documentLink('Паспорт', '/passport/'),\n          documentLink('Правила', '/rules/'),\n          documentLink('Контакты', '/contacts/'),\n      ],\n  }]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "open",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "summary-slot",
+              "name": "summary",
+              "text": ""
+            },
+            "</coral-accordion>`"
+          ],
+          "warning": "Incomplete snippet: `...LinkedAnswer` could not be resolved statically.\nIncomplete snippet: `...LinkedAnswer`, `...Builder.args`, `documents`, `documentLink` could not be resolved statically."
         }
       }
     }
