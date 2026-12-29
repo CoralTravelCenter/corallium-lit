@@ -1,12 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { STORY_ARGS_UPDATED } from 'storybook/internal/core-events';
-import { useArgs, useArgTypes, useChannel, useStorybookState } from 'storybook/manager-api';
+import { useArgs, useChannel, useStorybookState } from 'storybook/manager-api';
 import { Accordion, accordionDraft } from './builder/Accordion.jsx';
-import { Button, buttonDraft } from './builder/Button.jsx';
+import { Icon } from './builder/Icon.jsx';
+import { Card, Tag } from './builder/Content.jsx';
+import { iconDraft, buttonDraft, tagDraft, cardDraft } from './builder/model.js';
+import { Button } from './builder/Button.jsx';
 import './builder.css';
 
 export const builders = {
     'coral-accordion--builder': { Form: Accordion, normalize: accordionDraft, storageKey: 'coral.builder.accordion.v1' },
+    'coral-icon--builder': { Form: Icon, normalize: iconDraft, storageKey: 'coral.builder.icon.v1' },
+    'coral-tag--builder': { Form: Tag, normalize: tagDraft, storageKey: 'coral.builder.tag.v1' },
+    'coral-feature--builder': { Form: Card, normalize: args => cardDraft(args, false), storageKey: 'coral.builder.feature.v1' },
+    'coral-benefit--builder': { Form: Card, normalize: args => cardDraft(args, true), storageKey: 'coral.builder.benefit.v1' },
     'coral-button--builder': { Form: Button, normalize: buttonDraft, storageKey: 'coral.builder.button.v1' },
 };
 
@@ -18,16 +25,15 @@ export function Builder({ active }) {
 
 function Panel({ id, Form, normalize, storageKey }) {
     const [story, send, , defaults] = useArgs();
-    const types = useArgTypes();
     const [draft, setDraft] = useState();
     const [warning, warn] = useState('');
     const [revision, reset] = useState(0);
     const pending = useRef(null);
     const initialized = useRef(false);
-    const args = draft ?? story;
+    const args = draft ?? (story && normalize(story));
 
     function update(changes) {
-        const next = normalize({ ...args, ...changes }, types);
+        const next = normalize({ ...args, ...changes });
         if (!next) return;
         pending.current = next;
         setDraft(next);
@@ -41,21 +47,21 @@ function Panel({ id, Form, normalize, storageKey }) {
             if (pending.current && !Object.entries(pending.current).every(([key, value]) =>
                 JSON.stringify(confirmed[key]) === JSON.stringify(value))) return;
             pending.current = null;
-            const next = normalize(confirmed, types);
+            const next = normalize(confirmed);
             if (!next) return;
             setDraft(next);
             if (Object.keys(next).some(key => JSON.stringify(next[key]) !== JSON.stringify(confirmed[key]))) send(next);
         },
     });
 
-    const ready = Boolean(story && normalize(story, types));
+    const ready = Boolean(args);
     useEffect(() => {
         if (!ready || initialized.current) return;
         initialized.current = true;
         try {
             const saved = JSON.parse(localStorage.getItem(storageKey));
             if (saved) {
-                const restored = normalize(saved, types);
+                const restored = normalize(saved);
                 if (restored) update(restored);
                 else warn('Не удалось восстановить черновик.');
             }
@@ -77,7 +83,7 @@ function Panel({ id, Form, normalize, storageKey }) {
     if (!ready) return null;
     return <div className="cb">
         {warning && <p role="status">{warning}</p>}
-        <Form key={revision} args={args} types={types} update={update}
+        <Form key={revision} args={args} update={update}
             reset={() => { reset(revision + 1); update(defaults); }} />
     </div>;
 }

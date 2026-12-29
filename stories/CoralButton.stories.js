@@ -1,4 +1,5 @@
 import '../src/coral/lib/components/CoralButton/CoralButton.ts';
+import { builderParameters, checkBuilder, renderButton } from './builder.js';
 import { expect } from 'storybook/test';
 import { componentDocs, renderComponent } from './component.js';
 import { examples } from './examples.js';
@@ -58,24 +59,33 @@ export const WithIcons = {
 
 export const Builder = {
     name: 'Конструктор',
-    parameters: { controls: { disable: true }, coralBuilder: true },
-    args: { actionLabel: 'Забронировать', wrapSection: true },
-    render: (args, context) => renderComponent({ ...args, action: 'button' }, context, element => {
-        const button = element.querySelector('button');
-        button.textContent = args.actionLabel.trim() || 'Забронировать';
-        if (args.wrapSection) {
-            const section = element.ownerDocument.createElement('section');
-            section.className = 'corallium coral-text-base';
-            element.replaceChildren('\n        ', button, '\n    ');
-            element.replaceWith(section);
-            section.append('\n    ', element, '\n');
-        }
-    }),
-    play: async ({ canvas, args }) => {
-        const button = canvas.getByRole('button', { name: args.actionLabel.trim() || 'Забронировать' });
-        await expect(button).toBeVisible();
-        await expect(Boolean(button.closest('section.corallium'))).toBe(args.wrapSection);
-        await expect(button.closest('coral-button').hasAttribute('disabled')).toBe(args.disabled);
-        await expect(canvas.getByText('Скопировать')).toBeVisible();
+    parameters: builderParameters,
+    args: { actionLabel: 'Забронировать', actionUrl: '', newTab: false, wrapSection: true },
+    argTypes: { size: { options: undefined } },
+    render: renderButton,
+    play: async context => {
+        const element = await checkBuilder(context);
+        if (!element) return;
+        const action = element.querySelector(context.args.action);
+        await expect(action).toBeVisible();
+        await expect(element.hasAttribute('disabled')).toBe(context.args.disabled);
+        if (context.args.action === 'a') await expect(action).toHaveAttribute('href', context.args.actionUrl);
+    },
+};
+
+export const ResponsiveLink = {
+    ...Builder,
+    tags: ['!dev'],
+    name: 'Адаптивная ссылка в новой вкладке',
+    args: {
+        ...Builder.args, action: 'a', actionUrl: '/tours/', newTab: true,
+        size: 'small / medium / large', ...WithIcons.args,
+    },
+    play: async context => {
+        await Builder.play(context);
+        const button = context.canvasElement.querySelector('coral-button');
+        await expect(button).toHaveAttribute('size', context.args.size);
+        await expect(button.querySelector('a')).toHaveAttribute('target', '_blank');
+        await expect(button.querySelector('a')).toHaveAttribute('rel', 'noopener noreferrer');
     },
 };

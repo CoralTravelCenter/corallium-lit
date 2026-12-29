@@ -1,5 +1,6 @@
 import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralBenefit/CoralBenefit.ts';
+import { builderParameters, checkBuilder, renderCard } from './builder.js';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
 
@@ -30,6 +31,27 @@ export const Example = {
         await expect(benefit.querySelector('p').textContent).toBe(args.description);
         await expect(benefit.querySelector('coral-icon')).toHaveAttribute('icon', args.symbol);
         await expect(canvas.getByText('Скопировать')).toBeVisible();
+    },
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: {
+        variant: Example.args.variant, heading: Example.args.heading, layout: Example.args.layout,
+        body: { answer: Example.args.description }, showIcon: true, wrapSection: true,
+        graphic: {
+            icon: Example.args.symbol, source: 'catalog', shape: 'pill',
+        },
+    },
+    render: renderCard,
+    play: async context => {
+        const element = await checkBuilder(context);
+        if (!element) return;
+        await expect(element.variant).toBe(context.args.variant);
+        await expect(Boolean(element.querySelector('coral-icon'))).toBe(context.args.showIcon);
+        await expect(element.querySelector('p')).toBeInTheDocument();
+        await expect(element.layout).toBe(context.args.layout);
     },
 };
 

@@ -1,19 +1,25 @@
+export function normalizeRichText(item) {
+    const answer = typeof item?.answer === 'string' ? item.answer : '';
+    const links = normalizeLinks(answer, item?.links);
+    const bold = ranges(item?.bold, answer.length);
+    const italic = ranges(item?.italic, answer.length);
+    return {
+        answer,
+        ...(links.length ? { links } : {}),
+        ...(bold.length ? { bold } : {}),
+        ...(italic.length ? { italic } : {}),
+    };
+}
+
 export function normalizeItems(items, mode) {
     if (!Array.isArray(items)) return [];
     let opened = false;
     return items.map(item => {
         const open = item?.open === true && (mode !== 'single' || !opened);
         opened ||= open;
-        const answer = typeof item?.answer === 'string' ? item.answer : '';
-        const links = normalizeLinks(answer, item?.links);
-        const bold = ranges(item?.bold, answer.length);
-        const italic = ranges(item?.italic, answer.length);
         return {
             question: typeof item?.question === 'string' ? item.question : '',
-            answer,
-            ...(links.length ? { links } : {}),
-            ...(bold.length ? { bold } : {}),
-            ...(italic.length ? { italic } : {}),
+            ...normalizeRichText(item),
             open,
         };
     });

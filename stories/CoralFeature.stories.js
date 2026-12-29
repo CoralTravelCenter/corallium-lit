@@ -1,5 +1,6 @@
 import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralFeature/CoralFeature.ts';
+import { builderParameters, checkBuilder, renderCard } from './builder.js';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
 
@@ -27,6 +28,26 @@ export const Example = {
         await expect(feature.querySelector('p').textContent).toBe(args.description);
         await expect(feature.querySelector('coral-icon')).toHaveAttribute('icon', args.symbol);
         await expect(canvas.getByText('Скопировать')).toBeVisible();
+    },
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: {
+        variant: Example.args.variant,
+        body: { answer: Example.args.description }, showIcon: true, wrapSection: true,
+        graphic: {
+            icon: Example.args.symbol, source: 'catalog', shape: 'pill', 'back-color': 'transparent', 'fore-color': 'currentColor',
+        },
+    },
+    render: renderCard,
+    play: async context => {
+        const element = await checkBuilder(context);
+        if (!element) return;
+        await expect(element.variant).toBe(context.args.variant);
+        await expect(Boolean(element.querySelector('coral-icon'))).toBe(context.args.showIcon);
+        await expect(element.querySelector('p')).toBeInTheDocument();
     },
 };
 

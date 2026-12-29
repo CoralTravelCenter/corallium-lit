@@ -30,9 +30,9 @@ export function Section({ title, count, reset, children }) {
     </section>;
 }
 
-export function Select({ label, value, options, change }) {
+export function Select({ label, value, options, change, labels = {} }) {
     return <label>{label}<select value={value} onChange={event => change(event.target.value)}>
-        {options.map(option => <option key={option}>{option}</option>)}
+        {options.map(option => <option key={option} value={option}>{labels[option] ?? option}</option>)}
     </select></label>;
 }
 

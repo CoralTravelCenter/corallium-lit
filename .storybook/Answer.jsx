@@ -48,7 +48,7 @@ function shift(spans = [], from, to, delta) {
     });
 }
 
-export function Answer({ item, patch, expanded }) {
+export function Answer({ item, patch, expanded = true, label = 'Ответ' }) {
     const input = useRef();
     const [selected, select] = useState({ start: 0, end: 0 });
     const [form, setForm] = useState();
@@ -155,9 +155,9 @@ export function Answer({ item, patch, expanded }) {
             close();
         }
     }}>
-        Ответ
+        {label}
         <div className="cb-editor">
-            <div className="cb-tools" role="group" aria-label="Форматирование ответа">
+            <div className="cb-tools" role="group" aria-label={label === 'Ответ' ? 'Форматирование ответа' : 'Форматирование описания'}>
                 {tools.map(([key, title, shortcut, path]) => {
                     const label = key === 'link' && current ? 'Изменить ссылку' : title;
                     return <button key={key} type="button" aria-label={label}
@@ -182,7 +182,7 @@ export function Answer({ item, patch, expanded }) {
                     <button>Применить</button>
                 </div>
             </form>}
-            <div className="cb-text" role="textbox" aria-label="Ответ" aria-multiline="true"
+            <div className="cb-text" role="textbox" aria-label={label} aria-multiline="true"
                 ref={input} contentEditable="plaintext-only" aria-keyshortcuts="Meta+B Control+B Meta+I Control+I Meta+K Control+K"
                 onPaste={event => {
                     event.preventDefault();

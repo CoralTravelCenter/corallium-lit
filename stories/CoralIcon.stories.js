@@ -1,4 +1,5 @@
 import '../src/coral/lib/components/CoralIcon/CoralIcon.ts';
+import { builderParameters, checkBuilder, renderIcon } from './builder.js';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
 
@@ -25,6 +26,23 @@ export const Example = {
         await expect(icon.icon).toBe(args.src ? '' : args.icon);
         await expect(icon.shape).toBe(args.shape);
         await expect(canvas.getByText('Скопировать')).toBeVisible();
+    },
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: {
+        icon: Example.args.icon, source: 'catalog', src: '', shape: 'pill', box: '56', symbolSize: '24',
+        'back-color': '', 'fore-color': '', wrapSection: true,
+    },
+    render: renderIcon,
+    play: async context => {
+        const element = await checkBuilder(context);
+        if (!element) return;
+        await expect(element).toBeVisible();
+        const key = context.args.source === 'url' ? 'src' : 'icon';
+        await expect(element).toHaveAttribute(key, context.args[key]);
     },
 };
 
