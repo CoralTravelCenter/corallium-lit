@@ -373,7 +373,17 @@
         "coral-popup--auto-show": {
           "id": "coral-popup--auto-show",
           "name": "Автопоказ с задержкой",
-          "warning": "Incomplete snippet: `...automatic` could not be resolved statically.\nNo static snippet: `...Example`, `...automatic` could not be resolved statically."
+          "warning": "Incomplete snippet: `...autoControls()` could not be resolved statically.\nNo static snippet: `...Example`, `...autoControls()` could not be resolved statically."
+        },
+        "coral-popup--guarded": {
+          "id": "coral-popup--guarded",
+          "name": "Условный автопоказ",
+          "warning": "Incomplete snippet: `...guarded.parameters` could not be resolved statically.\nNo static snippet: `...AutoShow`, `...guarded` could not be resolved statically."
+        },
+        "coral-popup--session": {
+          "id": "coral-popup--session",
+          "name": "Повторный показ",
+          "warning": "Incomplete snippet: `...session` could not be resolved statically.\nNo static snippet: `...AutoShow`, `...session` could not be resolved statically."
         }
       }
     }
