@@ -232,6 +232,11 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
 }
 
 .component-guide { box-sizing: border-box; background: var(--paper); color: var(--ink); }
+.component-guide p { max-width: 76ch; }
+.component-guide dd { display: flex; flex-wrap: wrap; gap: 6px; }
+.component-guide .responsive-note { max-width: none; margin-top: 16px; color: var(--muted); font-size: 15px; }
+.component-guide details { border-top: 1px solid var(--line); padding: 16px 0; }
+.component-guide summary { cursor: pointer; font-weight: 700; }
 .component-guide > p code, .component-guide dd code {
     padding: 2px 6px; border-radius: 5px; background: var(--surface); color: var(--accent);
 }

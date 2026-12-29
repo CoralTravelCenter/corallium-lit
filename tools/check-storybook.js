@@ -17,8 +17,11 @@ const names = [...sources.keys()].sort();
 const out = 'storybook-static/';
 const { entries } = JSON.parse(readFileSync(out + 'index.json', 'utf8'));
 assert.ok(!entries['coral-tab--example'].tags.includes('dev'));
-assert.ok(!entries['coral-tab--документация']);
-assert.ok(entries['coral-tabs--документация']);
+assert.ok(!entries['coral-tab--docs']);
+assert.ok(entries['coral-tabs--docs']);
+for (const entry of Object.values(entries)) {
+    if (entry.type === 'docs') assert.match(entry.id, /^coral-[a-z-]+--docs$/);
+}
 assert.deepEqual(Object.keys(examples).sort(), names);
 assert.deepEqual(Object.keys(contracts).sort(), names);
 for (const name of names) {

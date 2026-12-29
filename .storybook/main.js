@@ -8,7 +8,8 @@ const legacyLinks = head => head + `<script>
         const path = match ? match[1] + match[3] + '--example' : value;
         const target = path
             ?.replace(/(^|[/])coral-tab--/, '$1coral-tabs--')
-            .replace('coral-nav-button--документация', 'coral-slider--документация')
+            .replace(/--документация$/, '--docs')
+            .replace('coral-nav-button--docs', 'coral-slider--docs')
             .replace(/(^|[/])coral-slide--/, '$1coral-slider--');
         if (target && target !== value) {
             url.searchParams.set(key, target);
@@ -21,7 +22,7 @@ export default {
     managerHead: legacyLinks,
     previewHead: legacyLinks,
     addons: ['@storybook/addon-docs'],
-    docs: { defaultName: 'Документация' },
+    docs: { defaultName: 'Docs' },
     framework: {
         name: '@storybook/web-components-vite',
         options: { builder: { viteConfigPath: '.storybook/vite.config.js' } },

@@ -50,7 +50,10 @@ addons.setConfig({
         fullscreen: { hidden: true },
         'open-in-editor': { hidden: true },
     },
-    sidebar: { showRoots: true },
+    sidebar: {
+        showRoots: true,
+        renderLabel: item => item.type === 'docs' ? 'Документация' : item.name,
+    },
 });
 
 addons.register('coral/controls', api => {

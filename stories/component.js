@@ -63,14 +63,6 @@ function setupBubble(bubble) {
     bubble.addEventListener('click', () => { details.hidden = !details.hidden; });
 }
 
-// Размечаем имена тегов без вставки HTML из описаний.
-function inlineCode(text) {
-    return text.split(/(<[a-z][a-z-]*>|\bcoral-[a-z-]+\b|part="action")/g).map((part, i) => {
-        if (i % 2 === 0) return part;
-        return html`<code>${part.startsWith('coral-') ? '<' + part + '>' : part}</code>`;
-    });
-}
-
 // Значения Lit до подключения к DOM дополняем визуальными значениями из CSS.
 function properties(tag) {
     const instance = document.createElement(tag);
@@ -85,53 +77,82 @@ function properties(tag) {
     return fields;
 }
 
+const buttonSize = 'Размер кнопки. Для разных ширин блока укажите до пяти значений через «/», начиная с узкого экрана.';
+const widthRule = 'В единицах ch (ширина цифры 0). Ноль снимает ограничение.';
+const propertyDescriptions = {
+    'coral-button': { size: buttonSize },
+    'coral-button-group': { size: buttonSize },
+    'coral-main-banner': {
+        variant: 'В стандартном баннере текст расположен поверх фото. В nlp фото находится под текстом, а при ширине блока от 864 пикселей — справа.',
+        'line-weight': 'Насыщенность заголовка на всех экранах.',
+        'line-width': 'Максимальная ширина заголовка. ' + widthRule,
+        'preface-width': 'Максимальная ширина надзаголовка в стандартном баннере. ' + widthRule,
+        'subline-width': 'Максимальная ширина пояснения. ' + widthRule,
+    },
+    'coral-image': {
+        'geotag-place': 'Положение названия места. Сначала укажите вертикаль, затем горизонталь. start — верх или левый край, end — низ или правый край.',
+        'features-place': 'Положение характеристик. Выберите другой угол, чтобы они не перекрывали название места.',
+    },
+    'coral-feature': { variant: 'Вариант plain убирает подложку под иконкой и текстом.' },
+    'coral-pictorial': { trait: 'Вариант plain размещает текст рядом с фото или под ним, vivid — поверх фото.' },
+    'coral-collection': {
+        layout: 'Число колонок и режим ширины. В сетке strict задаёт равные доли, auto учитывает содержимое.',
+        overflow: 'В режиме wrap карточки переносятся на новую строку. В scroll их можно прокручивать по горизонтали.',
+    },
+    'coral-slider': {
+        layout: 'Число видимых слайдов. Дробное значение оставляет видимой часть следующей карточки.',
+        nav: 'Показывает стрелки, если все карточки не помещаются в блок.',
+    },
+    'coral-popup': {
+        'auto-show': 'Задержка в миллисекундах. Окно с уникальным id автоматически открывается один раз за сеанс.',
+        'guard-selectors': 'Автопоказ начнётся после удаления указанных элементов со страницы. Задайте их CSS-селекторы.',
+    },
+    'coral-timer': { timer: 'Дата без времени означает конец дня по местному времени посетителя. Для единого срока укажите время и часовой пояс.' },
+};
+
 function propertyTable(tag, argTypes) {
     const rows = properties(tag).map(({ name, attribute, value }) => {
         const info = argTypes[attribute] ?? argTypes[name];
-        const type = info?.table?.type?.summary ?? info?.type?.name ?? '—';
-        const values = info?.type?.name === 'enum' && info.type.value.length <= 12 ? info.type.value : [];
+        const type = info?.type?.name === 'enum' ? 'string' : info?.table?.type?.summary ?? '—';
+        const values = attribute === 'line-weight' ? [300, 400, 500, 600, 700, 800]
+            : attribute === 'size' && propertyDescriptions[tag]?.size ? ['small', 'medium', 'large']
+            : info?.type?.name === 'enum' && info.type.value.length <= 12 ? info.type.value : [];
+        const description = propertyDescriptions[tag]?.[attribute] ?? info?.description;
         const display = typeof value === 'string' && value ? value : JSON.stringify(value) ?? '—';
         return html`<tr>
             <th scope="row"><code>${attribute ?? name}</code>
                 ${attribute !== name ? html`<small>JS: ${name}</small>` : nothing}</th>
             <td data-label="Тип"><code>${type.replace(' | undefined', '')}</code></td>
             <td data-label="По умолчанию"><code>${display}</code></td>
-            <td>${inlineCode(screenReaderLabels[attribute] ? screenReaderLabels[attribute] + '.' : info?.description ?? '')}
+            <td>${description}
                 ${values.length ? html`<div class="values">${values.map(option => html`<code>${option}</code>`)}</div>` : nothing}
             </td>
         </tr>`;
     });
+    const responsive = tag === 'coral-main-banner' || tag === 'coral-collection' || tag === 'coral-slider';
     return rows.length ? html`<h2>Свойства и атрибуты</h2>
         <table class="properties" aria-label="Свойства и атрибуты">
             <thead><tr><th>Атрибут или свойство</th><th>Тип</th><th>По умолчанию</th><th>Описание</th></tr></thead>
             <tbody>${rows}</tbody>
-        </table>` : html`<p>У компонента нет настраиваемых свойств Lit.</p>`;
+        </table>
+        ${responsive ? html`<p class="responsive-note">
+            ${tag === 'coral-main-banner' ? 'Для ширины текста' : 'Для layout'} можно указать до пяти значений через «/».
+            Они действуют при ширине блока от 0, 608, 864, 1104 и 1368 пикселей соответственно.
+            Последнее значение сохраняется на больших экранах.
+        </p>` : nothing}` : nothing;
 }
 
-function reference(tag, argTypes, heading = 'Контракт компонента') {
-    const [slots, parts, behavior] = contracts[tag];
-    const members = category => Object.values(argTypes)
-        .filter(info => info.table?.category === category);
-    const methods = members('methods').map(info => info.name + info.table.type.summary);
-    const events = members('events').map(info => info.name);
-    // Вручную дополняем динамические имена и подсказки для содержимого слотов.
-    const allParts = new Set([...parts.split(', ').filter(Boolean),
-        ...members('css shadow parts').map(info => info.name)]);
-    const allSlots = slots ? [slots] : [];
-    for (const { name } of members('slots')) {
-        if (name === 'default') {
-            if (!slots) allSlots.push('Без имени');
-        } else if (!slots.split(/[, ]+/).includes(name)) allSlots.push(name);
-    }
-    const rows = [
-        ['Методы', methods.join(', ')], ['События', events.join(', ')],
-        ['Слоты', allSlots.join(', ')], ['Части для CSS', [...allParts].join(', ')],
-        ['Поведение', behavior],
-    ];
+function reference(tag, argTypes) {
+    const members = category => Object.values(argTypes).filter(info => info.table?.category === category);
+    const parts = new Set([...contracts[tag], ...members('css shadow parts').map(info => info.name)]);
+    const methods = members('methods').map(info => info.name + info.table.type.summary.split(' => ')[0]);
     return html`${propertyTable(tag, argTypes)}
-        ${heading ? html`<h2>${heading}</h2>` : nothing}
-        <dl>${rows.filter(([, value]) => value).map(([label, value]) => html`
-            <div><dt>${label}</dt><dd>${inlineCode(value)}</dd></div>`)}</dl>`;
+        ${parts.size || methods.length ? html`
+            <h2>Контракт компонента</h2>
+            <dl>
+                ${parts.size ? html`<div><dt>CSS Parts</dt><dd>${[...parts].map(part => html`<code>${part}</code>`)}</dd></div>` : nothing}
+                ${methods.length ? html`<div><dt>JS Methods</dt><dd>${methods.map(method => html`<code>${method}</code>`)}</dd></div>` : nothing}
+            </dl>` : nothing}`;
 }
 
 const screenReaderLabels = {
@@ -386,40 +407,16 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
         return html`<main class="guide component-guide">
             <small>${example.group} / ${tag}</small>
             <h1>${example.title}</h1>
-            <p>${inlineCode(example.description)}</p>
-            ${tag === 'coral-icon' ? html`<p><a href="./?path=/story/basics--icons" target="_top">Открыть каталог иконок</a></p>` : nothing}
-            ${tag === 'coral-main-banner' ? html`
-                <h2>Одна фотография для всех экранов</h2>
-                <p>В <a href="./?path=/story/coral-main-banner--nlp" target="_top">варианте NLP</a>
-                    задайте <code>variant="nlp"</code> и поместите одно изображение в <code>slot="visual"</code>.
-                    До 864 px фотография находится под текстом, от 864 px — справа от него.
-                    Фон меняется автоматически. Подложка остаётся светлой в обеих темах.</p>
-                <h2>Как стандартный баннер выбирает фотографию</h2>
-                <p>По умолчанию в примере указан <code>theme="light"</code> и используются только
-                    <code>visual-phone-light</code> и <code>visual-wide-light</code>. Для тёмной темы
-                    баннер получит <code>theme="dark"</code> и изображения с окончанием <code>-dark</code>.</p>
-                <p>Выберите «Для 2 тем», чтобы скопировать все четыре изображения.
-                    Без атрибута <code>theme</code> баннер наследует тему страницы или родительского компонента.
-                    Проверьте переключение темы на верхней панели Storybook.</p>
-                <p>Порог зависит от ширины контейнера в пикселях. Если точного совпадения нет,
-                    баннер ищет следующий более широкий вариант той же темы.</p>
-                <p>В <a href="./?path=/story/coral-main-banner--responsive" target="_top">примере «Предновогодние скидки»</a>
-                    переключите «Компьютер» и «Телефон» в меню Viewport. При ширине баннера меньше 608 px
-                    на тёмном фото появится светлый текст. От 608 px на светлом фото текст будет тёмным.
-                    Для каждого фото укажите тон фона в <code>tone</code>. Баннер не определяет его по изображению.</p>
-                <p><code>phone</code> от 0 · <code>tablet</code> от 608 · <code>note</code> от 864 ·
-                    <code>desktop</code> от 1104 · <code>wide</code> от 1368</p>
-            ` : nothing}
-            ${loaded.nested ? html`
-                ${reference(tag, loaded.docs.argTypes, 'Контракт ' + tag)}
-                ${loaded.nested.map(({ id, docs }) => html`
-                    <h2>${examples[id].title} · ${id}</h2>
-                    <p>${inlineCode(examples[id].description)}</p>
-                    ${reference(id, docs.argTypes, null)}
-                `)}
-                <h2>Пример</h2>
-                <div class="component-example">${renderExample(tag, args, undefined, undefined, globals.typography)}</div>
-            ` : reference(tag, loaded.docs.argTypes)}
+            <p>${example.description}</p>
+            ${tag === 'coral-icon' ? html`<a href="./?path=/story/basics--icons" target="_top">Открыть каталог иконок</a>` : nothing}
+            ${reference(tag, loaded.docs.argTypes)}
+            ${loaded.nested?.map(({ id, docs }) => html`
+                <details>
+                    <summary>${examples[id].title} · ${id}</summary>
+                    <p>${examples[id].description}</p>
+                    ${reference(id, docs.argTypes)}
+                </details>
+            `)}
         </main>`;
     }
 
