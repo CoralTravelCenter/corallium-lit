@@ -38,6 +38,20 @@ function setupPager(pager) {
     select(0);
 }
 
+function setupSlider(slider) {
+    const buttons = slider.previousElementSibling;
+    buttons.querySelector('[data-prev]').onclick = () => slider.prev();
+    buttons.querySelector('[data-next]').onclick = () => slider.next();
+    const jump = buttons.querySelector('[data-select]');
+    jump.onclick = () => slider.select(Number(jump.dataset.select));
+}
+
+function setupGuardedPopup(popup) {
+    const notice = popup.parentElement.querySelector(popup.getAttribute('guard-selectors'));
+    notice.querySelector('button').onclick = () => notice.remove();
+    popup.parentElement.querySelector(`[data-open-popup="${popup.id}"]`).onclick = () => popup.show();
+}
+
 function setupPopup(popup) {
     popup.parentElement.querySelector(`[data-open-popup="${popup.id}"]`).onclick = () => popup.show();
 }
@@ -174,7 +188,7 @@ const componentLabels = {
     },
     'coral-popup': {
         ...offerLabels, variant: 'Тип содержимого', src: 'Адрес изображения', alt: 'Описание изображения',
-        benefits: 'Преимущества (по одному на строку)', attention: 'Примечание', delay: 'Задержка показа',
+        benefits: 'Преимущества (по одному на строку)', attention: 'Примечание', delay: 'Задержка показа', timeout: 'Пауза до нового сеанса', notice: 'Текст уведомления',
     },
     'coral-aside': { ...offerLabels, triggerText: 'Текст боковой кнопки', triggerImage: 'Картинка на кнопке' },
     'coral-bubble': { symbol: 'Символ', text: 'Текст кнопки', message: 'Текст после нажатия' },
@@ -372,11 +386,11 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
                 <p><code>phone</code> от 0 · <code>tablet</code> от 608 · <code>note</code> от 864 ·
                     <code>desktop</code> от 1104 · <code>wide</code> от 1368</p>
             ` : nothing}
-            ${tag === 'coral-tabs' ? html`
-                ${reference(tag, loaded.docs.argTypes, 'Контракт coral-tabs')}
-                <h2>Панель вкладки · coral-tab</h2>
-                <p>${inlineCode(examples['coral-tab'].description)}</p>
-                ${reference('coral-tab', loaded.panel.argTypes, null)}
+            ${loaded.child ? html`
+                ${reference(tag, loaded.docs.argTypes, 'Контракт ' + tag)}
+                <h2>${examples[loaded.child].title} · ${loaded.child}</h2>
+                <p>${inlineCode(examples[loaded.child].description)}</p>
+                ${reference(loaded.child, loaded.nested.argTypes, null)}
                 <h2>Пример</h2>
                 <div class="component-example">${renderExample(tag, args)}</div>
             ` : reference(tag, loaded.docs.argTypes)}
@@ -398,7 +412,9 @@ function renderExample(tag, args, markup, prepare) {
     demo.append(template.content);
     const element = demo.querySelector(tag);
     const setup = {
-        'coral-pager': setupPager, 'coral-popup': setupPopup,
+        'coral-pager': setupPager,
+        'coral-slider': element.id === 'story-resorts-api' && setupSlider,
+        'coral-popup': element.hasAttribute('guard-selectors') ? setupGuardedPopup : setupPopup,
         'coral-bubble': demo.querySelector('#story-travel-details') && setupBubble,
     }[tag];
     if (setup) {
@@ -426,6 +442,13 @@ function renderExample(tag, args, markup, prepare) {
         demo.append(args.timer ? 'Срок предложения истёк. Таймер скрыт.' : 'Выберите дату и время окончания.');
     }
     if (tag === 'coral-aside') demo.prepend('Нажмите кнопку у левого края окна. При ширине от 1024 px откроется боковая панель, на узком экране — диалог.');
-    if (tag === 'coral-popup' && args.delay) demo.prepend(`Автопоказ через ${Number(args.delay) / 1000} с один раз за сеанс. Повторно откройте окно кнопкой.`);
+    if (tag === 'coral-popup' && args.delay) {
+        const delay = Number(args.delay) / 1000;
+        if (element.hasAttribute('guard-selectors')) {
+            demo.prepend(`Закройте уведомление. Через ${delay} с появится предложение, если его ещё не показывали автоматически в этом сеансе.`);
+        } else if (args.timeout) {
+            demo.prepend(`Автопоказ через ${delay} с. Закройте окно, подождите ${Number(args.timeout) / 1000} с без действий и нажмите на фон примера. После задержки окно появится снова.`);
+        } else demo.prepend(`Автопоказ через ${delay} с один раз за сеанс. Повторно откройте окно кнопкой.`);
+    }
     return html`${demo}${source(code, highlight(code))}`;
 }

@@ -1,7 +1,7 @@
 import '../src/coral/lib/components/CoralSlider/CoralSlider.ts';
 import { expect, waitFor } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
-import { singleSlide } from './examples.js';
+import { examples, singleSlide } from './examples.js';
 
 export default {
     id: 'coral-slider',
@@ -101,4 +101,91 @@ export const WithoutArrows = {
     ...Example,
     name: 'Без стрелок',
     args: { ...Example.args, nav: 'off' },
+};
+
+const resorts = examples['coral-slider'].html;
+
+function sliderParameters(markup, exclude = []) {
+    const hidden = exclude.flatMap(key => [key, controls.argTypes[key].name]);
+    return { exampleHtml: markup, controls: { ...controls.parameters.controls, exclude: hidden } };
+}
+
+async function checkPosition(slider, index, align = 'start') {
+    const root = slider.shadowRoot;
+    await waitFor(() => {
+        const view = root.querySelector('[part="viewport"]').getBoundingClientRect();
+        const slide = root.querySelectorAll('[part="slide"]')[index].getBoundingClientRect();
+        const inset = (view.width - slide.width) * { start: 0, center: 0.5, end: 1 }[align];
+        expect(Math.abs(slide.left - view.left - inset)).toBeLessThan(2);
+    }, { timeout: 2500 });
+}
+
+export const External = {
+    ...Example,
+    name: 'Внешние кнопки',
+    args: { ...Example.args, nav: 'off', layout: '1 / 2' },
+    parameters: sliderParameters(`<div role="group" aria-label="Листать курорты">
+    <coral-nav-button id="story-resorts-prev" preset="left" label="Предыдущий курорт"></coral-nav-button>
+    <coral-nav-button id="story-resorts-next" preset="right" label="Следующий курорт"></coral-nav-button>
+</div>
+${resorts.replace('<coral-slider>', '<coral-slider prev-button="#story-resorts-prev" next-button="#story-resorts-next">')}`, ['nav']),
+    play: async ({ canvasElement, userEvent }) => {
+        const slider = canvasElement.querySelector('coral-slider');
+        const [prev, next] = canvasElement.querySelectorAll('coral-nav-button');
+        await slider.updateComplete;
+        await waitFor(() => expect(prev).toHaveAttribute('disabled'));
+        const root = slider.shadowRoot;
+        const slides = root.querySelectorAll('[part="slide"]');
+        const visible = Math.round(root.querySelector('[part="viewport"]').clientWidth / slides[0].offsetWidth);
+        const last = slides.length - visible;
+        for (let index = 1; index <= last; index++) {
+            await userEvent.click(next.shadowRoot.querySelector('button'));
+            await checkPosition(slider, index);
+            await expect(prev).not.toHaveAttribute('disabled');
+        }
+        await expect(next).toHaveAttribute('disabled');
+        for (let index = last - 1; index >= 0; index--) {
+            await userEvent.click(prev.shadowRoot.querySelector('button'));
+            await checkPosition(slider, index);
+        }
+        await expect(prev).toHaveAttribute('disabled');
+    },
+};
+
+export const Alignment = {
+    ...Example,
+    name: 'Выравнивание слайдов',
+    args: { ...Example.args, layout: '1.5', loop: true, align: 'center' },
+    parameters: sliderParameters(resorts, ['layout', 'loop']),
+    play: async ({ canvasElement, args }) => {
+        const slider = canvasElement.querySelector('coral-slider');
+        await slider.updateComplete;
+        await checkPosition(slider, 0, args.align);
+        slider.next();
+        await checkPosition(slider, 1, args.align);
+        slider.prev();
+        await checkPosition(slider, 0, args.align);
+    },
+};
+
+export const Programmatic = {
+    ...Example,
+    name: 'Программное управление',
+    args: { ...Example.args, layout: '2', loop: true, nav: 'off', 'pager-scale': 'off' },
+    parameters: sliderParameters(`<div role="group" aria-label="Выбор курорта">
+    <coral-button trait="pale"><button type="button" data-prev>Назад</button></coral-button>
+    <coral-button><button type="button" data-select="2">К третьему курорту</button></coral-button>
+    <coral-button trait="pale"><button type="button" data-next>Вперёд</button></coral-button>
+</div>
+${resorts.replace('<coral-slider>', '<coral-slider id="story-resorts-api">')}`, ['layout', 'align', 'nav']),
+    play: async ({ canvasElement, canvas, userEvent }) => {
+        const slider = canvasElement.querySelector('coral-slider');
+        await slider.updateComplete;
+        for (const [name, index] of [['Вперёд', 1], ['Назад', 0], ['К третьему курорту', 2]]) {
+            await userEvent.click(canvas.getByRole('button', { name }));
+            await checkPosition(slider, index);
+        }
+        slider.select(0);
+        await checkPosition(slider, 0);
+    },
 };

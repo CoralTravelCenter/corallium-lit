@@ -10,9 +10,10 @@ export default {
         if (!component) return {};
         const service = getService('core/docgen', { internal: true });
         const docs = await service.queries.docgen.loaded({ id: component });
-        if (component === 'coral-tabs' && viewMode === 'docs') {
-            const panel = await service.queries.docgen.loaded({ id: 'coral-tab' });
-            return { docs, panel };
+        const child = { 'coral-tabs': 'coral-tab', 'coral-slider': 'coral-slide' }[component];
+        if (child && viewMode === 'docs') {
+            const nested = await service.queries.docgen.loaded({ id: child });
+            return { docs, child, nested };
         }
         return { docs };
     }],

@@ -437,3 +437,23 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
     color: var(--ink);
     font-weight: 700;
 }
+
+.demo[data-component="coral-slider"] > [role="group"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.demo[data-component="coral-popup"] { gap: 20px; }
+.demo[data-component="coral-popup"] > aside {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: var(--paper);
+}
