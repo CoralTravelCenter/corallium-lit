@@ -1,4 +1,5 @@
 import '../src/coral/lib/components/CoralAccordion/CoralAccordion.ts';
+import { markupOptions, normalizeItems, renderAnswer } from '../.storybook/accordion.js';
 import { expect, waitFor } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
 
@@ -60,7 +61,7 @@ function accordion(count, defaults = {}) {
     };
 }
 
-export const Example = {
+const original = {
     name: 'Аккордеон',
     ...accordion(1),
     play: async ({ canvasElement, userEvent, args }) => {
@@ -109,25 +110,152 @@ export const Example = {
     },
 };
 
+export const Example = {
+    name: 'Аккордеон',
+    ...accordion(1),
+    play: async ({ canvasElement, args }) => {
+        const item = canvasElement.querySelector('coral-accordion');
+        await item.updateComplete;
+        await expect(item.shadowRoot.querySelector('details').open).toBe(args.open);
+    },
+};
+
+const builder = controlsFor('coral-accordion', { items: '', icon: '' }, {
+    items: 'Вопросы', icon: 'Имя иконки',
+});
+delete builder.args.open;
+builder.argTypes.open = { table: { disable: true } };
+builder.argTypes.items.control = 'object';
+builder.argTypes.name.if = { arg: 'mode', eq: 'single' };
+
+export const Builder = {
+    ...builder,
+    parameters: { controls: { disable: true }, coralBuilder: true },
+    name: 'Конструктор',
+    args: {
+        ...builder.args, ...markupOptions({}), name: 'booking',
+        items: questions.map(([question, answer]) => ({ question, answer, open: false })),
+    },
+    render: (args, context) => renderComponent(args, context, first => {
+        const parent = first.parentNode;
+        first.remove();
+        first.setAttribute('mode', args.mode);
+        if (args.mode === 'single') first.setAttribute('name', args.name?.trim() || 'booking');
+        else first.removeAttribute('name');
+        if (args.icon) {
+            const icon = first.ownerDocument.createElement('coral-icon');
+            icon.slot = 'icon';
+            icon.setAttribute('icon', args.icon);
+            icon.setAttribute('icon-size', '24px');
+            icon.setAttribute('symbol-size', '16px');
+            first.append('    ', icon, '\n');
+        }
+        const { questionTag, answerTag, wrapSection, gap } = markupOptions(args);
+        const doc = first.ownerDocument;
+        const group = doc.createElement('div');
+        group.className = 'coral-flex-col coral-gap-' + gap;
+        if (wrapSection) {
+            const section = doc.createElement('section');
+            section.className = 'corallium coral-text-base';
+            section.append('\n    ', group, '\n');
+            parent.append(section);
+        } else parent.append(group);
+
+        const indent = wrapSection ? '    ' : '';
+        const pad = '\n' + indent + '    ';
+        normalizeItems(args.items, args.mode).forEach(row => {
+            const { question, open } = row;
+            const item = first.cloneNode(true);
+            const summary = doc.createElement(questionTag);
+            summary.slot = 'summary';
+            summary.className = 'coral-heading-20';
+            summary.textContent = question;
+            const answer = doc.createElement(answerTag);
+            answer.className = 'coral-text-base';
+            renderAnswer(answer, row);
+            const icon = item.querySelector('[slot="icon"]');
+            item.replaceChildren(pad + '    ', summary, pad + '    ', answer);
+            if (icon) item.append(pad + '    ', icon);
+            item.append(pad);
+            item.toggleAttribute('open', open);
+            group.append(pad, item);
+        });
+        group.append('\n' + indent);
+    }),
+    play: async ({ canvasElement, args }) => {
+        const items = [...canvasElement.querySelectorAll('coral-accordion')];
+        const expected = normalizeItems(args.items, args.mode);
+        await expect(items).toHaveLength(expected.length);
+        if (!items.length) return;
+        const { questionTag, answerTag, wrapSection, gap } = markupOptions(args);
+        const group = items[0].parentElement;
+        await expect(group).toHaveClass('coral-flex-col', 'coral-gap-' + gap);
+        await expect(group.parentElement.matches('section.corallium.coral-text-base')).toBe(wrapSection);
+        for (const [index, item] of items.entries()) {
+            await item.updateComplete;
+            await expect(item.querySelector('[slot="summary"]').localName).toBe(questionTag);
+            await expect(item.querySelector('.coral-text-base').localName).toBe(answerTag);
+            await expect(item.shadowRoot.querySelector('details').open).toBe(expected[index].open);
+        }
+    },
+};
+
+export const LinkedAnswer = {
+    ...Builder,
+    tags: ['!dev'],
+    name: 'Ссылка в ответе',
+    parameters: builder.parameters,
+    args: { ...Builder.args, items: [{
+        question: questions[1][0], answer: questions[1][1], open: true,
+        links: [{ start: questions[1][1].indexOf('описании'), end: questions[1][1].length,
+            href: '/rooms/', newTab: true }],
+    }] },
+    play: async ({ canvas }) => {
+        const link = await canvas.findByRole('link', { name: /описании\s+номера/ });
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAttribute('href', '/rooms/');
+        await expect(link).toHaveAttribute('target', '_blank');
+        await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    },
+};
+
+export const FormattedAnswer = {
+    ...LinkedAnswer,
+    tags: ['!dev'],
+    name: 'Форматирование ответа',
+    args: { ...LinkedAnswer.args, items: [{
+        ...LinkedAnswer.args.items[0],
+        bold: [{ start: 0, end: 7 }],
+        italic: [{ start: questions[1][1].indexOf('описании'), end: questions[1][1].length }],
+    }] },
+    play: async ({ canvas }) => {
+        const link = await canvas.findByRole('link');
+        await expect(link.querySelector('em')).toBeVisible();
+        await expect(canvas.getByText('Укажите', { selector: 'strong' })).toBeVisible();
+    },
+};
+
 export const Open = {
     tags: ['!dev'],
-    ...Example,
+    ...original,
     name: 'Открытый ответ',
-    args: { ...Example.args, open: true },
+    args: { ...original.args, open: true },
 };
 
 const group = accordion(3);
 const multiple = accordion(3, { secondOpen: true });
 
 export const Single = {
-    ...Example,
+    tags: ['!dev'],
+    ...original,
     name: 'Только один ответ',
     ...group,
     args: { ...group.args, name: 'booking', mode: 'single', open: true },
 };
 
 export const Multi = {
-    ...Example,
+    tags: ['!dev'],
+    ...original,
     name: 'Несколько ответов',
     ...multiple,
     args: { ...multiple.args, open: true },
@@ -135,7 +263,7 @@ export const Multi = {
 
 export const Faq = {
     tags: ['!dev'],
-    ...Example,
+    ...original,
     name: 'Частые вопросы',
     ...group,
     args: { ...group.args, faq: true },
@@ -143,7 +271,7 @@ export const Faq = {
 
 export const CustomIcon = {
     tags: ['!dev'],
-    ...Example,
+    ...original,
     name: 'Своя иконка',
     ...accordion(1, { icon: 'ui--downarrow--regular' }),
 };

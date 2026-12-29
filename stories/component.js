@@ -437,6 +437,10 @@ function renderExample(tag, args, markup, prepare, typography) {
     demo.dataset.component = tag;
     demo.append(template.content);
     const element = demo.querySelector(tag);
+    if (!element && tag === 'coral-accordion') {
+        demo.textContent = 'Добавьте вопрос в конструкторе.';
+        return demo;
+    }
     const setup = {
         'coral-pager': setupPager,
         'coral-slider': element.id === 'story-resorts-api' && setupSlider,
