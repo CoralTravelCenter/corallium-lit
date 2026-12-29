@@ -10,6 +10,198 @@
           "name": "Аккордеон",
           "warning": "Incomplete snippet: `...accordion(1)` could not be resolved statically.\nNo static snippet: `...accordion(1)` could not be resolved statically."
         },
+        "coral-accordion--builder": {
+          "id": "coral-accordion--builder",
+          "name": "Конструктор",
+          "snippet": "renderComponent({ name: 'booking', items: questions.map(([question, answer]) => ({ question, answer, open: false })) }, context, first => {\n    const parent = first.parentNode;\n    first.remove();\n    first.setAttribute('mode', undefined);\n    if (undefined === 'single') first.setAttribute('name', ('booking')?.trim() || 'booking');\n    else first.removeAttribute('name');\n    if (undefined) {\n        const icon = first.ownerDocument.createElement('coral-icon');\n        icon.slot = 'icon';\n        icon.setAttribute('icon', undefined);\n        icon.setAttribute('icon-size', '24px');\n        icon.setAttribute('symbol-size', '16px');\n        first.append('    ', icon, '\\n');\n    }\n    const { questionTag, answerTag, wrapSection, gap } = markupOptions({ name: 'booking', items: questions.map(([question, answer]) => ({ question, answer, open: false })) });\n    const doc = first.ownerDocument;\n    const group = doc.createElement('div');\n    group.className = 'coral-flex-col coral-gap-' + gap;\n    if (wrapSection) {\n        const section = doc.createElement('section');\n        section.className = 'corallium coral-text-base';\n        section.append('\\n    ', group, '\\n');\n        parent.append(section);\n    } else parent.append(group);\n\n    const indent = wrapSection ? '    ' : '';\n    const pad = '\\n' + indent + '    ';\n    normalizeItems(questions.map(([question, answer]) => ({ question, answer, open: false })), undefined).forEach(row => {\n        const { question, open } = row;\n        const item = first.cloneNode(true);\n        const summary = doc.createElement(questionTag);\n        summary.slot = 'summary';\n        summary.className = 'coral-heading-20';\n        summary.textContent = question;\n        const answer = doc.createElement(answerTag);\n        answer.className = 'coral-text-base';\n        renderAnswer(answer, row);\n        const icon = item.querySelector('[slot=\"icon\"]');\n        item.replaceChildren(pad + '    ', summary, pad + '    ', answer);\n        if (icon) item.append(pad + '    ', icon);\n        item.append(pad);\n        item.toggleAttribute('open', open);\n        group.append(pad, item);\n    });\n    group.append('\\n' + indent);\n})",
+          "warning": "Incomplete snippet: `componentDocs` could not be resolved statically."
+        },
+        "coral-accordion--linked-answer": {
+          "id": "coral-accordion--linked-answer",
+          "name": "Ссылка в ответе",
+          "snippet": "html`<coral-accordion\n  .items=${[{\n      question: questions[1][0], answer: questions[1][1], open: true,\n      links: [{ start: questions[1][1].indexOf('описании'), end: questions[1][1].length,\n          href: '/rooms/', newTab: true }],\n  }]}\n></coral-accordion>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(summary)",
+              "arg": "summary-part",
+              "text": ""
+            },
+            "<coral-accordion",
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": "\n  .items=${[{\n      question: questions[1][0], answer: questions[1][1], open: true,\n      links: [{ start: questions[1][1].indexOf('описании'), end: questions[1][1].length,\n          href: '/rooms/', newTab: true }],\n  }]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "open",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "summary-slot",
+              "name": "summary",
+              "text": ""
+            },
+            "</coral-accordion>`"
+          ],
+          "warning": "Incomplete snippet: `builder.parameters` could not be resolved statically.\nIncomplete snippet: `...Builder`, `...Builder.args`, `questions` could not be resolved statically."
+        },
+        "coral-accordion--formatted-answer": {
+          "id": "coral-accordion--formatted-answer",
+          "name": "Форматирование ответа",
+          "snippet": "html`<coral-accordion\n  .items=${[{\n      ...LinkedAnswer.args.items[0],\n      bold: [{ start: 0, end: 7 }],\n      italic: [{ start: questions[1][1].indexOf('описании'), end: questions[1][1].length }],\n  }]}\n></coral-accordion>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(summary)",
+              "arg": "summary-part",
+              "text": ""
+            },
+            "<coral-accordion",
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": "\n  .items=${[{\n      ...LinkedAnswer.args.items[0],\n      bold: [{ start: 0, end: 7 }],\n      italic: [{ start: questions[1][1].indexOf('описании'), end: questions[1][1].length }],\n  }]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "open",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "summary-slot",
+              "name": "summary",
+              "text": ""
+            },
+            "</coral-accordion>`"
+          ],
+          "warning": "Incomplete snippet: `...LinkedAnswer` could not be resolved statically.\nIncomplete snippet: `...LinkedAnswer`, `...LinkedAnswer.args`, `...LinkedAnswer.args.items[0]`, `LinkedAnswer`, `questions` could not be resolved statically."
+        },
         "coral-accordion--open": {
           "id": "coral-accordion--open",
           "name": "Открытый ответ",
@@ -46,13 +238,6 @@
               "arg": "open",
               "mode": "field",
               "text": " open",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "faq",
-              "mode": "field",
-              "text": "",
               "space": " "
             },
             {
@@ -97,7 +282,7 @@
             },
             "</coral-accordion>`"
           ],
-          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+          "warning": "Incomplete snippet: `...original` could not be resolved statically.\nIncomplete snippet: `...original`, `...original.args` could not be resolved statically."
         },
         "coral-accordion--single": {
           "id": "coral-accordion--single",
@@ -153,13 +338,6 @@
             },
             {
               "kind": "attr",
-              "arg": "faq",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
               "arg": "theme",
               "mode": "field",
               "text": "",
@@ -186,7 +364,7 @@
             },
             "</coral-accordion>`"
           ],
-          "warning": "Incomplete snippet: `...group` could not be resolved statically.\nIncomplete snippet: `...Example`, `...group`, `...group.args` could not be resolved statically."
+          "warning": "Incomplete snippet: `...group` could not be resolved statically.\nIncomplete snippet: `...original`, `...group`, `...group.args` could not be resolved statically."
         },
         "coral-accordion--multi": {
           "id": "coral-accordion--multi",
@@ -228,13 +406,6 @@
             },
             {
               "kind": "attr",
-              "arg": "faq",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
               "arg": "mode",
               "mode": "field",
               "text": "",
@@ -275,101 +446,12 @@
             },
             "</coral-accordion>`"
           ],
-          "warning": "Incomplete snippet: `...multiple` could not be resolved statically.\nIncomplete snippet: `...Example`, `...multiple`, `...multiple.args` could not be resolved statically."
-        },
-        "coral-accordion--faq": {
-          "id": "coral-accordion--faq",
-          "name": "Частые вопросы",
-          "snippet": "html`<coral-accordion faq></coral-accordion>`",
-          "template": [
-            "html`",
-            {
-              "kind": "style",
-              "selector": "coral-accordion::part(base)",
-              "arg": "base-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-accordion::part(content)",
-              "arg": "content-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-accordion::part(icon)",
-              "arg": "icon-part",
-              "text": ""
-            },
-            {
-              "kind": "style",
-              "selector": "coral-accordion::part(summary)",
-              "arg": "summary-part",
-              "text": ""
-            },
-            "<coral-accordion",
-            {
-              "kind": "attr",
-              "arg": "faq",
-              "mode": "field",
-              "text": " faq",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "mode",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "name",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "open",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            {
-              "kind": "attr",
-              "arg": "theme",
-              "mode": "field",
-              "text": "",
-              "space": " "
-            },
-            ">",
-            {
-              "kind": "slot",
-              "arg": "default-slot",
-              "name": "default",
-              "text": ""
-            },
-            {
-              "kind": "slot",
-              "arg": "icon-slot",
-              "name": "icon",
-              "text": ""
-            },
-            {
-              "kind": "slot",
-              "arg": "summary-slot",
-              "name": "summary",
-              "text": ""
-            },
-            "</coral-accordion>`"
-          ],
-          "warning": "Incomplete snippet: `...group` could not be resolved statically.\nIncomplete snippet: `...Example`, `...group`, `...group.args` could not be resolved statically."
+          "warning": "Incomplete snippet: `...multiple` could not be resolved statically.\nIncomplete snippet: `...original`, `...multiple`, `...multiple.args` could not be resolved statically."
         },
         "coral-accordion--custom-icon": {
           "id": "coral-accordion--custom-icon",
           "name": "Своя иконка",
-          "warning": "Incomplete snippet: `...accordion(1, { icon: 'ui--downarrow--regular' })` could not be resolved statically.\nNo static snippet: `...Example`, `...accordion(1, { icon: 'ui--downarrow--regular' })` could not be resolved statically."
+          "warning": "Incomplete snippet: `...accordion(1, { icon: 'ui--downarrow--regular' })` could not be resolved statically.\nNo static snippet: `...original`, `...accordion(1, { icon: 'ui--downarrow--regular' })` could not be resolved statically."
         }
       }
     }

@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">129 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">129/129 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">131 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">131/131 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -802,7 +802,7 @@
       <div class="badges">
         <label for="c-1-coral-accordion-props" class="badge ok as-toggle">API description</label>
         <label for="c-1-coral-accordion-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-1-coral-accordion-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
+        <label for="c-1-coral-accordion-stories" class="badge ok as-toggle">8 stories · 8 incomplete</label>
         
         
       </div>
@@ -846,8 +846,6 @@
 
 ```
 export type CoralAccordionAttributes = {
-  /** Добавляет вопрос и ответ в разметку FAQPage. */
-  faq?: boolean = false;
   /** В режиме single открытие пункта закрывает другие пункты той же группы. */
   mode?: &#39;multi&#39; | &#39;single&#39; = &#39;multi&#39;;
   /** Имя группы для совместной работы пунктов в режиме single. */
@@ -902,14 +900,103 @@ No static snippet: `...accordion(1)` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Конструктор</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>renderComponent({ name: &#39;booking&#39;, items: questions.map(([question, answer]) =&gt; ({ question, answer, open: false })) }, context, first =&gt; {
+    const parent = first.parentNode;
+    first.remove();
+    first.setAttribute(&#39;mode&#39;, undefined);
+    if (undefined === &#39;single&#39;) first.setAttribute(&#39;name&#39;, (&#39;booking&#39;)?.trim() || &#39;booking&#39;);
+    else first.removeAttribute(&#39;name&#39;);
+    if (undefined) {
+        const icon = first.ownerDocument.createElement(&#39;coral-icon&#39;);
+        icon.slot = &#39;icon&#39;;
+        icon.setAttribute(&#39;icon&#39;, undefined);
+        icon.setAttribute(&#39;icon-size&#39;, &#39;24px&#39;);
+        icon.setAttribute(&#39;symbol-size&#39;, &#39;16px&#39;);
+        first.append(&#39;    &#39;, icon, &#39;\n&#39;);
+    }
+    const { questionTag, answerTag, wrapSection, gap } = markupOptions({ name: &#39;booking&#39;, items: questions.map(([question, answer]) =&gt; ({ question, answer, open: false })) });
+    const doc = first.ownerDocument;
+    const group = doc.createElement(&#39;div&#39;);
+    group.className = &#39;coral-flex-col coral-gap-&#39; + gap;
+    if (wrapSection) {
+        const section = doc.createElement(&#39;section&#39;);
+        section.className = &#39;corallium coral-text-base&#39;;
+        section.append(&#39;\n    &#39;, group, &#39;\n&#39;);
+        parent.append(section);
+    } else parent.append(group);
+
+    const indent = wrapSection ? &#39;    &#39; : &#39;&#39;;
+    const pad = &#39;\n&#39; + indent + &#39;    &#39;;
+    normalizeItems(questions.map(([question, answer]) =&gt; ({ question, answer, open: false })), undefined).forEach(row =&gt; {
+        const { question, open } = row;
+        const item = first.cloneNode(true);
+        const summary = doc.createElement(questionTag);
+        summary.slot = &#39;summary&#39;;
+        summary.className = &#39;coral-heading-20&#39;;
+        summary.textContent = question;
+        const answer = doc.createElement(answerTag);
+        answer.className = &#39;coral-text-base&#39;;
+        renderAnswer(answer, row);
+        const icon = item.querySelector(&#39;[slot=&quot;icon&quot;]&#39;);
+        item.replaceChildren(pad + &#39;    &#39;, summary, pad + &#39;    &#39;, answer);
+        if (icon) item.append(pad + &#39;    &#39;, icon);
+        item.append(pad);
+        item.toggleAttribute(&#39;open&#39;, open);
+        group.append(pad, item);
+    });
+    group.append(&#39;\n&#39; + indent);
+})</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ссылка в ответе</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-accordion
+  .items=${[{
+      question: questions[1][0], answer: questions[1][1], open: true,
+      links: [{ start: questions[1][1].indexOf(&#39;описании&#39;), end: questions[1][1].length,
+          href: &#39;/rooms/&#39;, newTab: true }],
+  }]}
+&gt;&lt;/coral-accordion&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `builder.parameters` could not be resolved statically.
+Incomplete snippet: `...Builder`, `...Builder.args`, `questions` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Форматирование ответа</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-accordion
+  .items=${[{
+      ...LinkedAnswer.args.items[0],
+      bold: [{ start: 0, end: 7 }],
+      italic: [{ start: questions[1][1].indexOf(&#39;описании&#39;), end: questions[1][1].length }],
+  }]}
+&gt;&lt;/coral-accordion&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...LinkedAnswer` could not be resolved statically.
+Incomplete snippet: `...LinkedAnswer`, `...LinkedAnswer.args`, `...LinkedAnswer.args.items[0]`, `LinkedAnswer`, `questions` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">Открытый ответ</span>
                 <span class="badge info">incomplete example</span>
               </div>
               
               
               <pre><code>html`&lt;coral-accordion open&gt;&lt;/coral-accordion&gt;`</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
-Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...original` could not be resolved statically.
+Incomplete snippet: `...original`, `...original.args` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -920,7 +1007,7 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
               
               <pre><code>html`&lt;coral-accordion name=&quot;booking&quot; mode=&quot;single&quot; open&gt;&lt;/coral-accordion&gt;`</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...group` could not be resolved statically.
-Incomplete snippet: `...Example`, `...group`, `...group.args` could not be resolved statically.</div>
+Incomplete snippet: `...original`, `...group`, `...group.args` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -931,18 +1018,7 @@ Incomplete snippet: `...Example`, `...group`, `...group.args` could not be resol
               
               <pre><code>html`&lt;coral-accordion open&gt;&lt;/coral-accordion&gt;`</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...multiple` could not be resolved statically.
-Incomplete snippet: `...Example`, `...multiple`, `...multiple.args` could not be resolved statically.</div>
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Частые вопросы</span>
-                <span class="badge info">incomplete example</span>
-              </div>
-              
-              
-              <pre><code>html`&lt;coral-accordion faq&gt;&lt;/coral-accordion&gt;`</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `...group` could not be resolved statically.
-Incomplete snippet: `...Example`, `...group`, `...group.args` could not be resolved statically.</div>
+Incomplete snippet: `...original`, `...multiple`, `...multiple.args` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -953,7 +1029,7 @@ Incomplete snippet: `...Example`, `...group`, `...group.args` could not be resol
               
               
               <div class="snippet-warning">Incomplete snippet: `...accordion(1, { icon: &#39;ui--downarrow--regular&#39; })` could not be resolved statically.
-No static snippet: `...Example`, `...accordion(1, { icon: &#39;ui--downarrow--regular&#39; })` could not be resolved statically.</div>
+No static snippet: `...original`, `...accordion(1, { icon: &#39;ui--downarrow--regular&#39; })` could not be resolved statically.</div>
             </div>
         </div>
     
