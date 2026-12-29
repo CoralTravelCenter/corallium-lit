@@ -8,7 +8,368 @@
         "coral-accordion--example": {
           "id": "coral-accordion--example",
           "name": "Аккордеон",
-          "warning": "Incomplete snippet: `...controlsFor('coral-accordion')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-accordion')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...accordion(1)` could not be resolved statically.\nNo static snippet: `...accordion(1)` could not be resolved statically."
+        },
+        "coral-accordion--open": {
+          "id": "coral-accordion--open",
+          "name": "Открытый ответ",
+          "snippet": "html`<coral-accordion open></coral-accordion>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(summary)",
+              "arg": "summary-part",
+              "text": ""
+            },
+            "<coral-accordion",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "mode": "field",
+              "text": " open",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "faq",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "summary-slot",
+              "name": "summary",
+              "text": ""
+            },
+            "</coral-accordion>`"
+          ],
+          "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-accordion--single": {
+          "id": "coral-accordion--single",
+          "name": "Только один ответ",
+          "snippet": "html`<coral-accordion name=\"booking\" mode=\"single\" open></coral-accordion>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(summary)",
+              "arg": "summary-part",
+              "text": ""
+            },
+            "<coral-accordion",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": " name=\"booking\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "mode": "field",
+              "text": " mode=\"single\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "open",
+              "mode": "field",
+              "text": " open",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "faq",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "summary-slot",
+              "name": "summary",
+              "text": ""
+            },
+            "</coral-accordion>`"
+          ],
+          "warning": "Incomplete snippet: `...group` could not be resolved statically.\nIncomplete snippet: `...Example`, `...group`, `...group.args` could not be resolved statically."
+        },
+        "coral-accordion--multi": {
+          "id": "coral-accordion--multi",
+          "name": "Несколько ответов",
+          "snippet": "html`<coral-accordion open></coral-accordion>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(summary)",
+              "arg": "summary-part",
+              "text": ""
+            },
+            "<coral-accordion",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "mode": "field",
+              "text": " open",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "faq",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "summary-slot",
+              "name": "summary",
+              "text": ""
+            },
+            "</coral-accordion>`"
+          ],
+          "warning": "Incomplete snippet: `...multiple` could not be resolved statically.\nIncomplete snippet: `...Example`, `...multiple`, `...multiple.args` could not be resolved statically."
+        },
+        "coral-accordion--faq": {
+          "id": "coral-accordion--faq",
+          "name": "Частые вопросы",
+          "snippet": "html`<coral-accordion faq></coral-accordion>`",
+          "template": [
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-accordion::part(summary)",
+              "arg": "summary-part",
+              "text": ""
+            },
+            "<coral-accordion",
+            {
+              "kind": "attr",
+              "arg": "faq",
+              "mode": "field",
+              "text": " faq",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "open",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "summary-slot",
+              "name": "summary",
+              "text": ""
+            },
+            "</coral-accordion>`"
+          ],
+          "warning": "Incomplete snippet: `...group` could not be resolved statically.\nIncomplete snippet: `...Example`, `...group`, `...group.args` could not be resolved statically."
+        },
+        "coral-accordion--custom-icon": {
+          "id": "coral-accordion--custom-icon",
+          "name": "Своя иконка",
+          "warning": "Incomplete snippet: `...accordion(1, { icon: 'ui--downarrow--regular' })` could not be resolved statically.\nNo static snippet: `...Example`, `...accordion(1, { icon: 'ui--downarrow--regular' })` could not be resolved statically."
         }
       }
     }

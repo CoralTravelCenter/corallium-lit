@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">112 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">112/112 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">120 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">120/120 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>custom-elements-manifest</code>. Generation took <strong>0.1s</strong>.
+              Using <code>custom-elements-manifest</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -792,7 +792,7 @@
       <div class="badges">
         <label for="c-1-coral-accordion-props" class="badge ok as-toggle">API description</label>
         <label for="c-1-coral-accordion-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-1-coral-accordion-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-1-coral-accordion-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
         
         
       </div>
@@ -887,9 +887,63 @@ export type CoralAccordionEvents = {
               
               
               
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-accordion&#39;)` could not be resolved statically.
-Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-accordion&#39;)` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...accordion(1)` could not be resolved statically.
+No static snippet: `...accordion(1)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Открытый ответ</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-accordion open&gt;&lt;/coral-accordion&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
+Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Только один ответ</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-accordion name=&quot;booking&quot; mode=&quot;single&quot; open&gt;&lt;/coral-accordion&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...group` could not be resolved statically.
+Incomplete snippet: `...Example`, `...group`, `...group.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Несколько ответов</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-accordion open&gt;&lt;/coral-accordion&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...multiple` could not be resolved statically.
+Incomplete snippet: `...Example`, `...multiple`, `...multiple.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Частые вопросы</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-accordion faq&gt;&lt;/coral-accordion&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...group` could not be resolved statically.
+Incomplete snippet: `...Example`, `...group`, `...group.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Своя иконка</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...accordion(1, { icon: &#39;ui--downarrow--regular&#39; })` could not be resolved statically.
+No static snippet: `...Example`, `...accordion(1, { icon: &#39;ui--downarrow--regular&#39; })` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -4561,7 +4615,7 @@ Incomplete snippet: `...Example`, `...Example.args`, `Example` could not be reso
       <div class="badges">
         <label for="c-27-coral-tooltip-props" class="badge ok as-toggle">API description</label>
         <label for="c-27-coral-tooltip-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-27-coral-tooltip-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-27-coral-tooltip-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
         
         
       </div>
@@ -4647,9 +4701,41 @@ export type CoralTooltipAttributes = {
               
               
               
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-tooltip&#39;)` could not be resolved statically.
-Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-tooltip&#39;)` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...tooltip([[&#39;Условия предложения&#39;]], &#39;Стоимость зависит от даты вылета, категории номера и выбранного питания.&#39;)` could not be resolved statically.
+No static snippet: `...tooltip([[&#39;Условия предложения&#39;]], &#39;Стоимость зависит от даты вылета, категории номера и выбранного питания.&#39;)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Расположение</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...tooltip([[&#39;Справа&#39;, &#39;right&#39;], [&#39;Сверху&#39;, &#39;top&#39;], [&#39;Снизу&#39;, &#39;bottom&#39;], [&#39;Слева&#39;, &#39;left&#39;]], &#39;Трансфер до отеля входит в стоимость тура.&#39;)` could not be resolved statically.
+No static snippet: `...Example`, `...tooltip([[&#39;Справа&#39;, &#39;right&#39;], [&#39;Сверху&#39;, &#39;top&#39;], [&#39;Снизу&#39;, &#39;bottom&#39;], [&#39;Слева&#39;, &#39;left&#39;]], &#39;Трансфер до отеля входит в стоимость тура.&#39;)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Выравнивание</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...tooltip([[&#39;По началу&#39;, &#39;bottom-start&#39;], [&#39;По концу&#39;, &#39;bottom-end&#39;]], &#39;Время вылета указано по местному времени аэропорта.&#39;)` could not be resolved statically.
+No static snippet: `...Example`, `...tooltip([[&#39;По началу&#39;, &#39;bottom-start&#39;], [&#39;По концу&#39;, &#39;bottom-end&#39;]], &#39;Время вылета указано по местному времени аэропорта.&#39;)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Копирование промокода</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...tooltip([[&#39;Показать промокод&#39;]], &#39;Промокод для бронирования&#39;, { placement: &#39;bottom&#39;, &#39;panel-label&#39;: &#39;Промокод&#39;, &#39;copy-value&#39;: &#39;SEA2026&#39;, &#39;copy-label&#39;: &#39;Скопировать промокод&#39;, })` could not be resolved statically.
+No static snippet: `...Example`, `...tooltip([[&#39;Показать промокод&#39;]], &#39;Промокод для бронирования&#39;, { placement: &#39;bottom&#39;, &#39;panel-label&#39;: &#39;Промокод&#39;, &#39;copy-value&#39;: &#39;SEA2026&#39;, &#39;copy-label&#39;: &#39;Скопировать промокод&#39;, })` could not be resolved statically.</div>
             </div>
         </div>
     

@@ -8,7 +8,22 @@
         "coral-tooltip--example": {
           "id": "coral-tooltip--example",
           "name": "Подсказка",
-          "warning": "Incomplete snippet: `...controlsFor('coral-tooltip')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-tooltip')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...tooltip([['Условия предложения']], 'Стоимость зависит от даты вылета, категории номера и выбранного питания.')` could not be resolved statically.\nNo static snippet: `...tooltip([['Условия предложения']], 'Стоимость зависит от даты вылета, категории номера и выбранного питания.')` could not be resolved statically."
+        },
+        "coral-tooltip--placement": {
+          "id": "coral-tooltip--placement",
+          "name": "Расположение",
+          "warning": "Incomplete snippet: `...tooltip([['Справа', 'right'], ['Сверху', 'top'], ['Снизу', 'bottom'], ['Слева', 'left']], 'Трансфер до отеля входит в стоимость тура.')` could not be resolved statically.\nNo static snippet: `...Example`, `...tooltip([['Справа', 'right'], ['Сверху', 'top'], ['Снизу', 'bottom'], ['Слева', 'left']], 'Трансфер до отеля входит в стоимость тура.')` could not be resolved statically."
+        },
+        "coral-tooltip--alignment": {
+          "id": "coral-tooltip--alignment",
+          "name": "Выравнивание",
+          "warning": "Incomplete snippet: `...tooltip([['По началу', 'bottom-start'], ['По концу', 'bottom-end']], 'Время вылета указано по местному времени аэропорта.')` could not be resolved statically.\nNo static snippet: `...Example`, `...tooltip([['По началу', 'bottom-start'], ['По концу', 'bottom-end']], 'Время вылета указано по местному времени аэропорта.')` could not be resolved statically."
+        },
+        "coral-tooltip--promo-code": {
+          "id": "coral-tooltip--promo-code",
+          "name": "Копирование промокода",
+          "warning": "Incomplete snippet: `...tooltip([['Показать промокод']], 'Промокод для бронирования', { placement: 'bottom', 'panel-label': 'Промокод', 'copy-value': 'SEA2026', 'copy-label': 'Скопировать промокод', })` could not be resolved statically.\nNo static snippet: `...Example`, `...tooltip([['Показать промокод']], 'Промокод для бронирования', { placement: 'bottom', 'panel-label': 'Промокод', 'copy-value': 'SEA2026', 'copy-label': 'Скопировать промокод', })` could not be resolved statically."
         }
       }
     }
