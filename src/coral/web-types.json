@@ -508,9 +508,34 @@
                 },
                 {
                     "name": "coral-main-banner",
-                    "description": "Main landing banner\n\n---\n\n#### Content slots\n> `preface` &mdash; intro text above main message\n\n> `line` &mdash; main banner message\n\n> `subline` &mdash; additional message or call-to-action below the main line\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `geotag` &mdash; geotag marker text \n\n> `visual-<breakpoint>-<theme>` &mdash; `<coral-image>` tag for specified container break and color theme\n> - \\<breakpoint> &mdash; `phone` | `tablet` | `note` | `desktop` | `wide`\n> - \\<theme> &mdash; `light` | `dark`\n\n```html\n<coral-main-banner>\n    <p slot=\"preface\">АКЦИЯ «РАННЕЕ БРОНИРОВАНИЕ»</p>\n    <h2 slot=\"line\">Экскурсионные туры в Мурманск</h2>\n    <p slot=\"subline\">Отправьтесь в край северного сияния</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button><button>Купить тур</button></coral-button>\n    </coral-button-group>\n    <span slot=\"geotag\">Где-то за Полярным Кругом</span>\n    <!-- Visuals -->\n    <coral-image slot=\"visual-wide-light\" src=\"//dummyimage.com/1280x720.jpg\"></coral-image>\n    <coral-image slot=\"visual-phone-light\" src=\"//dummyimage.com/768x1024.jpg\"></coral-image>\n</coral-main-banner>\n```\n\n#### Exposed parts\n- `root`\n- `base`\n- `stack`\n- `visual`\n- `geotag`\n- `landmark`\n- `info`\n- `wording`\n- `actions`",
+                    "description": "Main landing banner\n\n---\n\n#### Content slots\n> `preface` &mdash; intro text above main message\n\n> `line` &mdash; main banner message\n\n> `subline` &mdash; additional message or call-to-action below the main line\n\n> `actions` &mdash; `<coral-button-group>` component with one or more action buttons and/or links\n\n> `geotag` &mdash; geotag marker text \n\n> `visual-<breakpoint>-<theme>` &mdash; `<coral-image>` tag for specified container break and color theme\n> - \\<breakpoint> &mdash; `phone` | `tablet` | `note` | `desktop` | `wide`\n> - \\<theme> &mdash; `light` | `dark`\n\n```html\n<coral-main-banner>\n    <p slot=\"preface\">АКЦИЯ «РАННЕЕ БРОНИРОВАНИЕ»</p>\n    <h1 slot=\"line\">Экскурсионные туры в Мурманск</h1>\n    <p slot=\"subline\">Отправьтесь в край северного сияния</p>\n    <coral-button-group slot=\"actions\">\n        <coral-button><button>Купить тур</button></coral-button>\n    </coral-button-group>\n    <span slot=\"geotag\">Где-то за Полярным Кругом</span>\n    <!-- Visuals -->\n    <coral-image slot=\"visual-wide-light\" src=\"//dummyimage.com/1280x720.jpg\"></coral-image>\n    <coral-image slot=\"visual-phone-light\" src=\"//dummyimage.com/768x1024.jpg\"></coral-image>\n</coral-main-banner>\n```\n\n#### Exposed parts\n- `root`\n- `base`\n- `stack`\n- `visual`\n- `geotag`\n- `landmark`\n- `info`\n- `wording`\n- `actions`",
                     "doc-url": "https://corallium.netlify.app/?path=/docs/coral-main-banner--docs",
                     "attributes": [
+                        {
+                            "name": "variant",
+                            "description": "default | nlp. NLP uses a single visual for all widths and themes.",
+                            "value": { "type": "string", "default": "default" }
+                        },
+                        {
+                            "name": "preface-width",
+                            "description": "Maximum preface width in ch (standard banner only). One number or phone / tablet / note / desktop / wide. The last value repeats. Zero disables the limit.",
+                            "value": { "type": "string", "default": "0" }
+                        },
+                        {
+                            "name": "line-weight",
+                            "description": "H1 font weight at all widths. Supported values are 300, 400, 500, 600, 700 and 800.",
+                            "value": { "type": "number", "default": 600 }
+                        },
+                        {
+                            "name": "line-width",
+                            "description": "Maximum line width in ch. One number or phone / tablet / note / desktop / wide. The last value repeats. Zero disables the limit.",
+                            "value": { "type": "string", "default": "0" }
+                        },
+                        {
+                            "name": "subline-width",
+                            "description": "Maximum subline width in ch. One number or phone / tablet / note / desktop / wide. The last value repeats. Zero disables the limit.",
+                            "value": { "type": "string", "default": "0" }
+                        },
                         {
                             "name": "theme",
                             "description": "Component color scheme",
@@ -524,6 +549,7 @@
                         }
                     ],
                     "slots": [
+                        {"name": "visual", "description": "Single coral-image for variant=nlp"},
                         {"name": "preface"},
                         {"name": "line"},
                         {"name": "subline"},
@@ -855,10 +881,18 @@
                         },
                         {
                             "name": "variant",
-                            "description": "default | text; text renders a Закрыть button.",
+                            "description": "Content variant. With close-variant=auto, text renders a Закрыть button.",
                             "value": {
                                 "type": "string",
                                 "default": "default"
+                            }
+                        },
+                        {
+                            "name": "close-variant",
+                            "description": "auto | icon | text. Overrides the close button independently of the content.",
+                            "value": {
+                                "type": "string",
+                                "default": "auto"
                             }
                         }
                     ],
