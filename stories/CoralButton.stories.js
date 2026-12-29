@@ -55,3 +55,27 @@ export const WithIcons = {
     name: 'Иконки по обе стороны текста',
     args: { 'icon-prefix': 'transportation-plane-regular', 'icon-suffix': 'ui--rightarrow--regular' },
 };
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: { controls: { disable: true }, coralBuilder: true },
+    args: { actionLabel: 'Забронировать', wrapSection: true },
+    render: (args, context) => renderComponent({ ...args, action: 'button' }, context, element => {
+        const button = element.querySelector('button');
+        button.textContent = args.actionLabel.trim() || 'Забронировать';
+        if (args.wrapSection) {
+            const section = element.ownerDocument.createElement('section');
+            section.className = 'corallium coral-text-base';
+            element.replaceChildren('\n        ', button, '\n    ');
+            element.replaceWith(section);
+            section.append('\n    ', element, '\n');
+        }
+    }),
+    play: async ({ canvas, args }) => {
+        const button = canvas.getByRole('button', { name: args.actionLabel.trim() || 'Забронировать' });
+        await expect(button).toBeVisible();
+        await expect(Boolean(button.closest('section.corallium'))).toBe(args.wrapSection);
+        await expect(button.closest('coral-button').hasAttribute('disabled')).toBe(args.disabled);
+        await expect(canvas.getByText('Скопировать')).toBeVisible();
+    },
+};

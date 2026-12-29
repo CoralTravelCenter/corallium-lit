@@ -84,7 +84,6 @@ export function renderAnswer(root, { answer, links = [], bold = [], italic = [] 
     append(root, 0, answer.length, [['a', links], ['strong', bold], ['em', italic]]);
 }
 
-export const builderId = 'coral-accordion--builder';
 export const questionTags = ['span', 'div', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 export const answerTags = ['p', 'div', 'span'];
 export const gaps = Array.from({ length: 17 }, (_, index) => index * 4);

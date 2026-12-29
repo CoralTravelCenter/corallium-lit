@@ -1,7 +1,6 @@
 import '@fontsource-variable/manrope/wght.css';
 import { createElement } from 'react';
-import { builderId } from './accordion.js';
-import { Builder } from './Builder.jsx';
+import { Builder, builders } from './Builder.jsx';
 import { addons, types } from 'storybook/manager-api';
 import { STORY_PREPARED } from 'storybook/internal/core-events';
 import { create } from 'storybook/theming';
@@ -63,7 +62,7 @@ addons.register('coral/controls', api => {
     api.on(STORY_PREPARED, ({ id }) => {
         if (!isComponent(id)) return;
         api.togglePanelPosition('right');
-        api.setSelectedPanel(id === builderId ? 'coral/builder' : 'addon-controls');
+        api.setSelectedPanel(builders[id] ? 'coral/builder' : 'addon-controls');
     });
 });
 

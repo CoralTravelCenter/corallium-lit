@@ -113,7 +113,7 @@ export function Answer({ item, patch, expanded }) {
         event.preventDefault();
         const href = form.href.trim();
         if (!validHref(href)) {
-            setError('Начните адрес с https://, http://, /, ./, ../, ?, #, mailto: или tel: и проверьте его формат.');
+            setError('Проверьте адрес, например https://coral.ru/');
             return;
         }
         const next = links.filter(link => link.start !== form.start);
@@ -172,7 +172,7 @@ export function Answer({ item, patch, expanded }) {
                 })}
             </div>
             {form && <form onSubmit={save}>
-                <label>Адрес<input autoFocus placeholder="https://" value={form.href}
+                <label>Адрес<input aria-invalid={Boolean(error)} autoFocus placeholder="https://" value={form.href}
                     onChange={event => { setError(''); setForm({ ...form, href: event.target.value }); }} /></label>
                 {error && <div role="alert">{error}</div>}
                 <label className="cb-toggle">В новой вкладке<input type="checkbox" checked={form.newTab}
