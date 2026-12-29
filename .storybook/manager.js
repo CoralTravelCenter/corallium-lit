@@ -1,43 +1,47 @@
 import '@fontsource-variable/manrope/wght.css';
+import './ui.css';
+import './manager.css';
 import { createElement } from 'react';
 import { Builder, builders } from './Builder.jsx';
 import { addons, types } from 'storybook/manager-api';
-import { STORY_PREPARED } from 'storybook/internal/core-events';
+import { GLOBALS_UPDATED, SET_GLOBALS, STORY_PREPARED } from 'storybook/internal/core-events';
 import { create } from 'storybook/theming';
 
-const ink = '#24262B';
-const muted = '#626773';
-const accent = '#006A9B';
-const line = '#E5E7EB';
-const paper = '#FFFFFF';
 const panelWidth = 360;
 const isComponent = id => id?.startsWith('coral-');
 
-addons.setConfig({
-    theme: create({
-        base: 'light', brandTitle: 'Coral Travel', brandUrl: './', brandTarget: '_self',
+function managerTheme(base) {
+    document.documentElement.dataset.pageTheme = base;
+    const styles = getComputedStyle(document.documentElement);
+    const token = name => styles.getPropertyValue('--' + name).trim();
+    return create({
+        base, brandTitle: 'Coral Travel', brandUrl: './', brandTarget: '_self',
         brandImage: 'https://b2ccdn.coral.ru/content/logos/main_current_31012024134246.svg',
-        fontBase: '"Manrope Variable", sans-serif',
-        colorPrimary: accent,
-        colorSecondary: accent,
-        appBg: '#F8F9FA',
-        appHoverBg: '#ECEEF1',
-        appContentBg: paper,
-        appPreviewBg: paper,
-        appBorderColor: line,
-        appBorderRadius: 8,
-        textColor: ink,
-        textMutedColor: muted,
-        textInverseColor: paper,
-        barBg: paper,
-        barTextColor: muted,
-        barHoverColor: ink,
-        barSelectedColor: accent,
-        inputBg: paper,
-        inputBorder: line,
-        inputTextColor: ink,
-        inputBorderRadius: 6,
-    }),
+        fontBase: token('family'),
+        colorPrimary: token('accent'),
+        colorSecondary: token('accent'),
+        appBg: token('surface'),
+        appHoverBg: token('hover'),
+        appContentBg: token('paper'),
+        appPreviewBg: token('paper'),
+        appBorderColor: token('line'),
+        appBorderRadius: parseInt(token('card'), 10),
+        textColor: token('ink'),
+        textMutedColor: token('muted'),
+        textInverseColor: token('paper'),
+        barBg: token('paper'),
+        barTextColor: token('muted'),
+        barHoverColor: token('ink'),
+        barSelectedColor: token('accent'),
+        inputBg: token('paper'),
+        inputBorder: token('field-line'),
+        inputTextColor: token('ink'),
+        inputBorderRadius: parseInt(token('radius'), 10),
+    });
+}
+
+addons.setConfig({
+    theme: managerTheme('light'),
     layout: {
         panelPosition: 'right',
         rightPanelWidth: panelWidth,
@@ -59,6 +63,12 @@ addons.setConfig({
 });
 
 addons.register('coral/controls', api => {
+    function syncTheme({ globals }) {
+        const base = globals?.theme === 'dark' ? 'dark' : 'light';
+        api.setOptions({ theme: managerTheme(base) });
+    }
+    api.on(SET_GLOBALS, syncTheme);
+    api.on(GLOBALS_UPDATED, syncTheme);
     api.on(STORY_PREPARED, ({ id }) => {
         if (!isComponent(id)) return;
         api.togglePanelPosition('right');

@@ -1,0 +1,93 @@
+#storybook-explorer-tree .sidebar-item {
+    border-radius: var(--radius);
+    font: var(--label);
+    color: var(--ink);
+}
+#storybook-explorer-tree .sidebar-item[data-nodetype=root] { font-weight: 600; color: var(--muted); }
+#storybook-explorer-tree .sidebar-item::before { border-radius: var(--radius); }
+#storybook-explorer-tree .sidebar-item:hover::before { background: var(--hover); }
+#storybook-explorer-tree .sidebar-item[aria-selected=true] {
+    color: var(--accent);
+    font-weight: 600;
+}
+#storybook-explorer-tree .sidebar-item[aria-selected=true]::before,
+#storybook-explorer-tree .sidebar-item[aria-selected=true] [data-testid=context-menu] { background: var(--soft); }
+#storybook-explorer-tree .sidebar-item[aria-selected=true] :is(svg,span) { color: var(--accent); }
+[role=search] .search-field {
+    box-sizing: border-box;
+    height: var(--control);
+    background: var(--paper);
+    border-radius: var(--radius);
+    border: 1px solid var(--field-line);
+    box-shadow: none;
+}
+#storybook-explorer-searchfield { font: var(--label); }
+[role=toolbar] button { border-radius: var(--radius); font: var(--label); }
+[role=toolbar] button:hover { background: var(--hover); }
+
+#storybook-panel-root .docblock-argstable { table-layout: fixed; width: 100%; }
+#storybook-panel-root .docblock-argstable th:first-child { width: 40%; }
+#storybook-panel-root .docblock-argstable th:last-child { width: 60%; }
+#storybook-panel-root table :is(td, th) { padding: 8px 12px; vertical-align: middle; }
+#storybook-panel-root td:first-child > span { font: var(--label); }
+#storybook-panel-root tr[title] { position: relative; background: var(--surface); }
+#storybook-panel-root tr[title] td { background: transparent; height: 44px; padding-block: 0; position: static; }
+#storybook-panel-root tr[title] td:first-child > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    inset: 0 16px;
+    pointer-events: none;
+    justify-content: space-between;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--ink);
+    font: var(--heading);
+}
+#storybook-panel-root tr[title] td:first-child > span svg {
+    position: static;
+    margin: 0;
+    width: 16px;
+    height: 16px;
+    order: 1;
+    padding: 2px;
+    box-sizing: border-box;
+}
+#storybook-panel-root :is(select, textarea, input:not([type=checkbox],[type=radio],[type=range],[type=color]))[id^=control-] {
+    min-height: var(--control);
+    color: var(--ink);
+    background-color: var(--paper);
+    border: 1px solid var(--field-line);
+    border-radius: var(--radius);
+    box-shadow: none;
+    font: var(--body);
+    padding: 7px 10px;
+}
+#storybook-panel-root select[id^=control-] { padding-right: 32px; }
+#storybook-panel-root span:has(> select[id^=control-]) > svg { display: none; }
+#storybook-panel-root span:has(> select[id^=control-])::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 12px;
+    width: 16px;
+    height: 16px;
+    background: var(--muted);
+    mask: var(--chevron);
+    pointer-events: none;
+    transition: transform .18s ease;
+}
+#storybook-panel-root span:has(> select[id^=control-]:open)::after { transform: translateY(-50%) rotate(180deg); }
+#storybook-panel-root table label:has(> [role=switch]) { border-radius: var(--radius); background: var(--surface); }
+#storybook-panel-root table [role=switch] ~ span { border-radius: var(--radius); font: var(--label); }
+[role=search] .search-field:focus-within,
+#storybook-panel-root table :is(input:not([type=checkbox],[type=radio]),textarea,select)[id^=control-]:focus-visible {
+    border-color: var(--accent);
+    box-shadow: var(--ring);
+    outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    #storybook-panel-root span:has(> select[id^=control-])::after { transition: none; }
+}

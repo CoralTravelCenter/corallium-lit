@@ -1,0 +1,51 @@
+:root {
+    --ink: #18181b;
+    --muted: #52525b;
+    --paper: #fff;
+    --surface: #f7f7f8;
+    --hover: #ededf0;
+    --line: #e4e4e7;
+    --field-line: #d4d4d8;
+    --accent: #006a9b;
+    --soft: #e6f4fc;
+    --danger: #b91c32;
+    --radius: 6px;
+    --card: 8px;
+    --control: 36px;
+    --space: 12px;
+    --family: "Manrope Variable", Manrope, sans-serif;
+    --body: 500 14px/20px var(--family);
+    --label: 500 13px/20px var(--family);
+    --heading: 600 14px/20px var(--family);
+    --hint: 400 12px/16px var(--family);
+    --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' width='16' height='16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:root[data-page-theme="dark"] {
+    color-scheme: dark;
+    --ink: #fafafa;
+    --muted: #b4b4bd;
+    --paper: #18181b;
+    --surface: #222225;
+    --hover: #323237;
+    --line: #36363b;
+    --field-line: #52525b;
+    --accent: #67ceff;
+    --soft: #153648;
+    --danger: #ff8995;
+}
+
+.cb button[aria-expanded]::after, .icon-filter summary::after {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    mask: var(--chevron) center / contain no-repeat;
+    background: var(--muted);
+    transition: transform .18s ease;
+}
+.cb button[aria-expanded=true]::after, .icon-filter[open] summary::after { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+    .icon-filter summary::after { transition: none; }
+}

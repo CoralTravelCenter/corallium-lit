@@ -1,3 +1,4 @@
+import './ui.css';
 import '../src/coral/lib/index.ts';
 import '../stories/guide.css';
 import { getService } from 'storybook/preview-api';
