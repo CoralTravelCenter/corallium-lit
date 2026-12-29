@@ -10,6 +10,142 @@
           "name": "Преимущество",
           "warning": "Incomplete snippet: `...controlsFor('coral-benefit', { heading: 'Всё для семейного отдыха', description: 'Детский клуб, бассейн и удобный выход на пляж.', symbol: ['ui--check--regular', 'ui--seawaves--regular', 'ui--calendar--regular', 'ui--map--solid'], })` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-benefit', { heading: 'Всё для семейного отдыха', description: 'Детский клуб, бассейн и удобный выход на пляж.', symbol: ['ui--check--regular', 'ui--seawaves--regular', 'ui--calendar--regular', 'ui--map--solid'], })` could not be resolved statically."
         },
+        "coral-benefit--builder": {
+          "id": "coral-benefit--builder",
+          "name": "Конструктор",
+          "snippet": "html`<coral-benefit\n  .variant=${Example.args.variant}\n  .layout=${Example.args.layout}\n  .heading=${Example.args.heading}\n  .body=${{ answer: Example.args.description }}\n  .showIcon=${true}\n  .wrapSection=${true}\n  .graphic=${{\n      icon: Example.args.symbol, source: 'catalog', shape: 'pill',\n  }}\n></coral-benefit>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "body",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "showIcon",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "wrapSection",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "graphic",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(headline)",
+              "arg": "headline-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-benefit::part(text)",
+              "arg": "text-part",
+              "text": ""
+            },
+            "<coral-benefit",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "\n  .variant=${Example.args.variant}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "\n  .layout=${Example.args.layout}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${Example.args.heading}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "body",
+              "text": "\n  .body=${{ answer: Example.args.description }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "showIcon",
+              "text": "\n  .showIcon=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "wrapSection",
+              "text": "\n  .wrapSection=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "graphic",
+              "text": "\n  .graphic=${{\n      icon: Example.args.symbol, source: 'catalog', shape: 'pill',\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "icon-slot",
+              "name": "icon",
+              "text": ""
+            },
+            "</coral-benefit>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderCard` could not be resolved statically.\nIncomplete snippet: `Example` could not be resolved statically."
+        },
         "coral-benefit--accent": {
           "id": "coral-benefit--accent",
           "name": "Акцентная подложка",

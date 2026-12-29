@@ -11,6 +11,107 @@
           "snippet": "renderComponent({ ...{  }, icon: undefined ? '' : undefined }, context)",
           "warning": "Incomplete snippet: `...controls` could not be resolved statically."
         },
+        "coral-icon--builder": {
+          "id": "coral-icon--builder",
+          "name": "Конструктор",
+          "snippet": "html`<coral-icon\n  .icon=${Example.args.icon}\n  src=\"\"\n  shape=\"pill\"\n  symbol-size=\"24\"\n  .source=${'catalog'}\n  .box=${'56'}\n  .wrapSection=${true}\n></coral-icon>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "source",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "box",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "wrapSection",
+              "text": ""
+            },
+            "html`<coral-icon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "\n  .icon=${Example.args.icon}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "mode": "field",
+              "text": "\n  src=\"\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "\n  shape=\"pill\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "symbolSize",
+              "name": "symbol-size",
+              "mode": "field",
+              "text": "\n  symbol-size=\"24\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "source",
+              "text": "\n  .source=${'catalog'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "box",
+              "text": "\n  .box=${'56'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "wrapSection",
+              "text": "\n  .wrapSection=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "back-color",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "fore-color",
+              "mode": "render",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "iconSize",
+              "name": "icon-size",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n></coral-icon>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderIcon` could not be resolved statically.\nIncomplete snippet: `Example` could not be resolved statically."
+        },
         "coral-icon--portrait": {
           "id": "coral-icon--portrait",
           "name": "Вертикальный символ",

@@ -60,6 +60,61 @@
           ],
           "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nIncomplete snippet: `...args` could not be resolved statically."
         },
+        "coral-tag--builder": {
+          "id": "coral-tag--builder",
+          "name": "Конструктор",
+          "snippet": "html`<coral-tag .wrapSection=${true}></coral-tag>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "wrapSection",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tag::part(icon)",
+              "arg": "icon-part",
+              "text": ""
+            },
+            "<coral-tag",
+            {
+              "kind": "prop",
+              "arg": "wrapSection",
+              "text": " .wrapSection=${true}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-tag>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderTag` could not be resolved statically.\nIncomplete snippet: `...Example.args` could not be resolved statically."
+        },
         "coral-tag--without-icon": {
           "id": "coral-tag--without-icon",
           "name": "Без иконки",
