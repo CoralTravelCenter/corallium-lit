@@ -20,31 +20,65 @@ const sections = [
 
 export const Welcome = {
     name: 'Знакомство с библиотекой',
-    render: () => html`<main class="guide">
-        <small>Coral Travel · Версия ${version} · Ветка dev</small>
-        <h1>Corallium</h1>
-        <p>Соберите страницу из готовых компонентов. В каждом примере можно посмотреть результат, изменить параметры и скопировать разметку для сайта.</p>
-        <nav class="directory" aria-label="Разделы документации">
-            <a target="_top" href="./?path=/story/basics--colors"><small>Дизайн-система</small><strong>Основы</strong></a>
-            ${sections.map(tag => html`<a target="_top" href=${`./?path=/story/${tag}--example`}>
-                <small>${examples[tag].title}</small><strong>${examples[tag].group}</strong>
-            </a>`)}
+    render: () => html`<main class="guide welcome">
+        <div class="doc-meta">
+            <span>Coral Travel</span>
+            <code>Версия ${version} · Ветка dev</code>
+        </div>
+        <header class="welcome-cover">
+            <h1>Corallium</h1>
+            <p>Библиотека компонентов для страниц Coral Travel. Выберите компонент, настройте его в Storybook и скопируйте готовый HTML.</p>
+        </header>
+
+        <nav aria-labelledby="directory-title">
+            <h2 id="directory-title">Содержание</h2>
+            <ol class="directory">
+                <li><a target="_top" href="./?path=/story/basics--colors">Основы</a></li>
+                ${sections.map(tag => html`<li>
+                    <a target="_top" href=${`./?path=/story/${tag}--example`}>${examples[tag].group}</a>
+                </li>`)}
+            </ol>
         </nav>
-        <h2>Подключение на сайт</h2>
-        <p>Если платформа уже подключила библиотеку, добавьте только разметку кнопки. Иначе подключите скрипт один раз на страницу. Сверьте адрес с опубликованной версией в системе управления сайтом.</p>
-        ${source(`<script defer src="https://b2ccdn.coral.ru/content/lib/corallium/corallium.js"></script>
+
+        <section class="doc-section">
+            <h2>Подключение на сайт</h2>
+            <p>Если библиотека уже подключена, скопируйте только разметку компонента. Иначе добавьте скрипт один раз на страницу. Сверьте его адрес с опубликованной версией в системе управления сайтом.</p>
+            ${source(`<script defer src="https://b2ccdn.coral.ru/content/lib/corallium/corallium.js"></script>
 <coral-button trait="vivid"><button type="button">Выбрать тур</button></coral-button>`)}
-        <p>Для служебных классов подключите стили из сборки corallium.css и шрифт Manrope. В проекте с пакетным менеджером путь к стилям — <code>@coraltravelcenter/corallium/coral/utilities.css</code>.</p>
-        <h2>Как читать примеры</h2>
-        <p>Выберите тему на верхней панели. Меняйте параметры под примером или в панели Controls. Предпросмотр и HTML обновляются вместе. Чтобы вернуться к исходному варианту, нажмите «Сбросить».</p>
-        <p>«Типографика» на верхней панели включена по умолчанию. Русский текст в предпросмотре и HTML
-            обрабатывается автоматически, включая подписи кнопок. Значения в Controls остаются исходными.
-            Неразрывные пробелы в HTML записываются как <code>&amp;nbsp;</code>.
-            Подробнее — в разделе <a target="_top" href="./?path=/story/basics--typography">«Основы → Типографика»</a>.</p>
-        <p>Атрибуты записываются через дефис. В таблице рядом с атрибутом указано свойство JavaScript, например <code>icon-size</code> и <code>iconSize</code>. Чтобы выключить логический параметр, удалите атрибут целиком.</p>
-        <p>Вложенный элемент с атрибутом <code>slot</code> попадает в указанное место шаблона. Для оформления открытых частей компонента используйте <code>coral-slider::part(nav-prev-button)</code>.</p>
-        <h2>Переход со старой версии</h2>
-        <p>Замените <code>slides</code> у слайдера на <code>layout</code>. Проверьте ширину контейнера и задайте изображения для обеих тем. Загружайте только одну реализацию каждого тега.</p>
-        <p>Здесь показана разработка из dev. На сайте может использоваться более ранняя версия. Сверяйте <a href="https://github.com/CoralTravelCenter/corallium-lit/releases" target="_blank" rel="noopener">выпуски</a> и <a href="https://github.com/CoralTravelCenter/corallium-lit/commits/dev/" target="_blank" rel="noopener">историю изменений</a>.</p>
+            <p>Для служебных классов подключите <code>corallium.css</code> и шрифт Manrope.
+                При установке через пакетный менеджер путь к стилям — <code>@coraltravelcenter/corallium/coral/utilities.css</code>.</p>
+        </section>
+
+        <section class="doc-section">
+            <h2>Как работать с примерами</h2>
+            <h3>Настройка компонента</h3>
+            <p>Выберите тему на верхней панели. Меняйте параметры в панели Controls.
+                Предпросмотр и HTML обновляются вместе. Чтобы вернуть исходные значения, нажмите «Сбросить».</p>
+            <h3>Типографика текста</h3>
+            <p>По умолчанию Storybook расставляет неразрывные пробелы, кавычки и тире в русском тексте, включая подписи кнопок.
+                В HTML неразрывный пробел записывается как <code>&amp;nbsp;</code>. В Controls остаётся исходный текст.</p>
+            <p>Отключить обработку можно на верхней панели. Подробнее о правилах — в разделе
+                <a target="_top" href="./?path=/story/basics--typography">«Основы → Типографика»</a>.</p>
+            <h3>Атрибуты и свойства</h3>
+            <p>В документации рядом с HTML-атрибутом указано свойство JavaScript.
+                Например, атрибуту <code>icon-size</code> соответствует свойство <code>iconSize</code>.
+                Чтобы выключить логический параметр в HTML, удалите атрибут целиком.</p>
+            <h3>Содержимое и оформление</h3>
+            <p>Атрибут <code>slot</code> указывает, где внутри компонента появится вложенный элемент.
+                Для оформления отдельных частей используйте CSS. Селектор <code>coral-slider::part(nav-prev-button)</code>
+                выбирает кнопку перехода к предыдущему слайду.</p>
+        </section>
+
+        <section class="doc-section">
+            <h2>Переход со старой версии</h2>
+            <ul>
+                <li>В слайдере замените атрибут <code>slides</code> на <code>layout</code>.</li>
+                <li>Проверьте ширину контейнера и задайте изображения для обеих тем.</li>
+                <li>На одной странице подключайте только одну реализацию каждого тега.</li>
+            </ul>
+            <p>Здесь показана версия из ветки <code>dev</code>. На сайте может использоваться более ранняя версия.
+                Сверьте <a href="https://github.com/CoralTravelCenter/corallium-lit/releases" target="_blank" rel="noopener">выпуски</a>
+                и <a href="https://github.com/CoralTravelCenter/corallium-lit/commits/dev/" target="_blank" rel="noopener">историю изменений</a>.</p>
+        </section>
     </main>`,
 };

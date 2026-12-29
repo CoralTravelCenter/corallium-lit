@@ -205,11 +205,64 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
 .theme-guide .type-tools fieldset { flex-wrap: wrap; gap: 8px; }
 .theme-guide .type-tools span { width: auto; padding: 0 14px; }
 .theme-guide .demo { display: grid; place-items: center; margin-top: 16px; }
-.directory { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 16px; }
-.directory a { border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-.directory a { text-decoration: none; color: var(--ink); background: var(--surface); }
-.directory a:hover { background: var(--soft); }
-.directory small { display: block; color: var(--accent); }
+.welcome { box-sizing: border-box; color: var(--ink); }
+.welcome-cover {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    margin: 48px 0 56px;
+}
+.welcome-cover h1 {
+    margin: 0;
+    font-size: clamp(56px, 8vw, 104px);
+    line-height: 1.05;
+    letter-spacing: -.065em;
+    font-weight: 800;
+}
+.welcome-cover p { margin: 0; font-size: 20px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.welcome :is(h2, h3) { line-height: 1.2; text-wrap: balance; }
+.welcome nav h2 { margin: 0 0 20px; font-size: 24px; letter-spacing: -.025em; }
+.directory {
+    columns: 2;
+    column-gap: 48px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: chapter;
+}
+.directory li { break-inside: avoid; counter-increment: chapter; }
+.directory a {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+}
+.directory a::before {
+    content: counter(chapter, decimal-leading-zero);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+}
+.directory a::after { content: "→"; margin-left: auto; color: var(--accent); }
+.directory a:is(:hover, :focus-visible) { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.welcome .doc-section :is(p, ul) { max-width: 74ch; margin: 14px 0 0; text-wrap: pretty; }
+.welcome .doc-section a, .welcome :is(p, li) code { color: var(--accent); }
+.welcome p :is(a, code) { display: inline-block; max-width: 100%; }
+.welcome .doc-section ul { padding-left: 1.2em; }
+.welcome .doc-section li + li { margin-top: 6px; }
+.welcome .source header { background: var(--surface); }
+@media (max-width: 900px) {
+    .welcome-cover { grid-template-columns: 1fr; gap: 16px; margin: 32px 0; }
+    .directory { columns: 1; }
+}
 @media (max-width: 580px) {
     .guide dl > div { grid-template-columns: 1fr; gap: 4px; }
 }
