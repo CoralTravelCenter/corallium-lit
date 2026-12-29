@@ -55,7 +55,7 @@
 | [coral-popup](../src/coral/lib/components/popup.ts) | T | `id*: string`, `auto-show: string`, `session-timeout: string = '1800000'` (мс без активности), `guard-selectors: string`, `label: string`, `variant: default \| text = default`. Фон диалога, текст, кнопка закрытия и нативный action используют тематические токены. |
 | [coral-timer](../src/coral/lib/components/timer.ts) | T | `timer*: string`. Дата `YYYY-MM-DD` означает конец указанного дня в локальной зоне браузера; остальные строки разбираются `Date.parse`. Некорректный или истёкший срок скрывает содержимое. |
 | [coral-bubble](../src/coral/lib/components/bubble.ts) | T | `redirect-to: string`, `label: string`, `teleport-to: string` (CSS-селектор). Непустой redirect-to создаёт ссылку с `target=_blank` и `rel="noopener noreferrer"`; иначе создаётся button. Teleport перемещает сам host в конец первого совпадения в DOM документа; MutationObserver отслеживает появление и замену цели, изменения её атрибутов. Нет цели, селектор некорректен, указывает на сам bubble/его потомка или атрибут снят — возврат на исходное место. При удалении исходного владельца перемещённый bubble удаляется; явное удаление bubble не отменяется observer. |
-| [coral-accordion](../src/coral/lib/components/CoralAccordion/CoralAccordion.ts) | T | `open: boolean = false`, `faq: boolean = false` (включает разметку FAQPage), `name: string`, `mode: multi/single = multi`. В режиме `single` у пунктов с одинаковым непустым `name` в одном корне DOM может быть открыт только один пункт. В режиме `multi` пункты независимы. Наличие булевого атрибута включает его даже при значении `"false"`. |
+| [coral-accordion](../src/coral/lib/components/CoralAccordion/CoralAccordion.ts) | T | `open: boolean = false`, `name: string`, `mode: multi/single = multi`. В режиме `single` у пунктов с одинаковым непустым `name` в одном корне DOM может быть открыт только один пункт. В режиме `multi` пункты независимы. Наличие булевого атрибута включает его даже при значении `"false"`. |
 | [coral-aside](../src/coral/lib/components/aside.ts) | T | `label: string = 'Предложение'`. |
 | [coral-feature](../src/coral/lib/components/CoralFeature/CoralFeature.ts) | T | `variant: default/plain = default`. Вариант `plain` занимает отдельную строку без фона, скругления и внутренних отступов. Цвет текста наследуется. |
 | [coral-benefit](../src/coral/lib/components/CoralBenefit/CoralBenefit.ts) | T | `variant: light/accent/white = light`, `layout: default/header = default`. Вариант `white` использует акцентный заголовок. Необязательная иконка справа в `default`, перед заголовком над описанием в `header`. Без иконки заголовок занимает всю строку. |
@@ -171,24 +171,6 @@ Popup auto-show:
 - Наблюдение в Chrome 159. Если переключиться на другую вкладку во время анимации открытия, до `after-enter`, показ не засчитывается. В проверенном сценарии при первом возвращении диалог закрылся. Автопоказ повторился только после следующего ухода с вкладки и возвращения на неё.
 - Ручной `show()` обходит guards, задержку и отметку сессии, отменяет ожидающий автопоказ; сам ручной показ не записывается как автопоказ.
 - Пока идёт ожидание, popup повторно проверяет селекторы в DOM документа при добавлении или удалении узлов и при изменении атрибутов, включая `class`. Скрытый через CSS элемент по-прежнему учитывается, если он соответствует селектору. После начала задержки повторное появление такого элемента не отменяет запланированный показ. Некорректный селектор отменяет эту попытку автопоказа. Изменение guard-selectors само по себе не перезапускает ожидание.
-
-
-### FAQ и JSON-LD в coral-accordion
-
-```html
-<coral-accordion faq mode="single" name="playground-travel-faq">
-    <span slot="summary">Можно ли изменить бронирование?</span>
-    <p>Условия изменения зависят от выбранного тарифа.</p>
-</coral-accordion>
-```
-
-Укажите `faq` на каждом пункте, который должен попасть в разметку. Свойство `element.faq` отражается в атрибуте. Чтобы исключить пункт, удалите атрибут или присвойте `element.faq = false`.
-
-В браузере Corallium создаёт в `<head>` один собственный `<script type="application/ld+json">` с типом `FAQPage` на документ. В `mainEntity` входят все отмеченные пункты независимо от `name`, `mode` и `open`, включая закрытые ответы.
-
-- `Question.name` содержит текст слота `summary`, а `Question.acceptedAnswer.text` — текст основного слота. Тип ответа — `Answer`.
-- HTML-теги, слот `icon`, скрытые атрибутом `hidden` элементы и вложенные аккордеоны исключаются. Пробельные символы нормализуются. Пункты без вопроса или ответа пропускаются.
-- При изменении содержимого, переключении `faq`, добавлении и удалении пунктов разметка обновляется асинхронно. Когда полных пар больше нет, Corallium удаляет свой скрипт. Существующие JSON-LD страницы остаются без изменений.
 
 ### Зависимости при регистрации и использовании
 
