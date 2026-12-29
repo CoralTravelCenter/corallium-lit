@@ -57,6 +57,7 @@ export function Accordion({ args, update }) {
                 <Select label="Тег вопроса" value={markup.questionTag} options={questionTags} change={questionTag => update({ questionTag })} />
                 <Select label="Тег ответа" value={markup.answerTag} options={answerTags} change={answerTag => update({ answerTag })} />
             </div>
+            {items.some(item => item.lists) && <small>Для ответов со списками используется тег div.</small>}
             <label>Расстояние между блоками<select value={markup.gap} onChange={event => update({ gap: Number(event.target.value) })}>
                 {gaps.map(gap => <option key={gap} value={gap}>{gap} px</option>)}
             </select></label>

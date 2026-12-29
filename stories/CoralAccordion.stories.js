@@ -159,7 +159,7 @@ export const Builder = {
             summary.slot = 'summary';
             summary.className = 'coral-heading-20';
             summary.textContent = question;
-            const answer = doc.createElement(answerTag);
+            const answer = doc.createElement(row.lists ? 'div' : answerTag);
             answer.className = 'coral-text-base';
             renderAnswer(answer, row);
             const icon = item.querySelector('[slot="icon"]');
@@ -183,7 +183,7 @@ export const Builder = {
         for (const [index, item] of items.entries()) {
             await item.updateComplete;
             await expect(item.querySelector('[slot="summary"]').localName).toBe(questionTag);
-            await expect(item.querySelector('.coral-text-base').localName).toBe(answerTag);
+            await expect(item.querySelector('.coral-text-base').localName).toBe(expected[index].lists ? 'div' : answerTag);
             await expect(item.shadowRoot.querySelector('details').open).toBe(expected[index].open);
         }
     },
@@ -255,4 +255,37 @@ export const CustomIcon = {
     ...original,
     name: 'Своя иконка',
     ...accordion(1, { icon: 'ui--downarrow--regular' }),
+};
+
+const documents = 'Документы\nПаспорт\nСтраховка\nПорядок оформления\nЗаполните анкету\nОплатите тур\nПравила\nКонтакты';
+function documentLink(text, href) {
+    const start = documents.indexOf(text);
+    return { start, end: start + text.length, href };
+}
+
+export const MixedLists = {
+    ...LinkedAnswer,
+    name: 'Документы и порядок оформления',
+    args: { ...Builder.args, items: [{
+        question: 'Как оформить тур?', open: true,
+        answer: documents,
+        lists: ['', 'ul', 'ul', '', 'ol', 'ol', 'plain', 'plain'],
+        bold: [{ start: 10, end: 17 }],
+        links: [
+            documentLink('Паспорт', '/passport/'),
+            documentLink('Правила', '/rules/'),
+            documentLink('Контакты', '/contacts/'),
+        ],
+    }] },
+    play: async context => {
+        await Builder.play(context);
+        const body = context.canvasElement.querySelector('coral-accordion .coral-text-base');
+        await expect([...body.children].map(node => node.localName)).toEqual(['p', 'ul', 'p', 'ol', 'ul']);
+        await expect(body.querySelectorAll('li')).toHaveLength(6);
+        await expect(body.querySelector('li a strong')).toHaveTextContent('Паспорт');
+        await expect(body.lastElementChild.style.listStyleType).toBe('none');
+        await expect(body.lastElementChild.querySelectorAll('li > a')).toHaveLength(2);
+        await expect(body.lastElementChild.querySelector('a')).toHaveAttribute('href', '/rules/');
+        await expect(body.querySelector('ol')).toBeVisible();
+    },
 };

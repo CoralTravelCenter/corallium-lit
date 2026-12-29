@@ -90,7 +90,10 @@ export function renderCard(args, context) {
             icon.previousSibling.remove();
             icon.remove();
         }
-        renderAnswer(element.querySelector('p'), model.body);
+        const paragraph = element.querySelector('p');
+        const body = model.body.lists ? element.ownerDocument.createElement('div') : paragraph;
+        if (body !== paragraph) paragraph.replaceWith(body);
+        renderAnswer(body, model.body);
         if (model.wrapSection) wrap(element);
     });
 }

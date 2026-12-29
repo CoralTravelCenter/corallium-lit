@@ -270,3 +270,13 @@
 }
 .cb-layout button:hover { background: var(--hover); }
 .cb-layout button[aria-pressed=true] { color: var(--accent); background: var(--soft); border-color: currentColor; }
+.cb-text [data-marker]::before {
+    content: attr(data-marker);
+    display: inline-block;
+    min-width: 1.6em;
+    padding-right: .4em;
+    text-align: right;
+    color: var(--accent);
+    font-weight: 600;
+    user-select: none;
+}

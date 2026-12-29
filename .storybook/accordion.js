@@ -1,10 +1,17 @@
+export const listTypes = ['ul', 'ol', 'plain'];
+
 export function normalizeRichText(item) {
     const answer = typeof item?.answer === 'string' ? item.answer : '';
+    const lists = answer.split('\n').map((_, index) => {
+        const type = Array.isArray(item?.lists) && item.lists[index];
+        return listTypes.includes(type) || (index && type === 'break') ? type : '';
+    });
     const links = normalizeLinks(answer, item?.links);
     const bold = ranges(item?.bold, answer.length);
     const italic = ranges(item?.italic, answer.length);
     return {
         answer,
+        ...(lists.some(type => listTypes.includes(type)) ? { lists } : {}),
         ...(links.length ? { links } : {}),
         ...(bold.length ? { bold } : {}),
         ...(italic.length ? { italic } : {}),
@@ -59,13 +66,18 @@ export function ranges(values, length) {
 }
 
 // Ссылка остаётся одним элементом, даже если выделена только часть её текста.
-export function renderAnswer(root, { answer, links = [], bold = [], italic = [] }, editing = false) {
+export function renderAnswer(root, { answer, lists, links = [], bold = [], italic = [] }, editing = false) {
     const doc = root.ownerDocument;
     root.replaceChildren();
     function append(parent, from, to, layers) {
         if (from >= to) return;
         if (!layers.length) {
-            parent.append(answer.slice(from, to));
+            const text = answer.slice(from, to);
+            if (editing) parent.append(text);
+            else text.split('\n').forEach((part, index) => {
+                if (index) parent.append(doc.createElement('br'));
+                parent.append(part);
+            });
             return;
         }
         const [[tag, spans], ...rest] = layers;
@@ -87,7 +99,51 @@ export function renderAnswer(root, { answer, links = [], bold = [], italic = [] 
         }
         append(parent, offset, to, rest);
     }
-    append(root, 0, answer.length, [['a', links], ['strong', bold], ['em', italic]]);
+    const layers = [['a', links], ['strong', bold], ['em', italic]];
+    if (!lists) {
+        append(root, 0, answer.length, layers);
+        if (editing && answer.endsWith('\n')) root.append(doc.createElement('br'));
+        return;
+    }
+
+    let offset = 0;
+    let list;
+    let previous;
+    let number = 0;
+    const lines = answer.split('\n');
+    for (let index = 0; index < lines.length; index++) {
+        const type = lists[index];
+        let length = lines[index].length;
+        while (lists[index + 1] === 'break') length += 1 + lines[++index].length;
+        let block;
+        if (editing) {
+            // Маркер рисует CSS. Выделение и ссылки используют позиции исходного текста.
+            if (offset) root.append('\n');
+            block = doc.createElement('span');
+            number = type === 'ol' ? number + 1 : 0;
+            if (type) block.dataset.marker = number ? number + '.' : type === 'ul' ? '•' : '';
+            root.append(block);
+        } else if (type) {
+            if (previous !== type) {
+                list = doc.createElement(type === 'ol' ? 'ol' : 'ul');
+                list.setAttribute('style', type === 'plain'
+                    ? 'list-style: none; padding-inline-start: 0;'
+                    : 'list-style-type: ' + (type === 'ol' ? 'decimal' : 'disc') + '; padding-inline-start: 2em;');
+                if (type === 'plain') list.setAttribute('role', 'list');
+                root.append(list);
+            }
+            block = doc.createElement('li');
+            list.append(block);
+        } else {
+            block = doc.createElement('p');
+            root.append(block);
+        }
+        append(block, offset, offset + length, layers);
+        if (!length && !editing) block.append(doc.createElement('br'));
+        offset += length + 1;
+        previous = type;
+    }
+    if (editing && (!answer || answer.endsWith('\n'))) root.append(doc.createElement('br'));
 }
 
 export const questionTags = ['span', 'div', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'];

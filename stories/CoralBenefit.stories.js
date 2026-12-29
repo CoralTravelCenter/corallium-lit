@@ -50,7 +50,7 @@ export const Builder = {
         if (!element) return;
         await expect(element.variant).toBe(context.args.variant);
         await expect(Boolean(element.querySelector('coral-icon'))).toBe(context.args.showIcon);
-        await expect(element.querySelector('p')).toBeInTheDocument();
+        await expect(element.querySelector(context.args.body.lists?.some(Boolean) ? 'li' : 'p')).toBeInTheDocument();
         await expect(element.layout).toBe(context.args.layout);
     },
 };
@@ -113,5 +113,19 @@ export const Package = {
             await expect(benefit.variant).toBe(args.variant);
             await expect(benefit.layout).toBe(args.layout);
         }
+    },
+};
+
+export const IncludedList = {
+    ...Builder,
+    tags: ['!dev'],
+    name: 'Список включённых услуг',
+    args: { ...Builder.args, body: { answer: 'Завтрак\nТрансфер', lists: ['ul', 'ul'] } },
+    play: async context => {
+        await Builder.play(context);
+        const items = context.canvasElement.querySelectorAll('ul > li');
+        await expect(items).toHaveLength(2);
+        await expect(items[1]).toHaveTextContent('Трансфер');
+        await expect(items[1]).toBeVisible();
     },
 };

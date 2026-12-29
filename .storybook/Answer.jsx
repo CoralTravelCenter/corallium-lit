@@ -1,11 +1,14 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { renderAnswer, validHref } from './accordion.js';
+import { listTypes, renderAnswer, validHref } from './accordion.js';
 
 const tools = [
     ['bold', 'Полужирный', 'B', 'M6 4h7a4 4 0 0 1 0 8H6zm0 8h8a4 4 0 0 1 0 8H6z'],
     ['italic', 'Курсив', 'I', 'M11 4h8M5 20h8M15 4 9 20'],
     ['link', 'Добавить ссылку', 'K', 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2'],
     ['unlink', 'Убрать ссылку', '', 'M12 5l1-1a5 5 0 0 1 7 7l-1 1M5 12l-1 1a5 5 0 0 0 7 7l1-1M3 3l18 18'],
+    ['ul', 'Маркированный список', '', 'M4 5h1M4 12h1M4 19h1M10 5h11M10 12h11M10 19h11'],
+    ['ol', 'Нумерованный список', '', 'M3 4l2-1v6M3 9h4M3 15a2 2 0 1 1 4 0l-4 5h4M11 6h10M11 17h10'],
+    ['plain', 'Список без маркеров', '', 'M3 5h18M3 12h13M3 19h16'],
 ];
 
 function selection(root) {
@@ -55,6 +58,15 @@ export function Answer({ item, patch, expanded = true, label = 'Ответ' }) {
     const [error, setError] = useState('');
     const { answer, links = [] } = item;
     const { start, end } = selected;
+    const lines = answer.split('\n');
+    const lists = item.lists ?? lines.map(() => '');
+    const lineAt = offset => answer.slice(0, offset).split('\n').length - 1;
+    function blockStart(row) {
+        while (lists[row] === 'break') row--;
+        return row;
+    }
+    const first = blockStart(lineAt(start));
+    const last = lineAt(Math.max(start, end - 1));
     const contains = span => start >= span.start && end <= span.end && start < span.end;
     const current = links.find(contains);
     const hasText = !!answer.slice(start, end).trim();
@@ -62,8 +74,13 @@ export function Answer({ item, patch, expanded = true, label = 'Ответ' }) {
     const enabled = { bold: hasText, italic: hasText, link: current || (hasText && !overlap), unlink: current };
     const active = { bold: item.bold?.some(contains), italic: item.italic?.some(contains), link: !!current };
 
+    for (const type of listTypes) {
+        enabled[type] = !form;
+        active[type] = lists.slice(first, last + 1).every(value => value === type || value === 'break');
+    }
+
     // Args приходят повторно после подтверждения из iframe. Не сбрасываем выделение.
-    const content = JSON.stringify([answer, item.links, item.bold, item.italic]);
+    const content = JSON.stringify([answer, item.lists, item.links, item.bold, item.italic]);
     useLayoutEffect(() => {
         const root = input.current;
         const saved = selection(root);
@@ -95,7 +112,10 @@ export function Answer({ item, patch, expanded = true, label = 'Ответ' }) {
             setForm(current ?? { start, end, href: '', newTab: false });
             return;
         }
-        if (key === 'unlink') {
+        if (listTypes.includes(key)) {
+            patch({ lists: lists.map((type, row) =>
+                row < first || row > last || type === 'break' ? type : active[key] ? '' : key) });
+        } else if (key === 'unlink') {
             patch({ links: links.filter(link => link !== current) });
         } else {
             const spans = item[key] ?? [];
@@ -123,7 +143,7 @@ export function Answer({ item, patch, expanded = true, label = 'Ответ' }) {
     }
 
     // Браузер может представить перенос строки как div, у которого нет символа переноса в textContent.
-    function insertText(text) {
+    function insertText(text, soft = false) {
         const root = input.current;
         const sel = window.getSelection();
         if (!selection(root)) return;
@@ -132,10 +152,10 @@ export function Answer({ item, patch, expanded = true, label = 'Ответ' }) {
         const node = document.createTextNode(text);
         range.insertNode(node);
         sel.collapse(node, node.length);
-        change();
+        change(soft);
     }
 
-    function change() {
+    function change(soft = false) {
         const root = input.current;
         const value = root.textContent;
         const caret = selection(root)?.end ?? value.length;
@@ -143,6 +163,14 @@ export function Answer({ item, patch, expanded = true, label = 'Ответ' }) {
         let from = 0;
         while (from < caret && answer[from] === value[from]) from++;
         const fields = { answer: value };
+        if (item.lists) {
+            const row = lineAt(from);
+            const inserted = value.slice(from, caret).split('\n').length - 1;
+            const next = lists.slice();
+            const type = soft ? 'break' : lists[blockStart(row)];
+            next.splice(row + 1, lineAt(caret - delta) - row, ...Array(inserted).fill(type));
+            fields.lists = next;
+        }
         for (const key of ['links', 'bold', 'italic']) {
             if (item[key]) fields[key] = shift(item[key], from, caret - delta, delta);
         }
@@ -189,7 +217,7 @@ export function Answer({ item, patch, expanded = true, label = 'Ответ' }) {
                     insertText(event.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n'));
                 }}
                 onInput={event => { if (!event.nativeEvent.isComposing) change(); }}
-                onCompositionEnd={change}
+                onCompositionEnd={() => change()}
                 onClick={event => {
                     if (event.target.closest('a') && window.getSelection().isCollapsed) {
                         const next = selection(input.current);
@@ -204,7 +232,14 @@ export function Answer({ item, patch, expanded = true, label = 'Ответ' }) {
                 onKeyDown={event => {
                     if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
                         event.preventDefault();
-                        insertText('\n');
+                        const range = selection(input.current);
+                        if (!range) return;
+                        const row = lineAt(range.start);
+                        if (!event.shiftKey && lists[row] && lists[row] !== 'break' && !lines[row].trim() && range.start === range.end) {
+                            patch({ lists: lists.slice().fill('', row, row + 1) });
+                        } else {
+                            insertText('\n', event.shiftKey);
+                        }
                         return;
                     }
                     const tool = tools.find(([, , key]) => key && event.code === 'Key' + key);
