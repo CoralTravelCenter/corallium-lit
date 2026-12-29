@@ -27,7 +27,10 @@
 | CollectionOverflow | `wrap`, `scroll` |
 | CollectionItemsLayout | `normal`, `alt`, `alternate` |
 | Порядок адаптивных значений | `phone / tablet / note / desktop / wide` |
-| Пороги контейнера, px | `0 / 768 / 1024 / 1280 / 1370` |
+| Ширина окна, px | `0 / 768 / 1024 / 1280 / 1370` |
+| Ширина контейнера, px | `0 / 608 / 864 / 1104 / 1368` |
+
+Размеры кнопок и префиксы служебных классов зависят от ширины окна. Для `layout` слайдера и коллекции и выбора изображения в баннере и карточке используется ширина контейнера компонента. Порог `compact` остаётся отдельным и равен 396 px.
 
 ## 1. Атрибуты и значения по умолчанию
 
@@ -38,14 +41,14 @@
 | [coral-main-banner](../src/coral/lib/components/main-banner.ts) | T | — |
 | [coral-image](../src/coral/lib/components/CoralImage/CoralImage.ts) | — | `src*: string`, `alt: string = ''`, `geotag: string`, `geotag-place: string`, `features-place: string` (по умолчанию `start start`). На внутреннем img задан `loading=lazy`; дополнительные attrs передаются в img за исключением `slot`, `part`, `exportparts`. |
 | [coral-intro](../src/coral/lib/components/intro.ts) | T | — |
-| [coral-icon](../src/coral/lib/components/icon.ts) | T, S | `icon*: string`, `icon-size: string`, `symbol-size: string`, `back-color: string`, `fore-color: string`. Цветовые fallback зависят от темы. Резервные размеры в CSS — 56/24 px. |
+| [coral-icon](../src/coral/lib/components/CoralIcon/CoralIcon.ts) | T, S | `icon: string`, `src: string` (путь или URL SVG). Непустой `src` имеет приоритет. При пустом или удалённом `src` используется `icon` с CDN. Размеры и цвета — `icon-size: string`, `symbol-size: string`, `back-color: string`, `fore-color: string`. Цветовые fallback зависят от темы. Резервные размеры в CSS — 56/24 px. |
 | [coral-tag](../src/coral/lib/components/tag.ts) | T | `icon: string`. Фон и текст используют тематические токены; внутренняя иконка получает вычисленную тему и `currentColor`. |
 | [coral-contact](../src/coral/lib/components/contact.ts) | T | — |
 | [coral-contact-generic](../src/coral/lib/components/contact-generic.ts) | T | —. Готовый блок контактов с внутренней collection, а не настраиваемая слотами оболочка. |
 | [coral-contact-list](../src/coral/lib/components/contact-list.ts) | T | — |
-| [coral-pictorial](../src/coral/lib/components/pictorial.ts) | T | `trait: PictorialTrait`, `layout: PictorialLayout`, `info-fraction: string`. Computed fallback: `plain`, `normal`; доля info — `1/2` для plain, `.382` для vivid. Числа и дроби разбирает `compute`. |
+| [coral-pictorial](../src/coral/lib/components/CoralPictorial/CoralPictorial.ts) | T | `trait: PictorialTrait`, `layout: PictorialLayout`, `info-fraction: string`, `auto-height` (`autoHeight: boolean = false`). В горизонтальном `plain` минимальная высота рассчитана по ширине изображения в пропорции 16:9. Начиная с контейнерного брейкпоинта `note`, `auto-height` снимает ограничение минимальной высоты у `plain` и `vivid`. Высоту определяет содержимое. В более узких контейнерах атрибут не влияет на компоновку, у `plain` сохраняется 16:9. Computed fallback: `plain`, `normal`; доля info — `1/2` для plain, `.382` для vivid. Числа и дроби разбирает `compute`. |
 | [coral-nav-button](../src/coral/lib/components/nav-button.ts) | T, S, D | `preset: left/right/up/down`, `icon: string`, `label: string`. Непустой `icon` приоритетнее preset; `label` приоритетнее подписи preset, затем fallback «Навигация». |
-| [coral-slider](../src/coral/lib/components/slider.ts) | T | `slides: string = '1 / 2 / 3 / 4 / 4'`, `gap: string = '24px'`, `loop: boolean = false`, `align: start/center/end = start`, `nav: on/off = on`, `pager-scale: PagerScale = discrete`, `prev-button: string`, `next-button: string` — CSS-селекторы внешних coral-nav-button, см. ниже. |
+| [coral-slider](../src/coral/lib/components/slider.ts) | T | `layout: string = '1 / 2 / 3 / 4 / 4'`, `gap: string = '24px'`, `loop: boolean = false`, `align: start/center/end = start`, `nav: on/off = on`, `pager-scale: PagerScale = discrete`, `prev-button: string`, `next-button: string` — CSS-селекторы внешних coral-nav-button, см. ниже. |
 | [coral-slide](../src/coral/lib/components/slide.ts) | — | — |
 | [coral-pager](../src/coral/lib/components/pager.ts) | T | `scale: PagerScale = discrete`, `shifters: on/off = on`. Состояние задаётся JS-свойствами, см. раздел 3. |
 | [coral-collection](../src/coral/lib/components/collection.ts) | T | `layout: string`, `overflow: CollectionOverflow = wrap`, `items-trait: string`, `items-layout: CollectionItemsLayout`, `pager-scale: PagerScale = discrete`. Fallback layout: `'1 strict / 2 auto / 3 auto / 4 auto / 4 auto'`. |
@@ -54,8 +57,8 @@
 | [coral-bubble](../src/coral/lib/components/bubble.ts) | T | `redirect-to: string`, `label: string`, `teleport-to: string` (CSS-селектор). Непустой redirect-to создаёт ссылку с `target=_blank` и `rel="noopener noreferrer"`; иначе создаётся button. Teleport перемещает сам host в конец первого совпадения в DOM документа; MutationObserver отслеживает появление и замену цели, изменения её атрибутов. Нет цели, селектор некорректен, указывает на сам bubble/его потомка или атрибут снят — возврат на исходное место. При удалении исходного владельца перемещённый bubble удаляется; явное удаление bubble не отменяется observer. |
 | [coral-accordion](../src/coral/lib/components/CoralAccordion/CoralAccordion.ts) | T | `open: boolean = false`, `faq: boolean = false` (включает разметку FAQPage), `name: string`, `mode: multi/single = multi`. В режиме `single` у пунктов с одинаковым непустым `name` в одном корне DOM может быть открыт только один пункт. В режиме `multi` пункты независимы. Наличие булевого атрибута включает его даже при значении `"false"`. |
 | [coral-aside](../src/coral/lib/components/aside.ts) | T | `label: string = 'Предложение'`. |
-| [coral-feature](../src/coral/lib/components/feature.ts) | T | — |
-| [coral-benefit](../src/coral/lib/components/benefit.ts) | T | `variant: light/accent = light` |
+| [coral-feature](../src/coral/lib/components/CoralFeature/CoralFeature.ts) | T | `variant: default/plain = default`. Вариант `plain` занимает отдельную строку без фона, скругления и внутренних отступов. Цвет текста наследуется. |
+| [coral-benefit](../src/coral/lib/components/CoralBenefit/CoralBenefit.ts) | T | `variant: light/accent/white = light`, `layout: default/header = default`. Вариант `white` использует акцентный заголовок. Необязательная иконка справа в `default`, перед заголовком над описанием в `header`. Без иконки заголовок занимает всю строку. |
 | [coral-tabs](../src/coral/lib/components/tabs.ts) | T | `label: string = Вкладки` |
 | [coral-tab](../src/coral/lib/components/tab.ts) | — | — |
 | [coral-page-nav](../src/coral/lib/components/page-nav.ts) | T | `label: string = Разделы страницы` |
@@ -123,7 +126,7 @@ coral-slider::part(pager-active-dot) { outline: 2px solid #b45309; }
 coral-collection::part(pager-shift-next-button) { border-radius: 8px; }
 ```
 
-Экспортируемые узлы условны: nav зависит от nav и адаптивных стилей, pager — от наличия прокрутки, dot/thumb — от режима шкалы. `active-dot` меняется вместе с состоянием pager. Правила, меняющие ширину/позицию track, viewport и slides, могут нарушить раскладку и расчёты прокрутки; наличие part не отменяет этого ограничения.
+Экспортируемые узлы условны: nav зависит от nav и адаптивных стилей, pager — от наличия прокрутки, dot/thumb — от режима шкалы. `active-dot` меняется вместе с состоянием pager. Правила, меняющие ширину/позицию track, viewport и slide, могут нарушить раскладку и расчёты прокрутки; наличие part не отменяет этого ограничения.
 
 Popup `variant="text"` заменяет крестик на базовую `coral-button size="small" trait="pale"` с текстом «Закрыть» над правым краем диалога с зазором 16px. Верхний внешний padding: `calc(var(--popup-padding) + 2rem)`. Без variant или при `variant="default"` остаётся крестик. Обе кнопки используют part `popup-close` и прежний обработчик close-click.
 
