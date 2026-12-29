@@ -8,9 +8,13 @@ import type { CoralButton } from '@components/CoralButton/CoralButton';
 @customElement('coral-button-group')
 export class CoralButtonGroup extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Оформление обычных кнопок группы. */
     @property({ reflect: true }) accessor trait: ButtonTrait | undefined;
+    /** Оформление кнопок группы с атрибутом primary. */
     @property({ attribute: 'primary-trait', reflect: true }) accessor primaryTrait: ButtonTrait | undefined;
+    /** Размер кнопки. Укажите от одного до пяти значений small, medium или large через /, например small / medium / large. */
     @property({ reflect: true }) accessor size: ResponsiveButtonSize | undefined;
+    /** Форма кнопки. */
     @property({ reflect: true, useDefault: true }) accessor shape: ButtonShape = 'pill';
 
     protected updated() {

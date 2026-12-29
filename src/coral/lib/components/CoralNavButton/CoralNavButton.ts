@@ -10,10 +10,15 @@ const labels = { left: 'Предыдущий элемент', right: 'Следу
 @customElement('coral-nav-button')
 export class CoralNavButton extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Направление навигации. Задаёт стандартную иконку и подпись. */
     @property({ reflect: true }) accessor preset: keyof typeof labels | undefined;
+    /** Имя иконки вместо стандартной для выбранного направления. */
     @property({ reflect: true }) accessor icon: string | undefined;
+    /** Доступное название для программ чтения с экрана. */
     @property({ reflect: true }) accessor label: string | undefined;
+    /** Форма кнопки. */
     @property({ reflect: true, useDefault: true }) accessor shape: ButtonShape = 'pill';
+    /** Отключает действие кнопки. */
     @property({ type: Boolean, reflect: true, useDefault: true }) accessor disabled = false;
     @query('button') private accessor button!: HTMLButtonElement;
     private readonly attributesObserver = new MutationObserver(() => this.requestUpdate());

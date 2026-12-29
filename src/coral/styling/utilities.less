@@ -106,9 +106,10 @@
     .type(heading-32, { .text-style-heading-2(); });
     .type(heading-36, { .text-style-heading-1(); });
 
-    .type(display-32, { .text-style-kv-title-s(); });
-    .type(display-40, { .text-style-kv-title-m(); });
-    .type(display-56, { .text-style-kv-title-l(); });
+    .type(display-28, { .kv-line-xs(); });
+    .type(display-32, { .kv-line-s(); });
+    .type(display-40, { .kv-line-m(); });
+    .type(display-56, { .kv-line-l(); });
 
     // Generate broad rules first so individual sides can override them.
     each(@spacing-properties, .(@property, @name) {

@@ -20,6 +20,7 @@ document.head.append(siteStyle);
 @customElement('coral-aside')
 export class CoralAside extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Доступное название для программ чтения с экрана. */
     @property({ reflect: true, useDefault: true }) accessor label = 'Предложение';
     @query('.aside') private accessor layer!: HTMLElement;
     @query('.trigger') private accessor trigger!: HTMLButtonElement;

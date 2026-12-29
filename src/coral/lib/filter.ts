@@ -2,7 +2,40 @@ import { svg, render } from 'lit';
 
 let sequence = 0;
 
+// Keep the requested spelling as the key: both files may exist and differ.
+const iconUrls = new Map<string, Promise<string | undefined>>();
+
+function loadIcon(url: string) {
+    return new Promise<string | undefined>(resolve => {
+        const image = new Image();
+        image.onload = () => resolve(url);
+        image.onerror = () => resolve(undefined);
+        image.src = url;
+    });
+}
+
+function resolveIcon(name: string) {
+    const cached = iconUrls.get(name);
+    if (cached) return cached;
+
+    const base = 'https://b2ccdn.coral.ru/content/lib/corallium/icons/';
+    const url = `${base}${name}.svg`;
+    const parts = /^(\w+)(--?)(\w+)\2(\w+)$/.exec(name);
+    if (!parts) return Promise.resolve(url);
+
+    const alternate = [parts[1], parts[3], parts[4]].join(parts[2] === '-' ? '--' : '-');
+    const pending = loadIcon(url)
+        .then(src => src ?? loadIcon(`${base}${alternate}.svg`))
+        .then(src => {
+            if (!src) iconUrls.delete(name);
+            return src;
+        });
+    iconUrls.set(name, pending);
+    return pending;
+}
+
 export class IconFilter {
+    private revision = 0;
     private readonly id = `coral-filter-${sequence++}`;
     private target?: HTMLElement;
     private readonly containers: SVGSVGElement[] = [];
@@ -55,10 +88,14 @@ export class IconFilter {
             }
             this.visibility.observe(target);
         }
+        const revision = ++this.revision;
         for (const [key, icon] of Object.entries(icons)) {
-            const src = typeof icon === 'string' ? `https://b2ccdn.coral.ru/content/lib/corallium/icons/${icon}.svg` : icon?.src;
-            const url = icon ? `url(${JSON.stringify(src)})` : 'none';
-            target.style.setProperty(`--${key}-url`, url);
+            const apply = (src?: string) => {
+                if (revision !== this.revision) return;
+                target.style.setProperty(`--${key}-url`, src ? `url(${JSON.stringify(src)})` : 'none');
+            };
+            apply(typeof icon === 'string' ? undefined : icon?.src);
+            if (typeof icon === 'string' && icon) resolveIcon(icon).then(apply);
             target.style.setProperty(`--${key}-content`, icon ? "''" : 'none');
         }
         this.tint();
@@ -66,6 +103,7 @@ export class IconFilter {
     }
 
     clear() {
+        this.revision++;
         this.visibility.disconnect();
         cancelAnimationFrame(this.frame);
         for (const container of this.containers) container.remove();

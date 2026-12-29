@@ -6,8 +6,11 @@ import { ThemedElement } from '@lib/theme';
 @customElement('coral-bubble')
 export class CoralBubble extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Адрес перехода. Без адреса элемент работает как кнопка. */
     @property({ attribute: 'redirect-to', reflect: true }) accessor redirectTo: string | undefined;
+    /** CSS-селектор контейнера, в который переносится элемент. */
     @property({ attribute: 'teleport-to', reflect: true }) accessor teleportTo: string | undefined;
+    /** Доступное название для программ чтения с экрана. */
     @property({ reflect: true }) accessor label: string | undefined;
     private origin?: Comment;
     private destination?: Element;

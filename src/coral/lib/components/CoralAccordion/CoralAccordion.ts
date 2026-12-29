@@ -3,72 +3,14 @@ import { customElement, property, query } from 'lit/decorators.js';
 import { ThemedElement } from '@lib/theme';
 import styles from './CoralAccordion.less?inline';
 
-function faqText(node: Node): string {
-    if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? '';
-    if (!(node instanceof Element) || node.matches('script, style, template, [hidden], coral-accordion')) return '';
-    const text = Array.from(node.childNodes, faqText).join('');
-    return node.matches('br, p, div, li, ul, ol, section, h1, h2, h3, h4, h5, h6') ? ' ' + text + ' ' : text;
-}
-
-function slotText(slot: HTMLSlotElement) {
-    return slot.assignedNodes().map(faqText).join('').replace(/\s+/g, ' ').trim();
-}
-
-function createFaqPage(doc: Document) {
-    const items = new Set<CoralAccordion>();
-    const script = doc.createElement('script');
-    script.type = 'application/ld+json';
-    let pending = false;
-
-    function schedule() {
-        if (pending) return;
-        pending = true;
-        queueMicrotask(() => {
-            pending = false;
-            const mainEntity = [];
-            for (const item of items) {
-                const root = item.shadowRoot!;
-                const name = slotText(root.querySelector<HTMLSlotElement>('slot[name="summary"]')!);
-                const text = slotText(root.querySelector<HTMLSlotElement>('slot:not([name])')!);
-                if (name && text) mainEntity.push({
-                    '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text }
-                });
-            }
-            if (!mainEntity.length) {
-                script.remove();
-                return;
-            }
-            const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity });
-            const content = json.replace(/</g, '\\u003c');
-            if (script.textContent !== content) script.textContent = content;
-            if (!script.isConnected) doc.head.append(script);
-        });
-    }
-
-    return (item: CoralAccordion) => {
-        items.add(item);
-        const observer = new MutationObserver(schedule);
-        observer.observe(item, {
-            childList: true, subtree: true, characterData: true, attributeFilter: ['slot', 'hidden']
-        });
-        schedule();
-        return () => {
-            observer.disconnect();
-            items.delete(item);
-            schedule();
-        };
-    };
-}
-
-const faqPages = new WeakMap<Document, ReturnType<typeof createFaqPage>>();
-
 @customElement('coral-accordion')
 export class CoralAccordion extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Имя группы для совместной работы пунктов в режиме single. */
     @property({ reflect: true }) accessor name: string | undefined;
+    /** В режиме single открытие пункта закрывает другие пункты той же группы. */
     @property({ reflect: true, useDefault: true }) accessor mode: 'multi' | 'single' = 'multi';
-    @property({ type: Boolean, reflect: true }) accessor faq = false;
-    private unregisterFaq?: () => void;
+    /** Открывает содержимое пункта. */
     @property({ type: Boolean })
     get open() { return this.hasAttribute('open'); }
     set open(value: boolean) { this.toggleAttribute('open', Boolean(value)); }
@@ -97,16 +39,6 @@ export class CoralAccordion extends ThemedElement {
     protected updated() {
         super.updated();
         this.synchronize();
-        if (!this.isConnected) return;
-        if (this.faq && !this.unregisterFaq) {
-            const doc = this.ownerDocument;
-            const register = faqPages.get(doc) ?? createFaqPage(doc);
-            faqPages.set(doc, register);
-            this.unregisterFaq = register(this);
-        } else if (!this.faq) {
-            this.unregisterFaq?.();
-            this.unregisterFaq = undefined;
-        }
     }
 
     private synchronize() {
@@ -126,8 +58,6 @@ export class CoralAccordion extends ThemedElement {
     }
 
     disconnectedCallback() {
-        this.unregisterFaq?.();
-        this.unregisterFaq = undefined;
         this.changes.disconnect();
         super.disconnectedCallback();
     }

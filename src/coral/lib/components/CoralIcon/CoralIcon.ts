@@ -9,12 +9,19 @@ import { IconFilter } from '@lib/filter';
 @customElement('coral-icon')
 export class CoralIcon extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Имя иконки из каталога. */
     @property({ reflect: true }) accessor icon = '';
+    /** Адрес файла иконки. Имеет приоритет перед icon. */
     @property({ reflect: true, useDefault: true }) accessor src = '';
+    /** Форма подложки иконки. */
     @property({ reflect: true, useDefault: true }) accessor shape: ButtonShape = 'pill';
+    /** Размер подложки иконки. */
     @property({ attribute: 'icon-size', reflect: true }) accessor iconSize: string | undefined;
+    /** Размер символа внутри подложки. */
     @property({ attribute: 'symbol-size', reflect: true }) accessor symbolSize: string | undefined;
+    /** Цвет подложки. */
     @property({ attribute: 'back-color', reflect: true }) accessor backColor: string | undefined;
+    /** Цвет символа. */
     @property({ attribute: 'fore-color', reflect: true }) accessor foreColor: string | undefined;
     private readonly filter = new IconFilter();
 
@@ -37,6 +44,7 @@ export class CoralIcon extends ThemedElement {
         this.style.setProperty('--back-default-color', this.dark ? tokens.footer_color_header_bg_accent_alt__dark : tokens.footer_color_header_bg_accent_alt__light);
         this.style.setProperty('--coral-icon-back-border-radius', this.shape === 'rounded' ? tokens.border_radius_s_m : '50%');
         const src = this.src?.trim();
+        this.style.setProperty('--coral-icon-fit', src ? 'cover' : 'contain');
         const icon = src ? { src } : this.icon;
         this.style.setProperty('--coral-icon-icon-filter-unique-url', this.filter.sync(icon ? this : undefined, { icon }));
     }

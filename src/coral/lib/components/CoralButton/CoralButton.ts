@@ -9,12 +9,19 @@ import type { CoralButtonGroup } from '@components/CoralButtonGroup/CoralButtonG
 @customElement('coral-button')
 export class CoralButton extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Вариант оформления кнопки. */
     @property({ reflect: true }) accessor trait: ButtonTrait | undefined;
+    /** Форма кнопки. */
     @property({ reflect: true }) accessor shape: ButtonShape | undefined;
+    /** Размер кнопки. Укажите от одного до пяти значений small, medium или large через /, например small / medium / large. */
     @property({ reflect: true }) accessor size: ResponsiveButtonSize | undefined;
+    /** Имя иконки перед текстом кнопки. */
     @property({ attribute: 'icon-prefix', reflect: true }) accessor iconPrefix: string | undefined;
+    /** Имя иконки после текста кнопки. */
     @property({ attribute: 'icon-suffix', reflect: true }) accessor iconSuffix: string | undefined;
+    /** Выделяет основную кнопку в группе оформлением primary-trait. */
     @property({ type: Boolean, reflect: true, useDefault: true }) accessor primary = false;
+    /** Отключает действие кнопки. */
     @property({ type: Boolean, reflect: true, useDefault: true }) accessor disabled = false;
     @query('slot') private accessor actionSlot!: HTMLSlotElement;
     private readonly filter = new IconFilter();
@@ -41,14 +48,19 @@ export class CoralButton extends ThemedElement {
         super.attributeChangedCallback(name, previous, value);
     }
 
-    // Only the nearest group supplies defaults. A consumer write takes ownership.
+    // The nearest group owns trait. Shape and size remain overridable defaults.
     private syncGroup(group: CoralButtonGroup | null) {
+        if (group) {
+            this.trait = (this.primary ? group.primaryTrait : group.trait) || undefined;
+            this.inherited.add('trait');
+        } else if (this.inherited.delete('trait')) {
+            this.removeAttribute('trait');
+        }
         const defaults = {
-            trait: this.primary ? group?.primaryTrait ?? group?.trait : group?.trait,
             shape: group?.shape,
             size: group?.size
         };
-        for (const name of ['trait', 'shape', 'size'] as const) {
+        for (const name of ['shape', 'size'] as const) {
             // A JS override can precede Lit's reflection to the host attribute.
             const current = this[name];
             if (current != null && (!this.inherited.has(name) || current !== this.getAttribute(name))) {

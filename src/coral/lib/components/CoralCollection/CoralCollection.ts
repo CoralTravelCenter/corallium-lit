@@ -9,10 +9,15 @@ import type { CollectionItemsLayout, CollectionOverflow, PagerScale } from '@/co
 @customElement('coral-collection')
 export class CoralCollection extends ResponsiveElement {
     static styles = unsafeCSS(styles);
+    /** Число колонок и режим ширины на каждом пороге, например 1 strict / 2 auto. */
     @property({ reflect: true }) accessor layout: string | undefined;
+    /** Перенос карточек на новую строку или горизонтальная прокрутка. */
     @property({ reflect: true, useDefault: true }) accessor overflow: CollectionOverflow = 'wrap';
+    /** Оформление карточек коллекции. */
     @property({ attribute: 'items-trait', reflect: true }) accessor itemsTrait: string | undefined;
+    /** Расположение изображения и текста. Значение alternate чередует стороны. */
     @property({ attribute: 'items-layout', reflect: true }) accessor itemsLayout: CollectionItemsLayout | undefined;
+    /** Вид шкалы страниц. Значение off скрывает шкалу. */
     @property({ attribute: 'pager-scale', reflect: true, useDefault: true }) accessor pagerScale: PagerScale = 'discrete';
     @query('.items-container') private accessor list!: HTMLElement;
     private readonly defaults = createDefaults(['layout']);
