@@ -7,6 +7,7 @@ import { classMap } from 'lit/directives/class-map.js';
 @customElement('coral-feature')
 export class CoralFeature extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Вариант оформления. */
     @property({ reflect: true, useDefault: true }) accessor variant: 'default' | 'plain' = 'default';
 
     protected render() {

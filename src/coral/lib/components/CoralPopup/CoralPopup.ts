@@ -9,10 +9,15 @@ import { connectAutoShow } from './popup-auto';
 @customElement('coral-popup')
 export class CoralPopup extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Задержка автоматического показа в миллисекундах. Для показа нужен уникальный id. */
     @property({ attribute: 'auto-show', reflect: true }) accessor autoShow: string | undefined;
+    /** CSS-селекторы элементов, исчезновения которых ждёт окно перед автоматическим показом. */
     @property({ attribute: 'guard-selectors', reflect: true }) accessor guardSelectors: string | undefined;
+    /** Время бездействия в миллисекундах, после которого начинается новый сеанс. */
     @property({ attribute: 'session-timeout', reflect: true, useDefault: true }) accessor sessionTimeout = '1800000';
+    /** Доступное название для программ чтения с экрана. */
     @property({ reflect: true }) accessor label: string | undefined;
+    /** Вариант содержимого окна. Для текстового предложения выберите text. */
     @property({ reflect: true, useDefault: true }) accessor variant: 'default' | 'text' = 'default';
     @state() private accessor mounted = false;
     @query('dialog') private accessor dialog!: HTMLDialogElement | null;

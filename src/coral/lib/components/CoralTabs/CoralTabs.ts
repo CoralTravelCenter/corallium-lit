@@ -8,6 +8,7 @@ import { scrollToItem } from '@lib/scroll';
 @customElement('coral-tabs')
 export class CoralTabs extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Доступное название для программ чтения с экрана. */
     @property({ reflect: true, useDefault: true }) accessor label = 'Вкладки';
     @query('.tablist') private accessor list!: HTMLElement;
     private controller?: ReturnType<typeof connectTabs>;

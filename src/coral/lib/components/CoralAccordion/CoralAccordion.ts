@@ -65,10 +65,14 @@ const faqPages = new WeakMap<Document, ReturnType<typeof createFaqPage>>();
 @customElement('coral-accordion')
 export class CoralAccordion extends ThemedElement {
     static styles = unsafeCSS(styles);
+    /** Имя группы для совместной работы пунктов в режиме single. */
     @property({ reflect: true }) accessor name: string | undefined;
+    /** В режиме single открытие пункта закрывает другие пункты той же группы. */
     @property({ reflect: true, useDefault: true }) accessor mode: 'multi' | 'single' = 'multi';
+    /** Добавляет вопрос и ответ в разметку FAQPage. */
     @property({ type: Boolean, reflect: true }) accessor faq = false;
     private unregisterFaq?: () => void;
+    /** Открывает содержимое пункта. */
     @property({ type: Boolean })
     get open() { return this.hasAttribute('open'); }
     set open(value: boolean) { this.toggleAttribute('open', Boolean(value)); }

@@ -13,13 +13,21 @@ const slideSlots = new WeakMap<Element, { owner: CoralSlider; original: string |
 @customElement('coral-slider')
 export class CoralSlider extends ResponsiveElement {
     static styles = unsafeCSS(styles);
+    /** Число видимых слайдов для разных размеров контейнера через /. */
     @property({ reflect: true, useDefault: true }) accessor layout = '1 / 2 / 3 / 4 / 4';
+    /** Расстояние между слайдами в единицах CSS. */
     @property({ reflect: true, useDefault: true }) accessor gap = '24px';
+    /** Разрешает переход с последнего слайда на первый и обратно. */
     @property({ type: Boolean, reflect: true, useDefault: true }) accessor loop = false;
+    /** Выравнивание слайда в области просмотра. */
     @property({ reflect: true, useDefault: true }) accessor align: 'start' | 'center' | 'end' = 'start';
+    /** Показывает или скрывает навигационные кнопки. */
     @property({ reflect: true, useDefault: true }) accessor nav: 'on' | 'off' = 'on';
+    /** Вид шкалы страниц. Значение off скрывает шкалу. */
     @property({ attribute: 'pager-scale', reflect: true, useDefault: true }) accessor pagerScale: PagerScale = 'discrete';
+    /** CSS-селектор внешней кнопки перехода назад. */
     @property({ attribute: 'prev-button', reflect: true }) accessor prevButton: string | undefined;
+    /** CSS-селектор внешней кнопки перехода вперёд. */
     @property({ attribute: 'next-button', reflect: true }) accessor nextButton: string | undefined;
     @query('.viewport') private accessor viewport!: HTMLElement;
     @query('.track') private accessor track!: HTMLElement;

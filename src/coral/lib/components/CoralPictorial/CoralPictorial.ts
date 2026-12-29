@@ -9,9 +9,13 @@ import { validLayoutKeys, type PictorialLayout, type PictorialTrait } from '@/co
 @customElement('coral-pictorial')
 export class CoralPictorial extends ResponsiveElement {
     static styles = unsafeCSS(styles);
+    /** Вариант оформления карточки. */
     @property({ reflect: true }) accessor trait: PictorialTrait | undefined;
+    /** Вариант alt меняет местами изображение и текст. */
     @property({ reflect: true }) accessor layout: PictorialLayout | undefined;
+    /** Доля ширины карточки под текст в виде числа или дроби. */
     @property({ attribute: 'info-fraction', reflect: true }) accessor infoFraction: string | undefined;
+    /** Определяет высоту карточки по содержимому в широком контейнере. */
     @property({ attribute: 'auto-height', type: Boolean, reflect: true, useDefault: true }) accessor autoHeight = false;
     private readonly defaults = createDefaults();
 
