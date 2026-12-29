@@ -40,12 +40,32 @@ export const contactList = count => `<coral-contact-list>
     <h2 slot="heading">Мы на связи</h2>
 ${Array(count).fill(indent(contact)).join('\n')}
 </coral-contact-list>`;
-const tabs = `<coral-tabs label="Варианты отдыха">
-    <coral-button slot="tabs"><button type="button">На море</button></coral-button>
-    <coral-button slot="tabs"><button type="button">В горах</button></coral-button>
-    <coral-tab><p class="coral-text-base">Песчаный пляж, тёплое море и семейные отели.</p></coral-tab>
-    <coral-tab><p class="coral-text-base">Пешие маршруты и отдых среди горных вершин.</p></coral-tab>
-</coral-tabs>`;
+export const restTabs = [
+    ['На море', 'Песчаный пляж, тёплое море и семейные отели.'],
+    ['В горах', 'Пешие маршруты и отдых среди горных вершин.'],
+];
+
+export const hotelSections = [
+    ['Об отеле', 'Просторные номера и завтраки с видом на море.', 'hotel'],
+    ['Пляж', 'Оборудованный пляж в пяти минутах ходьбы.', 'beach'],
+];
+
+export function tabsHtml(items) {
+    const buttons = items.map(([name, , options = '']) =>
+        `    <coral-button slot="tabs"${options}><button type="button">${name}</button></coral-button>`);
+    const panels = items.map(([, text]) => `    <coral-tab><p class="coral-text-base">${text}</p></coral-tab>`);
+    return ['<coral-tabs label="Варианты отдыха">', ...buttons, ...panels, '</coral-tabs>'].join('\n');
+}
+
+export function pageNavHtml(items) {
+    const buttons = items.map(([name, , id]) =>
+        `    <coral-button><a href="#story-page-nav-${id}">${name}</a></coral-button>`);
+    const sections = items.map(([name, text, id]) => `<section id="story-page-nav-${id}">
+    <h2 class="coral-heading-24">${name}</h2>
+    <p class="coral-text-base">${text}</p>
+</section>`);
+    return ['<coral-page-nav label="Об отеле">', ...buttons, '</coral-page-nav>', ...sections].join('\n');
+}
 
 export const examples = {
     'coral-button': {
@@ -156,26 +176,21 @@ export const examples = {
         group: 'Навигация',
         title: 'Вкладки',
         description: 'Разделяйте близкое по смыслу содержимое без перехода на другую страницу. Порядок кнопок должен совпадать с порядком панелей.',
-        html: tabs,
+        html: tabsHtml(restTabs),
         controls: { label: 'Варианты отдыха' },
     },
     'coral-tab': {
         group: 'Навигация',
         title: 'Панель вкладки',
         description: 'Размещайте панель прямым потомком <coral-tabs>. Родитель управляет её видимостью и связью с кнопкой вкладки.',
-        html: tabs,
+        html: tabsHtml(restTabs),
         controls: {},
     },
     'coral-page-nav': {
         group: 'Навигация',
         title: 'Навигация по странице',
         description: 'Помогайте перейти к разделам длинной страницы. Используйте якорные ссылки на существующие уникальные id.',
-        html: `<coral-page-nav label="Об отеле">
-    <coral-button><a href="#story-page-nav-hotel">Об отеле</a></coral-button>
-    <coral-button><a href="#story-page-nav-beach">Пляж</a></coral-button>
-</coral-page-nav>
-<section id="story-page-nav-hotel" style="min-height:320px;padding-block:32px"><h2 class="coral-heading-24">Об отеле</h2><p class="coral-text-base">Просторные номера и завтраки с видом на море.</p></section>
-<section id="story-page-nav-beach" style="min-height:320px;padding-block:32px"><h2 class="coral-heading-24">Пляж</h2><p class="coral-text-base">Оборудованный пляж в пяти минутах ходьбы.</p></section>`,
+        html: pageNavHtml(hotelSections),
         controls: { label: 'Об отеле' },
     },
     'coral-accordion': {

@@ -233,8 +233,8 @@ function fieldsFor(tag) {
     return { ...controls, theme: ['inherit', 'dark', 'light', 'system'] };
 }
 
-export function controlsFor(tag, content = {}) {
-    const labels = { ...commonLabels, ...componentLabels[tag] };
+export function controlsFor(tag, content = {}, extraLabels = {}) {
+    const labels = { ...commonLabels, ...componentLabels[tag], ...extraLabels };
     const args = {};
     const argTypes = {};
     for (const [key, spec] of Object.entries({ ...fieldsFor(tag), ...content })) {
@@ -251,6 +251,37 @@ export function controlsFor(tag, content = {}) {
     const include = Object.keys(args).flatMap(key => [key, labels[key]]);
     const controls = include.length ? { include } : { disable: true };
     return { args, argTypes, parameters: { controls } };
+}
+
+export function navigationStory(tag, items, markup) {
+    const fields = {};
+    const labels = {};
+    const tabs = tag === 'coral-tabs';
+    items.forEach(([name, text], index) => {
+        const n = index + 1;
+        fields['name' + n] = name;
+        fields['text' + n] = text;
+        labels['name' + n] = (tabs ? 'Вкладка ' : 'Раздел ') + n + ' · название';
+        labels['text' + n] = (tabs ? 'Вкладка ' : 'Раздел ') + n + ' · текст';
+    });
+    const controls = controlsFor(tag, fields, labels);
+    controls.parameters.exampleHtml = markup;
+    return {
+        ...controls,
+        render: (args, context) => renderComponent(args, context, element => {
+            const actions = element.querySelectorAll(tabs ? 'button' : 'a');
+            const panels = element.parentNode.querySelectorAll(tabs ? 'coral-tab' : 'section');
+            panels.forEach((panel, index) => {
+                const name = args['name' + (index + 1)].trim() || items[index][0];
+                actions[index].textContent = name;
+                if (!tabs) panel.querySelector('h2').textContent = name;
+                const text = args['text' + (index + 1)];
+                const paragraph = panel.querySelector('p');
+                if (text) paragraph.textContent = text;
+                else paragraph.remove();
+            });
+        }),
+    };
 }
 
 // Подсветка не меняет копируемую строку. В том числе сохраняем текст скрипта и экранирование.

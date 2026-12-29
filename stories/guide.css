@@ -410,3 +410,13 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
 .icon-card coral-icon { transition: none; }
 .icon-card a:is(:hover, :focus-visible), .icon-search button:hover { color: var(--accent); background: var(--surface); }
 .icon-card a:focus-visible, .icon-search button:focus-visible { outline: 2px solid var(--accent); }
+
+/* Место для перехода по якорям в коротких демонстрационных разделах. */
+.demo[data-component="coral-page-nav"] > section {
+    min-height: 240px;
+    padding-block: 28px;
+    box-sizing: border-box;
+}
+.demo[data-component="coral-page-nav"] > section + section { border-top: 1px solid var(--line); }
+.demo[data-component="coral-page-nav"] > section > h2 { margin: 0 0 12px; }
+.demo[data-component="coral-page-nav"] > section > p { margin: 0; max-width: 64ch; }
