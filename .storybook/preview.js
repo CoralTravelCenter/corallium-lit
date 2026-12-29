@@ -1,4 +1,5 @@
 import './ui.css';
+import { componentTheme } from './themes.js';
 import '../src/coral/lib/index.ts';
 import '../stories/guide.css';
 import { getService } from 'storybook/preview-api';
@@ -21,13 +22,7 @@ export default {
         return { docs };
     }],
     globalTypes: {
-        theme: {
-            description: 'Тема компонентов',
-            toolbar: {
-                icon: 'paintbrush', dynamicTitle: true,
-                items: [{ value: 'light', title: 'Светлая' }, { value: 'dark', title: 'Тёмная' }],
-            },
-        },
+        theme: { description: 'Тема компонентов' },
         typography: {
             description: 'Русская типографика текста примеров',
             toolbar: {
@@ -36,9 +31,11 @@ export default {
             },
         },
     },
-    initialGlobals: { theme: 'light', typography: true },
+    initialGlobals: { theme: componentTheme(), typography: true },
     decorators: [(story, context) => {
-        document.documentElement.dataset.pageTheme = context.globals.theme;
+        // Иконки каталога относятся к интерфейсу, а не к демонстрации компонента.
+        const catalog = ['basics--icons', 'basics--icon-filters'].includes(context.id);
+        document.documentElement.dataset.pageTheme = catalog ? 'dark' : context.globals.theme;
         return story();
     }],
     parameters: {
