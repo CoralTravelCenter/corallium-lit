@@ -1,14 +1,14 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralContact/CoralContact.ts';
 import { expect } from 'storybook/test';
-import { componentDocs, controlsFor, prepareContact, renderComponent } from './component.js';
+import { controlsFor, prepareContact, renderComponent } from './component.js';
 import { emailContact, phoneContact } from './examples.js';
 
 export default {
     id: 'coral-contact',
     title: 'Контакты/Контакт',
     component: 'coral-contact',
-    tags: ['autodocs'],
-    parameters: { docs: componentDocs },
+    tags: ['!dev'],
 };
 
 const icons = {
@@ -23,7 +23,8 @@ function contactStory(data) {
     return {
         ...controls,
         render: (args, context) => renderComponent(args, context, prepareContact),
-        play: async ({ canvasElement, canvas, args }) => {
+        play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
             const contact = canvasElement.querySelector('coral-contact');
             await contact.updateComplete;
             const value = (args.phone ?? args.email).trim();
@@ -54,5 +55,5 @@ function contactStory(data) {
 
 export const Example = { name: 'Контакт', ...contactStory(phoneContact) };
 export const Email = { name: 'Электронная почта', ...contactStory(emailContact) };
-export const WithoutIcon = { name: 'Без иконки', ...contactStory({ ...phoneContact, icon: '' }) };
-export const WithoutButton = { name: 'Без кнопки', ...contactStory({ ...phoneContact, actionLabel: '' }) };
+export const WithoutIcon = { tags: ['!dev'], name: 'Без иконки', ...contactStory({ ...phoneContact, icon: '' }) };
+export const WithoutButton = { tags: ['!dev'], name: 'Без кнопки', ...contactStory({ ...phoneContact, actionLabel: '' }) };

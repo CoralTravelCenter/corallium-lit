@@ -10,10 +10,12 @@ export default {
         if (!component) return {};
         const service = getService('core/docgen', { internal: true });
         const docs = await service.queries.docgen.loaded({ id: component });
-        const child = { 'coral-tabs': 'coral-tab', 'coral-slider': 'coral-slide' }[component];
-        if (child && viewMode === 'docs') {
-            const nested = await service.queries.docgen.loaded({ id: child });
-            return { docs, child, nested };
+        const children = { 'coral-tabs': ['coral-tab'], 'coral-slider': ['coral-slide', 'coral-nav-button'] }[component];
+        if (children && viewMode === 'docs') {
+            const nested = await Promise.all(children.map(async id => ({
+                id, docs: await service.queries.docgen.loaded({ id }),
+            })));
+            return { docs, nested };
         }
         return { docs };
     }],
@@ -25,8 +27,15 @@ export default {
                 items: [{ value: 'light', title: 'Светлая' }, { value: 'dark', title: 'Тёмная' }],
             },
         },
+        typography: {
+            description: 'Русская типографика текста примеров',
+            toolbar: {
+                title: 'Типографика', icon: 'paragraph',
+                items: [{ value: true, title: 'Типографика включена' }, { value: false, title: 'Типографика выключена' }],
+            },
+        },
     },
-    initialGlobals: { theme: 'light' },
+    initialGlobals: { theme: 'light', typography: true },
     decorators: [(story, context) => {
         document.documentElement.dataset.pageTheme = context.globals.theme;
         return story();

@@ -86,9 +86,10 @@
 | `coral-heading-28` | 28 / 36 | 600 | `coral-heading-lg`, `coral-h3` |
 | `coral-heading-32` | 32 / 40 | 600 | `coral-heading-xl`, `coral-h2` |
 | `coral-heading-36` | 36 / 44 | 600 | `coral-heading-2xl`, `coral-h1` |
-| `coral-display-32` | 32 / 40 | 300 | `coral-display-s` |
-| `coral-display-40` | 40 / 48 | 300 | `coral-display-m` |
-| `coral-display-56` | 56 / 64 | 300 | `coral-display-l` |
+| `coral-display-28` | 28 / 36 | 600 | — |
+| `coral-display-32` | 32 / 40 | 600 | `coral-display-s` |
+| `coral-display-40` | 40 / 48 | 600 | `coral-display-m` |
+| `coral-display-56` | 56 / 64 | 600 | `coral-display-l` |
 
 Именные отступы удалены без алиасов.
 У `coral-h6` нет прямой замены. При миграции выбирайте стиль по макету.

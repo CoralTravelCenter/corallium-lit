@@ -26,6 +26,12 @@ function accordion(count, defaults = {}) {
         labels['answer' + i] = 'Ответ ' + (i + 1);
     });
     const controls = controlsFor('coral-accordion', { ...fields, ...defaults }, labels);
+    if (count === 1) {
+        controls.parameters.controls.exclude = ['mode', controls.argTypes.mode.name, 'name', controls.argTypes.name.name];
+    } else {
+        controls.argTypes.name.if = { arg: 'mode', eq: 'single' };
+        if (controls.argTypes.secondOpen) controls.argTypes.secondOpen.if = { arg: 'mode', eq: 'multi' };
+    }
     return {
         ...controls,
         render: (args, context) => renderComponent(args, context, first => {
@@ -104,6 +110,7 @@ export const Example = {
 };
 
 export const Open = {
+    tags: ['!dev'],
     ...Example,
     name: 'Открытый ответ',
     args: { ...Example.args, open: true },
@@ -127,6 +134,7 @@ export const Multi = {
 };
 
 export const Faq = {
+    tags: ['!dev'],
     ...Example,
     name: 'Частые вопросы',
     ...group,
@@ -134,6 +142,7 @@ export const Faq = {
 };
 
 export const CustomIcon = {
+    tags: ['!dev'],
     ...Example,
     name: 'Своя иконка',
     ...accordion(1, { icon: 'ui--downarrow--regular' }),

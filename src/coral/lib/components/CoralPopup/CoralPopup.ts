@@ -19,6 +19,8 @@ export class CoralPopup extends ThemedElement {
     @property({ reflect: true }) accessor label: string | undefined;
     /** Вариант содержимого окна. Для текстового предложения выберите text. */
     @property({ reflect: true, useDefault: true }) accessor variant: 'default' | 'text' = 'default';
+    /** Кнопка закрытия. В режиме auto у текстового окна появляется надпись «Закрыть», у обычного — крестик. */
+    @property({ attribute: 'close-variant', reflect: true, useDefault: true }) accessor closeVariant: 'auto' | 'icon' | 'text' = 'auto';
     @state() private accessor mounted = false;
     @query('dialog') private accessor dialog!: HTMLDialogElement | null;
     @query('.popup-dialog') private accessor panel!: HTMLElement | null;
@@ -147,14 +149,14 @@ export class CoralPopup extends ThemedElement {
 
     protected render() {
         if (!this.mounted) return nothing;
-        const text = this.variant === 'text';
+        const textClose = this.closeVariant === 'text' || (this.closeVariant !== 'icon' && this.variant === 'text');
         return html`<dialog class="popup-modal" aria-label=${this.label ?? nothing}
             @cancel=${(event: Event) => { event.preventDefault(); this.hide(); }}>
             <div class="popup-backdroppo backdrop-fade-enter-from"></div>
-            <div part="popup-body" class="popup-body ${classMap({ dark: this.dark, 'popup-body-text': text })}"
+            <div part="popup-body" class="popup-body ${classMap({ dark: this.dark, 'popup-body-text': textClose })}"
                 @click=${(event: MouseEvent) => { if (event.target === event.currentTarget) this.hide(); }}>
                 <div class="popup-dialog dialog-fade-enter-from" part="popup-dialog">
-                    ${text ? html`<coral-button size="small" trait="pale" theme=${this.dark ? 'dark' : 'light'}>
+                    ${textClose ? html`<coral-button size="small" trait="pale" theme=${this.dark ? 'dark' : 'light'}>
                         <button class="popup-close-text" part="popup-close" type="button" @click=${this.closeClick}>Закрыть</button>
                     </coral-button>` : html`<button class="popup-close" part="popup-close" type="button"
                         @click=${this.closeClick} aria-label="Закрыть">

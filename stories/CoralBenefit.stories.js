@@ -1,3 +1,4 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralBenefit/CoralBenefit.ts';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
@@ -18,7 +19,8 @@ export const Example = {
         symbol: ['ui--check--regular', 'ui--seawaves--regular', 'ui--calendar--regular', 'ui--map--solid'],
     }),
     render: renderComponent,
-    play: async ({ canvasElement, canvas, args }) => {
+    play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
         const benefit = canvasElement.querySelector('coral-benefit');
         await benefit.updateComplete;
         await expect(benefit).toBeVisible();
@@ -32,6 +34,7 @@ export const Example = {
 };
 
 export const Accent = {
+    tags: ['!dev'],
     ...Example,
     name: 'Акцентная подложка',
     args: {
@@ -41,6 +44,7 @@ export const Accent = {
 };
 
 export const White = {
+    tags: ['!dev'],
     ...Example,
     name: 'Нейтральная подложка',
     args: {
@@ -50,6 +54,7 @@ export const White = {
 };
 
 export const Header = {
+    tags: ['!dev'],
     ...Example,
     name: 'Иконка рядом с заголовком',
     args: { ...Example.args, layout: 'header' },
@@ -76,7 +81,8 @@ export const Package = {
 </div>`,
     },
     render: renderComponent,
-    play: async ({ canvasElement, args }) => {
+    play: async ({ canvasElement, args, globals }) => {
+        args = typographyArgs(args, globals);
         const benefits = canvasElement.querySelectorAll('coral-benefit');
         await expect(benefits).toHaveLength(2);
         for (const benefit of benefits) {

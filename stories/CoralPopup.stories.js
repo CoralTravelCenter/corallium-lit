@@ -1,3 +1,4 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralPopup/CoralPopup.ts';
 import { expect, waitFor } from 'storybook/test';
 import { examples } from './examples.js';
@@ -19,6 +20,11 @@ const fields = {
 
 function popupControls(extra = {}) {
     const controls = controlsFor('coral-popup', { ...fields, ...extra });
+    controls.argTypes.src.if = { arg: 'variant', eq: 'default' };
+    controls.argTypes.alt.if = { arg: 'variant', eq: 'default' };
+    controls.argTypes['close-variant'].control = {
+        type: 'select', labels: { auto: 'По типу окна', icon: 'Крестик', text: 'Кнопка «Закрыть»' },
+    };
     controls.argTypes.variant.control = { type: 'select', labels: { default: 'Обычное', text: 'Текстовое' } };
     return controls;
 }
@@ -61,7 +67,8 @@ export const Example = {
     name: 'Всплывающее окно',
     ...popupControls(),
     render: (args, context) => renderComponent(args, context, preparePopup),
-    play: async ({ canvas, canvasElement, userEvent, args }) => {
+    play: async ({ canvas, canvasElement, userEvent, args, globals }) => {
+        args = typographyArgs(args, globals);
         const popup = canvasElement.querySelector('coral-popup');
         await userEvent.click(canvas.getByRole('button', { name: 'Посмотреть предложение' }));
         await popup.updateComplete;
@@ -69,13 +76,19 @@ export const Example = {
         await expect(dialog).toHaveAttribute('open');
         await expect(popup.querySelector('[slot="headline"]')?.textContent ?? '').toBe(args.heading);
         await expect(popup.querySelectorAll('li')).toHaveLength(args.benefits.split('\n').filter(line => line.trim()).length);
-        await userEvent.click(dialog.querySelector('[part="popup-close"]'));
+        const close = dialog.querySelector('[part~="popup-close"]');
+        const text = args['close-variant'] === 'auto' ? args.variant === 'text' : args['close-variant'] === 'text';
+        await expect(close).toHaveAccessibleName('Закрыть');
+        await expect(close.textContent.trim()).toBe(text ? 'Закрыть' : '');
+        await expect(Boolean(close.querySelector('svg'))).toBe(!text);
+        await userEvent.click(close);
         await waitFor(() => expect(dialog.open).toBe(false));
         await expect(canvas.getByText('Скопировать')).toBeVisible();
     },
 };
 
 export const Text = {
+    tags: ['!dev'],
     ...Example,
     name: 'Текстовое окно',
     args: {
@@ -85,6 +98,7 @@ export const Text = {
 };
 
 export const Benefits = {
+    tags: ['!dev'],
     ...Example,
     name: 'Преимущества предложения',
     args: {
@@ -104,7 +118,8 @@ export const AutoShow = {
     ...Example,
     ...autoControls(),
     name: 'Автопоказ с задержкой',
-    play: async ({ canvasElement, canvas, args }) => {
+    play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
         const popup = canvasElement.querySelector('coral-popup');
         await expect(popup).toHaveAttribute('auto-show', args.delay);
         await expect(canvas.getByRole('button', { name: 'Посмотреть предложение' })).toHaveAttribute('data-open-popup', popup.id);
@@ -130,7 +145,7 @@ ${examples['coral-popup'].html}`,
         const popup = context.canvasElement.querySelector('coral-popup');
         const notice = context.canvasElement.querySelector(popup.guardSelectors);
         await expect(notice).toBeVisible();
-        await expect(notice.querySelector('span').textContent).toBe(context.args.notice);
+        await expect(notice.querySelector('span').textContent).toBe(typographyArgs(context.args, context.globals).notice);
         await expect(popup.shadowRoot.querySelector('dialog[open]')).toBeNull();
     },
 };

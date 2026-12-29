@@ -7,6 +7,7 @@ import { expect } from 'storybook/test';
 import { iconGroups, searchIcons } from './icon-catalog.js';
 import breakpoints from '../src/common/layout-breakpoints.json';
 import { source } from './component.js';
+import { applyTypography, typographyText, typographyCases } from './typography.js';
 
 export default { id: 'basics', title: 'Основы' };
 
@@ -94,7 +95,7 @@ export const ThemeCheck = {
 };
 
 const typeClasses = {
-    display: [56, 40, 32],
+    display: [56, 40, 32, 28],
     heading: [36, 32, 28, 24, 20],
     text: ['base', 24, 20, 16, 14, 12, 10, 8],
 };
@@ -103,7 +104,7 @@ const typeGroups = Object.entries(typeClasses).map(([family, sizes]) =>
 const { tablet, note, desktop, wide } = breakpoints.layoutBreakpoints;
 const typeWidths = { '': 0, md: tablet, lg: note, xl: desktop, '2xl': wide };
 const tagStyles = {
-    h1: 'coral-display-32 lg:coral-display-40 2xl:coral-display-56',
+    h1: 'coral-display-28 md:coral-display-32 lg:coral-display-40 2xl:coral-display-56',
     h2: 'coral-heading-24 md:coral-heading-28 lg:coral-heading-32 xl:coral-heading-36',
     h3: 'coral-heading-20 md:coral-heading-24 lg:coral-heading-28 xl:coral-heading-32',
     h4: 'coral-heading-20 lg:coral-heading-24',
@@ -136,7 +137,7 @@ export const Typography = {
         return html`<main class="guide typography-guide">
             <small>Основы</small>
             <h1>Типографика</h1>
-            <p>Выберите тег по смыслу текста. Размер шрифта зависит от ширины окна. Готовые классы подставляются автоматически.</p>
+            <p>Выберите тег по смыслу текста. Размер шрифта зависит от ширины окна. Готовые классы подставляются автоматически. Заголовки H1–H5 используют Manrope SemiBold (600).</p>
             <div class="type-tools">
                 <fieldset>
                     <legend>HTML-тег</legend>
@@ -154,6 +155,15 @@ export const Typography = {
                 </div>`)}
             </div>
             ${source(sample(classes).outerHTML)}
+            <h2>Русская типографика текста</h2>
+            <p>Переключатель «Типографика» рядом с темой включён по умолчанию для всех примеров компонентов.
+                Он связывает предлоги и союзы со следующим словом, числа с единицами и ценами,
+                исправляет кавычки, тире, диапазоны, многоточия и лишние пробелы.</p>
+            <p>Controls хранят введённый текст. Обработка применяется к предпросмотру и копируемому HTML,
+                где неразрывные пробелы явно записаны как <code>&amp;nbsp;</code>.
+                Ручные переносы и HTML-разметка сохраняются. URL, телефоны, электронные и почтовые адреса,
+                служебные атрибуты, alt и названия для скринридера остаются исходными.
+                Выключите типографику, чтобы получить текст без обработки.</p>
             <h2>Справочник классов</h2>
             <p>Число в названии класса задаёт размер шрифта в пикселях. Для адаптивного основного текста используйте <code>coral-text-base</code>. Стили с префиксами действуют от заданной ширины окна. <code>md:</code> — от ${tablet} px, <code>lg:</code> — от ${note} px, <code>xl:</code> — от ${desktop} px, <code>2xl:</code> — от ${wide} px.</p>
             ${typeGroups.map(group => html`<dl>${group.map(name => html`<div>
@@ -167,11 +177,11 @@ export const TypographyCheck = {
     name: 'Проверка типографики',
     tags: ['!dev'],
     render: Typography.render,
-    play: async ({ canvas, userEvent }) => {
+    play: async ({ canvas, canvasElement, userEvent }) => {
         await expect(canvas.queryByRole('combobox')).toBeNull();
         await expect(canvas.queryByRole('textbox')).toBeNull();
         for (const [tag, classes] of [
-            ['h1', 'coral-display-32 lg:coral-display-40 2xl:coral-display-56'],
+            ['h1', 'coral-display-28 md:coral-display-32 lg:coral-display-40 2xl:coral-display-56'],
             ['h2', 'coral-heading-24 md:coral-heading-28 lg:coral-heading-32 xl:coral-heading-36'],
             ['h3', 'coral-heading-20 md:coral-heading-24 lg:coral-heading-28 xl:coral-heading-32'],
             ['h4', 'coral-heading-20 lg:coral-heading-24'],
@@ -179,6 +189,11 @@ export const TypographyCheck = {
             ['p', 'coral-text-base'],
         ]) {
             await userEvent.click(canvas.getByText(tag.toUpperCase()));
+            if (tag !== 'p') {
+                const samples = canvasElement.querySelectorAll('.type-samples ' + tag);
+                await expect(samples).toHaveLength(classes.split(' ').length);
+                for (const sample of samples) await expect(getComputedStyle(sample).fontWeight).toBe('600');
+            }
             await expect(canvas.getByText(`<${tag} class="${classes}">Отдых у моря</${tag}>`)).toBeVisible();
         }
         await expect(canvas.getByText('Все ширины')).toBeVisible();
@@ -553,5 +568,38 @@ export const IconFilters = {
         await expect(canvas.getByRole('link', { name: 'sunlight regular' }))
             .toHaveAttribute('href', './?path=/story/coral-icon--example&args=icon:ui--sunlight--regular');
         await userEvent.click(canvas.getByRole('button', { name: 'Очистить поиск' }));
+    },
+};
+
+// Проверяем редакторские правила отдельно от размера и начертания шрифта.
+export const TextFormattingCheck = {
+    name: 'Проверка русской типографики',
+    tags: ['!dev'],
+    args: { text: 'Отдых на море и 7 ночей за 150 000 ₽ - это "лето"... 5-10 дней' },
+    argTypes: { text: { name: 'Текст', control: 'text' } },
+    render: (args, { globals }) => {
+        const template = document.createElement('template');
+        template.innerHTML = `<p>Отдых в <strong>Сочи</strong><br>у моря</p>
+<coral-button><button type="button"></button></coral-button>
+<a href="https://example.org/a--b?q=5-10" aria-label="Отдых в Сочи">https://example.org/a--b?q=5-10</a>
+<address>улица Мира - 1</address>`;
+        template.content.querySelector('button').textContent = args.text;
+        applyTypography(template.content, globals.typography !== false);
+        const code = template.innerHTML.replaceAll('\u00a0', '&nbsp;');
+        return html`<main class="guide"><h1>Русская типографика текста</h1>
+            <div class="demo">${template.content}</div>${source(code)}</main>`;
+    },
+    play: async ({ canvasElement, args, globals }) => {
+        const enabled = globals.typography !== false;
+        const demo = canvasElement.querySelector('.demo');
+        await expect(demo.querySelector('button').textContent).toBe(typographyText(args.text, enabled));
+        await expect(demo.querySelector('p').innerHTML).toBe(enabled
+            ? 'Отдых в&nbsp;<strong>Сочи</strong><br>у&nbsp;моря'
+            : 'Отдых в <strong>Сочи</strong><br>у моря');
+        await expect(demo.querySelector('a')).toHaveAttribute('href', 'https://example.org/a--b?q=5-10');
+        await expect(demo.querySelector('a')).toHaveAttribute('aria-label', 'Отдых в Сочи');
+        await expect(demo.querySelector('a').textContent).toBe('https://example.org/a--b?q=5-10');
+        await expect(demo.querySelector('address').textContent).toBe('улица Мира - 1');
+        for (const [input, output] of typographyCases) await expect(typographyText(input)).toBe(output);
     },
 };

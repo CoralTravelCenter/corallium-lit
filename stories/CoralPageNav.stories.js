@@ -60,6 +60,7 @@ export const Example = {
 };
 
 export const Hotel = {
+    tags: ['!dev'],
     ...Example,
     name: 'Страница отеля',
     ...navigation(hotel),

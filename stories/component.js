@@ -1,8 +1,10 @@
 import { html, nothing } from 'lit';
+import { useArgs, useEffect } from 'storybook/preview-api';
 import { createElement } from 'react';
 import { Story } from '@storybook/addon-docs/blocks';
 import { examples } from './examples.js';
 import { contracts } from './contracts.js';
+import { applyTypography } from './typography.js';
 
 export const componentDocs = { page: () => createElement(Story) };
 
@@ -163,6 +165,8 @@ const componentLabels = {
     'coral-icon': { src: 'Адрес SVG-файла', icon: 'Имя из каталога', shape: 'Форма подложки' },
     'coral-image': { feature: 'Характеристика', extraFeature: 'Вторая характеристика' },
     'coral-main-banner': {
+        'preface-width': 'Ширина надзаголовка (ch)', 'line-width': 'Ширина заголовка (ch)',
+        'line-weight': 'Насыщенность заголовка', 'subline-width': 'Ширина пояснения (ch)',
         lightSrc: 'Фото для светлой темы', darkSrc: 'Фото для тёмной темы',
         wideSrc: 'Фото от 608 px', narrowSrc: 'Фото до 608 px', narrowTone: 'Тон фото до 608 px',
         lightTone: 'Тон фото в светлой теме', darkTone: 'Тон фото в тёмной теме',
@@ -187,7 +191,7 @@ const componentLabels = {
         secondEmail: 'Вторая почта', secondEmailDetails: 'Пояснение ко второй почте',
     },
     'coral-popup': {
-        ...offerLabels, variant: 'Тип содержимого', src: 'Адрес изображения', alt: 'Описание изображения',
+        ...offerLabels, variant: 'Тип содержимого', 'close-variant': 'Кнопка закрытия', src: 'Адрес изображения', alt: 'Описание изображения',
         benefits: 'Преимущества (по одному на строку)', attention: 'Примечание', delay: 'Задержка показа', timeout: 'Пауза до нового сеанса', notice: 'Текст уведомления',
     },
     'coral-aside': { ...offerLabels, triggerText: 'Текст боковой кнопки', triggerImage: 'Картинка на кнопке' },
@@ -251,20 +255,33 @@ export function controlsFor(tag, content = {}, extraLabels = {}) {
     const labels = { ...commonLabels, ...componentLabels[tag], ...extraLabels };
     const args = {};
     const argTypes = {};
-    for (const [key, spec] of Object.entries({ ...fieldsFor(tag), ...content })) {
+    const fields = fieldsFor(tag);
+    for (const [key, spec] of Object.entries({ ...fields, ...content })) {
         const select = Array.isArray(spec);
         args[key] = select ? spec[0] : spec;
-        // Controls фильтрует строки по имени. Например, у слайдера и атрибут, и CSS Part называются nav.
+        // Docgen может добавить одноимённый слот или CSS Part в панель Controls.
+        argTypes[key + '-slot'] = { table: { disable: true } };
         argTypes[key + '-part'] = { table: { disable: true } };
         const control = select
             ? { control: 'select', options: spec }
             : { control: typeof spec === 'boolean' ? 'boolean' : 'text' };
-        argTypes[key] = { name: labels[key], ...control };
+        const category = Object.hasOwn(fields, key) ? 'Настройки компонента'
+            : ['delay', 'timeout', 'secondOpen', 'message'].includes(key) ? 'Настройки примера' : 'Содержимое';
+        argTypes[key] = { name: labels[key], table: { category }, ...control };
+        if (key === 'actionUrl') argTypes[key].if = { arg: 'actionLabel' };
     }
     // Менеджер отбирает Controls по ключам, таблица — по отображаемым именам.
     const include = Object.keys(args).flatMap(key => [key, labels[key]]);
     const controls = include.length ? { include } : { disable: true };
     return { args, argTypes, parameters: { controls } };
+}
+
+// Условие if в Controls принимает один аргумент, а положение общее для двух меток.
+export function useFeaturePlacement(visible) {
+    const [args, updateArgs] = useArgs();
+    useEffect(() => {
+        if (args.hasFeatures !== visible) updateArgs({ hasFeatures: visible });
+    }, [args.hasFeatures, visible, updateArgs]);
 }
 
 export function navigationStory(tag, items, markup) {
@@ -321,6 +338,8 @@ function applyControls(tag, fragment, args) {
     const defaults = new Map(properties(tag).map(field => [field.attribute, field.value]));
     for (const [key, spec] of Object.entries(fieldsFor(tag))) {
         const value = args[key] ?? (Array.isArray(spec) ? spec[0] : spec);
+        if (tag === 'coral-main-banner' && key.endsWith('-width') &&
+            !String(value).split('/').some(part => Number.isFinite(Number(part)) && Number(part) > 0)) continue;
         if (key === 'primary-trait' && !fragment.querySelector('coral-button[primary]')) continue;
         if (pair && ['preset', 'label', 'icon'].includes(key)) continue;
         const targets = cards || pair ? elements : [elements[0]];
@@ -361,7 +380,7 @@ function applyControls(tag, fragment, args) {
     }
 }
 
-export function renderComponent(args, { component: tag, loaded, viewMode, parameters }, prepare) {
+export function renderComponent(args, { component: tag, loaded, viewMode, parameters, globals }, prepare) {
     const example = examples[tag];
     if (viewMode === 'docs') {
         return html`<main class="guide component-guide">
@@ -370,7 +389,12 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
             <p>${inlineCode(example.description)}</p>
             ${tag === 'coral-icon' ? html`<p><a href="./?path=/story/basics--icons" target="_top">Открыть каталог иконок</a></p>` : nothing}
             ${tag === 'coral-main-banner' ? html`
-                <h2>Как баннер выбирает фотографию</h2>
+                <h2>Одна фотография для всех экранов</h2>
+                <p>В <a href="./?path=/story/coral-main-banner--nlp" target="_top">варианте NLP</a>
+                    задайте <code>variant="nlp"</code> и поместите одно изображение в <code>slot="visual"</code>.
+                    До 864 px фотография находится под текстом, от 864 px — справа от него.
+                    Фон меняется автоматически. Подложка остаётся светлой в обеих темах.</p>
+                <h2>Как стандартный баннер выбирает фотографию</h2>
                 <p>По умолчанию в примере указан <code>theme="light"</code> и используются только
                     <code>visual-phone-light</code> и <code>visual-wide-light</code>. Для тёмной темы
                     баннер получит <code>theme="dark"</code> и изображения с окончанием <code>-dark</code>.</p>
@@ -386,26 +410,29 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
                 <p><code>phone</code> от 0 · <code>tablet</code> от 608 · <code>note</code> от 864 ·
                     <code>desktop</code> от 1104 · <code>wide</code> от 1368</p>
             ` : nothing}
-            ${loaded.child ? html`
+            ${loaded.nested ? html`
                 ${reference(tag, loaded.docs.argTypes, 'Контракт ' + tag)}
-                <h2>${examples[loaded.child].title} · ${loaded.child}</h2>
-                <p>${inlineCode(examples[loaded.child].description)}</p>
-                ${reference(loaded.child, loaded.nested.argTypes, null)}
+                ${loaded.nested.map(({ id, docs }) => html`
+                    <h2>${examples[id].title} · ${id}</h2>
+                    <p>${inlineCode(examples[id].description)}</p>
+                    ${reference(id, docs.argTypes, null)}
+                `)}
                 <h2>Пример</h2>
-                <div class="component-example">${renderExample(tag, args)}</div>
+                <div class="component-example">${renderExample(tag, args, undefined, undefined, globals.typography)}</div>
             ` : reference(tag, loaded.docs.argTypes)}
         </main>`;
     }
 
-    return html`<main class="guide component-guide component-example">${renderExample(tag, args, parameters.exampleHtml, prepare)}</main>`;
+    return html`<main class="guide component-guide component-example">${renderExample(tag, args, parameters.exampleHtml, prepare, globals.typography)}</main>`;
 }
 
-function renderExample(tag, args, markup, prepare) {
+function renderExample(tag, args, markup, prepare, typography) {
     const template = templateFor(tag, markup);
     applyControls(tag, template.content, args);
     prepare?.(template.content.querySelector(tag), args);
+    applyTypography(template.content, typography !== false);
     // Сохраняем разметку до подключения к DOM и отражения свойств Lit.
-    let code = template.innerHTML;
+    let code = template.innerHTML.replaceAll('\u00a0', '&nbsp;');
     const demo = document.createElement('section');
     demo.className = 'demo';
     demo.dataset.component = tag;

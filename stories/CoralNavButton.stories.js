@@ -4,9 +4,9 @@ import { componentDocs, controlsFor, renderComponent } from './component.js';
 
 export default {
     id: 'coral-nav-button',
-    title: 'Кнопки/Кнопка навигации',
+    title: 'Слайдер/Кнопка навигации',
     component: 'coral-nav-button',
-    tags: ['autodocs'],
+    tags: ['!dev'],
     parameters: { docs: componentDocs },
 };
 

@@ -1,16 +1,16 @@
 import '../src/coral/lib/components/CoralPager/CoralPager.ts';
 import { expect } from 'storybook/test';
-import { componentDocs, controlsFor, renderComponent } from './component.js';
+import { controlsFor, renderComponent } from './component.js';
 
 export default {
     id: 'coral-pager',
     title: 'Слайдер/Индикатор страниц',
     component: 'coral-pager',
-    tags: ['autodocs'],
-    parameters: { docs: componentDocs },
+    tags: ['!dev'],
 };
 
 const controls = controlsFor('coral-pager');
+controls.argTypes.shifters.if = { arg: 'scale', neq: 'off' };
 controls.argTypes.scale.control = { type: 'select', labels: {
     discrete: 'Точки', continuous: 'Непрерывная шкала', off: 'Без шкалы',
 } };
@@ -34,7 +34,7 @@ export const Example = {
         }
         if (args.scale === 'off') await expect(root.querySelector('[part~="scale"]')).toBeNull();
         const arrows = root.querySelectorAll('coral-nav-button');
-        await expect(arrows).toHaveLength(args.shifters === 'on' ? 2 : 0);
+        await expect(arrows).toHaveLength(args.scale === 'off' || args.shifters === 'on' ? 2 : 0);
         if (!arrows.length) return;
         const [prev, next] = [...arrows].map(arrow => arrow.shadowRoot.querySelector('button'));
         await expect(prev).toBeDisabled();
@@ -50,12 +50,14 @@ export const Example = {
 };
 
 export const Continuous = {
+    tags: ['!dev'],
     ...Example,
     name: 'Непрерывная шкала',
     args: { ...Example.args, scale: 'continuous' },
 };
 
 export const Arrows = {
+    tags: ['!dev'],
     ...Example,
     name: 'Только стрелки',
     args: { ...Example.args, scale: 'off' },

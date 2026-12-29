@@ -1,3 +1,4 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralTag/CoralTag.ts';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
@@ -17,7 +18,7 @@ export const Example = {
     args: { ...args, text: 'Первая береговая линия' },
     argTypes: {
         ...argTypes,
-        text: { name: 'Текст метки', control: 'text' },
+        text: { name: 'Текст метки', table: { category: 'Содержимое' }, control: 'text' },
         icon: {
             ...argTypes.icon,
             control: { type: 'select', labels: {
@@ -28,7 +29,8 @@ export const Example = {
     },
     parameters: { controls: { include: [...parameters.controls.include, 'text', 'Текст метки'] } },
     render: renderComponent,
-    play: async ({ canvasElement, canvas, args }) => {
+    play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
         const tag = canvasElement.querySelector('coral-tag');
         await tag.updateComplete;
         await expect(tag).toBeVisible();
@@ -41,18 +43,21 @@ export const Example = {
 };
 
 export const WithoutIcon = {
+    tags: ['!dev'],
     ...Example,
     name: 'Без иконки',
     args: { ...Example.args, icon: '', text: 'Всё включено' },
 };
 
 export const Beach = {
+    tags: ['!dev'],
     ...Example,
     name: 'Пляж отеля',
     args: { ...Example.args, icon: 'ui--seawaves--regular', text: 'Собственный пляж' },
 };
 
 export const EarlyBooking = {
+    tags: ['!dev'],
     ...Example,
     name: 'Условия бронирования',
     args: { ...Example.args, icon: 'ui--calendar--regular', text: 'Раннее бронирование' },

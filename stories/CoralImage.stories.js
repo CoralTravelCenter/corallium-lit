@@ -1,6 +1,7 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralImage/CoralImage.ts';
 import { expect } from 'storybook/test';
-import { componentDocs, controlsFor, renderComponent } from './component.js';
+import { componentDocs, controlsFor, renderComponent, useFeaturePlacement } from './component.js';
 
 export default {
     id: 'coral-image',
@@ -11,6 +12,9 @@ export default {
 };
 
 const controls = controlsFor('coral-image', { feature: '', extraFeature: '' });
+controls.argTypes['geotag-place'].if = { arg: 'geotag' };
+controls.args.hasFeatures = false;
+controls.argTypes['features-place'].if = { arg: 'hasFeatures' };
 const corners = {
     'start start': 'Сверху слева', 'start end': 'Сверху справа',
     'end start': 'Снизу слева', 'end end': 'Снизу справа',
@@ -35,15 +39,19 @@ function prepareImage(image, args) {
 export const Example = {
     name: 'Изображение',
     ...controls,
-    render: (args, context) => renderComponent(args, context, prepareImage),
-    play: async ({ canvasElement, canvas, args }) => {
+    render: (args, context) => {
+        useFeaturePlacement(Boolean(args.feature || args.extraFeature));
+        return renderComponent(args, context, prepareImage);
+    },
+    play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
         const image = canvasElement.querySelector('coral-image');
         await image.updateComplete;
         const photo = image.shadowRoot.querySelector('img');
         await expect(photo).toBeVisible();
         await expect(photo).toHaveAttribute('alt', args.alt);
         const label = image.shadowRoot.querySelector('[part="geotag-label"]');
-        if (args.geotag) await expect(label).toHaveTextContent(args.geotag);
+        if (args.geotag) await expect(label).toHaveTextContent(args.geotag.replaceAll('\u00a0', ' '));
         else await expect(label).toBeNull();
         const features = image.querySelectorAll('[slot="features"]');
         await expect([...features].map(item => item.textContent)).toEqual([args.feature, args.extraFeature].filter(Boolean));
@@ -53,18 +61,21 @@ export const Example = {
 };
 
 export const Geotag = {
+    tags: ['!dev'],
     ...Example,
     name: 'Геометка',
     args: { ...Example.args, geotag: 'Сочи', 'geotag-place': 'end end' },
 };
 
 export const Features = {
+    tags: ['!dev'],
     ...Example,
     name: 'Характеристики отеля',
-    args: { ...Example.args, feature: 'Первая береговая линия', extraFeature: 'Открытый бассейн' },
+    args: { ...Example.args, hasFeatures: true, feature: 'Первая береговая линия', extraFeature: 'Открытый бассейн' },
 };
 
 export const Resort = {
+    tags: ['!dev'],
     ...Example,
     name: 'Геометка и характеристики',
     args: { ...Features.args, geotag: 'Сочи', 'features-place': 'start end' },

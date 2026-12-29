@@ -1,3 +1,4 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralTabs/CoralTabs.ts';
 import { expect, waitFor } from 'storybook/test';
 import { componentDocs, navigationStory } from './component.js';
@@ -20,7 +21,8 @@ function tabs(items) {
 export const Example = {
     name: 'Вкладки',
     ...tabs(restTabs),
-    play: async ({ canvas, userEvent, args }) => {
+    play: async ({ canvas, userEvent, args, globals }) => {
+        args = typographyArgs(args, globals);
         const actions = await canvas.findAllByRole('tab');
         const available = actions.filter(action => !action.parentElement.hasAttribute('disabled'));
         const first = available[0];
@@ -55,6 +57,7 @@ export const Example = {
 };
 
 export const Three = {
+    tags: ['!dev'],
     ...Example,
     name: 'Три вкладки',
     ...tabs(trips),
@@ -88,6 +91,7 @@ export const Many = {
 
 const icons = ['ui--seawaves--regular', 'ui--map--regular', 'ui--camera--regular'];
 export const WithIcons = {
+    tags: ['!dev'],
     ...Example,
     name: 'Вкладки с иконками',
     ...tabs(trips.map(([name, text], index) => [name, text, ` icon-prefix="${icons[index]}"`])),

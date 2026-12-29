@@ -13,7 +13,7 @@
         .grid-stack();
         .responsive-container-prop(aspect-ratio, 396/520, 608/320, 864/380, 1120/420, 1370/520);
         border-radius: @border-radius-m-d;
-        overflow: hidden;
+        overflow: clip;
         > .layer {
             //grid-area: 1 / 1 / -1 / -1;
             &.visual {
@@ -48,6 +48,7 @@
                 }
             }
             &.info {
+                min-width: 0;
                 .responsive-container-prop(padding, @padding-l-g, 0 @padding-x-l, 0 @padding-x-x-x-x-l, 0 @padding-x-x-x-x-l, 0 @padding-x-x-x-x-l);
                 .responsive-container-prop(gap, @padding-m-d, @padding-l-g, @padding-l-g, @padding-l-g, @padding-l-g);
                 .responsive-container-prop(justify-content, flex-start, center, center, center, center);
@@ -55,6 +56,8 @@
                 flex-direction: column;
                 align-items: flex-start;
                 .wording {
+                    min-width: 0;
+                    width: 100%;
                     display: flex;
                     gap: @padding-s-m;
                     flex-flow: column nowrap;
@@ -86,15 +89,39 @@
 
 ::slotted([slot='preface']) {
     .reset-mp();
+    max-width: var(--preface-width);
     .responsive-container-mixin({.kv-placeholder-m}, {.kv-placeholder-m}, {.kv-placeholder-m}, {.kv-placeholder-m}, {.kv-placeholder-l});
 }
 ::slotted([slot='line']) {
     .reset-mp();
+    max-width: var(--line-width);
     text-wrap: balance;
-    .responsive-container-mixin({.kv-line-s}, {.kv-line-s}, {.kv-line-m}, {.kv-line-m}, {.kv-line-l});
+    .responsive-container-mixin({.kv-line-xs}, {.kv-line-s}, {.kv-line-m}, {.kv-line-m}, {.kv-line-l});
 }
+::slotted(h1[slot='line']), .line-copy {
+    font-weight: var(--line-weight);
+}
+.line-fitting::slotted(h1), .line-copy {
+    font-size: var(--line-fit-size);
+    line-height: var(--line-fit-leading);
+}
+.line-copy {
+    .reset-mp();
+    max-width: var(--line-width);
+    text-wrap: balance;
+}
+.line-hidden::slotted(h1) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 ::slotted([slot='subline']) {
     .reset-mp();
+    max-width: var(--subline-width);
     .responsive-container-mixin({.kv-subline-m}, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-m}, {.kv-subline-l});
 }
 
@@ -106,4 +133,61 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.nlp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: @padding-s-m;
+    padding: @padding-s-m;
+    border-radius: @border-radius-m-d;
+    overflow: clip;
+    background: url('https://b2ccdn.coral.ru/content/lib/corallium/images/kv-nlp-m.webp') center / cover;
+
+    .info, .visual {
+        border-radius: @border-radius-s-m;
+        min-height: min(calc(100cqi * 326 / 396), 440px);
+    }
+
+    .info, .wording {
+        display: flex;
+        flex-direction: column;
+        gap: @padding-s-m;
+    }
+
+    .info {
+        box-sizing: border-box;
+        padding: @padding-l-g @padding-x-l;
+        justify-content: center;
+        align-items: flex-start;
+        background: fade(white, 40%);
+        backdrop-filter: blur(14px);
+        color: @color-text-dark--light;
+        overflow-wrap: anywhere;
+    }
+
+    .wording {
+        width: 100%;
+    }
+
+    .visual {
+        position: relative;
+        isolation: isolate;
+        overflow: clip;
+    }
+
+    .container-from(note; {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: @padding-base;
+        padding: @padding-base;
+        background-image: url('https://b2ccdn.coral.ru/content/lib/corallium/images/kv-nlp-d.webp');
+
+        .info, .visual {
+            min-height: calc(100cqi * 520 / 1368 - 2 * @padding-base);
+        }
+
+        .info {
+            padding: @padding-x-l 9%;
+        }
+    });
 }

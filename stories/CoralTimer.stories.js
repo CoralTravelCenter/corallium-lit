@@ -1,3 +1,4 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralTimer/CoralTimer.ts';
 import { expect, waitFor } from 'storybook/test';
 import { componentDocs, controlsFor, prepareOffer, renderComponent } from './component.js';
@@ -25,7 +26,8 @@ export const Example = {
         const timer = args.timer != null && Number.isFinite(date.getTime()) ? date.toISOString() : '';
         return renderComponent({ ...args, timer }, context, prepareOffer);
     },
-    play: async ({ canvasElement, canvas, args }) => {
+    play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
         const timer = canvasElement.querySelector('coral-timer');
         await timer.updateComplete;
         await expect(canvas.getByText('Скопировать')).toBeVisible();
@@ -45,6 +47,7 @@ export const Example = {
 };
 
 export const WithoutAction = {
+    tags: ['!dev'],
     ...Example,
     name: 'Без кнопки',
     args: { ...Example.args, actionLabel: '', heading: 'До старта продаж', description: 'Скоро откроем бронирование на лето.' },
@@ -53,5 +56,6 @@ export const WithoutAction = {
 export const Expired = {
     ...Example,
     name: 'Завершённый отсчёт',
+    parameters: { controls: { include: ['timer', controls.argTypes.timer.name] } },
     args: { ...Example.args, timer: Example.args.timer - 48 * 60 * 60 * 1000 },
 };

@@ -1,6 +1,7 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralPictorial/CoralPictorial.ts';
 import { expect } from 'storybook/test';
-import { componentDocs, controlsFor, renderComponent } from './component.js';
+import { componentDocs, controlsFor, renderComponent, useFeaturePlacement } from './component.js';
 import { examples } from './examples.js';
 
 export default {
@@ -31,7 +32,8 @@ export const Example = {
         narrowSrc: '',
     }),
     render: (args, context) => renderComponent(args, context, prepareCard),
-    play: async ({ canvasElement, canvas, args }) => {
+    play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
         const card = canvasElement.querySelector('coral-pictorial');
         await card.updateComplete;
         await expect(card.shadowRoot.querySelector('[part~="card"]')).toHaveClass(args.trait, args.layout);
@@ -63,6 +65,12 @@ const tagControls = {
     geotagPlace: { name: 'Положение геометки', ...position },
 };
 
+for (const field of Object.values(tagControls)) field.table = { category: 'Содержимое' };
+tagControls.tagsPlace.if = { arg: 'hasFeatures' };
+tagControls.firstTagIcon.if = { arg: 'firstTag' };
+tagControls.secondTagIcon.if = { arg: 'secondTag' };
+tagControls.geotagPlace.if = { arg: 'geotag' };
+
 function prepareTaggedCard(card, args) {
     prepareCard(card, args);
     const labels = [[args.firstTag, args.firstTagIcon], [args.secondTag, args.secondTagIcon]].filter(([text]) => text);
@@ -72,7 +80,7 @@ function prepareTaggedCard(card, args) {
             image.setAttribute('geotag-place', args.geotagPlace);
         }
         if (!labels.length) continue;
-        image.setAttribute('features-place', args.tagsPlace);
+        if (args.tagsPlace) image.setAttribute('features-place', args.tagsPlace);
         for (const [label, icon] of labels) {
             const tag = image.ownerDocument.createElement('coral-tag');
             tag.slot = 'features';
@@ -87,7 +95,7 @@ function prepareTaggedCard(card, args) {
 export const WithTags = {
     name: 'Карточка с тегами на фото',
     args: {
-        ...Example.args, firstTag: 'Первая береговая линия', secondTag: 'Открытый бассейн',
+        ...Example.args, hasFeatures: true, firstTag: 'Первая береговая линия', secondTag: 'Открытый бассейн',
         firstTagIcon: 'ui--seawaves--regular', secondTagIcon: 'ui--sunlight--regular',
         tagsPlace: 'start start', geotag: 'Сочи', geotagPlace: 'end start',
     },
@@ -96,10 +104,14 @@ export const WithTags = {
         ...Example.parameters.controls.include,
         ...Object.entries(tagControls).flatMap(([key, field]) => [key, field.name]),
     ] } },
-    render: (args, context) => renderComponent(args, context, prepareTaggedCard),
+    render: (args, context) => {
+        useFeaturePlacement(Boolean(args.firstTag || args.secondTag));
+        return renderComponent(args, context, prepareTaggedCard);
+    },
     play: async (context) => {
         await Example.play(context);
-        const { canvasElement, args } = context;
+        const { canvasElement } = context;
+        const args = typographyArgs(context.args, context.globals);
         const card = canvasElement.querySelector('coral-pictorial');
         const image = card.shadowRoot.querySelector('[part="visual"] slot').assignedElements()[0];
         await image.updateComplete;
@@ -122,24 +134,28 @@ export const WithTags = {
 };
 
 export const Vivid = {
+    tags: ['!dev'],
     ...Example,
     name: 'Текст поверх фотографии',
     args: { ...Example.args, trait: 'vivid', 'info-fraction': '2/5' },
 };
 
 export const Reversed = {
+    tags: ['!dev'],
     ...Example,
     name: 'Текст слева, фото справа',
     args: { ...Example.args, layout: 'alt', 'info-fraction': '1/3', titleText: 'Каникулы в Сочи' },
 };
 
 export const AutoHeight = {
+    tags: ['!dev'],
     ...Example,
     name: 'Высота по содержимому',
     args: { ...Example.args, 'auto-height': true, titleText: 'Выходные у моря', description: 'Две ночи с завтраком.' },
 };
 
 export const WithoutAction = {
+    tags: ['!dev'],
     ...Example,
     name: 'Без кнопки',
     args: { ...Example.args, actionLabel: '' },

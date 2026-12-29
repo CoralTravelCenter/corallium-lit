@@ -17,6 +17,8 @@ const controls = controlsFor('coral-aside', {
     actionLabel: 'Выбрать отель', actionUrl: 'https://www.coral.ru/',
 });
 
+controls.argTypes.alt.if = { arg: 'src' };
+
 function prepareAside(aside, args) {
     prepareOffer(aside, args);
     const trigger = aside.querySelector('[slot="trigger"]');
@@ -63,12 +65,14 @@ export const Example = {
 };
 
 export const ImageTrigger = {
+    tags: ['!dev'],
     ...Example,
     name: 'Кнопка с картинкой',
     args: { ...Example.args, triggerImage: Example.args.src, triggerText: 'Акция' },
 };
 
 export const WithoutAction = {
+    tags: ['!dev'],
     ...Example,
     name: 'Без кнопки действия',
     args: {

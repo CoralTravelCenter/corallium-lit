@@ -13,6 +13,7 @@ export default {
 const controls = controlsFor('coral-collection', {
     titleText: 'Горнолыжные курорты Турции',
 });
+controls.argTypes['pager-scale'].if = { arg: 'overflow', eq: 'scroll' };
 controls.argTypes.layout.control = {
     type: 'select',
     labels: {
@@ -59,18 +60,21 @@ export const Example = {
 };
 
 export const TwoColumns = {
+    tags: ['!dev'],
     ...Example,
     name: 'Две колонки',
     args: { ...Example.args, layout: '1 strict / 2 strict' },
 };
 
 export const FourColumns = {
+    tags: ['!dev'],
     ...Example,
     name: 'Четыре колонки',
     args: { ...Example.args, layout: '1 strict / 2 strict / 4 strict' },
 };
 
 export const AutoColumns = {
+    tags: ['!dev'],
     ...Example,
     name: 'Ширина по содержимому',
     args: { ...Example.args, layout: '1 strict / 2 auto / 3 auto' },
@@ -89,12 +93,14 @@ export const Scroll = {
 };
 
 export const Continuous = {
+    tags: ['!dev'],
     ...Example,
     name: 'Прокрутка со шкалой',
     args: { ...Scroll.args, 'pager-scale': 'continuous' },
 };
 
 export const Arrows = {
+    tags: ['!dev'],
     ...Example,
     name: 'Только стрелки',
     args: { ...Scroll.args, 'pager-scale': 'off' },

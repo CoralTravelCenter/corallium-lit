@@ -10,6 +10,8 @@ const labels = {
     'icon-prefix': 'Иконка слева', 'icon-suffix': 'Иконка справа', action: 'Тип действия',
 };
 
+const settings = { category: 'Настройки компонента' };
+
 export default {
     id: 'coral-button',
     title: 'Кнопки/Кнопка',
@@ -24,14 +26,14 @@ export default {
         disabled: false, 'icon-prefix': '', 'icon-suffix': '', action: 'button',
     },
     argTypes: {
-        trait: { name: labels.trait, control: 'select', options: trait },
-        shape: { name: labels.shape, control: 'select', options: shape },
-        size: { name: labels.size, control: 'select', options: size },
-        disabled: { name: labels.disabled, control: 'boolean' },
-        'icon-prefix': { name: labels['icon-prefix'], control: 'text' },
-        'icon-suffix': { name: labels['icon-suffix'], control: 'text' },
+        trait: { name: labels.trait, table: settings, control: 'select', options: trait },
+        shape: { name: labels.shape, table: settings, control: 'select', options: shape },
+        size: { name: labels.size, table: settings, control: 'select', options: size },
+        disabled: { name: labels.disabled, table: settings, control: 'boolean' },
+        'icon-prefix': { name: labels['icon-prefix'], table: settings, control: 'text' },
+        'icon-suffix': { name: labels['icon-suffix'], table: settings, control: 'text' },
         action: {
-            name: labels.action, options: ['button', 'a'],
+            name: labels.action, table: { category: 'Настройки примера' }, options: ['button', 'a'],
             control: { type: 'select', labels: { button: '<button>', a: '<a>' } },
         },
     },
@@ -48,6 +50,7 @@ export const Example = {
 };
 
 export const WithIcons = {
+    tags: ['!dev'],
     ...Example,
     name: 'Иконки по обе стороны текста',
     args: { 'icon-prefix': 'transportation-plane-regular', 'icon-suffix': 'ui--rightarrow--regular' },

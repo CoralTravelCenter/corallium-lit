@@ -90,7 +90,7 @@ export const examples = {
         controls: { trait: ['ghost', 'pale', 'vivid', 'inline'], 'primary-trait': traits, size: sizes, shape: shapes },
     },
     'coral-nav-button': {
-        group: 'Кнопки',
+        group: 'Слайдер',
         title: 'Кнопка навигации',
         description: 'Используйте <coral-nav-button> для перехода к соседнему элементу. В <coral-slider> стрелки создаются автоматически. Отдельная кнопка сама не переключает слайды — для этого нужен обработчик нажатия.',
         html: '<coral-nav-button preset="right"></coral-nav-button>',
@@ -149,13 +149,15 @@ export const examples = {
         html: `<coral-main-banner>
     ${bannerImage('visual-wide-light')}
     ${bannerImage('visual-wide-dark')}
-    <h2 slot="line">Предновогодние<br>скидки</h2>
+    <h1 slot="line">Предновогодние<br>скидки</h1>
 </coral-main-banner>`,
-        controls: {},
+        controls: {
+            'preface-width': '', 'line-width': '', 'line-weight': [600, 300, 400, 500, 700, 800], 'subline-width': '',
+        },
     },
     'coral-intro': {
         group: 'Карточки и контент',
-        title: 'Вступление',
+        title: 'Текст и заголовок',
         description: 'Используйте <coral-intro> перед подборкой. Назовите раздел в заголовке, поясните, что объединяет предложения, и при необходимости добавьте кнопку.',
         html: `<coral-intro>
     <h2 slot="heading">Отели на любой вкус</h2>
@@ -283,7 +285,7 @@ ${resortCards.map(indent).join('\n')}
     <coral-button slot="action"><a href="https://www.coral.ru/" target="_blank" rel="noopener noreferrer">Выбрать путешествие</a></coral-button>
     <small slot="attention">Пример оформления предложения.</small>
 </coral-popup>`,
-        controls: { variant: ['default', 'text'], label: 'Предложение для путешествия' },
+        controls: { variant: ['default', 'text'], 'close-variant': ['auto', 'icon', 'text'], label: 'Предложение для путешествия' },
     },
     'coral-aside': {
         group: 'Всплывающие элементы',

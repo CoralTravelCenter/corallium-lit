@@ -1,3 +1,4 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralTooltip/CoralTooltip.ts';
 import { expect, waitFor } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
@@ -19,8 +20,10 @@ function tooltip(buttons, text, defaults = {}) {
     });
     const controls = controlsFor('coral-tooltip', fields, labels);
     Object.assign(controls.args, defaults);
+    controls.argTypes['copy-label'].if = { arg: 'copy-value' };
+    controls.parameters.controls.exclude = ['label', controls.argTypes.label.name];
     if (buttons.length > 1) {
-        controls.parameters.controls.exclude = ['placement', 'Расположение подсказки', 'panel-label', 'Название панели для скринридера'];
+        controls.parameters.controls.exclude.push('placement', controls.argTypes.placement.name, 'panel-label', controls.argTypes['panel-label'].name);
     }
     return {
         ...controls,
@@ -49,7 +52,8 @@ function tooltip(buttons, text, defaults = {}) {
 export const Example = {
     name: 'Подсказка',
     ...tooltip([['Условия предложения']], 'Стоимость зависит от даты вылета, категории номера и выбранного питания.'),
-    play: async ({ canvasElement, userEvent, args }) => {
+    play: async ({ canvasElement, userEvent, args, globals }) => {
+        args = typographyArgs(args, globals);
         for (const item of canvasElement.querySelectorAll('coral-tooltip')) {
             await item.updateComplete;
             const trigger = item.querySelector('button');
@@ -60,7 +64,7 @@ export const Example = {
                 expect(panel).toBeVisible();
                 expect(trigger).toHaveAttribute('aria-expanded', 'true');
             });
-            await expect(item.querySelector('p')).toHaveTextContent(args.text);
+            await expect(item.querySelector('p')).toHaveTextContent(args.text.replaceAll('\u00a0', ' '));
             const [side, align] = item.placement.split('-');
             const vertical = side === 'top' || side === 'bottom';
             const actual = panel.dataset.side;
@@ -82,6 +86,7 @@ export const Example = {
 };
 
 export const Placement = {
+    tags: ['!dev'],
     ...Example,
     name: 'Расположение',
     ...tooltip([['Справа', 'right'], ['Сверху', 'top'], ['Снизу', 'bottom'], ['Слева', 'left']],
@@ -89,6 +94,7 @@ export const Placement = {
 };
 
 export const Alignment = {
+    tags: ['!dev'],
     ...Example,
     name: 'Выравнивание',
     ...tooltip([['По началу', 'bottom-start'], ['По концу', 'bottom-end']],

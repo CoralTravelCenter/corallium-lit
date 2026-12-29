@@ -41,9 +41,11 @@ export const EqualActions = {
 };
 
 export const WithIcons = {
+    tags: ['!dev'],
     ...Example,
     name: 'Кнопки с иконками',
     parameters: {
+        ...Example.parameters,
         exampleHtml: `<coral-button-group>
     <coral-button primary icon-suffix="ui--rightarrow--regular"><button type="button">Выбрать тур</button></coral-button>
     <coral-button icon-prefix="ui--map--solid"><button type="button">На карте</button></coral-button>
@@ -52,12 +54,14 @@ export const WithIcons = {
 };
 
 export const ResponsiveSize = {
+    tags: ['!dev'],
     ...Example,
     name: 'Адаптивный размер',
     args: { ...Example.args, size: 'small / medium / large' },
 };
 
 export const TraitPriority = {
+    tags: ['!dev'],
     ...Example,
     name: 'Приоритет оформления группы',
     args: { ...Example.args, 'primary-trait': '' },

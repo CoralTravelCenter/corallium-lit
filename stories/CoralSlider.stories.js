@@ -58,10 +58,11 @@ export const Example = {
 };
 
 export const Single = {
+    tags: ['!dev'],
     name: 'Один слайд',
     ...controls,
     args: { ...Example.args, layout: '1' },
-    parameters: { ...controls.parameters, exampleHtml: singleSlide },
+    parameters: sliderParameters(singleSlide, ['gap', 'align', 'loop', 'nav', 'pager-scale']),
     render: renderComponent,
     play: async ({ canvasElement, canvas }) => {
         const slider = canvasElement.querySelector('coral-slider');
@@ -74,30 +75,35 @@ export const Single = {
 };
 
 export const Loop = {
+    tags: ['!dev'],
     ...Example,
     name: 'Бесконечная прокрутка',
     args: { ...Example.args, layout: '1', loop: true },
 };
 
 export const Dots = {
+    tags: ['!dev'],
     ...Example,
     name: 'Навигация с точками',
     args: { ...Example.args, layout: '1' },
 };
 
 export const Continuous = {
+    tags: ['!dev'],
     ...Example,
     name: 'Навигация со шкалой',
     args: { ...Example.args, 'pager-scale': 'continuous' },
 };
 
 export const Arrows = {
+    tags: ['!dev'],
     ...Example,
     name: 'Только стрелки',
     args: { ...Example.args, 'pager-scale': 'off' },
 };
 
 export const WithoutArrows = {
+    tags: ['!dev'],
     ...Example,
     name: 'Без стрелок',
     args: { ...Example.args, nav: 'off' },
@@ -105,9 +111,10 @@ export const WithoutArrows = {
 
 const resorts = examples['coral-slider'].html;
 
-function sliderParameters(markup, exclude = []) {
+function sliderParameters(markup, exclude = [], extra = {}) {
     const hidden = exclude.flatMap(key => [key, controls.argTypes[key].name]);
-    return { exampleHtml: markup, controls: { ...controls.parameters.controls, exclude: hidden } };
+    const include = [...controls.parameters.controls.include, ...Object.entries(extra).flatMap(([key, field]) => [key, field.name])];
+    return { exampleHtml: markup, controls: { include, exclude: hidden } };
 }
 
 async function checkPosition(slider, index, align = 'start') {
@@ -120,15 +127,33 @@ async function checkPosition(slider, index, align = 'start') {
     }, { timeout: 2500 });
 }
 
+const arrowControls = {
+    arrowShape: { name: 'Форма стрелок', control: 'select', options: ['pill', 'rounded'], table: { category: 'Внешние кнопки' } },
+    prevIcon: { name: 'Иконка назад', control: 'text', table: { category: 'Внешние кнопки' } },
+    nextIcon: { name: 'Иконка вперёд', control: 'text', table: { category: 'Внешние кнопки' } },
+};
+
 export const External = {
     ...Example,
-    name: 'Внешние кнопки',
-    args: { ...Example.args, nav: 'off', layout: '1 / 2' },
+    name: 'Внешняя навигация',
+    args: { ...Example.args, nav: 'off', layout: '1 / 2', arrowShape: 'pill', prevIcon: '', nextIcon: '' },
+    argTypes: {
+        ...Example.argTypes,
+        ...arrowControls,
+    },
+    render: (args, context) => renderComponent(args, context, slider => {
+        const arrows = slider.previousElementSibling.querySelectorAll('coral-nav-button');
+        arrows.forEach((arrow, index) => {
+            const icon = index ? args.nextIcon : args.prevIcon;
+            if (icon) arrow.setAttribute('icon', icon);
+            if (args.arrowShape !== 'pill') arrow.setAttribute('shape', args.arrowShape);
+        });
+    }),
     parameters: sliderParameters(`<div role="group" aria-label="Листать курорты">
     <coral-nav-button id="story-resorts-prev" preset="left" label="Предыдущий курорт"></coral-nav-button>
     <coral-nav-button id="story-resorts-next" preset="right" label="Следующий курорт"></coral-nav-button>
 </div>
-${resorts.replace('<coral-slider>', '<coral-slider prev-button="#story-resorts-prev" next-button="#story-resorts-next">')}`, ['nav']),
+${resorts.replace('<coral-slider>', '<coral-slider prev-button="#story-resorts-prev" next-button="#story-resorts-next">')}`, ['nav', 'loop', 'align'], arrowControls),
     play: async ({ canvasElement, userEvent }) => {
         const slider = canvasElement.querySelector('coral-slider');
         const [prev, next] = canvasElement.querySelectorAll('coral-nav-button');

@@ -1,3 +1,4 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralBubble/CoralBubble.ts';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
@@ -31,7 +32,8 @@ export const Example = {
     name: 'Плавающая кнопка',
     ...controls,
     render: (args, context) => renderComponent(args, context, prepareBubble),
-    play: async ({ canvasElement, canvas, userEvent, args }) => {
+    play: async ({ canvasElement, canvas, userEvent, args, globals }) => {
+        args = typographyArgs(args, globals);
         const bubble = canvasElement.querySelector('coral-bubble');
         await bubble.updateComplete;
         const trigger = bubble.shadowRoot.querySelector('[part~="trigger"]');

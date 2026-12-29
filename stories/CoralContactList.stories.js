@@ -1,14 +1,14 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralContactList/CoralContactList.ts';
 import { expect } from 'storybook/test';
-import { componentDocs, controlsFor, prepareContact, renderComponent } from './component.js';
+import { controlsFor, prepareContact, renderComponent } from './component.js';
 import { contactList, emailContact, phoneContact } from './examples.js';
 
 export default {
     id: 'coral-contact-list',
     title: 'Контакты/Список контактов',
     component: 'coral-contact-list',
-    tags: ['autodocs'],
-    parameters: { docs: componentDocs },
+    tags: ['!dev'],
 };
 
 const fields = {
@@ -32,7 +32,8 @@ export const Example = {
     name: 'Список контактов',
     ...controlsFor('coral-contact-list', fields),
     render: (args, context) => renderComponent(args, context, prepareList),
-    play: async ({ canvasElement, canvas, args }) => {
+    play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
         const list = canvasElement.querySelector('coral-contact-list');
         await list.updateComplete;
         const heading = list.querySelector('[slot="heading"]');
@@ -64,6 +65,7 @@ const four = controlsFor('coral-contact-list', {
 });
 
 export const FourServices = {
+    tags: ['!dev'],
     ...Example,
     name: 'Четыре службы',
     ...four,
@@ -71,6 +73,7 @@ export const FourServices = {
 };
 
 export const WithoutHeading = {
+    tags: ['!dev'],
     ...Example,
     name: 'Без заголовка',
     args: { ...Example.args, heading: '' },

@@ -1,10 +1,11 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralIntro/CoralIntro.ts';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
 
 export default {
     id: 'coral-intro',
-    title: 'Карточки и контент/Вступление',
+    title: 'Карточки и контент/Текст и заголовок',
     component: 'coral-intro',
     tags: ['autodocs'],
     parameters: { docs: componentDocs },
@@ -20,12 +21,15 @@ function prepareIntro(intro, args) {
 }
 
 export const Example = {
-    name: 'Вступление',
+    name: 'Текст и заголовок',
     ...controlsFor('coral-intro', {
-        titleText: 'Отели на любой вкус', description: '', actionLabel: '', actionUrl: '',
+        titleText: 'Отели на любой вкус',
+        description: 'Семейный отдых, активные выходные или спокойное путешествие вдвоём — найдите свой вариант.',
+        actionLabel: '', actionUrl: '',
     }),
     render: (args, context) => renderComponent(args, context, prepareIntro),
-    play: async ({ canvasElement, canvas, args }) => {
+    play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
         const intro = canvasElement.querySelector('coral-intro');
         await intro.updateComplete;
         for (const [slot, text] of [['heading', args.titleText], ['body', args.description], ['actions', args.actionLabel]]) {
@@ -40,13 +44,15 @@ export const Example = {
 };
 
 export const Description = {
+    tags: ['!dev'],
     ...Example,
     name: 'Заголовок и описание',
     args: { ...Example.args, description: 'Сравните семейные отели у моря и небольшие гостиницы в горах.' },
 };
 
 export const WithAction = {
+    tags: ['!dev'],
     ...Example,
-    name: 'Вступление с кнопкой',
+    name: 'Текст и заголовок с кнопкой',
     args: { ...Description.args, actionLabel: 'Посмотреть отели' },
 };

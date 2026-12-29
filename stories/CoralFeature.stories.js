@@ -1,3 +1,4 @@
+import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralFeature/CoralFeature.ts';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
@@ -17,7 +18,8 @@ export const Example = {
         symbol: ['ui--seawaves--regular', 'ui--map--solid', 'ui--check--regular', 'ui--sunlight--regular'],
     }),
     render: renderComponent,
-    play: async ({ canvasElement, canvas, args }) => {
+    play: async ({ canvasElement, canvas, args, globals }) => {
+        args = typographyArgs(args, globals);
         const feature = canvasElement.querySelector('coral-feature');
         await feature.updateComplete;
         await expect(feature).toBeVisible();
@@ -29,6 +31,7 @@ export const Example = {
 };
 
 export const Plain = {
+    tags: ['!dev'],
     ...Example,
     name: 'Без подложки',
     args: { ...Example.args, variant: 'plain', symbol: 'ui--map--solid', description: 'До центра Сочи 2 км' },
@@ -57,7 +60,8 @@ export const Hotel = {
 </div>`,
     },
     render: renderComponent,
-    play: async ({ canvasElement, args }) => {
+    play: async ({ canvasElement, args, globals }) => {
+        args = typographyArgs(args, globals);
         const features = canvasElement.querySelectorAll('coral-feature');
         await expect(features).toHaveLength(3);
         for (const feature of features) {
