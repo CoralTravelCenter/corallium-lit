@@ -4,9 +4,9 @@ import { Field, Markup, Section, Select, Toggle } from './Fields.jsx';
 import { LinkField, ResponsiveField } from './Inputs.jsx';
 import { IconPicker } from './IconPicker.jsx';
 
-export function Button({ args, update, reset }) {
+export function Button({ args, update }) {
     return <>
-        <Section title="Содержание" reset={reset}>
+        <Section title="Содержание">
             <Field label="Текст кнопки" value={args.actionLabel} placeholder="Забронировать"
                 change={actionLabel => update({ actionLabel })} />
             {['icon-prefix', 'icon-suffix'].map((key, index) => <IconPicker key={key} optional

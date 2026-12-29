@@ -13,12 +13,12 @@ export function accordionDraft(args) {
     }
 }
 
-export function Accordion({ args, update, reset }) {
+export function Accordion({ args, update }) {
     const { mode, name, icon, theme } = args;
     const items = normalizeItems(args.items, mode);
     const markup = markupOptions(args);
     return <>
-        <Section title="Содержание" count={items.length} reset={reset}>
+        <Section title="Содержание" count={items.length}>
             <SortableList items={items} change={items => update({ items })}
                 noun="вопрос" empty="Вопросов пока нет" title={item => item.question || 'Новый вопрос'}
                 create={item => ({ question: '', answer: '', ...item, open: false })}>

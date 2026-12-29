@@ -4,9 +4,9 @@ import { ColorField, ImageField } from './Inputs.jsx';
 import { IconPicker } from './IconPicker.jsx';
 import { validSize } from './model.js';
 
-export function Icon({ args, update, reset }) {
+export function Icon({ args, update, nested = false }) {
     return <>
-        <Section title="Содержание" reset={reset}>
+        <Section title="Содержание">
             <Select label="Источник" options={['catalog', 'url']} labels={{ catalog: 'Каталог', url: 'По ссылке' }}
                 value={args.source} change={source => update({ source })} />
             {args.source === 'url' ? <ImageField src={args.src} change={update} />
@@ -25,6 +25,6 @@ export function Icon({ args, update, reset }) {
             <ColorField label="Цвет подложки" value={args['back-color']} change={value => update({ 'back-color': value })} />
             <ColorField label="Цвет символа" value={args['fore-color']} change={value => update({ 'fore-color': value })} />
         </Section>
-        {reset && <Markup wrapSection={args.wrapSection} update={update} />}
+        {!nested && <Markup wrapSection={args.wrapSection} update={update} />}
     </>;
 }

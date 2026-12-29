@@ -61,10 +61,13 @@ export function ResponsiveField({ label, value, options, labels, change }) {
         change(updated.join(' / '));
     }
     return <>
-        <Toggle label={label + ' по ширине экрана'} checked={adaptive} change={checked => {
-            setExpanded(checked);
-            if (!checked) change(values[0]);
-        }} />
+        <div className="cb-responsive">
+            <Toggle label={label + ' по ширине экрана'} checked={adaptive} change={checked => {
+                setExpanded(checked);
+                if (!checked) change(values[0]);
+            }} />
+            <small>Задайте размер отдельно для каждой ширины экрана.</small>
+        </div>
         <div className={adaptive ? 'cb-sizes' : undefined}>
             {validLayoutKeys.slice(0, adaptive ? validLayoutKeys.length : 1).map((key, index) => {
                 const min = layoutBreakpoints[key];

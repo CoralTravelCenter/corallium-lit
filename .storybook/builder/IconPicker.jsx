@@ -12,7 +12,7 @@ export function IconPreview({ id }) {
     const [missing, setMissing] = useState(false);
     const file = alternate ? id.split(/--?/).join(id.includes('--') ? '-' : '--') : id;
     if (missing) return <span className="cb-missing" title="Нет предпросмотра">?</span>;
-    return <img loading="lazy" alt="" width="24" height="24"
+    return <img className="cb-icon-preview" loading="lazy" alt="" width="24" height="24"
         src={'https://b2ccdn.coral.ru/content/lib/corallium/icons/' + file + '.svg'}
         onError={() => alternate ? setMissing(true) : setAlternate(true)} />;
 }
@@ -72,9 +72,22 @@ function Catalog({ value, select, close }) {
     </dialog>;
 }
 
+function iconLabel(id) {
+    const style = id.split(/--?/).at(-1);
+    for (const group of iconGroups) {
+        const icon = group.icons.find(icon => icon.styles[style] === id);
+        if (!icon) continue;
+        const words = icon.keywords.slice(group.title.length + 1).split(' ');
+        const label = words[0][0].toUpperCase() + words[0].slice(1);
+        return label + ' · ' + icon.name + ' · ' + names[style];
+    }
+    return 'Выбрать иконку';
+}
+
 export function IconPicker({ label, value, change, optional = false }) {
     const [open, setOpen] = useState(false);
     const trigger = useRef();
+    const caption = useMemo(() => value ? iconLabel(value) : 'Выбрать иконку', [value]);
     function close() {
         setOpen(false);
         requestAnimationFrame(() => trigger.current?.focus());
@@ -83,10 +96,10 @@ export function IconPicker({ label, value, change, optional = false }) {
         <div className="cb-picker-label">{label}
             {optional && value && <button aria-label={'Убрать — ' + label} onClick={() => change('')}>Убрать</button>}
         </div>
-        <button ref={trigger} className="cb-picker" aria-haspopup="dialog" aria-label={'Выбрать — ' + label}
+        <button ref={trigger} className="cb-picker" aria-haspopup="dialog" title={value || undefined} aria-label={label + ' — ' + caption}
             onClick={() => setOpen(true)}>
             {value && <IconPreview id={value} key={value} />}
-            <span>{value || 'Выбрать иконку'}</span>
+            <span>{caption}</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3.5 3.5" />
             </svg>

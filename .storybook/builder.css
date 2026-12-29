@@ -22,7 +22,6 @@
     transition: background .16s, color .16s;
 }
 .cb :is(footer, .cb-actions) button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.cb header button + button { position: absolute; right: 28px; font: var(--label); color: var(--muted); }
 .cb article { border: 1px solid var(--line); border-radius: var(--card); margin-bottom: 8px; }
 .cb article[data-target=true] { border-color: var(--accent); }
 .cb-row { min-height: 42px; border-radius: inherit; }
@@ -57,8 +56,6 @@
 .cb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); }
 .cb-row button[aria-expanded] { min-height: 42px; padding-block: 6px; }
 .cb header button[aria-expanded] { padding-right: 0; min-height: 24px; }
-.cb header:has(button + button) button[aria-expanded] { padding-right: 96px; }
-.cb header:has(button + button) button[aria-expanded]::after { position: absolute; right: 0; }
 .cb header button[aria-expanded]:hover, .cb-row button[aria-expanded]:hover { color: var(--accent); }
 .cb article:last-child { margin-bottom: 0; }
 .cb [data-sorting]:empty { display: none; }
@@ -253,3 +250,23 @@
 .cb-results button span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .cb-results img, .cb-picker img { flex: none; object-fit: contain; filter: brightness(0) invert(1); }
 .cb-missing { width: 24px; height: 24px; text-align: center; color: var(--muted); }
+
+.cb-reset { padding: 8px 16px; text-align: right; border-bottom: 1px solid var(--line); }
+.cb-reset button { min-height: 28px; }
+.cb:has(.cb-back) .cb-reset { display: none; }
+.cb-nested img { object-fit: contain; }
+.cb-nested .cb-icon-preview { filter: brightness(0) invert(1); }
+.cb-responsive { padding: 12px; background: var(--surface); border-radius: var(--card); }
+.cb-responsive small { display: block; margin-top: 4px; }
+.cb-layout { margin-top: 4px; }
+.cb-layout button {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 10px 4px;
+    color: var(--muted);
+    border: 1px solid var(--field-line);
+    border-radius: var(--radius);
+}
+.cb-layout button:hover { background: var(--hover); }
+.cb-layout button[aria-pressed=true] { color: var(--accent); background: var(--soft); border-color: currentColor; }

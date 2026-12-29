@@ -83,7 +83,9 @@ function Panel({ id, Form, normalize, storageKey }) {
     if (!ready) return null;
     return <div className="cb">
         {warning && <p role="status">{warning}</p>}
-        <Form key={revision} args={args} update={update}
-            reset={() => { reset(revision + 1); update(defaults); }} />
+        <div className="cb-reset">
+            <button onClick={() => { reset(revision + 1); update(defaults); }}>Сбросить</button>
+        </div>
+        <Form key={revision} args={args} update={update} />
     </div>;
 }

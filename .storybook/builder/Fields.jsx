@@ -15,14 +15,13 @@ export function Toggle({ label, checked, change }) {
         checked={checked} onChange={event => change(event.target.checked)} /></label>;
 }
 
-export function Section({ title, count, reset, children }) {
+export function Section({ title, count, children }) {
     const [open, setOpen] = useState(true);
     return <section>
         <header>
             <button aria-expanded={open} onClick={() => setOpen(!open)}>
                 {title}{count != null && <small>{count}</small>}
             </button>
-            {reset && <button onClick={reset}>Сбросить</button>}
         </header>
         <div className="cb-fold" inert={open ? undefined : ""}>
             <div><div className="cb-body">{children}</div></div>
