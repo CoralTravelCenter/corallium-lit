@@ -47,7 +47,7 @@
       window.CHANNEL_OPTIONS = {};
       window.FEATURES = {"actions":true,"babelRemoveBugfixes":false,"backgrounds":true,"componentsManifest":true,"experimentalChunkedPreviewRuntime":false,"experimentalLiveServerSnippets":true,"controls":true,"docgenServer":true,"highlight":true,"interactions":true,"measure":true,"outline":true,"menuOnboardingChecklist":true,"sidebarOnboardingChecklist":false,"viewport":true};
       window.STORIES = [{"titlePrefix":"","directory":"./stories","files":"*.stories.js","importPathMatcher":"^\\.[\\\\/](?:stories\\/(?!\\.)(?=.)[^/]*?\\.stories\\.js)$"}];
-      window.DOCS_OPTIONS = {"defaultName":"Документация"};
+      window.DOCS_OPTIONS = {"defaultName":"Docs"};
       window.TAGS_OPTIONS = {};
 
       
@@ -560,7 +560,8 @@
         const path = match ? match[1] + match[3] + '--example' : value;
         const target = path
             ?.replace(/(^|[/])coral-tab--/, '$1coral-tabs--')
-            .replace('coral-nav-button--документация', 'coral-slider--документация')
+            .replace(/--документация$/, '--docs')
+            .replace('coral-nav-button--docs', 'coral-slider--docs')
             .replace(/(^|[/])coral-slide--/, '$1coral-slider--');
         if (target && target !== value) {
             url.searchParams.set(key, target);
@@ -568,9 +569,9 @@
         }
     }
 </script>
-    <script type="module" crossorigin src="./assets/iframe-C0qRSwuW.js"></script>
+    <script type="module" crossorigin src="./assets/iframe-Birru2XV.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-Dp1pzeXC.js">
-    <link rel="stylesheet" crossorigin href="./assets/iframe-6dm8_6K-.css">
+    <link rel="stylesheet" crossorigin href="./assets/iframe-D0X-vxDE.css">
   </head>
 
   <body>
