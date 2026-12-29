@@ -110,7 +110,7 @@ const propertyDescriptions = {
     'coral-timer': { timer: 'Дата без времени означает конец дня по местному времени посетителя. Для единого срока укажите время и часовой пояс.' },
 };
 
-function propertyTable(tag, argTypes) {
+function propertyTable(tag, argTypes, heading) {
     const rows = properties(tag).map(({ name, attribute, value }) => {
         const info = argTypes[attribute] ?? argTypes[name];
         const type = info?.type?.name === 'enum' ? 'string' : info?.table?.type?.summary ?? '—';
@@ -130,7 +130,7 @@ function propertyTable(tag, argTypes) {
         </tr>`;
     });
     const responsive = tag === 'coral-main-banner' || tag === 'coral-collection' || tag === 'coral-slider';
-    return rows.length ? html`<h2>Свойства и атрибуты</h2>
+    return rows.length ? html`${heading('Свойства и атрибуты')}
         <table class="properties" aria-label="Свойства и атрибуты">
             <thead><tr><th>Атрибут или свойство</th><th>Тип</th><th>По умолчанию</th><th>Описание</th></tr></thead>
             <tbody>${rows}</tbody>
@@ -142,13 +142,14 @@ function propertyTable(tag, argTypes) {
         </p>` : nothing}` : nothing;
 }
 
-function reference(tag, argTypes) {
+function reference(tag, argTypes, nested = false) {
+    const heading = title => nested ? html`<h3>${title}</h3>` : html`<h2>${title}</h2>`;
     const members = category => Object.values(argTypes).filter(info => info.table?.category === category);
     const parts = new Set([...contracts[tag], ...members('css shadow parts').map(info => info.name)]);
     const methods = members('methods').map(info => info.name + info.table.type.summary.split(' => ')[0]);
-    return html`${propertyTable(tag, argTypes)}
+    return html`${propertyTable(tag, argTypes, heading)}
         ${parts.size || methods.length ? html`
-            <h2>Контракт компонента</h2>
+            ${heading('Контракт компонента')}
             <dl>
                 ${parts.size ? html`<div><dt>CSS Parts</dt><dd>${[...parts].map(part => html`<code>${part}</code>`)}</dd></div>` : nothing}
                 ${methods.length ? html`<div><dt>JS Methods</dt><dd>${methods.map(method => html`<code>${method}</code>`)}</dd></div>` : nothing}
@@ -404,18 +405,19 @@ function applyControls(tag, fragment, args) {
 export function renderComponent(args, { component: tag, loaded, viewMode, parameters, globals }, prepare) {
     const example = examples[tag];
     if (viewMode === 'docs') {
-        return html`<main class="guide component-guide">
-            <small>${example.group} / ${tag}</small>
+        return html`<main class="guide component-guide component-docs">
+            <div class="doc-meta"><span>${example.group}</span><code>&lt;${tag}&gt;</code></div>
             <h1>${example.title}</h1>
-            <p>${example.description}</p>
+            <p class="doc-lead">${example.description}</p>
             ${tag === 'coral-icon' ? html`<a href="./?path=/story/basics--icons" target="_top">Открыть каталог иконок</a>` : nothing}
             ${reference(tag, loaded.docs.argTypes)}
             ${loaded.nested?.map(({ id, docs }) => html`
-                <details>
-                    <summary>${examples[id].title} · ${id}</summary>
-                    <p>${examples[id].description}</p>
-                    ${reference(id, docs.argTypes)}
-                </details>
+                <section class="doc-section" aria-labelledby=${id}>
+                    <code>&lt;${id}&gt;</code>
+                    <h2 id=${id}>${examples[id].title}</h2>
+                    <p class="doc-lead">${examples[id].description}</p>
+                    ${reference(id, docs.argTypes, true)}
+                </section>
             `)}
         </main>`;
     }

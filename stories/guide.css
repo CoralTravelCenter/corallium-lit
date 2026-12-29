@@ -235,8 +235,52 @@ body.sb-show-main { background: var(--paper); color: var(--ink); }
 .component-guide p { max-width: 76ch; }
 .component-guide dd { display: flex; flex-wrap: wrap; gap: 6px; }
 .component-guide .responsive-note { max-width: none; margin-top: 16px; color: var(--muted); font-size: 15px; }
-.component-guide details { border-top: 1px solid var(--line); padding: 16px 0; }
-.component-guide summary { cursor: pointer; font-weight: 700; }
+.doc-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--accent);
+}
+.doc-meta span {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.doc-meta::after {
+    content: "";
+    order: 1;
+    flex: 1;
+    border-top: 1px solid var(--line);
+}
+.doc-meta code { order: 2; }
+.doc-meta code, .doc-section > code { color: var(--muted); }
+.component-docs :is(h1, h2, h3) { text-wrap: balance; line-height: 1.2; }
+.component-docs > h1 { margin: 24px 0 16px; font-weight: 800; }
+.component-docs .doc-lead {
+    max-width: 62ch;
+    margin: 0 0 20px;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+.component-docs > h2, .doc-section h3 {
+    margin: 40px 0 16px;
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -.025em;
+}
+.doc-section {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 2px solid var(--accent);
+}
+.doc-section h2 { margin: 8px 0 12px; font-size: 32px; letter-spacing: -.03em; }
+.doc-section .doc-lead { font-size: 18px; }
+.doc-section h3 { margin-top: 28px; font-size: 20px; }
+.component-docs .properties { font-size: 16px; line-height: 1.5; }
+.component-docs .properties thead { font-size: 14px; }
 .component-guide > p code, .component-guide dd code {
     padding: 2px 6px; border-radius: 5px; background: var(--surface); color: var(--accent);
 }
