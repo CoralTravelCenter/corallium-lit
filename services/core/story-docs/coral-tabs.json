@@ -8,7 +8,27 @@
         "coral-tabs--example": {
           "id": "coral-tabs--example",
           "name": "Вкладки",
-          "warning": "Incomplete snippet: `...controlsFor('coral-tabs')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-tabs')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...tabs(restTabs)` could not be resolved statically.\nNo static snippet: `...tabs(restTabs)` could not be resolved statically."
+        },
+        "coral-tabs--three": {
+          "id": "coral-tabs--three",
+          "name": "Три вкладки",
+          "warning": "Incomplete snippet: `...tabs(trips)` could not be resolved statically.\nNo static snippet: `...Example`, `...tabs(trips)` could not be resolved statically."
+        },
+        "coral-tabs--disabled": {
+          "id": "coral-tabs--disabled",
+          "name": "Недоступная вкладка",
+          "warning": "Incomplete snippet: `...tabs([trips[0], ['В горах', 'Маршруты откроются после схода снега.', ' disabled'], trips[2]])` could not be resolved statically.\nNo static snippet: `...Example`, `...tabs([trips[0], ['В горах', 'Маршруты откроются после схода снега.', ' disabled'], trips[2]])` could not be resolved statically."
+        },
+        "coral-tabs--many": {
+          "id": "coral-tabs--many",
+          "name": "Много вкладок",
+          "warning": "Incomplete snippet: `...tabs([ ...trips, ['Семейный отдых', 'Пока дети играют в клубе, родители могут отдохнуть у бассейна.'], ['Спа и велнес', 'Начните день с йоги, а вечером загляните в хаммам.'], ['Гастрономические туры', 'Научитесь готовить местные блюда на мастер-классе у шефа.'], ['Морские круизы', 'Посетите несколько островов за одну поездку.'], ['Активный отдых', 'Выберите веломаршрут вдоль берега или сплав по реке.'], ['Выходные в городе', 'За два дня можно обойти главные музеи и прогуляться по набережной.'], ['Зимние каникулы', 'Соберите семью на горнолыжном курорте с учебными склонами.'], ])` could not be resolved statically.\nNo static snippet: `...Example`, `...tabs([ ...trips, ['Семейный отдых', 'Пока дети играют в клубе, родители могут отдохнуть у бассейна.'], ['Спа и велнес', 'Начните день с йоги, а вечером загляните в хаммам.'], ['Гастрономические туры', 'Научитесь готовить местные блюда на мастер-классе у шефа.'], ['Морские круизы', 'Посетите несколько островов за одну поездку.'], ['Активный отдых', 'Выберите веломаршрут вдоль берега или сплав по реке.'], ['Выходные в городе', 'За два дня можно обойти главные музеи и прогуляться по набережной.'], ['Зимние каникулы', 'Соберите семью на горнолыжном курорте с учебными склонами.'], ])` could not be resolved statically."
+        },
+        "coral-tabs--with-icons": {
+          "id": "coral-tabs--with-icons",
+          "name": "Вкладки с иконками",
+          "warning": "Incomplete snippet: `...tabs(trips.map(([name, text], index) => [name, text, ` icon-prefix=\"${icons[index]}\"`]))` could not be resolved statically.\nNo static snippet: `...Example`, `...tabs(trips.map(([name, text], index) => [name, text, ` icon-prefix=\"${icons[index]}\"`]))` could not be resolved statically."
         }
       }
     }

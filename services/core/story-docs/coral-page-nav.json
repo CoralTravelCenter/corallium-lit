@@ -8,7 +8,17 @@
         "coral-page-nav--example": {
           "id": "coral-page-nav--example",
           "name": "Навигация по странице",
-          "warning": "Incomplete snippet: `...controlsFor('coral-page-nav')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-page-nav')` could not be resolved statically."
+          "warning": "Incomplete snippet: `...navigation(hotelSections)` could not be resolved statically.\nNo static snippet: `...navigation(hotelSections)` could not be resolved statically."
+        },
+        "coral-page-nav--hotel": {
+          "id": "coral-page-nav--hotel",
+          "name": "Страница отеля",
+          "warning": "Incomplete snippet: `...navigation(hotel)` could not be resolved statically.\nNo static snippet: `...Example`, `...navigation(hotel)` could not be resolved statically."
+        },
+        "coral-page-nav--many": {
+          "id": "coral-page-nav--many",
+          "name": "Много разделов",
+          "warning": "Incomplete snippet: `...navigation([ hotelSections[0], ...hotel, ['Детский клуб', 'Для детей от четырёх лет проводят квесты и творческие занятия.', 'kids'], ['Спорт и фитнес', 'Гостям доступны теннисные корты и тренажёрный зал с видом на море.', 'sports'], ['Спа-центр', 'Запишитесь на массаж на стойке спа-центра у крытого бассейна.', 'spa'], ['Как добраться', 'Дорога от аэропорта на групповом трансфере занимает около часа.', 'transfer'], ['Условия проживания', 'Заселение с 14 часов, выезд до полудня. Багаж можно оставить на стойке регистрации.', 'check-in'], ['Контакты отеля', 'Стойка регистрации в главном корпусе работает круглосуточно.', 'contacts'], ])` could not be resolved statically.\nNo static snippet: `...Example`, `...navigation([ hotelSections[0], ...hotel, ['Детский клуб', 'Для детей от четырёх лет проводят квесты и творческие занятия.', 'kids'], ['Спорт и фитнес', 'Гостям доступны теннисные корты и тренажёрный зал с видом на море.', 'sports'], ['Спа-центр', 'Запишитесь на массаж на стойке спа-центра у крытого бассейна.', 'spa'], ['Как добраться', 'Дорога от аэропорта на групповом трансфере занимает около часа.', 'transfer'], ['Условия проживания', 'Заселение с 14 часов, выезд до полудня. Багаж можно оставить на стойке регистрации.', 'check-in'], ['Контакты отеля', 'Стойка регистрации в главном корпусе работает круглосуточно.', 'contacts'], ])` could not be resolved statically."
         }
       }
     }

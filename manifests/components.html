@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">106 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">106/106 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">112 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">112/112 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>custom-elements-manifest</code>. Generation took <strong>0.0s</strong>.
+              Using <code>custom-elements-manifest</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -3094,7 +3094,7 @@ No static snippet: `...Example` could not be resolved statically.</div>
       <div class="badges">
         <label for="c-17-coral-page-nav-props" class="badge ok as-toggle">API description</label>
         <label for="c-17-coral-page-nav-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-17-coral-page-nav-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-17-coral-page-nav-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
         
         
       </div>
@@ -3166,9 +3166,30 @@ export type CoralPageNavAttributes = {
               
               
               
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-page-nav&#39;)` could not be resolved statically.
-Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-page-nav&#39;)` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...navigation(hotelSections)` could not be resolved statically.
+No static snippet: `...navigation(hotelSections)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Страница отеля</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...navigation(hotel)` could not be resolved statically.
+No static snippet: `...Example`, `...navigation(hotel)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Много разделов</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...navigation([ hotelSections[0], ...hotel, [&#39;Детский клуб&#39;, &#39;Для детей от четырёх лет проводят квесты и творческие занятия.&#39;, &#39;kids&#39;], [&#39;Спорт и фитнес&#39;, &#39;Гостям доступны теннисные корты и тренажёрный зал с видом на море.&#39;, &#39;sports&#39;], [&#39;Спа-центр&#39;, &#39;Запишитесь на массаж на стойке спа-центра у крытого бассейна.&#39;, &#39;spa&#39;], [&#39;Как добраться&#39;, &#39;Дорога от аэропорта на групповом трансфере занимает около часа.&#39;, &#39;transfer&#39;], [&#39;Условия проживания&#39;, &#39;Заселение с 14 часов, выезд до полудня. Багаж можно оставить на стойке регистрации.&#39;, &#39;check-in&#39;], [&#39;Контакты отеля&#39;, &#39;Стойка регистрации в главном корпусе работает круглосуточно.&#39;, &#39;contacts&#39;], ])` could not be resolved statically.
+No static snippet: `...Example`, `...navigation([ hotelSections[0], ...hotel, [&#39;Детский клуб&#39;, &#39;Для детей от четырёх лет проводят квесты и творческие занятия.&#39;, &#39;kids&#39;], [&#39;Спорт и фитнес&#39;, &#39;Гостям доступны теннисные корты и тренажёрный зал с видом на море.&#39;, &#39;sports&#39;], [&#39;Спа-центр&#39;, &#39;Запишитесь на массаж на стойке спа-центра у крытого бассейна.&#39;, &#39;spa&#39;], [&#39;Как добраться&#39;, &#39;Дорога от аэропорта на групповом трансфере занимает около часа.&#39;, &#39;transfer&#39;], [&#39;Условия проживания&#39;, &#39;Заселение с 14 часов, выезд до полудня. Багаж можно оставить на стойке регистрации.&#39;, &#39;check-in&#39;], [&#39;Контакты отеля&#39;, &#39;Стойка регистрации в главном корпусе работает круглосуточно.&#39;, &#39;contacts&#39;], ])` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -4104,7 +4125,7 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
       <div class="badges">
         <label for="c-24-coral-tabs-props" class="badge ok as-toggle">API description</label>
         <label for="c-24-coral-tabs-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-24-coral-tabs-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-24-coral-tabs-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
         
         
       </div>
@@ -4191,9 +4212,52 @@ export type CoralTabsMethods = {
               
               
               
-              <div class="snippet-warning">Incomplete snippet: `...controlsFor(&#39;coral-tabs&#39;)` could not be resolved statically.
-Incomplete snippet: `renderComponent` could not be resolved statically.
-No static snippet: `...controlsFor(&#39;coral-tabs&#39;)` could not be resolved statically.</div>
+              <div class="snippet-warning">Incomplete snippet: `...tabs(restTabs)` could not be resolved statically.
+No static snippet: `...tabs(restTabs)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Три вкладки</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...tabs(trips)` could not be resolved statically.
+No static snippet: `...Example`, `...tabs(trips)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Недоступная вкладка</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...tabs([trips[0], [&#39;В горах&#39;, &#39;Маршруты откроются после схода снега.&#39;, &#39; disabled&#39;], trips[2]])` could not be resolved statically.
+No static snippet: `...Example`, `...tabs([trips[0], [&#39;В горах&#39;, &#39;Маршруты откроются после схода снега.&#39;, &#39; disabled&#39;], trips[2]])` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Много вкладок</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...tabs([ ...trips, [&#39;Семейный отдых&#39;, &#39;Пока дети играют в клубе, родители могут отдохнуть у бассейна.&#39;], [&#39;Спа и велнес&#39;, &#39;Начните день с йоги, а вечером загляните в хаммам.&#39;], [&#39;Гастрономические туры&#39;, &#39;Научитесь готовить местные блюда на мастер-классе у шефа.&#39;], [&#39;Морские круизы&#39;, &#39;Посетите несколько островов за одну поездку.&#39;], [&#39;Активный отдых&#39;, &#39;Выберите веломаршрут вдоль берега или сплав по реке.&#39;], [&#39;Выходные в городе&#39;, &#39;За два дня можно обойти главные музеи и прогуляться по набережной.&#39;], [&#39;Зимние каникулы&#39;, &#39;Соберите семью на горнолыжном курорте с учебными склонами.&#39;], ])` could not be resolved statically.
+No static snippet: `...Example`, `...tabs([ ...trips, [&#39;Семейный отдых&#39;, &#39;Пока дети играют в клубе, родители могут отдохнуть у бассейна.&#39;], [&#39;Спа и велнес&#39;, &#39;Начните день с йоги, а вечером загляните в хаммам.&#39;], [&#39;Гастрономические туры&#39;, &#39;Научитесь готовить местные блюда на мастер-классе у шефа.&#39;], [&#39;Морские круизы&#39;, &#39;Посетите несколько островов за одну поездку.&#39;], [&#39;Активный отдых&#39;, &#39;Выберите веломаршрут вдоль берега или сплав по реке.&#39;], [&#39;Выходные в городе&#39;, &#39;За два дня можно обойти главные музеи и прогуляться по набережной.&#39;], [&#39;Зимние каникулы&#39;, &#39;Соберите семью на горнолыжном курорте с учебными склонами.&#39;], ])` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Вкладки с иконками</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...tabs(trips.map(([name, text], index) =&gt; [name, text, ` icon-prefix=&quot;${icons[index]}&quot;`]))` could not be resolved statically.
+No static snippet: `...Example`, `...tabs(trips.map(([name, text], index) =&gt; [name, text, ` icon-prefix=&quot;${icons[index]}&quot;`]))` could not be resolved statically.</div>
             </div>
         </div>
     
