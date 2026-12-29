@@ -1,10 +1,16 @@
-import { exportToDirectory, importFromFigma, runSVGO } from "@iconify/tools";
+import { readFile } from 'node:fs/promises';
+import { cleanupSVG, exportToDirectory, importFromFigma, runSVGO, SVG } from "@iconify/tools";
 
 import { validIconIds } from '../src/common/icons.ts';
 import dotenv from 'dotenv';
 dotenv.config({ path: ['.env.local', '.env'] });
 
-const expected = new Set(validIconIds);
+const localIcons = new Map([
+    ['ui--sunlight--regular', 'public/icons/sunlight.svg'],
+    ['ui--seawaves--regular', 'public/icons/seawaves.svg'],
+]);
+// Этот импорт ограничен страницами User Interface. Остальные группы поставляются отдельно.
+const expected = new Set(validIconIds.filter(id => id.startsWith('ui--')));
 const sources = new Map();
 
 const { iconSet } = await importFromFigma({
@@ -20,7 +26,7 @@ const { iconSet } = await importFromFigma({
 
         const style = node.parents[0].name.trim().split(/\s+/)[0].toLowerCase();
         const id = `ui--${normalize(name)}--${style}`;
-        if (!expected.has(id)) return null;
+        if (!expected.has(id) || localIcons.has(id)) return null;
         if (sources.has(id)) {
             throw new Error(`Duplicate icon ${id}: Figma nodes ${sources.get(id)} and ${node.id}`);
         }
@@ -29,11 +35,16 @@ const { iconSet } = await importFromFigma({
     },
 });
 
-// Validate the complete public set before writing any files.
-const missing = validIconIds.filter(id => !iconSet.exists(id));
+for (const [id, path] of localIcons) {
+    const svg = new SVG(await readFile(path, 'utf8'));
+    cleanupSVG(svg);
+    if (!iconSet.fromSVG(id, svg)) throw new Error(`Cannot import local icon: ${id}`);
+}
+
+const missing = [...expected].filter(id => !iconSet.exists(id));
 if (missing.length) throw new Error(`Missing icons (${missing.length}): ${missing.join(', ')}`);
 
-for (const id of validIconIds) {
+for (const id of expected) {
     const svg = iconSet.toSVG(id);
     if (!svg) throw new Error(`Invalid SVG: ${id}`);
     const original = svg.toString();
