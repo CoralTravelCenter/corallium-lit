@@ -40,3 +40,12 @@ GRAPHIFY_CONTEXT.md
 !/.github/workflows/storybook.yml
 !/.storybook/
 storybook-static/
+
+# Local icon import and landing assets
+/ICONS-TODO.md
+/icons-new.zip
+/public/icons-new/
+/public/landing/around[1246789].webp
+/public/landing/around10.webp
+/public/landing/city[01345].webp
+/public/landing/contact[01].svg
