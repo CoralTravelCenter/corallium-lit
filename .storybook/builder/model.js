@@ -36,17 +36,21 @@ export function iconAttributes(args) {
     return result;
 }
 
+function buttonSize(value) {
+    const sizes = text(value).split(/\s*\/\s*/);
+    return sizes.length <= validLayoutKeys.length && sizes.every(size => validButtonSizes.includes(size))
+        ? sizes.join(' / ') : 'large';
+}
+
 export function buttonDraft(args) {
-    if (typeof args.actionLabel !== 'string' || typeof args.disabled !== 'boolean') return;
-    const sizes = text(args.size).split(/\s*\/\s*/);
+    if (typeof args?.actionLabel !== 'string' || typeof args.disabled !== 'boolean') return;
     return {
         actionLabel: args.actionLabel, action: args.action === 'a' ? 'a' : 'button',
         actionUrl: text(args.actionUrl), newTab: args.newTab === true,
         disabled: args.disabled, wrapSection: args.wrapSection !== false,
         trait: validButtonTraits.includes(args.trait) ? args.trait : 'vivid',
         shape: shape(args.shape),
-        size: sizes.length <= validLayoutKeys.length && sizes.every(size => validButtonSizes.includes(size))
-            ? sizes.join(' / ') : 'large',
+        size: buttonSize(args.size),
         'icon-prefix': name(args['icon-prefix']), 'icon-suffix': name(args['icon-suffix']),
     };
 }
@@ -66,4 +70,51 @@ export function cardDraft(args, benefit) {
         body, graphic, showIcon: args.showIcon !== false, wrapSection: args.wrapSection !== false,
         variant: variants.includes(args.variant) ? args.variant : variants[0],
     };
+}
+
+export function groupDraft(args) {
+    if (!Array.isArray(args?.items)) return;
+    const primary = args.items.findIndex(item => item?.primary === true);
+    const items = args.items.map((item, index) => {
+        const button = buttonDraft(item);
+        if (!button) return;
+        return {
+            ...button, primary: index === primary,
+            ownShape: item.ownShape === true, ownSize: item.ownSize === true,
+        };
+    });
+    if (items.includes(undefined)) return;
+    return {
+        items, shape: shape(args.shape), size: buttonSize(args.size),
+        trait: validButtonTraits.includes(args.trait) ? args.trait : 'ghost',
+        'primary-trait': validButtonTraits.includes(args['primary-trait']) ? args['primary-trait'] : 'vivid',
+        wrapSection: args.wrapSection !== false,
+    };
+}
+
+export function textDraft(args, timer) {
+    const button = buttonDraft(args?.button);
+    if (!button || typeof args.body?.answer !== 'string') return;
+    const content = {
+        heading: text(args.heading), body: normalizeRichText(args.body),
+        button, wrapSection: args.wrapSection !== false,
+    };
+    if (timer) {
+        button.action = 'a';
+        return {
+            ...content, actions: args.actions === 'single' ? 'single' : 'none',
+            deadline: text(args.deadline), zone: args.zone === 'local' ? 'local' : 'moscow',
+        };
+    }
+    const group = groupDraft(args.group);
+    if (!group) return;
+    return { ...content, actions: ['group', 'single'].includes(args.actions) ? args.actions : 'none', group };
+}
+
+export function timerValue({ deadline, zone }) {
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(deadline)) return '';
+    // Сверяем календарную дату без часового пояса компьютера редактора.
+    const date = new Date(deadline + 'Z');
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 16) !== deadline) return '';
+    return deadline + (zone === 'local' ? '' : '+03:00');
 }

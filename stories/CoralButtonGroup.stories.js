@@ -1,3 +1,4 @@
+import { builderParameters, checkActions, renderActions, exampleGroup } from './builder.js';
 import '../src/coral/lib/components/CoralButtonGroup/CoralButtonGroup.ts';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
@@ -119,5 +120,23 @@ export const TraitPriority = {
         secondGroup.remove();
         await button.updateComplete;
         await expect(button).not.toHaveAttribute('trait');
+    },
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: exampleGroup,
+    render: renderActions,
+    play: checkActions,
+};
+
+export const Overrides = {
+    ...Builder,
+    tags: ['!dev'],
+    name: 'Индивидуальный размер и форма',
+    args: {
+        ...exampleGroup, shape: 'rounded', size: 'small / medium / large',
+        items: [exampleGroup.items[0], { ...exampleGroup.items[1], ownShape: true, ownSize: true }],
     },
 };

@@ -4,11 +4,15 @@ import { useArgs, useChannel, useStorybookState } from 'storybook/manager-api';
 import { Accordion, accordionDraft } from './builder/Accordion.jsx';
 import { Icon } from './builder/Icon.jsx';
 import { Card, Tag } from './builder/Content.jsx';
-import { iconDraft, buttonDraft, tagDraft, cardDraft } from './builder/model.js';
+import { Actions } from './builder/Actions.jsx';
+import { groupDraft, textDraft, iconDraft, buttonDraft, tagDraft, cardDraft } from './builder/model.js';
 import { Button } from './builder/Button.jsx';
 import './builder.css';
 
 export const builders = {
+    'coral-button-group--builder': { Form: Actions, normalize: groupDraft, storageKey: 'coral.builder.button-group.v1' },
+    'coral-intro--builder': { Form: Actions, normalize: args => textDraft(args, false), storageKey: 'coral.builder.intro.v1' },
+    'coral-timer--builder': { Form: Actions, normalize: args => textDraft(args, true), storageKey: 'coral.builder.timer.v1' },
     'coral-accordion--builder': { Form: Accordion, normalize: accordionDraft, storageKey: 'coral.builder.accordion.v1' },
     'coral-icon--builder': { Form: Icon, normalize: iconDraft, storageKey: 'coral.builder.icon.v1' },
     'coral-tag--builder': { Form: Tag, normalize: tagDraft, storageKey: 'coral.builder.tag.v1' },

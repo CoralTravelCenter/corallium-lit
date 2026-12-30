@@ -15,7 +15,7 @@ export function Tag({ args, update }) {
     </>;
 }
 
-function NestedEditor({ parent, title, children, form }) {
+export function NestedEditor({ parent, title, children, form }) {
     const [editing, edit] = useState(false);
     const trigger = useRef();
     const back = useRef();
@@ -24,7 +24,11 @@ function NestedEditor({ parent, title, children, form }) {
     }, [editing]);
     return <>
         <div hidden={editing}>
-            {children(content => <button className="cb-nested" ref={trigger} onClick={() => edit(true)}>{content}</button>)}
+            {children((content, onOpen) => <button className="cb-nested" onClick={event => {
+                trigger.current = event.currentTarget;
+                onOpen?.();
+                edit(true);
+            }}>{content}</button>)}
         </div>
         {editing && <>
             <button className="cb-back" ref={back} onClick={() => {

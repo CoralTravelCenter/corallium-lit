@@ -1,3 +1,4 @@
+import { builderParameters, checkActions, renderActions, exampleGroup } from './builder.js';
 import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralIntro/CoralIntro.ts';
 import { expect } from 'storybook/test';
@@ -55,4 +56,28 @@ export const WithAction = {
     ...Example,
     name: 'Текст и заголовок с кнопкой',
     args: { ...Description.args, actionLabel: 'Посмотреть отели' },
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: {
+        heading: Example.args.titleText, body: { answer: Example.args.description },
+        actions: 'none', group: exampleGroup, wrapSection: true,
+        button: { actionLabel: 'Посмотреть отели', disabled: false, action: 'a', actionUrl: '/hotels/' },
+    },
+    render: renderActions,
+    play: checkActions,
+};
+
+export const WithGroup = {
+    ...Builder,
+    tags: ['!dev'],
+    name: 'Описание со списком и группой кнопок',
+    args: { ...Builder.args, actions: 'group', body: { answer: 'Завтрак\nТрансфер', lists: ['ul', 'ul'] } },
+    play: async context => {
+        await checkActions(context);
+        await expect(context.canvasElement.querySelectorAll('[slot="body"] li')).toHaveLength(2);
+        await expect(context.canvasElement.querySelector('coral-button-group')).toHaveAttribute('slot', 'actions');
+    },
 };

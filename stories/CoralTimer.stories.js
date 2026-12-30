@@ -1,3 +1,4 @@
+import { builderParameters, checkActions, renderActions } from './builder.js';
 import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralTimer/CoralTimer.ts';
 import { expect, waitFor } from 'storybook/test';
@@ -58,4 +59,28 @@ export const Expired = {
     name: 'Завершённый отсчёт',
     parameters: { controls: { include: ['timer', controls.argTypes.timer.name] } },
     args: { ...Example.args, timer: Example.args.timer - 48 * 60 * 60 * 1000 },
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: {
+        heading: Example.args.heading, body: { answer: Example.args.description },
+        actions: 'single', wrapSection: true, zone: 'moscow',
+        deadline: new Date(Example.args.timer + 3 * 3600000).toISOString().slice(0, 16),
+        button: { actionLabel: Example.args.actionLabel, actionUrl: Example.args.actionUrl, action: 'a', newTab: true, disabled: false },
+    },
+    render: renderActions,
+    play: checkActions,
+};
+
+export const VisitorTime = {
+    ...Builder,
+    tags: ['!dev'],
+    name: 'Местное время посетителя без кнопки',
+    args: { ...Builder.args, zone: 'local', actions: 'none' },
+    play: async context => {
+        await checkActions(context);
+        await expect(context.canvasElement.querySelector('coral-timer')).toHaveAttribute('timer', context.args.deadline);
+    },
 };
