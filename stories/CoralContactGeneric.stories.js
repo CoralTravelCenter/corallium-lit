@@ -1,4 +1,5 @@
 import '../src/coral/lib/components/CoralContact/CoralContactGeneric.ts';
+import { builderParameters, checkBuilder, renderGenericContact } from './builder.js';
 import { expect } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
 
@@ -30,5 +31,16 @@ export const Example = {
             await expect(button).toHaveAccessibleName(/Позвонить/);
         }
         await expect(canvas.getByText('Скопировать')).toBeVisible();
+    },
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: { wrapSection: true },
+    render: renderGenericContact,
+    play: async context => {
+        await checkBuilder(context);
+        await Example.play(context);
     },
 };

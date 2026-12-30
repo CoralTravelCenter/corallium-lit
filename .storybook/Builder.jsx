@@ -7,9 +7,21 @@ import { Card, Tag } from './builder/Content.jsx';
 import { Actions } from './builder/Actions.jsx';
 import { groupDraft, textDraft, iconDraft, buttonDraft, tagDraft, cardDraft } from './builder/model.js';
 import { Button } from './builder/Button.jsx';
+import { Markup } from './builder/Fields.jsx';
 import './builder.css';
 
+function GenericContact({ args, update }) {
+    return <Markup wrapSection={args.wrapSection} update={update}>
+        <small>Номера и подписи двух служб заданы в библиотеке Coral.</small>
+    </Markup>;
+}
+
 export const builders = {
+    'coral-contact-generic--builder': {
+        Form: GenericContact,
+        normalize: args => ({ wrapSection: args.wrapSection !== false }),
+        storageKey: 'coral.builder.contact-generic.v1',
+    },
     'coral-button-group--builder': { Form: Actions, normalize: groupDraft, storageKey: 'coral.builder.button-group.v1' },
     'coral-intro--builder': { Form: Actions, normalize: args => textDraft(args, false), storageKey: 'coral.builder.intro.v1' },
     'coral-timer--builder': { Form: Actions, normalize: args => textDraft(args, true), storageKey: 'coral.builder.timer.v1' },

@@ -46,6 +46,10 @@ function fillAction(action, model) {
     }
 }
 
+export function renderGenericContact(args, context) {
+    return renderComponent({}, context, args.wrapSection ? wrap : undefined);
+}
+
 export function renderButton(args, context) {
     const model = buttonDraft(args);
     const message = validationMessage(context.component, model);
