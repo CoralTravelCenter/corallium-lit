@@ -1,5 +1,6 @@
+import { renderAccordion } from './builder.js';
 import '../src/coral/lib/components/CoralAccordion/CoralAccordion.ts';
-import { markupOptions, normalizeItems, renderAnswer } from '../.storybook/accordion.js';
+import { markupOptions, normalizeItems } from '../.storybook/accordion.js';
 import { expect, waitFor } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent } from './component.js';
 
@@ -125,52 +126,7 @@ export const Builder = {
         ...builder.args, ...markupOptions({}), name: 'booking',
         items: questions.map(([question, answer]) => ({ question, answer, open: false })),
     },
-    render: (args, context) => renderComponent(args, context, first => {
-        const parent = first.parentNode;
-        first.remove();
-        first.setAttribute('mode', args.mode);
-        if (args.mode === 'single') first.setAttribute('name', args.name?.trim() || 'booking');
-        else first.removeAttribute('name');
-        if (args.icon) {
-            const icon = first.ownerDocument.createElement('coral-icon');
-            icon.slot = 'icon';
-            icon.setAttribute('icon', args.icon);
-            icon.setAttribute('icon-size', '24px');
-            icon.setAttribute('symbol-size', '16px');
-            first.append('    ', icon, '\n');
-        }
-        const { questionTag, answerTag, wrapSection, gap } = markupOptions(args);
-        const doc = first.ownerDocument;
-        const group = doc.createElement('div');
-        group.className = 'coral-flex-col coral-gap-' + gap;
-        if (wrapSection) {
-            const section = doc.createElement('section');
-            section.className = 'corallium coral-text-base';
-            section.append('\n    ', group, '\n');
-            parent.append(section);
-        } else parent.append(group);
-
-        const indent = wrapSection ? '    ' : '';
-        const pad = '\n' + indent + '    ';
-        normalizeItems(args.items, args.mode).forEach(row => {
-            const { question, open } = row;
-            const item = first.cloneNode(true);
-            const summary = doc.createElement(questionTag);
-            summary.slot = 'summary';
-            summary.className = 'coral-heading-20';
-            summary.textContent = question;
-            const answer = doc.createElement(row.lists ? 'div' : answerTag);
-            answer.className = 'coral-text-base';
-            renderAnswer(answer, row);
-            const icon = item.querySelector('[slot="icon"]');
-            item.replaceChildren(pad + '    ', summary, pad + '    ', answer);
-            if (icon) item.append(pad + '    ', icon);
-            item.append(pad);
-            item.toggleAttribute('open', open);
-            group.append(pad, item);
-        });
-        group.append('\n' + indent);
-    }),
+    render: renderAccordion,
     play: async ({ canvasElement, args }) => {
         const items = [...canvasElement.querySelectorAll('coral-accordion')];
         const expected = normalizeItems(args.items, args.mode);

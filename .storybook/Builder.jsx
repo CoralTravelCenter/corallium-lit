@@ -10,6 +10,7 @@ import { Button } from './builder/Button.jsx';
 import { Markup } from './builder/Fields.jsx';
 import { Visual } from './builder/Visual.jsx';
 import { visualDraft } from './builder/visualModel.js';
+import { navigationBuilder } from './builder/Navigation.jsx';
 import './builder.css';
 
 function GenericContact({ args, update }) {
@@ -46,13 +47,16 @@ export const builders = {
     'coral-button--builder': { Form: Button, normalize: buttonDraft, storageKey: 'coral.builder.button.v1' },
 };
 
+builders['coral-tabs--builder'] = navigationBuilder(true, builders);
+builders['coral-page-nav--builder'] = navigationBuilder(false, builders);
+
 export function Builder({ active }) {
     const { storyId } = useStorybookState();
     const config = builders[storyId];
     return active && config ? <Panel key={storyId} id={storyId} {...config} /> : null;
 }
 
-function Panel({ id, Form, normalize, storageKey }) {
+function Panel({ id, Form, normalize, storageKey, session }) {
     const [story, send, , defaults] = useArgs();
     const [draft, setDraft] = useState();
     const [warning, warn] = useState('');
@@ -88,7 +92,7 @@ function Panel({ id, Form, normalize, storageKey }) {
         if (!ready || initialized.current) return;
         initialized.current = true;
         try {
-            const saved = JSON.parse(localStorage.getItem(storageKey));
+            const saved = JSON.parse((session ? sessionStorage : localStorage).getItem(storageKey));
             if (saved) {
                 const restored = normalize(saved);
                 if (restored) update(restored);
@@ -102,7 +106,7 @@ function Panel({ id, Form, normalize, storageKey }) {
     useEffect(() => {
         if (!draft) return;
         try {
-            localStorage.setItem(storageKey, JSON.stringify(draft));
+            (session ? sessionStorage : localStorage).setItem(storageKey, JSON.stringify(draft));
             warn('');
         } catch {
             warn('Не удалось сохранить черновик.');

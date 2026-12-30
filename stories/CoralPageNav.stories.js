@@ -1,3 +1,4 @@
+import { navigationBuilder } from './navigationBuilder.js';
 import '../src/coral/lib/components/CoralPageNav/CoralPageNav.ts';
 import { expect, waitFor } from 'storybook/test';
 import { hotelSections, pageNavHtml } from './examples.js';
@@ -79,4 +80,21 @@ export const Many = {
         ['Условия проживания', 'Заселение с 14 часов, выезд до полудня. Багаж можно оставить на стойке регистрации.', 'check-in'],
         ['Контакты отеля', 'Стойка регистрации в главном корпусе работает круглосуточно.', 'contacts'],
     ]),
+};
+
+export const Builder = { ...navigationBuilder(false), name: 'Конструктор' };
+
+export const MenuOnly = {
+    ...Builder, tags: ['!dev'], name: 'Только навигация',
+    args: { ...Builder.args, sections: false },
+};
+
+export const DuplicateAnchor = {
+    ...Builder, tags: ['!dev'], name: 'Повторяющийся якорь',
+    args: { ...Builder.args, items: Builder.args.items.map(row => ({ ...row, anchor: 'rooms', manual: true })) },
+};
+
+export const EmptyList = {
+    ...Builder, tags: ['!dev'], name: 'Нет разделов',
+    args: { ...Builder.args, items: [] },
 };

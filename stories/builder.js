@@ -1,25 +1,13 @@
-import { visualDraft, visualError, widths, activeWidths, photoSets } from '../.storybook/builder/visualModel.js';
+import { validationMessage, actionError, visualMessage } from '../.storybook/builder/validation.js';
+import { visualDraft, widths, activeWidths, photoSets } from '../.storybook/builder/visualModel.js';
 import { containerBreakpoints } from '../src/common/types.ts';
 import { html } from 'lit';
 import { expect } from 'storybook/test';
 import { renderComponent } from './component.js';
-import { renderAnswer, validHref } from '../.storybook/accordion.js';
+import { renderAnswer, markupOptions, normalizeItems } from '../.storybook/accordion.js';
 import { groupDraft, textDraft, timerValue, buttonDraft, cardDraft, iconAttributes, iconDraft, tagDraft } from '../.storybook/builder/model.js';
 
 export const builderParameters = { controls: { disable: true }, coralBuilder: true };
-
-function validationMessage(component, args) {
-    if (!args) return 'Проверьте настройки компонента.';
-    if (component === 'coral-button' && args.action === 'a' && !validHref(args.actionUrl)) {
-        return 'Проверьте адрес ссылки в конструкторе.';
-    }
-    if (component === 'coral-tag' && !args.text?.trim()) return 'Введите текст метки.';
-    const graphic = component === 'coral-icon' ? args : args.showIcon && args.graphic;
-    if (graphic) {
-        const { src, icon } = iconAttributes(graphic);
-        if (!src && !icon) return 'Выберите иконку или укажите адрес изображения.';
-    }
-}
 
 function invalid(message) {
     return html`<main class="guide component-guide"><p role="status">${message}</p></main>`;
@@ -162,20 +150,6 @@ function actionModel(component, args) {
     return component === 'coral-button-group' ? groupDraft(args) : textDraft(args, component === 'coral-timer');
 }
 
-function actionError(model) {
-    if (!model) return 'Проверьте настройки компонента.';
-    if (model.deadline !== undefined && !timerValue(model)) return 'Выберите дату и время окончания.';
-    const items = model.items ?? (model.actions === 'group' ? model.group.items : null);
-    if (items) {
-        if (!items.length) return 'Добавьте хотя бы одну кнопку.';
-        const index = items.findIndex(item => validationMessage('coral-button', item));
-        if (index >= 0) return 'Проверьте адрес ссылки у кнопки №' + (index + 1) + '.';
-    } else if (model.actions === 'single') return validationMessage('coral-button', model.button);
-    else if (!model.heading.trim() && !model.body.answer.trim() && model.deadline === undefined) {
-        return 'Введите заголовок, описание или добавьте кнопку.';
-    }
-}
-
 function appendActions(element, model, timer = false) {
     const doc = element.ownerDocument;
     if (model.actions === 'single') {
@@ -265,21 +239,6 @@ export function visualArgs(tag, src, alt) {
         actions: tag === 'coral-pictorial' ? 'single' : 'none', group: exampleGroup,
         button: { actionLabel: 'Выбрать отель', disabled: false, action: 'a', actionUrl: '/hotels/' },
     }, tag);
-}
-
-function visualMessage(model, tag) {
-    if (!model) return 'Проверьте настройки изображения.';
-    const error = visualError(model, tag);
-    if (error) return error;
-    if (tag !== 'coral-main-banner') {
-        for (const [i, row] of model.badges.entries()) {
-            const item = row[row.kind];
-            const message = validationMessage('coral-' + row.kind, item);
-            if (message) return 'Элемент №' + (i + 1) + '. ' + message;
-            if (row.kind === 'feature' && !item.body.answer.trim()) return 'Заполните характеристику №' + (i + 1) + '.';
-        }
-    }
-    if (model.actions && model.actions !== 'none') return actionError(model);
 }
 
 function decoratePhoto(image, model) {
@@ -391,6 +350,10 @@ export function renderVisual(args, context) {
         } else fillVisual(element, model, tag === 'coral-main-banner');
         if (model.wrapSection) wrap(standalone ? element.parentElement : element);
     });
+    return context.fragment ? preview : sizedPreview(preview);
+}
+
+export function sizedPreview(preview) {
     return html`<div class="visual-preview">
         <div class="visual-size" role="group" aria-label="Ширина предпросмотра">
             <button aria-pressed="true" value="" @click=${resizePreview}>Авто</button>
@@ -420,3 +383,50 @@ export async function checkVisual(context) {
     for (const photo of photos) await expect(photo).toHaveAttribute('alt', model.decorative ? '' : model.alt);
     await expect(canvas.getByText('Скопировать')).toBeVisible();
 }
+
+export const renderAccordion = (args, context) => renderComponent(args, context, first => {
+    const parent = first.parentNode;
+    first.remove();
+    first.setAttribute('mode', args.mode);
+    if (args.mode === 'single') first.setAttribute('name', args.name?.trim() || 'booking');
+    else first.removeAttribute('name');
+    if (args.icon) {
+        const icon = first.ownerDocument.createElement('coral-icon');
+        icon.slot = 'icon';
+        icon.setAttribute('icon', args.icon);
+        icon.setAttribute('icon-size', '24px');
+        icon.setAttribute('symbol-size', '16px');
+        first.append('    ', icon, '\n');
+    }
+    const { questionTag, answerTag, wrapSection, gap } = markupOptions(args);
+    const doc = first.ownerDocument;
+    const group = doc.createElement('div');
+    group.className = 'coral-flex-col coral-gap-' + gap;
+    if (wrapSection) {
+        const section = doc.createElement('section');
+        section.className = 'corallium coral-text-base';
+        section.append('\n    ', group, '\n');
+        parent.append(section);
+    } else parent.append(group);
+
+    const indent = wrapSection ? '    ' : '';
+    const pad = '\n' + indent + '    ';
+    normalizeItems(args.items, args.mode).forEach(row => {
+        const { question, open } = row;
+        const item = first.cloneNode(true);
+        const summary = doc.createElement(questionTag);
+        summary.slot = 'summary';
+        summary.className = 'coral-heading-20';
+        summary.textContent = question;
+        const answer = doc.createElement(row.lists ? 'div' : answerTag);
+        answer.className = 'coral-text-base';
+        renderAnswer(answer, row);
+        const icon = item.querySelector('[slot="icon"]');
+        item.replaceChildren(pad + '    ', summary, pad + '    ', answer);
+        if (icon) item.append(pad + '    ', icon);
+        item.append(pad);
+        item.toggleAttribute('open', open);
+        group.append(pad, item);
+    });
+    group.append('\n' + indent);
+});

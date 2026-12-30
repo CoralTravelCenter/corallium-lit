@@ -451,7 +451,8 @@ class GuideContents extends HTMLElement {
 }
 if (!customElements.get('guide-contents')) customElements.define('guide-contents', GuideContents);
 
-export function renderComponent(args, { component: tag, loaded, viewMode, parameters, globals }, prepare) {
+export function renderComponent(args, { component: tag, loaded, viewMode, parameters, globals, fragment, preview }, prepare) {
+    if (fragment) return prepareTemplate(tag, args, parameters.exampleHtml, prepare).content;
     const example = examples[tag];
     if (viewMode === 'docs') {
         return html`<main class="guide component-guide journal">
@@ -475,19 +476,31 @@ export function renderComponent(args, { component: tag, loaded, viewMode, parame
         </main>`;
     }
 
-    return html`<main class="guide component-guide component-example">${renderExample(tag, args, parameters.exampleHtml, prepare, globals.typography)}</main>`;
+    return html`<main class="guide component-guide component-example">${renderExample(tag, args, parameters.exampleHtml, prepare, globals.typography, preview)}</main>`;
 }
 
-function renderExample(tag, args, markup, prepare, typography) {
+function prepareTemplate(tag, args, markup, prepare) {
     const template = templateFor(tag, markup);
     applyControls(tag, template.content, args);
     prepare?.(template.content.querySelector(tag), args);
+    return template;
+}
+
+function renderExample(tag, args, markup, prepare, typography, preview) {
+    const template = prepareTemplate(tag, args, markup, prepare);
     applyTypography(template.content, typography !== false);
     // Сохраняем разметку до подключения к DOM и отражения свойств Lit.
     let code = template.innerHTML.replaceAll('\u00a0', '&nbsp;');
     const demo = document.createElement('section');
     demo.className = 'demo';
     demo.dataset.component = tag;
+    preview?.(template.content);
+    // В iframe Storybook base[target=_parent] уводит переход по якорю из редактора.
+    if (tag === 'coral-page-nav') {
+        for (const link of template.content.querySelectorAll('coral-page-nav > coral-button > a[href^="#"]')) {
+            link.target = '_self';
+        }
+    }
     demo.append(template.content);
     const element = demo.querySelector(tag);
     if (!element && tag === 'coral-accordion') {

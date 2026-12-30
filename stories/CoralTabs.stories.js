@@ -1,3 +1,4 @@
+import { navigationBuilder } from './navigationBuilder.js';
 import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralTabs/CoralTabs.ts';
 import { expect, waitFor } from 'storybook/test';
@@ -95,4 +96,28 @@ export const WithIcons = {
     ...Example,
     name: 'Вкладки с иконками',
     ...tabs(trips.map(([name, text], index) => [name, text, ` icon-prefix="${icons[index]}"`])),
+};
+
+export const Builder = { ...navigationBuilder(true), name: 'Конструктор' };
+
+export const DisabledPreview = {
+    ...Builder, tags: ['!dev'], name: 'Просмотр отключённой панели',
+    args: { ...Builder.args, editing: 'item-1', items: Builder.args.items.map((row, i) => ({ ...row, disabled: i === 1 })) },
+};
+
+export const EmptyPanel = {
+    ...Builder, tags: ['!dev'], name: 'Пустая панель',
+    args: { ...Builder.args, items: [{ ...Builder.args.items[0], blocks: [] }] },
+};
+
+export const AllDisabled = {
+    ...Builder, tags: ['!dev'], name: 'Нет доступных вкладок',
+    args: { ...Builder.args, items: Builder.args.items.map(row => ({ ...row, disabled: true })) },
+};
+
+export const InvalidBlock = {
+    ...Builder, tags: ['!dev'], name: 'Ошибка вложенной метки',
+    args: { ...Builder.args, items: [{ ...Builder.args.items[0], blocks: [
+        { uid: 'empty-tag', kind: 'tag', args: { text: '', icon: '', wrapSection: false } },
+    ] }] },
 };

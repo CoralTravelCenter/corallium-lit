@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-export function SortableList({ items, change, create, title, noun, empty, children }) {
+export function SortableList({ items, change, create, title, noun, empty, editingId, onEdit, children }) {
     const [editing, edit] = useState(-1);
     const [target, setTarget] = useState(-1);
     const list = useRef();
@@ -52,7 +52,7 @@ export function SortableList({ items, change, create, title, noun, empty, childr
         next.splice(index, 0, create(item));
         focus.current = { index, selector: 'input' };
         edit(index);
-        change(next);
+        change(next, next[index]);
     }
     function move(from, to) {
         if (from < 0 || from === to || to < 0 || to >= items.length) return;
@@ -84,8 +84,8 @@ export function SortableList({ items, change, create, title, noun, empty, childr
         }}>
             {indices.map((index, position) => {
                 const item = items[index];
-                const expanded = editing === index;
-                return <article key={keys[index]} data-target={drag.current?.from === index}>
+                const expanded = editingId === undefined ? editing === index : editingId === item.uid;
+                return <article key={item.uid ?? keys[index]} data-target={drag.current?.from === index}>
                     <div className="cb-row">
                         <button className="cb-grip" draggable title="Перетащите или используйте стрелки ↑ и ↓"
                             aria-label={`Переместить ${noun} ${index + 1} стрелками вверх или вниз`}
@@ -106,7 +106,7 @@ export function SortableList({ items, change, create, title, noun, empty, childr
                                 event.preventDefault();
                                 move(index, index + (event.key === 'ArrowUp' ? -1 : 1));
                             }}><span /></button>
-                        <button aria-expanded={expanded} onClick={() => edit(expanded ? -1 : index)}>
+                        <button aria-expanded={expanded} onClick={() => { edit(expanded ? -1 : index); onEdit?.(expanded ? null : item); }}>
                             <small>{position + 1}</small><span>{title(item)}</span>
                         </button>
                     </div>
@@ -118,7 +118,7 @@ export function SortableList({ items, change, create, title, noun, empty, childr
                                 <button onClick={() => {
                                     order.current = [];
                                     edit(-1);
-                                    change(items.filter((_, i) => i !== index));
+                                    change(items.filter((_, i) => i !== index), null);
                                 }}>Удалить</button>
                             </footer>
                         </div></div>
