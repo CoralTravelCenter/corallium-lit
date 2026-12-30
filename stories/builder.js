@@ -1,3 +1,5 @@
+import { visualDraft, visualError, widths, activeWidths, photoSets } from '../.storybook/builder/visualModel.js';
+import { containerBreakpoints } from '../src/common/types.ts';
 import { html } from 'lit';
 import { expect } from 'storybook/test';
 import { renderComponent } from './component.js';
@@ -174,6 +176,20 @@ function actionError(model) {
     }
 }
 
+function appendActions(element, model, timer = false) {
+    const doc = element.ownerDocument;
+    if (model.actions === 'single') {
+        const button = makeButton(doc, model.button, false);
+        button.slot = timer ? 'link' : 'actions';
+        element.append('\n    ', button);
+    } else if (model.actions === 'group') {
+        const group = doc.createElement('coral-button-group');
+        group.slot = 'actions';
+        fillGroup(group, model.group, model.wrapSection ? '        ' : '    ');
+        element.append('\n    ', group);
+    }
+}
+
 export function renderActions(args, context) {
     const model = actionModel(context.component, args);
     const message = actionError(model);
@@ -197,16 +213,7 @@ export function renderActions(args, context) {
                 renderAnswer(body, model.body);
                 element.append('\n    ', body);
             }
-            if (model.actions === 'single') {
-                const button = makeButton(doc, model.button, false);
-                button.slot = timer ? 'link' : 'actions';
-                element.append('\n    ', button);
-            } else if (model.actions === 'group') {
-                const group = doc.createElement('coral-button-group');
-                group.slot = 'actions';
-                fillGroup(group, model.group, model.wrapSection ? '        ' : '    ');
-                element.append('\n    ', group);
-            }
+            appendActions(element, model, timer);
             element.append('\n');
         }
         if (model.wrapSection) wrap(element);
@@ -248,4 +255,168 @@ export async function checkActions(context) {
         const content = root.querySelector('[slot="heading"],[slot="body"],button,a');
         await expect(content).toBeVisible();
     }
+}
+
+export function visualArgs(tag, src, alt) {
+    return visualDraft({
+        photos: { wide: { src } }, alt, decorative: !alt, badges: [],
+        heading: tag === 'coral-main-banner' ? 'Предновогодние скидки' : 'Mantera Resort & Congress',
+        body: { answer: tag === 'coral-pictorial' ? 'Отдых у моря, прогулки по набережной и завтрак с видом на горы.' : '' },
+        actions: tag === 'coral-pictorial' ? 'single' : 'none', group: exampleGroup,
+        button: { actionLabel: 'Выбрать отель', disabled: false, action: 'a', actionUrl: '/hotels/' },
+    }, tag);
+}
+
+function visualMessage(model, tag) {
+    if (!model) return 'Проверьте настройки изображения.';
+    const error = visualError(model, tag);
+    if (error) return error;
+    if (tag !== 'coral-main-banner') {
+        for (const [i, row] of model.badges.entries()) {
+            const item = row[row.kind];
+            const message = validationMessage('coral-' + row.kind, item);
+            if (message) return 'Элемент №' + (i + 1) + '. ' + message;
+            if (row.kind === 'feature' && !item.body.answer.trim()) return 'Заполните характеристику №' + (i + 1) + '.';
+        }
+    }
+    if (model.actions && model.actions !== 'none') return actionError(model);
+}
+
+function decoratePhoto(image, model) {
+    const doc = image.ownerDocument;
+    if (model.showPlace) {
+        image.setAttribute('geotag', model.location.trim());
+        image.setAttribute('geotag-place', model.place);
+    }
+    if (!model.badges.length) return;
+    image.setAttribute('features-place', model.position);
+    for (const { kind, tag, feature } of model.badges) {
+        const node = doc.createElement('coral-' + kind);
+        node.slot = 'features';
+        if (kind === 'tag') {
+            if (tag.icon) node.setAttribute('icon', tag.icon);
+            node.textContent = tag.text;
+        } else {
+            if (feature.variant !== 'default') node.setAttribute('variant', feature.variant);
+            if (feature.showIcon) {
+                const icon = doc.createElement('coral-icon');
+                icon.slot = 'icon';
+                icon.setAttribute('aria-hidden', 'true');
+                for (const [attr, value] of Object.entries(iconAttributes(feature.graphic))) {
+                    if (value) icon.setAttribute(attr, value);
+                }
+                node.append(icon);
+            }
+            const body = doc.createElement(feature.body.lists ? 'div' : 'p');
+            renderAnswer(body, feature.body);
+            node.append(body);
+        }
+        image.append(node);
+    }
+}
+
+function fillVisual(element, model, banner) {
+    const doc = element.ownerDocument;
+    const standard = banner && model.variant !== 'nlp';
+    function append(node, slot) {
+        node.slot = slot;
+        element.append('\n    ', node);
+    }
+    function line(tag, slot, value) {
+        if (!value.trim()) return;
+        const node = doc.createElement(tag);
+        node.textContent = value;
+        append(node, slot);
+    }
+    for (const [theme, photos] of photoSets(model, banner)) {
+        for (const key of activeWidths(model, photos)) {
+            const image = doc.createElement('coral-image');
+            image.setAttribute('src', photos[key].src.trim());
+            image.setAttribute('alt', model.decorative ? '' : model.alt);
+            if (standard) image.setAttribute('tone', photos[key].tone);
+            if (!banner) decoratePhoto(image, model);
+            append(image, model.variant === 'nlp' ? 'visual' : 'visual-' + key + (theme ? '-' + theme : ''));
+        }
+    }
+    if (banner) {
+        if (standard) {
+            if (model.theme !== 'inherit') element.setAttribute('theme', model.theme);
+            if (model.showPlace) line('span', 'geotag', model.location);
+            line('span', 'preface', model.preface);
+        } else element.setAttribute('variant', 'nlp');
+        if (model.weight !== '600') element.setAttribute('line-weight', model.weight);
+        for (const slot of ['preface', 'line', 'subline']) {
+            if (slot === 'preface' && (!standard || !model.preface.trim())) continue;
+            if (slot === 'subline' && !model.body.answer.trim()) continue;
+            const width = model[slot + 'Width'].trim();
+            if (width) element.setAttribute(slot + '-width', width);
+        }
+        line('h1', 'line', model.heading);
+    } else {
+        element.setAttribute('trait', model.trait);
+        element.setAttribute('layout', model.layout);
+        if (model.fraction) element.setAttribute('info-fraction', model.fraction === 'custom' ? model.custom.trim() : model.fraction);
+        element.toggleAttribute('auto-height', model.autoHeight);
+        line('h3', 'heading', model.heading);
+    }
+    if (model.body.answer.trim()) {
+        const body = doc.createElement(model.body.lists ? 'div' : 'p');
+        renderAnswer(body, model.body);
+        append(body, banner ? 'subline' : 'body');
+    }
+    appendActions(element, model);
+    element.append('\n');
+}
+
+function resizePreview(event) {
+    const button = event.currentTarget;
+    const group = button.parentElement;
+    for (const item of group.children) item.setAttribute('aria-pressed', String(item === button));
+    group.parentElement.style.setProperty('--visual-width', button.value);
+}
+
+export function renderVisual(args, context) {
+    const tag = context.component;
+    const model = visualDraft(args, tag);
+    const message = visualMessage(model, tag);
+    if (message) return invalid(message);
+    const preview = renderComponent({}, context, element => {
+        element.replaceChildren();
+        for (const attr of element.getAttributeNames()) element.removeAttribute(attr);
+        const standalone = tag === 'coral-image';
+        if (standalone) {
+            element.setAttribute('src', model.photos.wide.src.trim());
+            element.setAttribute('alt', model.decorative ? '' : model.alt);
+            decoratePhoto(element, model);
+        } else fillVisual(element, model, tag === 'coral-main-banner');
+        if (model.wrapSection) wrap(standalone ? element.parentElement : element);
+    });
+    return html`<div class="visual-preview">
+        <div class="visual-size" role="group" aria-label="Ширина предпросмотра">
+            <button aria-pressed="true" value="" @click=${resizePreview}>Авто</button>
+            ${Object.entries(widths).map(([key, label]) => html`<button aria-pressed="false"
+                value=${(containerBreakpoints[key] || 390) + 'px'} @click=${resizePreview}>${label}</button>`)}
+        </div>
+        ${preview}
+    </div>`;
+}
+
+export async function checkVisual(context) {
+    const { component, args, canvas, canvasElement } = context;
+    const model = visualDraft(args, component);
+    const message = visualMessage(model, component);
+    if (message) {
+        await expect(canvas.getByRole('status')).toHaveTextContent(message);
+        await expect(canvas.queryByText('Скопировать')).toBeNull();
+        return;
+    }
+    const root = canvasElement.querySelector(component);
+    await root.updateComplete;
+    await expect(Boolean(root.closest('section.corallium'))).toBe(model.wrapSection);
+    const photos = canvasElement.querySelectorAll('.demo coral-image');
+    const count = photoSets(model, component === 'coral-main-banner')
+        .reduce((sum, [, set]) => sum + activeWidths(model, set).length, 0);
+    await expect(photos).toHaveLength(count);
+    for (const photo of photos) await expect(photo).toHaveAttribute('alt', model.decorative ? '' : model.alt);
+    await expect(canvas.getByText('Скопировать')).toBeVisible();
 }

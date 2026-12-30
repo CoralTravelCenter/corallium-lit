@@ -59,7 +59,7 @@ function Deadline({ args, update }) {
     </Section>;
 }
 
-export function Actions({ args, update }) {
+export function Actions({ args, update, children, owner, banner }) {
     const [index, setIndex] = useState(0);
     const standalone = !!args.items;
     const timer = args.deadline !== undefined;
@@ -67,7 +67,7 @@ export function Actions({ args, update }) {
     const group = standalone ? args : args.group;
     const change = patch => update(standalone ? patch : { group: { ...group, ...patch } });
     const button = grouped ? group.items[index] : args.button;
-    const parent = standalone ? 'Группа кнопок' : timer ? 'Таймер' : 'Текст и заголовок';
+    const parent = owner || (standalone ? 'Группа кнопок' : timer ? 'Таймер' : 'Текст и заголовок');
 
     function editButton(patch) {
         const next = { ...button, ...patch };
@@ -78,10 +78,12 @@ export function Actions({ args, update }) {
     return <NestedEditor parent={parent} title={grouped ? 'Кнопка ' + (index + 1) : 'Кнопка'}
         form={<Button nested grouped={grouped} linkOnly={timer} args={button} update={editButton} />}>
         {open => <>
+            {children}
             {timer && <Deadline args={args} update={update} />}
             {!standalone && <Section title="Содержание">
+                {banner && args.variant !== 'nlp' && <Field label="Надзаголовок" value={args.preface} change={preface => update({ preface })} />}
                 <Field label="Заголовок" value={args.heading} change={heading => update({ heading })} />
-                <Answer label="Описание" item={args.body} patch={patch => update({ body: { ...args.body, ...patch } })} />
+                <Answer label={banner ? 'Подзаголовок' : 'Описание'} item={args.body} patch={patch => update({ body: { ...args.body, ...patch } })} />
                 {timer
                     ? <Toggle label="Кнопка-ссылка" checked={args.actions === 'single'}
                         change={checked => update({ actions: checked ? 'single' : 'none' })} />

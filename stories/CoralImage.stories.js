@@ -1,3 +1,4 @@
+import { builderParameters, checkVisual, renderVisual, visualArgs } from './builder.js';
 import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralImage/CoralImage.ts';
 import { expect } from 'storybook/test';
@@ -79,4 +80,17 @@ export const Resort = {
     ...Example,
     name: 'Геометка и характеристики',
     args: { ...Features.args, geotag: 'Сочи', 'features-place': 'start end' },
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: visualArgs('coral-image', controls.args.src, controls.args.alt),
+    render: renderVisual,
+    play: checkVisual,
+};
+
+export const MissingAlt = {
+    ...Builder, tags: ['!dev'], name: 'Без описания фотографии',
+    args: { ...Builder.args, alt: '', decorative: false },
 };

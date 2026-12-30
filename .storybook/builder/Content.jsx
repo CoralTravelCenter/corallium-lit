@@ -5,13 +5,13 @@ import { Icon } from './Icon.jsx';
 import { imageUrl } from './model.js';
 import { IconPicker, IconPreview } from './IconPicker.jsx';
 
-export function Tag({ args, update }) {
+export function Tag({ args, update, nested }) {
     return <>
         <Section title="Содержание">
             <Field label="Текст метки" value={args.text} change={text => update({ text })} />
             <IconPicker label="Иконка · необязательно" optional value={args.icon} change={icon => update({ icon })} />
         </Section>
-        <Markup wrapSection={args.wrapSection} update={update} />
+        {!nested && <Markup wrapSection={args.wrapSection} update={update} />}
     </>;
 }
 
@@ -40,7 +40,7 @@ export function NestedEditor({ parent, title, children, form }) {
     </>;
 }
 
-export function Card({ args, update }) {
+export function Card({ args, update, nested }) {
     const benefit = args.heading !== undefined;
     const parent = benefit ? 'Преимущество' : 'Характеристика';
     const graphic = args.graphic;
@@ -80,7 +80,7 @@ export function Card({ args, update }) {
                     </div>
                 </div>}
             </Section>
-            <Markup wrapSection={args.wrapSection} update={update} />
+            {!nested && <Markup wrapSection={args.wrapSection} update={update} />}
         </>}
     </NestedEditor>;
 }

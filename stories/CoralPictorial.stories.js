@@ -1,6 +1,7 @@
+import { builderParameters, checkVisual, renderVisual, visualArgs } from './builder.js';
 import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralPictorial/CoralPictorial.ts';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { componentDocs, controlsFor, renderComponent, useFeaturePlacement } from './component.js';
 import { examples } from './examples.js';
 
@@ -170,5 +171,34 @@ export const Responsive = {
         src: 'https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_6.webp',
         narrowSrc: 'https://b2ccdn.coral.ru/content/img/gid_po_otdyhu/banner_gorn_turkey_5.webp',
         alt: 'Заснеженные склоны в Турции', actionLabel: 'Выбрать курорт',
+    },
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: visualArgs('coral-pictorial', Example.args.src, Example.args.alt),
+    render: renderVisual,
+    play: checkVisual,
+};
+
+export const BuilderResponsive = {
+    ...Builder, tags: ['!dev'], name: 'Адаптивная карточка с группой кнопок',
+    args: {
+        ...Builder.args, actions: 'group', responsive: true, fraction: 'custom', custom: '2/5',
+        photos: { ...Builder.args.photos, phone: { src: Responsive.args.narrowSrc } },
+    },
+    play: async context => {
+        await checkVisual(context);
+        const { canvas, canvasElement, userEvent } = context;
+        await userEvent.click(canvas.getByRole('button', { name: 'Телефон' }));
+        const card = canvasElement.querySelector('coral-pictorial');
+        await waitFor(() => expect(card.shadowRoot.querySelector('[part="visual"] slot').name).toBe('visual-phone'));
+        await expect(card.shadowRoot.querySelector('[part~="container"]').offsetWidth).toBe(390);
+        await userEvent.click(canvas.getByRole('button', { name: 'Планшет' }));
+        await waitFor(() => expect(card.shadowRoot.querySelector('[part="visual"] slot').name).toBe('visual-wide'));
+        await expect(card.querySelector('coral-button-group')).toBeVisible();
+        await expect(card).toHaveAttribute('info-fraction', '2/5');
+        await expect(card.querySelector('[slot="visual-phone"]')).toHaveAttribute('src', Responsive.args.narrowSrc);
     },
 };

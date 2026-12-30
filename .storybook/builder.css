@@ -280,3 +280,14 @@
     font-weight: 600;
     user-select: none;
 }
+
+.cb-source { display: grid; gap: 6px; min-width: 0; }
+.cb .cb-photo { margin: 0; height: 128px; background: var(--surface); }
+.cb-corners { margin-top: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cb-corners button, .cb-fraction span { padding: 8px; border-radius: var(--radius); background: var(--surface); color: var(--muted); }
+.cb-corners button:hover { background: var(--hover); }
+.cb-corners button[aria-pressed=true], .cb-fraction span:last-child { background: var(--soft); color: var(--accent); }
+.cb-corners button[aria-pressed=true] { box-shadow: inset 0 0 0 1px currentColor; }
+.cb-fraction { display: flex; text-align: center; }
+.cb-fraction span { overflow: hidden; white-space: nowrap; padding-inline: 0; }
+.cb-fraction span:first-child { flex: 1; }

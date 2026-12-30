@@ -8,6 +8,8 @@ import { Actions } from './builder/Actions.jsx';
 import { groupDraft, textDraft, iconDraft, buttonDraft, tagDraft, cardDraft } from './builder/model.js';
 import { Button } from './builder/Button.jsx';
 import { Markup } from './builder/Fields.jsx';
+import { Visual } from './builder/Visual.jsx';
+import { visualDraft } from './builder/visualModel.js';
 import './builder.css';
 
 function GenericContact({ args, update }) {
@@ -16,7 +18,18 @@ function GenericContact({ args, update }) {
     </Markup>;
 }
 
+function visualBuilder(tag) {
+    return {
+        Form: props => <Visual {...props} tag={tag} />,
+        normalize: args => visualDraft(args, tag),
+        storageKey: 'coral.builder.' + tag.slice(6) + '.v1',
+    };
+}
+
 export const builders = {
+    'coral-image--builder': visualBuilder('coral-image'),
+    'coral-pictorial--builder': visualBuilder('coral-pictorial'),
+    'coral-main-banner--builder': visualBuilder('coral-main-banner'),
     'coral-contact-generic--builder': {
         Form: GenericContact,
         normalize: args => ({ wrapSection: args.wrapSection !== false }),

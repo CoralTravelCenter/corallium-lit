@@ -1,3 +1,4 @@
+import { builderParameters, checkVisual, renderVisual, visualArgs } from './builder.js';
 import { typographyArgs } from './typography.js';
 import '../src/coral/lib/components/CoralMainBanner/CoralMainBanner.ts';
 import { containerBreakpoints, validLayoutKeys } from '../src/common/types.ts';
@@ -379,4 +380,23 @@ export const NlpFitCheck = {
     tags: ['!dev'],
     args: { ...Nlp.args, heading: fitHeading, caption: '', actionLabel: '' },
     play: checkFit,
+};
+
+export const Builder = {
+    name: 'Конструктор',
+    parameters: builderParameters,
+    args: visualArgs('coral-main-banner', campaign.wideSrc, ''),
+    render: renderVisual,
+    play: checkVisual,
+};
+
+export const BuilderNlp = {
+    ...Builder, tags: ['!dev'], name: 'NLP с сохранёнными настройками стандартного баннера',
+    args: { ...Builder.args, variant: 'nlp', preface: 'Спецпредложение', separate: true, responsive: true },
+    play: async context => {
+        await checkVisual(context);
+        const banner = context.canvasElement.querySelector('coral-main-banner');
+        await expect(banner.querySelector('[slot="visual"]')).toBeVisible();
+        await expect(banner.querySelector('[slot="preface"]')).toBeNull();
+    },
 };

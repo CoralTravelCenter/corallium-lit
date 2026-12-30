@@ -595,3 +595,27 @@ guide-contents a[aria-current] { color: var(--accent); border-color: currentColo
     guide-contents { grid-row: 1; position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     guide-contents a:first-child { margin-top: 0; }
 }
+
+.visual-preview .demo {
+    display: grid;
+    grid-template-columns: var(--visual-width, minmax(0, 1fr));
+    overflow: auto;
+    justify-content: safe center;
+}
+/* В фиксированном режиме измеряем сам компонент без боковых полей секции. */
+.visual-preview:has(.visual-size button[value]:not([value=""])[aria-pressed=true]) .demo {
+    --coral-section-padding-inline: 0px;
+}
+.visual-preview .component-example { padding-top: 16px; }
+.visual-size { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 16px 8px 0; }
+.visual-size button {
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius);
+    padding: 6px var(--inset);
+    color: var(--muted);
+    font: var(--label);
+    cursor: pointer;
+}
+.visual-size button:hover { background: var(--hover); }
+.visual-size button[aria-pressed=true] { background: var(--soft); color: var(--accent); font-weight: 600; }
