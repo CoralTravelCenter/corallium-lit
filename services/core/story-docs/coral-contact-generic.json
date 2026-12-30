@@ -9,6 +9,34 @@
           "id": "coral-contact-generic--example",
           "name": "Контакты Coral",
           "warning": "Incomplete snippet: `...controlsFor('coral-contact-generic')` could not be resolved statically.\nIncomplete snippet: `renderComponent` could not be resolved statically.\nNo static snippet: `...controlsFor('coral-contact-generic')` could not be resolved statically."
+        },
+        "coral-contact-generic--builder": {
+          "id": "coral-contact-generic--builder",
+          "name": "Конструктор",
+          "snippet": "html`<coral-contact-generic .wrapSection=${true}></coral-contact-generic>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "wrapSection",
+              "text": ""
+            },
+            "html`<coral-contact-generic",
+            {
+              "kind": "prop",
+              "arg": "wrapSection",
+              "text": " .wrapSection=${true}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            "></coral-contact-generic>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderGenericContact` could not be resolved statically."
         }
       }
     }
