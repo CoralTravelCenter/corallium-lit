@@ -251,6 +251,368 @@
             "</coral-timer>`"
           ],
           "warning": "Incomplete snippet: `componentDocs` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args`, `Example` could not be resolved statically."
+        },
+        "coral-timer--builder": {
+          "id": "coral-timer--builder",
+          "name": "Конструктор",
+          "snippet": "html`<coral-timer\n  .heading=${Example.args.heading}\n  .body=${{ answer: Example.args.description }}\n  .actions=${'single'}\n  .wrapSection=${true}\n  .zone=${'moscow'}\n  .deadline=${new Date(Example.args.timer + 3 * 3600000).toISOString().slice(0, 16)}\n  .button=${{ actionLabel: Example.args.actionLabel, actionUrl: Example.args.actionUrl, action: 'a', newTab: true, disabled: false }}\n></coral-timer>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "body",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "actions",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "wrapSection",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "zone",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "deadline",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "button",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(countdown-block)",
+              "arg": "countdown-block-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(item)",
+              "arg": "item-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(label)",
+              "arg": "label-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(link)",
+              "arg": "link-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(separator)",
+              "arg": "separator-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(text-block)",
+              "arg": "text-block-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(value)",
+              "arg": "value-part",
+              "text": ""
+            },
+            "<coral-timer",
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${Example.args.heading}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "body",
+              "text": "\n  .body=${{ answer: Example.args.description }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "actions",
+              "text": "\n  .actions=${'single'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "wrapSection",
+              "text": "\n  .wrapSection=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "zone",
+              "text": "\n  .zone=${'moscow'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "deadline",
+              "text": "\n  .deadline=${new Date(Example.args.timer + 3 * 3600000).toISOString().slice(0, 16)}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "button",
+              "text": "\n  .button=${{ actionLabel: Example.args.actionLabel, actionUrl: Example.args.actionUrl, action: 'a', newTab: true, disabled: false }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "timer",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "link-slot",
+              "name": "link",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            "</coral-timer>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderActions` could not be resolved statically.\nIncomplete snippet: `Example` could not be resolved statically."
+        },
+        "coral-timer--visitor-time": {
+          "id": "coral-timer--visitor-time",
+          "name": "Местное время посетителя без кнопки",
+          "snippet": "html`<coral-timer\n  .heading=${Example.args.heading}\n  .body=${{ answer: Example.args.description }}\n  .actions=${'none'}\n  .wrapSection=${true}\n  .zone=${'local'}\n  .deadline=${new Date(Example.args.timer + 3 * 3600000).toISOString().slice(0, 16)}\n  .button=${{ actionLabel: Example.args.actionLabel, actionUrl: Example.args.actionUrl, action: 'a', newTab: true, disabled: false }}\n></coral-timer>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "body",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "actions",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "wrapSection",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "zone",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "deadline",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "button",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(content)",
+              "arg": "content-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(countdown-block)",
+              "arg": "countdown-block-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(item)",
+              "arg": "item-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(label)",
+              "arg": "label-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(link)",
+              "arg": "link-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(separator)",
+              "arg": "separator-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(text-block)",
+              "arg": "text-block-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-timer::part(value)",
+              "arg": "value-part",
+              "text": ""
+            },
+            "<coral-timer",
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${Example.args.heading}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "body",
+              "text": "\n  .body=${{ answer: Example.args.description }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "actions",
+              "text": "\n  .actions=${'none'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "wrapSection",
+              "text": "\n  .wrapSection=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "zone",
+              "text": "\n  .zone=${'local'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "deadline",
+              "text": "\n  .deadline=${new Date(Example.args.timer + 3 * 3600000).toISOString().slice(0, 16)}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "button",
+              "text": "\n  .button=${{ actionLabel: Example.args.actionLabel, actionUrl: Example.args.actionUrl, action: 'a', newTab: true, disabled: false }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "timer",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "headline-slot",
+              "name": "headline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "link-slot",
+              "name": "link",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            "</coral-timer>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderActions` could not be resolved statically.\nIncomplete snippet: `Example` could not be resolved statically."
         }
       }
     }

@@ -150,6 +150,88 @@
             "</coral-button-group>`"
           ],
           "warning": "Incomplete snippet: `...Example.parameters` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-button-group--builder": {
+          "id": "coral-button-group--builder",
+          "name": "Конструктор",
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderActions` could not be resolved statically.\nNo static snippet: `groupDraft({ items: [ { actionLabel: 'Выбрать тур', disabled: false, primary: true }, { actionLabel: 'Сравнить варианты', disabled: false }, ], })` could not be resolved statically."
+        },
+        "coral-button-group--overrides": {
+          "id": "coral-button-group--overrides",
+          "name": "Индивидуальный размер и форма",
+          "snippet": "html`<coral-button-group\n  shape=\"rounded\"\n  size=\"small / medium / large\"\n  .items=${[exampleGroup.items[0], { ...exampleGroup.items[1], ownShape: true, ownSize: true }]}\n></coral-button-group>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-button-group::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-button-group::part(group)",
+              "arg": "group-part",
+              "text": ""
+            },
+            "<coral-button-group",
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "mode": "field",
+              "text": "\n  shape=\"rounded\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "mode": "field",
+              "text": "\n  size=\"small / medium / large\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": "\n  .items=${[exampleGroup.items[0], { ...exampleGroup.items[1], ownShape: true, ownSize: true }]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "primaryTrait",
+              "name": "primary-trait",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-button-group>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderActions` could not be resolved statically.\nIncomplete snippet: `...exampleGroup`, `...exampleGroup.items[1]` could not be resolved statically."
         }
       }
     }

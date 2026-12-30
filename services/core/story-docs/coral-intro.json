@@ -166,6 +166,272 @@
             "</coral-intro>`"
           ],
           "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Description.args` could not be resolved statically."
+        },
+        "coral-intro--builder": {
+          "id": "coral-intro--builder",
+          "name": "Конструктор",
+          "snippet": "html`<coral-intro\n  .heading=${Example.args.titleText}\n  .body=${{ answer: Example.args.description }}\n  .actions=${'none'}\n  .group=${exampleGroup}\n  .wrapSection=${true}\n  .button=${{ actionLabel: 'Посмотреть отели', disabled: false, action: 'a', actionUrl: '/hotels/' }}\n></coral-intro>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "body",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "actions",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "group",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "wrapSection",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "button",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(body)",
+              "arg": "body-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-intro",
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${Example.args.titleText}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "body",
+              "text": "\n  .body=${{ answer: Example.args.description }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "actions",
+              "text": "\n  .actions=${'none'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "group",
+              "text": "\n  .group=${exampleGroup}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "wrapSection",
+              "text": "\n  .wrapSection=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "button",
+              "text": "\n  .button=${{ actionLabel: 'Посмотреть отели', disabled: false, action: 'a', actionUrl: '/hotels/' }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-intro>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderActions` could not be resolved statically.\nIncomplete snippet: `Example` could not be resolved statically."
+        },
+        "coral-intro--with-group": {
+          "id": "coral-intro--with-group",
+          "name": "Описание со списком и группой кнопок",
+          "snippet": "html`<coral-intro\n  .heading=${Example.args.titleText}\n  .body=${{ answer: 'Завтрак\\nТрансфер', lists: ['ul', 'ul'] }}\n  .actions=${'group'}\n  .group=${exampleGroup}\n  .wrapSection=${true}\n  .button=${{ actionLabel: 'Посмотреть отели', disabled: false, action: 'a', actionUrl: '/hotels/' }}\n></coral-intro>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "heading",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "body",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "actions",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "group",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "wrapSection",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "button",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(body)",
+              "arg": "body-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(heading)",
+              "arg": "heading-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-intro::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-intro",
+            {
+              "kind": "prop",
+              "arg": "heading",
+              "text": "\n  .heading=${Example.args.titleText}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "body",
+              "text": "\n  .body=${{ answer: 'Завтрак\\nТрансфер', lists: ['ul', 'ul'] }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "actions",
+              "text": "\n  .actions=${'group'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "group",
+              "text": "\n  .group=${exampleGroup}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "wrapSection",
+              "text": "\n  .wrapSection=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "button",
+              "text": "\n  .button=${{ actionLabel: 'Посмотреть отели', disabled: false, action: 'a', actionUrl: '/hotels/' }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-intro>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderActions` could not be resolved statically.\nIncomplete snippet: `Example` could not be resolved statically."
         }
       }
     }

@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">140 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">140/140 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">146 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">146/146 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -1732,7 +1732,7 @@ Incomplete snippet: `defaults` could not be resolved statically.</div>
       <div class="badges">
         <label for="c-6-coral-button-group-props" class="badge ok as-toggle">API description</label>
         <label for="c-6-coral-button-group-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-6-coral-button-group-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
+        <label for="c-6-coral-button-group-stories" class="badge ok as-toggle">7 stories · 7 incomplete</label>
         
         
       </div>
@@ -1862,6 +1862,34 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
               <pre><code>html`&lt;coral-button-group&gt;&lt;/coral-button-group&gt;`</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...Example.parameters` could not be resolved statically.
 Incomplete snippet: `...Example`, `...Example.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Конструктор</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `builderParameters` could not be resolved statically.
+Incomplete snippet: `renderActions` could not be resolved statically.
+No static snippet: `groupDraft({ items: [ { actionLabel: &#39;Выбрать тур&#39;, disabled: false, primary: true }, { actionLabel: &#39;Сравнить варианты&#39;, disabled: false }, ], })` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Индивидуальный размер и форма</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-button-group
+  shape=&quot;rounded&quot;
+  size=&quot;small / medium / large&quot;
+  .items=${[exampleGroup.items[0], { ...exampleGroup.items[1], ownShape: true, ownSize: true }]}
+&gt;&lt;/coral-button-group&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `builderParameters` could not be resolved statically.
+Incomplete snippet: `renderActions` could not be resolved statically.
+Incomplete snippet: `...exampleGroup`, `...exampleGroup.items[1]` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -2933,7 +2961,7 @@ Incomplete snippet: `...Example`, `...Features.args` could not be resolved stati
       <div class="badges">
         <label for="c-14-coral-intro-props" class="badge ok as-toggle">API description</label>
         <label for="c-14-coral-intro-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-14-coral-intro-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-14-coral-intro-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
         
         
       </div>
@@ -3036,6 +3064,44 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
               <pre><code>html`&lt;coral-intro .actionLabel=${&#39;Посмотреть отели&#39;}&gt;&lt;/coral-intro&gt;`</code></pre>
               <div class="snippet-warning">Incomplete snippet: `...Example` could not be resolved statically.
 Incomplete snippet: `...Example`, `...Description.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Конструктор</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-intro
+  .heading=${Example.args.titleText}
+  .body=${{ answer: Example.args.description }}
+  .actions=${&#39;none&#39;}
+  .group=${exampleGroup}
+  .wrapSection=${true}
+  .button=${{ actionLabel: &#39;Посмотреть отели&#39;, disabled: false, action: &#39;a&#39;, actionUrl: &#39;/hotels/&#39; }}
+&gt;&lt;/coral-intro&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `builderParameters` could not be resolved statically.
+Incomplete snippet: `renderActions` could not be resolved statically.
+Incomplete snippet: `Example` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Описание со списком и группой кнопок</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-intro
+  .heading=${Example.args.titleText}
+  .body=${{ answer: &#39;Завтрак\nТрансфер&#39;, lists: [&#39;ul&#39;, &#39;ul&#39;] }}
+  .actions=${&#39;group&#39;}
+  .group=${exampleGroup}
+  .wrapSection=${true}
+  .button=${{ actionLabel: &#39;Посмотреть отели&#39;, disabled: false, action: &#39;a&#39;, actionUrl: &#39;/hotels/&#39; }}
+&gt;&lt;/coral-intro&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `builderParameters` could not be resolved statically.
+Incomplete snippet: `renderActions` could not be resolved statically.
+Incomplete snippet: `Example` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -4878,7 +4944,7 @@ Incomplete snippet: `...Example.args` could not be resolved statically.</div>
       <div class="badges">
         <label for="c-26-coral-timer-props" class="badge ok as-toggle">API description</label>
         <label for="c-26-coral-timer-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-26-coral-timer-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-26-coral-timer-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
         
         
       </div>
@@ -4996,6 +5062,46 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
               <pre><code>html`&lt;coral-timer .timer=${Example.args.timer - 48 * 60 * 60 * 1000}&gt;&lt;/coral-timer&gt;`</code></pre>
               <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.
 Incomplete snippet: `...Example`, `...Example.args`, `Example` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Конструктор</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-timer
+  .heading=${Example.args.heading}
+  .body=${{ answer: Example.args.description }}
+  .actions=${&#39;single&#39;}
+  .wrapSection=${true}
+  .zone=${&#39;moscow&#39;}
+  .deadline=${new Date(Example.args.timer + 3 * 3600000).toISOString().slice(0, 16)}
+  .button=${{ actionLabel: Example.args.actionLabel, actionUrl: Example.args.actionUrl, action: &#39;a&#39;, newTab: true, disabled: false }}
+&gt;&lt;/coral-timer&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `builderParameters` could not be resolved statically.
+Incomplete snippet: `renderActions` could not be resolved statically.
+Incomplete snippet: `Example` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Местное время посетителя без кнопки</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-timer
+  .heading=${Example.args.heading}
+  .body=${{ answer: Example.args.description }}
+  .actions=${&#39;none&#39;}
+  .wrapSection=${true}
+  .zone=${&#39;local&#39;}
+  .deadline=${new Date(Example.args.timer + 3 * 3600000).toISOString().slice(0, 16)}
+  .button=${{ actionLabel: Example.args.actionLabel, actionUrl: Example.args.actionUrl, action: &#39;a&#39;, newTab: true, disabled: false }}
+&gt;&lt;/coral-timer&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `builderParameters` could not be resolved statically.
+Incomplete snippet: `renderActions` could not be resolved statically.
+Incomplete snippet: `Example` could not be resolved statically.</div>
             </div>
         </div>
     
