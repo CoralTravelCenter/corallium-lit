@@ -296,6 +296,107 @@
             "</coral-image>`"
           ],
           "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Features.args` could not be resolved statically."
+        },
+        "coral-image--builder": {
+          "id": "coral-image--builder",
+          "name": "Конструктор",
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderVisual` could not be resolved statically.\nNo static snippet: `args: visualArgs('coral-image', controls.args.src, controls.args.alt)` could not be resolved statically."
+        },
+        "coral-image--missing-alt": {
+          "id": "coral-image--missing-alt",
+          "name": "Без описания фотографии",
+          "snippet": "html`<coral-image alt=\"\" .decorative=${false}></coral-image>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "decorative",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-image::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(geotag-label)",
+              "arg": "geotag-label-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(image)",
+              "arg": "image-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-image::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            "<coral-image",
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "mode": "field",
+              "text": " alt=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "prop",
+              "arg": "decorative",
+              "text": " .decorative=${false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "featuresPlace",
+              "name": "features-place",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "geotagPlace",
+              "name": "geotag-place",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "geotag",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "features-slot",
+              "name": "features",
+              "text": ""
+            },
+            "</coral-image>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderVisual` could not be resolved statically.\nIncomplete snippet: `...Builder.args` could not be resolved statically."
         }
       }
     }

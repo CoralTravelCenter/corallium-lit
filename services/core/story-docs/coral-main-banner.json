@@ -1069,6 +1069,192 @@
             "</coral-main-banner>`"
           ],
           "warning": "Incomplete snippet: `...Nlp` could not be resolved statically.\nIncomplete snippet: `...Nlp`, `...Nlp.args` could not be resolved statically."
+        },
+        "coral-main-banner--builder": {
+          "id": "coral-main-banner--builder",
+          "name": "Конструктор",
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderVisual` could not be resolved statically.\nNo static snippet: `args: visualArgs('coral-main-banner', campaign.wideSrc, '')` could not be resolved statically."
+        },
+        "coral-main-banner--builder-nlp": {
+          "id": "coral-main-banner--builder-nlp",
+          "name": "NLP с сохранёнными настройками стандартного баннера",
+          "snippet": "html`<coral-main-banner\n  variant=\"nlp\"\n  .preface=${'Спецпредложение'}\n  .separate=${true}\n  .responsive=${true}\n></coral-main-banner>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "preface",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "separate",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "responsive",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(geotag)",
+              "arg": "geotag-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(landmark)",
+              "arg": "landmark-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(root)",
+              "arg": "root-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(stack)",
+              "arg": "stack-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-main-banner::part(wording)",
+              "arg": "wording-part",
+              "text": ""
+            },
+            "<coral-main-banner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "mode": "field",
+              "text": "\n  variant=\"nlp\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "preface",
+              "text": "\n  .preface=${'Спецпредложение'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "separate",
+              "text": "\n  .separate=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "responsive",
+              "text": "\n  .responsive=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWeight",
+              "name": "line-weight",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineWidth",
+              "name": "line-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "prefaceWidth",
+              "name": "preface-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sublineWidth",
+              "name": "subline-width",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "geotag-slot",
+              "name": "geotag",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "line-slot",
+              "name": "line",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "subline-slot",
+              "name": "subline",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "visual-slot",
+              "name": "visual",
+              "text": ""
+            },
+            "</coral-main-banner>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderVisual` could not be resolved statically.\nIncomplete snippet: `...Builder.args` could not be resolved statically."
         }
       }
     }

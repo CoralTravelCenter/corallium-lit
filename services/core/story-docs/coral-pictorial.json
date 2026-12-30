@@ -728,6 +728,187 @@
             "</coral-pictorial>`"
           ],
           "warning": "Incomplete snippet: `...Example` could not be resolved statically.\nIncomplete snippet: `...Example`, `...Example.args` could not be resolved statically."
+        },
+        "coral-pictorial--builder": {
+          "id": "coral-pictorial--builder",
+          "name": "Конструктор",
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderVisual` could not be resolved statically.\nNo static snippet: `args: visualArgs('coral-pictorial', Example.args.src, Example.args.alt)` could not be resolved statically."
+        },
+        "coral-pictorial--builder-responsive": {
+          "id": "coral-pictorial--builder-responsive",
+          "name": "Адаптивная карточка с группой кнопок",
+          "snippet": "html`<coral-pictorial\n  .actions=${'group'}\n  .responsive=${true}\n  .fraction=${'custom'}\n  .custom=${'2/5'}\n  .photos=${{ ...Builder.args.photos, phone: { src: Responsive.args.narrowSrc } }}\n></coral-pictorial>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "actions",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "responsive",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "fraction",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "custom",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "photos",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(actions)",
+              "arg": "actions-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(card)",
+              "arg": "card-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(container)",
+              "arg": "container-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(info)",
+              "arg": "info-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(textual)",
+              "arg": "textual-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-pictorial::part(visual)",
+              "arg": "visual-part",
+              "text": ""
+            },
+            "<coral-pictorial",
+            {
+              "kind": "prop",
+              "arg": "actions",
+              "text": "\n  .actions=${'group'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "responsive",
+              "text": "\n  .responsive=${true}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "fraction",
+              "text": "\n  .fraction=${'custom'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "custom",
+              "text": "\n  .custom=${'2/5'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "photos",
+              "text": "\n  .photos=${{ ...Builder.args.photos, phone: { src: Responsive.args.narrowSrc } }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoHeight",
+              "name": "auto-height",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "infoFraction",
+              "name": "info-fraction",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "trait",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "actions-slot",
+              "name": "actions",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "body-slot",
+              "name": "body",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "cta-slot",
+              "name": "cta",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "heading-slot",
+              "name": "heading",
+              "text": ""
+            },
+            "</coral-pictorial>`"
+          ],
+          "warning": "Incomplete snippet: `builderParameters` could not be resolved statically.\nIncomplete snippet: `renderVisual` could not be resolved statically.\nIncomplete snippet: `...Builder.args`, `...Builder.args.photos`, `Builder`, `Responsive` could not be resolved statically."
         }
       }
     }
