@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">153 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">153/153 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">29 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">29/29 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">2/29 without API description</a><span class="filter-pill ok" aria-disabled="true">162 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">162/162 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -905,53 +905,13 @@ No static snippet: `...accordion(1)` could not be resolved statically.</div>
               </div>
               
               
-              <pre><code>renderComponent({ name: &#39;booking&#39;, items: questions.map(([question, answer]) =&gt; ({ question, answer, open: false })) }, context, first =&gt; {
-    const parent = first.parentNode;
-    first.remove();
-    first.setAttribute(&#39;mode&#39;, undefined);
-    if (undefined === &#39;single&#39;) first.setAttribute(&#39;name&#39;, (&#39;booking&#39;)?.trim() || &#39;booking&#39;);
-    else first.removeAttribute(&#39;name&#39;);
-    if (undefined) {
-        const icon = first.ownerDocument.createElement(&#39;coral-icon&#39;);
-        icon.slot = &#39;icon&#39;;
-        icon.setAttribute(&#39;icon&#39;, undefined);
-        icon.setAttribute(&#39;icon-size&#39;, &#39;24px&#39;);
-        icon.setAttribute(&#39;symbol-size&#39;, &#39;16px&#39;);
-        first.append(&#39;    &#39;, icon, &#39;\n&#39;);
-    }
-    const { questionTag, answerTag, wrapSection, gap } = markupOptions({ name: &#39;booking&#39;, items: questions.map(([question, answer]) =&gt; ({ question, answer, open: false })) });
-    const doc = first.ownerDocument;
-    const group = doc.createElement(&#39;div&#39;);
-    group.className = &#39;coral-flex-col coral-gap-&#39; + gap;
-    if (wrapSection) {
-        const section = doc.createElement(&#39;section&#39;);
-        section.className = &#39;corallium coral-text-base&#39;;
-        section.append(&#39;\n    &#39;, group, &#39;\n&#39;);
-        parent.append(section);
-    } else parent.append(group);
-
-    const indent = wrapSection ? &#39;    &#39; : &#39;&#39;;
-    const pad = &#39;\n&#39; + indent + &#39;    &#39;;
-    normalizeItems(questions.map(([question, answer]) =&gt; ({ question, answer, open: false })), undefined).forEach(row =&gt; {
-        const { question, open } = row;
-        const item = first.cloneNode(true);
-        const summary = doc.createElement(questionTag);
-        summary.slot = &#39;summary&#39;;
-        summary.className = &#39;coral-heading-20&#39;;
-        summary.textContent = question;
-        const answer = doc.createElement(row.lists ? &#39;div&#39; : answerTag);
-        answer.className = &#39;coral-text-base&#39;;
-        renderAnswer(answer, row);
-        const icon = item.querySelector(&#39;[slot=&quot;icon&quot;]&#39;);
-        item.replaceChildren(pad + &#39;    &#39;, summary, pad + &#39;    &#39;, answer);
-        if (icon) item.append(pad + &#39;    &#39;, icon);
-        item.append(pad);
-        item.toggleAttribute(&#39;open&#39;, open);
-        group.append(pad, item);
-    });
-    group.append(&#39;\n&#39; + indent);
-})</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.</div>
+              <pre><code>html`&lt;coral-accordion
+  name=&quot;booking&quot;
+  .items=${questions.map(([question, answer]) =&gt; ({ question, answer, open: false }))}
+&gt;&lt;/coral-accordion&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `componentDocs` could not be resolved statically.
+Incomplete snippet: `renderAccordion` could not be resolved statically.
+Incomplete snippet: `...builder`, `...builder.args`, `...markupOptions({})`, `questions` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -3604,7 +3564,7 @@ No static snippet: `...Example` could not be resolved statically.</div>
       <div class="badges">
         <label for="c-17-coral-page-nav-props" class="badge ok as-toggle">API description</label>
         <label for="c-17-coral-page-nav-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-17-coral-page-nav-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-17-coral-page-nav-stories" class="badge ok as-toggle">7 stories · 7 incomplete</label>
         
         
       </div>
@@ -3700,6 +3660,50 @@ No static snippet: `...Example`, `...navigation(hotel)` could not be resolved st
               
               <div class="snippet-warning">Incomplete snippet: `...navigation([ hotelSections[0], ...hotel, [&#39;Детский клуб&#39;, &#39;Для детей от четырёх лет проводят квесты и творческие занятия.&#39;, &#39;kids&#39;], [&#39;Спорт и фитнес&#39;, &#39;Гостям доступны теннисные корты и тренажёрный зал с видом на море.&#39;, &#39;sports&#39;], [&#39;Спа-центр&#39;, &#39;Запишитесь на массаж на стойке спа-центра у крытого бассейна.&#39;, &#39;spa&#39;], [&#39;Как добраться&#39;, &#39;Дорога от аэропорта на групповом трансфере занимает около часа.&#39;, &#39;transfer&#39;], [&#39;Условия проживания&#39;, &#39;Заселение с 14 часов, выезд до полудня. Багаж можно оставить на стойке регистрации.&#39;, &#39;check-in&#39;], [&#39;Контакты отеля&#39;, &#39;Стойка регистрации в главном корпусе работает круглосуточно.&#39;, &#39;contacts&#39;], ])` could not be resolved statically.
 No static snippet: `...Example`, `...navigation([ hotelSections[0], ...hotel, [&#39;Детский клуб&#39;, &#39;Для детей от четырёх лет проводят квесты и творческие занятия.&#39;, &#39;kids&#39;], [&#39;Спорт и фитнес&#39;, &#39;Гостям доступны теннисные корты и тренажёрный зал с видом на море.&#39;, &#39;sports&#39;], [&#39;Спа-центр&#39;, &#39;Запишитесь на массаж на стойке спа-центра у крытого бассейна.&#39;, &#39;spa&#39;], [&#39;Как добраться&#39;, &#39;Дорога от аэропорта на групповом трансфере занимает около часа.&#39;, &#39;transfer&#39;], [&#39;Условия проживания&#39;, &#39;Заселение с 14 часов, выезд до полудня. Багаж можно оставить на стойке регистрации.&#39;, &#39;check-in&#39;], [&#39;Контакты отеля&#39;, &#39;Стойка регистрации в главном корпусе работает круглосуточно.&#39;, &#39;contacts&#39;], ])` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Конструктор</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...navigationBuilder(false)` could not be resolved statically.
+No static snippet: `...navigationBuilder(false)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Только навигация</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-page-nav .sections=${false}&gt;&lt;/coral-page-nav&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Builder` could not be resolved statically.
+Incomplete snippet: `...Builder`, `...Builder.args` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Повторяющийся якорь</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-page-nav .items=${Builder.args.items.map(row =&gt; ({ ...row, anchor: &#39;rooms&#39;, manual: true }))}&gt;&lt;/coral-page-nav&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Builder` could not be resolved statically.
+Incomplete snippet: `...Builder`, `...Builder.args`, `Builder` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Нет разделов</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-page-nav .items=${[]}&gt;&lt;/coral-page-nav&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Builder` could not be resolved statically.
+Incomplete snippet: `...Builder`, `...Builder.args` could not be resolved statically.</div>
             </div>
         </div>
     
@@ -4731,7 +4735,7 @@ Incomplete snippet: `...Example`, `...Example.args` could not be resolved static
       <div class="badges">
         <label for="c-24-coral-tabs-props" class="badge ok as-toggle">API description</label>
         <label for="c-24-coral-tabs-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-24-coral-tabs-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
+        <label for="c-24-coral-tabs-stories" class="badge ok as-toggle">10 stories · 10 incomplete</label>
         
         
       </div>
@@ -4864,6 +4868,68 @@ No static snippet: `...Example`, `...tabs([ ...trips, [&#39;Семейный о�
               
               <div class="snippet-warning">Incomplete snippet: `...tabs(trips.map(([name, text], index) =&gt; [name, text, ` icon-prefix=&quot;${icons[index]}&quot;`]))` could not be resolved statically.
 No static snippet: `...Example`, `...tabs(trips.map(([name, text], index) =&gt; [name, text, ` icon-prefix=&quot;${icons[index]}&quot;`]))` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Конструктор</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              
+              <div class="snippet-warning">Incomplete snippet: `...navigationBuilder(true)` could not be resolved statically.
+No static snippet: `...navigationBuilder(true)` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Просмотр отключённой панели</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-tabs
+  .editing=${&#39;item-1&#39;}
+  .items=${Builder.args.items.map((row, i) =&gt; ({ ...row, disabled: i === 1 }))}
+&gt;&lt;/coral-tabs&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Builder` could not be resolved statically.
+Incomplete snippet: `...Builder`, `...Builder.args`, `Builder` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Пустая панель</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-tabs .items=${[{ ...Builder.args.items[0], blocks: [] }]}&gt;&lt;/coral-tabs&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Builder` could not be resolved statically.
+Incomplete snippet: `...Builder`, `...Builder.args`, `...Builder.args.items[0]`, `Builder` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Нет доступных вкладок</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-tabs .items=${Builder.args.items.map(row =&gt; ({ ...row, disabled: true }))}&gt;&lt;/coral-tabs&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Builder` could not be resolved statically.
+Incomplete snippet: `...Builder`, `...Builder.args`, `Builder` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ошибка вложенной метки</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>html`&lt;coral-tabs
+  .items=${[{ ...Builder.args.items[0], blocks: [
+      { uid: &#39;empty-tag&#39;, kind: &#39;tag&#39;, args: { text: &#39;&#39;, icon: &#39;&#39;, wrapSection: false } },
+  ] }]}
+&gt;&lt;/coral-tabs&gt;`</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...Builder` could not be resolved statically.
+Incomplete snippet: `...Builder`, `...Builder.args`, `...Builder.args.items[0]`, `Builder` could not be resolved statically.</div>
             </div>
         </div>
     

@@ -29,6 +29,290 @@
           "id": "coral-tabs--with-icons",
           "name": "Вкладки с иконками",
           "warning": "Incomplete snippet: `...tabs(trips.map(([name, text], index) => [name, text, ` icon-prefix=\"${icons[index]}\"`]))` could not be resolved statically.\nNo static snippet: `...Example`, `...tabs(trips.map(([name, text], index) => [name, text, ` icon-prefix=\"${icons[index]}\"`]))` could not be resolved statically."
+        },
+        "coral-tabs--builder": {
+          "id": "coral-tabs--builder",
+          "name": "Конструктор",
+          "warning": "Incomplete snippet: `...navigationBuilder(true)` could not be resolved statically.\nNo static snippet: `...navigationBuilder(true)` could not be resolved statically."
+        },
+        "coral-tabs--disabled-preview": {
+          "id": "coral-tabs--disabled-preview",
+          "name": "Просмотр отключённой панели",
+          "snippet": "html`<coral-tabs\n  .editing=${'item-1'}\n  .items=${Builder.args.items.map((row, i) => ({ ...row, disabled: i === 1 }))}\n></coral-tabs>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "editing",
+              "text": ""
+            },
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(panel)",
+              "arg": "panel-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(tablist)",
+              "arg": "tablist-part",
+              "text": ""
+            },
+            "<coral-tabs",
+            {
+              "kind": "prop",
+              "arg": "editing",
+              "text": "\n  .editing=${'item-1'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": "\n  .items=${Builder.args.items.map((row, i) => ({ ...row, disabled: i === 1 }))}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "tabs-slot",
+              "name": "tabs",
+              "text": ""
+            },
+            "</coral-tabs>`"
+          ],
+          "warning": "Incomplete snippet: `...Builder` could not be resolved statically.\nIncomplete snippet: `...Builder`, `...Builder.args`, `Builder` could not be resolved statically."
+        },
+        "coral-tabs--empty-panel": {
+          "id": "coral-tabs--empty-panel",
+          "name": "Пустая панель",
+          "snippet": "html`<coral-tabs .items=${[{ ...Builder.args.items[0], blocks: [] }]}></coral-tabs>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(panel)",
+              "arg": "panel-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(tablist)",
+              "arg": "tablist-part",
+              "text": ""
+            },
+            "<coral-tabs",
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": " .items=${[{ ...Builder.args.items[0], blocks: [] }]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "tabs-slot",
+              "name": "tabs",
+              "text": ""
+            },
+            "</coral-tabs>`"
+          ],
+          "warning": "Incomplete snippet: `...Builder` could not be resolved statically.\nIncomplete snippet: `...Builder`, `...Builder.args`, `...Builder.args.items[0]`, `Builder` could not be resolved statically."
+        },
+        "coral-tabs--all-disabled": {
+          "id": "coral-tabs--all-disabled",
+          "name": "Нет доступных вкладок",
+          "snippet": "html`<coral-tabs .items=${Builder.args.items.map(row => ({ ...row, disabled: true }))}></coral-tabs>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(panel)",
+              "arg": "panel-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(tablist)",
+              "arg": "tablist-part",
+              "text": ""
+            },
+            "<coral-tabs",
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": " .items=${Builder.args.items.map(row => ({ ...row, disabled: true }))}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "tabs-slot",
+              "name": "tabs",
+              "text": ""
+            },
+            "</coral-tabs>`"
+          ],
+          "warning": "Incomplete snippet: `...Builder` could not be resolved statically.\nIncomplete snippet: `...Builder`, `...Builder.args`, `Builder` could not be resolved statically."
+        },
+        "coral-tabs--invalid-block": {
+          "id": "coral-tabs--invalid-block",
+          "name": "Ошибка вложенной метки",
+          "snippet": "html`<coral-tabs\n  .items=${[{ ...Builder.args.items[0], blocks: [\n      { uid: 'empty-tag', kind: 'tag', args: { text: '', icon: '', wrapSection: false } },\n  ] }]}\n></coral-tabs>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`",
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(base)",
+              "arg": "base-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(panel)",
+              "arg": "panel-part",
+              "text": ""
+            },
+            {
+              "kind": "style",
+              "selector": "coral-tabs::part(tablist)",
+              "arg": "tablist-part",
+              "text": ""
+            },
+            "<coral-tabs",
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": "\n  .items=${[{ ...Builder.args.items[0], blocks: [\n      { uid: 'empty-tag', kind: 'tag', args: { text: '', icon: '', wrapSection: false } },\n  ] }]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            {
+              "kind": "slot",
+              "arg": "tabs-slot",
+              "name": "tabs",
+              "text": ""
+            },
+            "</coral-tabs>`"
+          ],
+          "warning": "Incomplete snippet: `...Builder` could not be resolved statically.\nIncomplete snippet: `...Builder`, `...Builder.args`, `...Builder.args.items[0]`, `Builder` could not be resolved statically."
         }
       }
     }

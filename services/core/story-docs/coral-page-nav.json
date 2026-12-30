@@ -19,6 +19,137 @@
           "id": "coral-page-nav--many",
           "name": "Много разделов",
           "warning": "Incomplete snippet: `...navigation([ hotelSections[0], ...hotel, ['Детский клуб', 'Для детей от четырёх лет проводят квесты и творческие занятия.', 'kids'], ['Спорт и фитнес', 'Гостям доступны теннисные корты и тренажёрный зал с видом на море.', 'sports'], ['Спа-центр', 'Запишитесь на массаж на стойке спа-центра у крытого бассейна.', 'spa'], ['Как добраться', 'Дорога от аэропорта на групповом трансфере занимает около часа.', 'transfer'], ['Условия проживания', 'Заселение с 14 часов, выезд до полудня. Багаж можно оставить на стойке регистрации.', 'check-in'], ['Контакты отеля', 'Стойка регистрации в главном корпусе работает круглосуточно.', 'contacts'], ])` could not be resolved statically.\nNo static snippet: `...Example`, `...navigation([ hotelSections[0], ...hotel, ['Детский клуб', 'Для детей от четырёх лет проводят квесты и творческие занятия.', 'kids'], ['Спорт и фитнес', 'Гостям доступны теннисные корты и тренажёрный зал с видом на море.', 'sports'], ['Спа-центр', 'Запишитесь на массаж на стойке спа-центра у крытого бассейна.', 'spa'], ['Как добраться', 'Дорога от аэропорта на групповом трансфере занимает около часа.', 'transfer'], ['Условия проживания', 'Заселение с 14 часов, выезд до полудня. Багаж можно оставить на стойке регистрации.', 'check-in'], ['Контакты отеля', 'Стойка регистрации в главном корпусе работает круглосуточно.', 'contacts'], ])` could not be resolved statically."
+        },
+        "coral-page-nav--builder": {
+          "id": "coral-page-nav--builder",
+          "name": "Конструктор",
+          "warning": "Incomplete snippet: `...navigationBuilder(false)` could not be resolved statically.\nNo static snippet: `...navigationBuilder(false)` could not be resolved statically."
+        },
+        "coral-page-nav--menu-only": {
+          "id": "coral-page-nav--menu-only",
+          "name": "Только навигация",
+          "snippet": "html`<coral-page-nav .sections=${false}></coral-page-nav>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "sections",
+              "text": ""
+            },
+            "html`<coral-page-nav",
+            {
+              "kind": "prop",
+              "arg": "sections",
+              "text": " .sections=${false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-page-nav>`"
+          ],
+          "warning": "Incomplete snippet: `...Builder` could not be resolved statically.\nIncomplete snippet: `...Builder`, `...Builder.args` could not be resolved statically."
+        },
+        "coral-page-nav--duplicate-anchor": {
+          "id": "coral-page-nav--duplicate-anchor",
+          "name": "Повторяющийся якорь",
+          "snippet": "html`<coral-page-nav .items=${Builder.args.items.map(row => ({ ...row, anchor: 'rooms', manual: true }))}></coral-page-nav>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`<coral-page-nav",
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": " .items=${Builder.args.items.map(row => ({ ...row, anchor: 'rooms', manual: true }))}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-page-nav>`"
+          ],
+          "warning": "Incomplete snippet: `...Builder` could not be resolved statically.\nIncomplete snippet: `...Builder`, `...Builder.args`, `Builder` could not be resolved statically."
+        },
+        "coral-page-nav--empty-list": {
+          "id": "coral-page-nav--empty-list",
+          "name": "Нет разделов",
+          "snippet": "html`<coral-page-nav .items=${[]}></coral-page-nav>`",
+          "template": [
+            {
+              "kind": "guard",
+              "arg": "items",
+              "text": ""
+            },
+            "html`<coral-page-nav",
+            {
+              "kind": "prop",
+              "arg": "items",
+              "text": " .items=${[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "theme",
+              "mode": "field",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "slot",
+              "arg": "default-slot",
+              "name": "default",
+              "text": ""
+            },
+            "</coral-page-nav>`"
+          ],
+          "warning": "Incomplete snippet: `...Builder` could not be resolved statically.\nIncomplete snippet: `...Builder`, `...Builder.args` could not be resolved statically."
         }
       }
     }
