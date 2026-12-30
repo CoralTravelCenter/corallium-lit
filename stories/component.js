@@ -402,23 +402,76 @@ function applyControls(tag, fragment, args) {
     }
 }
 
+// Навигация живёт столько же, сколько статья в iframe Storybook.
+class GuideContents extends HTMLElement {
+    connectedCallback() {
+        this.frame = requestAnimationFrame(() => {
+            const article = this.previousElementSibling;
+            const headings = [...article.querySelectorAll(':scope > h1, :scope > h2, :scope > .doc-section > h2')];
+            let destination;
+            const links = headings.map((heading, index) => {
+                heading.id ||= 'guide-' + index;
+                const link = document.createElement('a');
+                link.href = '#' + heading.id;
+                link.textContent = index ? heading.textContent : 'Обзор';
+                link.onclick = event => {
+                    event.preventDefault();
+                    heading.tabIndex = -1;
+                    heading.focus({ preventScroll: true });
+                    heading.scrollIntoView();
+                    // Несколько последних заголовков могут вести к одной позиции.
+                    destination = { index, y: window.scrollY };
+                    this.sync();
+                };
+                return link;
+            });
+            this.replaceChildren('На странице', ...links);
+            this.sync = () => {
+                const page = document.scrollingElement;
+                const end = page.scrollHeight > innerHeight && page.scrollTop + innerHeight >= page.scrollHeight - 2;
+                if (destination?.y !== window.scrollY) destination = undefined;
+                const current = headings.findLastIndex(h => h.getBoundingClientRect().top <= 72);
+                const active = destination?.index ?? (end ? links.length - 1 : Math.max(0, current));
+                links.forEach((link, index) => {
+                    if (index === active) link.setAttribute('aria-current', 'location');
+                    else link.removeAttribute('aria-current');
+                });
+            };
+            this.sync();
+            window.addEventListener('scroll', this.sync);
+            window.addEventListener('resize', this.sync);
+        });
+    }
+
+    disconnectedCallback() {
+        cancelAnimationFrame(this.frame);
+        window.removeEventListener('scroll', this.sync);
+        window.removeEventListener('resize', this.sync);
+    }
+}
+if (!customElements.get('guide-contents')) customElements.define('guide-contents', GuideContents);
+
 export function renderComponent(args, { component: tag, loaded, viewMode, parameters, globals }, prepare) {
     const example = examples[tag];
     if (viewMode === 'docs') {
-        return html`<main class="guide component-guide component-docs">
-            <div class="doc-meta"><span>${example.group}</span><code>&lt;${tag}&gt;</code></div>
-            <h1>${example.title}</h1>
-            <p class="doc-lead">${example.description}</p>
-            ${tag === 'coral-icon' ? html`<a href="./?path=/story/basics--icons" target="_top">Открыть каталог иконок</a>` : nothing}
-            ${reference(tag, loaded.docs.argTypes)}
-            ${loaded.nested?.map(({ id, docs }) => html`
-                <section class="doc-section" aria-labelledby=${id}>
-                    <code>&lt;${id}&gt;</code>
-                    <h2 id=${id}>${examples[id].title}</h2>
-                    <p class="doc-lead">${examples[id].description}</p>
-                    ${reference(id, docs.argTypes, true)}
-                </section>
-            `)}
+        return html`<main class="guide component-guide journal">
+            <article class="component-docs component-example">
+                <div class="doc-meta"><span>${example.group}</span><code>&lt;${tag}&gt;</code></div>
+                <h1>${example.title}</h1>
+                <p class="doc-lead">${example.description}</p>
+                ${tag === 'coral-icon' ? html`<a href="./?path=/story/basics--icons" target="_top">Открыть каталог иконок</a>` : nothing}
+                ${renderExample(tag, args, parameters.exampleHtml, prepare, globals.typography)}
+                ${reference(tag, loaded.docs.argTypes)}
+                ${loaded.nested?.map(({ id, docs }) => html`
+                    <section class="doc-section" aria-labelledby=${id}>
+                        <code>&lt;${id}&gt;</code>
+                        <h2 id=${id}>${examples[id].title}</h2>
+                        <p class="doc-lead">${examples[id].description}</p>
+                        ${reference(id, docs.argTypes, true)}
+                    </section>
+                `)}
+            </article>
+            <guide-contents role="navigation" aria-label="На странице"></guide-contents>
         </main>`;
     }
 

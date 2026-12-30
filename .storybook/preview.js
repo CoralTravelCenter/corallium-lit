@@ -12,7 +12,11 @@ export default {
         if (!component) return {};
         const service = getService('core/docgen', { internal: true });
         const docs = await service.queries.docgen.loaded({ id: component });
-        const children = { 'coral-tabs': ['coral-tab'], 'coral-slider': ['coral-slide', 'coral-nav-button'] }[component];
+        const children = {
+            'coral-tabs': ['coral-tab'],
+            'coral-slider': ['coral-slide', 'coral-nav-button', 'coral-pager'],
+            'coral-contact-generic': ['coral-contact', 'coral-contact-list'],
+        }[component];
         if (children && viewMode === 'docs') {
             const nested = await Promise.all(children.map(async id => ({
                 id, docs: await service.queries.docgen.loaded({ id }),

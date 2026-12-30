@@ -13,27 +13,29 @@
 }
 :root {
     --radius: 6px;
-    --card: 8px;
-    --control: 36px;
+    --card: 10px;
+    --control: 32px;
+    --inset: 10px;
+    --panel: 16px;
     --space: 12px;
     --family: "Manrope Variable", Manrope, sans-serif;
     --body: 500 14px/20px var(--family);
     --label: 500 13px/20px var(--family);
     --heading: 600 14px/20px var(--family);
     --hint: 400 12px/16px var(--family);
-    --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
     --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' width='16' height='16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
     color-scheme: dark;
     --ink: #fafafa;
-    --muted: #b4b4bd;
-    --paper: #18181b;
-    --surface: #222225;
-    --hover: #323237;
-    --line: #36363b;
-    --field-line: #52525b;
-    --accent: #67ceff;
-    --soft: #153648;
+    --muted: #a3a3a3;
+    --paper: #0a0a0a;
+    --surface: #171717;
+    --hover: #262626;
+    --line: #303030;
+    --field-line: #424242;
+    --accent: #7dd3fc;
+    --soft: #102b3b;
     --danger: #ff8995;
 }
 
@@ -51,3 +53,5 @@
 @media (prefers-reduced-motion: reduce) {
     .icon-filter summary::after { transition: none; }
 }
+
+:root, .cb, #storybook-explorer-menu { scrollbar-color: var(--field-line) transparent; scrollbar-width: thin; }
